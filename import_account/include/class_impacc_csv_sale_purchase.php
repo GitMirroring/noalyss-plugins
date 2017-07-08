@@ -67,7 +67,7 @@ abstract class Impacc_Csv_Sale_Purchase
             $date=Impacc_Verify::check_date($row->id_date_payment,$p_format_date);
             if ($date==false)
             {
-                $row->id_message=$and."CK_FORMAT_DATE";
+                $row->id_message=$and."CK_FORMAT_DATE PAY";
                 $and=",";
             } else {
                 $row->id_date_payment_conv=$date;
@@ -81,7 +81,7 @@ abstract class Impacc_Csv_Sale_Purchase
             $date=Impacc_Verify::check_date($row->id_date_limit,$p_format_date);
             if ($date==false)
             {
-                $row->id_message=$and."CK_FORMAT_DATE";
+                $row->id_message=$and."CK_FORMAT_DATE LIM";
                 $and=",";
             } else {
                 $row->id_date_limit_conv=$date;
