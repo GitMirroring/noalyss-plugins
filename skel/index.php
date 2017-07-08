@@ -64,7 +64,7 @@ switch($sa)
 $cn=Dossier::connect();
 if ( $cn->exist_schema('skeleton') == false)
   {
-    require_once('include/class_install_plugin.php');
+    require_once('include/install_plugin.class.php');
 
     $iplugn=new Install_Plugin($cn);
     $iplugn->install();

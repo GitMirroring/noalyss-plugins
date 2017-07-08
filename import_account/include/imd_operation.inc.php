@@ -26,7 +26,7 @@
  * @brief upload operation
  *
  */
-require_once 'class_impacc_file.php';
+require_once 'impacc_file.class.php';
 
 // step 1, select a file
 if (!isset($_POST['upload'])&&!isset($_POST['check'])&&!isset($_POST['transfer']))

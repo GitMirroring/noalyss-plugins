@@ -28,8 +28,8 @@ $g_dir_importbank =dirname(__FILE__);
 /*
  * load javascript
  */
-require_once $g_dir_importbank.'/include/class_import_bank.php';
-require_once NOALYSS_INCLUDE.'/lib/class_html_table.php';
+require_once $g_dir_importbank.'/include/import_bank.class.php';
+require_once NOALYSS_INCLUDE.'/lib/html_table.class.php';
 require_once $g_dir_importbank.'/bank_constant.php';
 
 global $version_plugin;
@@ -80,7 +80,7 @@ switch($sa)
 echo ShowItem($array,'H','mtitle','mtitle',$default,' style="width:80%;margin-left:10%"');
 if ($cn->exist_schema('importbank') == false)
   {
-    require_once('include/class_install_plugin.php');
+    require_once('include/install_plugin.class.php');
 
     $iplugn=new Install_Plugin($cn);
     $iplugn->install();

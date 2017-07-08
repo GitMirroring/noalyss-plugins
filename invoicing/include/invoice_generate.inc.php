@@ -34,7 +34,7 @@
   'document' => string '8' (length=1)
  * @endcode
  */
-require_once 'class_acc_ledger_sold_generate.php';
+require_once 'acc_ledger_sold_generate.class.php';
 //--- take all the invoices
 ?>
 <h1> Génération de factures</h1>

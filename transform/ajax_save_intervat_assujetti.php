@@ -19,7 +19,7 @@
 
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
 // require_once '.php';
-require_once 'include/class_transform_client.php';
+require_once 'include/transform_client.class.php';
 $id = HtmlInput::default_value_request('c_id', null);
 $act = HtmlInput::default_value_request('remove_intervat_assujetti', 0);
 ob_start();

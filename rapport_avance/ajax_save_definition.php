@@ -21,7 +21,7 @@
 
 if (!defined('ALLOWED'))
     die('Appel direct ne sont pas permis');
-require_once 'include/class_formulaire_param.php';
+require_once 'include/formulaire_param.class.php';
 
 /**
  * @file

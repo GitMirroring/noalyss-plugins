@@ -5,8 +5,8 @@
 /**
  * Display form to enter parameters
  */
-require_once $g_listing_home.'/include/class_rapav_listing_compute.php';
-require_once NOALYSS_INCLUDE.'/class/class_fiche_def.php';
+require_once $g_listing_home.'/include/rapav_listing_compute.class.php';
+require_once NOALYSS_INCLUDE.'/class/fiche_def.class.php';
 
 ob_start();
 $compute=new RAPAV_Listing_Compute();

@@ -31,7 +31,7 @@ array
   'f' => string '210' (length=3)
 \endverb
  */
-require_once ('class_am_card.php');
+require_once ('am_card.class.php');
 $a=$cn->get_value("select a_id from amortissement.amortissement where f_id=$1",
 		  array($f));
 if ( $cn->count() == 0 )

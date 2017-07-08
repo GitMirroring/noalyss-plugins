@@ -3,7 +3,7 @@
 //see licence.txt
 
 // require_once '.php';
-require_once 'include/class_formulaire_param_detail.php';
+require_once 'include/formulaire_param_detail.class.php';
 $errcode = 0;
 $fp_id = HtmlInput::default_value_get('fp_id', -1);
 $title="none";$comment="";$tab='none';

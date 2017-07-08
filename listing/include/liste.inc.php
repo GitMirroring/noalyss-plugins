@@ -8,7 +8,7 @@
      * @file
      * @brief manage the listing
      */
-    require_once 'class_rapav_listing.php';
+    require_once 'rapav_listing.class.php';
     global $cn;
     $listing = new Rapav_Listing();
     /**

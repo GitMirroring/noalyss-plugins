@@ -26,8 +26,8 @@ Extension::check_version(6910);
  * \brief main entry
  */
 require_once('amortis_constant.php');
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
-require_once NOALYSS_INCLUDE.'/class/class_dossier.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once NOALYSS_INCLUDE.'/class/dossier.class.php';
 /*
  * load javascript
  */
@@ -43,13 +43,13 @@ $cn=Dossier::connect();;
 
 if ( $cn->exist_schema('amortissement') ==false )
   {
-    require_once('include/class_install_plugin.php');
+    require_once('include/install_plugin.class.php');
     $plugin=new Install_Plugin($cn);
     $plugin->install();
   }
 if ( $cn->get_value('select max(val) from amortissement.version') < $amortissement_version )
 {
-        require_once('include/class_install_plugin.php');
+        require_once('include/install_plugin.class.php');
 	$iplugn = new Install_Plugin($cn);
         $current=$cn->get_value('select max(val) from amortissement.version') ;
         for ( $e = $current;$e <= $amortissement_version ; $e++)

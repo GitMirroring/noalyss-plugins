@@ -24,7 +24,7 @@
  * \brief save modification 
  */
 
-require_once ('class_am_card.php');
+require_once ('am_card.class.php');
 $mat=new Am_Card();
 $mat->from_array($_POST);
 $error_msg=$mat->verify_post();

@@ -25,7 +25,7 @@ if ( ! defined ('ALLOWED') ) die('Appel direct ne sont pas permis');
  * @brief 
  * @param type $name Descriptionara
  */
-require_once 'include/class_sav_spare_part.php';
+require_once 'include/sav_spare_part.class.php';
 
 $spare_part=HtmlInput::default_value_get('spare_part_id', -1);
 

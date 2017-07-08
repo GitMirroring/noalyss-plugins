@@ -26,8 +26,8 @@
  * \brief let you generate the accounting for the paid off for a selected
  *  year
  */
-require_once('class_am_generate.php');
-require_once('class_amortissement_sql.php');
+require_once('am_generate.class.php');
+require_once('amortissement_sql.class.php');
 global $cn;
 
 $am = new Am_Generate();

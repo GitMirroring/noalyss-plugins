@@ -27,7 +27,7 @@ if ( ! defined ('ALLOWED') ) die('Appel direct ne sont pas permis');
  * @param p_repair_card :integer 
  */
 
-require_once 'include/class_sav_workhour.php';
+require_once 'include/sav_workhour.class.php';
 
 $hour=HtmlInput::default_value_get('hour', -1);
 $workhour_qcode=HtmlInput::default_value_get('workhour_qcode', -1);

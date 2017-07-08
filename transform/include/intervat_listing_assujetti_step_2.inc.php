@@ -22,10 +22,10 @@
  * save data into db and display them before creating the XML
  */
 global $cn;
-require_once 'class_transform_sql.php';
-require_once 'class_transform_representative.php';
-require_once 'class_transform_declarant.php';
-require_once 'class_transform_client.php';
+require_once 'transform_sql.class.php';
+require_once 'transform_representative.class.php';
+require_once 'transform_declarant.class.php';
+require_once 'transform_client.class.php';
 
 $inputtype = HtmlInput::default_value_post('p_inputtype', null);
 $year = HtmlInput::default_value_post('p_year', NULL);

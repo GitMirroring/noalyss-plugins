@@ -26,7 +26,7 @@
  * @brief gestion des clefs de répartitions
  *
  */
-require_once 'class_copro_key.php';
+require_once 'copro_key.class.php';
 global $cn,$gDossier;
 
 // ajout nouvelle clef

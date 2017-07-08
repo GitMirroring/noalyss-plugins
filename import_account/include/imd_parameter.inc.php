@@ -27,7 +27,7 @@
  *
  */
 
-require_once DIR_IMPORT_ACCOUNT."/include/class_impacc_tva.php";
+require_once DIR_IMPORT_ACCOUNT."/include/impacc_tva.class.php";
 
 $tva = new Impacc_TVA();
 // If some data are submitted we must save them before displaying the list

@@ -26,7 +26,7 @@
  * @brief add an exercice of 12 month starting when we want
  *
  */
-require_once 'class_tool_exercice.php';
+require_once 'tool_exercice.class.php';
 global $g_succeed;
 if (isset ($_POST['save']))
 {

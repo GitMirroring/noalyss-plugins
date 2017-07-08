@@ -27,7 +27,7 @@
  *
  */
 global $cn, $g_copro_parameter;
-require_once 'class_coprop_appel_fond.php';
+require_once 'coprop_appel_fond.class.php';
 extract($_GET, EXTR_SKIP);
 $error = 0;
 

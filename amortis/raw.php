@@ -24,14 +24,14 @@
  * \brief raw file for PDF
  */
 require_once('amortis_constant.php');
-require_once NOALYSS_INCLUDE.'/lib/class_noalyss_csv.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_csv.class.php';
 
 extract ($_REQUEST, EXTR_SKIP);
 bcscale(2);
 /* export all cards in PDF */
 if ( isset($_REQUEST['pdf_all']))
   {
-    require_once('include/class_pdf_card.php');
+    require_once('include/pdf_card.class.php');
     global $cn;
     $a=new Pdf_Card($cn);
     $a->setDossierInfo(dossier::id());
@@ -95,7 +95,7 @@ if ( isset ($_REQUEST['csv_list_year']))
 /* export all cards in PDF */
 if ( isset($_REQUEST['pdf_list_year']))
   {
-    require_once('include/class_amortissement_table_pdf.php');
+    require_once('include/amortissement_table_pdf.class.php');
     global $cn;
     $year=$_REQUEST['pdf_list_year'];
     $a=new Amortissement_Table_PDF($cn);
@@ -159,7 +159,7 @@ if ( isset($_GET['csv_material']))
  */
 if ( isset($_GET['pdf_material']))
   {
-    require_once('include/class_amortissement_material_pdf.php');
+    require_once('include/amortissement_material_pdf.class.php');
     global $cn;
     $a=new Amortissement_Material_PDF($cn);
     $a->SetTitle('Amortissement ');

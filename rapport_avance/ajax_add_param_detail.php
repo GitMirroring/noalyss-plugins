@@ -26,8 +26,8 @@
  * @brief Montre un form pour ajouter une formule
  * retour en XML
  */
-require_once 'include/class_formulaire_param.php';
-require_once 'include/class_formulaire_param_detail.php';
+require_once 'include/formulaire_param.class.php';
+require_once 'include/formulaire_param_detail.class.php';
 
 global $cn;
 /**
