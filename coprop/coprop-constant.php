@@ -25,9 +25,9 @@
  *  connection
  */
 
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
-require_once 'include/class_copro_parameter.php';
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once 'include/copro_parameter.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
 
 global $cn,$g_copro_parameter,$gDossier;
 $cn=Dossier::connect();

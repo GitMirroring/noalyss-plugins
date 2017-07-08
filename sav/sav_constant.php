@@ -9,8 +9,8 @@
  *  connection
  */
 
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
-require_once 'include/class_service_after_sale_parameter.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once 'include/service_after_sale_parameter.class.php';
 
 define ("NOMATERIAL",1000);
 define ("APPEL_INVALIDE",1001);

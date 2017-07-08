@@ -19,7 +19,7 @@
 /* $Revision$ */
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
-require_once('class_am_card.php');
+require_once('am_card.class.php');
 /*!\file
  * \brief print detail of a card
  */

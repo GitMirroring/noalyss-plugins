@@ -27,6 +27,6 @@ require_once 'Framework/SelfDescribing.php';
 require_once 'Framework/Test.php';
 require_once 'Framework/Assert.php';
 require_once 'Framework/TestCase.php';
-require_once 'class_database.php';
-require_once 'class_own.php';
+require_once 'database.class.php';
+require_once 'own.class.php';
 

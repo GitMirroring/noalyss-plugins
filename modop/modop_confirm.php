@@ -23,9 +23,9 @@
 /*!\file
  * \brief confirm operation before save it but verify first
  */
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger_purchase.php';
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger_sold.php';
-require_once 'class_modop_operation.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_purchase.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once 'modop_operation.class.php';
 
 $act=new Modop_Operation($cn,'');
 $act->suspend_strict();

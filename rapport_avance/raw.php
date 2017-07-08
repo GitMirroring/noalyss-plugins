@@ -24,8 +24,8 @@
 /*!\file
  * \brief raw file for PDF ewa
  */
-require_once 'include/class_formulaire_param.php';
-require_once 'include/class_rapav_declaration.php';
+require_once 'include/formulaire_param.class.php';
+require_once 'include/rapav_declaration.class.php';
 
 extract($_REQUEST, EXTR_SKIP);
 if ($act == 'rapav_form_export')

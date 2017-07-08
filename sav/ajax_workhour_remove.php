@@ -27,7 +27,7 @@ if ( ! defined ('ALLOWED') ) die('Appel direct ne sont pas permis');
  * @brief 
  * @param type $name Descriptionara
  */
-require_once 'include/class_sav_workhour.php';
+require_once 'include/sav_workhour.class.php';
 
 $workhour=HtmlInput::default_value_get('workhour_id', -1);
 

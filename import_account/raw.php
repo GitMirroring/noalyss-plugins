@@ -24,7 +24,7 @@ require_once 'impacc_constant.php';
  * @file
  * @brief Export data in raw
  */
-require_once DIR_IMPORT_ACCOUNT."/include/class_impacc_export.php";
+require_once DIR_IMPORT_ACCOUNT."/include/impacc_export.class.php";
 
 $csv=new Impacc_Export_CSV();
 $csv->get_param();

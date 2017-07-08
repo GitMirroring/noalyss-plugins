@@ -25,7 +25,7 @@ if (!defined('ALLOWED'))     die('Appel direct ne sont pas permis');
  * @file
  * @brief manage the ajax calls
  */
-require_once __DIR__."/include/class_impcard_format_sql.php";
+require_once __DIR__."/include/impcard_format_sql.class.php";
 /// Save a format
 if (isset($_POST["format_save"])) {
     $format_id=HtmlInput::default_value_post("format_id", 0);

@@ -30,10 +30,10 @@ switch ($act)
         {
             throw new Exception(_('Accès directe incorrecte'), 15);
         }
-        require_once 'include/class_transform_declarant.php';
-        require_once 'include/class_transform_representative.php';
-        require_once 'include/class_transform_intervat.php';
-        require_once 'include/class_transform_client.php';
+        require_once 'include/transform_declarant.class.php';
+        require_once 'include/transform_representative.class.php';
+        require_once 'include/transform_intervat.class.php';
+        require_once 'include/transform_client.class.php';
 
         $declarant = new Transform_Declarant();
         $representative = new Transform_Representative;

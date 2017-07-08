@@ -24,7 +24,7 @@
  * \brief display a list of card to be paid off, let modify, remove or add
  * included from index.php
  */
-require_once('class_am_card.php');
+require_once('am_card.class.php');
 
 $good=new Am_Card();
 /* show simply the listing, in the top, there is a button to add

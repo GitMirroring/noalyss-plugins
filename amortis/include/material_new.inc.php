@@ -23,7 +23,7 @@
 /*!\file
  * \brief save new material and show a form with the amount for each year, insert into amortissement and amortissement detail
  */
-require_once('class_am_card.php');
+require_once('am_card.class.php');
 
 /*
  * save into tables

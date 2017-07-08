@@ -69,7 +69,7 @@ switch($sa)
 
 if ( $cn->exist_schema('service_after_sale') == false)
   {
-    require_once('include/class_sav_plugin_install.php');
+    require_once('include/sav_plugin_install.class.php');
 
     $iplugn=new Sav_Plugin_Install($cn);
     $iplugn->install();

@@ -26,7 +26,7 @@
  * @brief table parametre pour les copropriétés
  *
  */
-require_once 'class_copro_parameter.php';
+require_once 'copro_parameter.class.php';
 global $cn,$g_copro_parameter;
 
 if ( isset ($_POST['save']))

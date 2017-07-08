@@ -1,6 +1,6 @@
 <?php 
 
-require 'class_amortissement_sql.php';
+require 'amortissement_sql.class.php';
 echo HtmlInput::title_box('Bien à amortir',$t);
 $amrt=new Amortissement_Sql($cn,$a_id);
 $amrt->load();

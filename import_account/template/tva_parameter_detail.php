@@ -18,7 +18,7 @@
 
  * 
  */
-require_once NOALYSS_INCLUDE."/lib/class_itva_popup.php";
+require_once NOALYSS_INCLUDE."/lib/itva_popup.class.php";
 $gDossier=Dossier::id();
 /**
  * @file

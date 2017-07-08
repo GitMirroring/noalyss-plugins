@@ -18,8 +18,8 @@
  */
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
 
-require_once 'class_transform_representative.php';
-require_once 'class_transform_declarant.php';
+require_once 'transform_representative.class.php';
+require_once 'transform_declarant.class.php';
 $representative = new Transform_Representative();
 $representative->fromPost();
 $declarant = new Transform_Declarant();

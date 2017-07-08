@@ -21,7 +21,7 @@
 <?php
 
 require_once('coprop-constant.php');
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
 
 extract($_GET, EXTR_SKIP);
 global $cn;

@@ -2,7 +2,7 @@
 /**
  * @file montre détail budget pour mise à jour
  */
-require_once 'class_copro_budget.php';
+require_once 'copro_budget.class.php';
 
 
 echo '<form id="fbud_update" method="post">';

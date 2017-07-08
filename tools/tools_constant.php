@@ -9,7 +9,7 @@
  *  connection
  */
 
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
 
 global $cn;
 $cn=Dossier::connect();;

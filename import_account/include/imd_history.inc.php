@@ -26,7 +26,7 @@ if (!defined('ALLOWED'))
  * @file
  * @brief history of the import file
  */
-require_once DIR_IMPORT_ACCOUNT."/include/class_impacc_file.php";
+require_once DIR_IMPORT_ACCOUNT."/include/impacc_file.class.php";
 $id=HtmlInput::default_value_get("id", 0);
 $ifile=new Impacc_File();
 if ( $id > 0){

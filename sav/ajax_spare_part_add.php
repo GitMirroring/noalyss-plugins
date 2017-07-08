@@ -26,7 +26,7 @@ if ( ! defined ('ALLOWED') ) die('Appel direct ne sont pas permis');
  * @param p_repair_card :integer 
  */
 
-require_once 'include/class_sav_spare_part.php';
+require_once 'include/sav_spare_part.class.php';
 
 $qcode=HtmlInput::default_value_get('qcode', "");
 $quant=HtmlInput::default_value_get('quant',-1);

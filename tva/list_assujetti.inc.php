@@ -24,7 +24,7 @@
  * \brief listing intracom
  */
 echo '<div class="content" style="width:80%;margin-left:10%">';
-require_once('class_ext_list_assujetti.php');
+require_once('ext_list_assujetti.class.php');
 // verify the year
 if ( isset($_REQUEST['year']) && (trim(strlen($_REQUEST['year'])) < 4 || isNumber($_REQUEST['year'] ) == 0 ||$_REQUEST['year'] < 2000||$_REQUEST['year']>2100)) {
   alert(j(_('Année invalide'.' ['.$_REQUEST['year'].']')));

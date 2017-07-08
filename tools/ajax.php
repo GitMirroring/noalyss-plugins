@@ -4,11 +4,11 @@
   /*
 EXAMPLE
 require_once 'skel_constant.php';
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
-require_once 'class_ext_tva.php';
-require_once NOALYSS_INCLUDE.'/lib/class_ibutton.php';
-require_once 'class_ext_list_intra.php';
-require_once 'class_ext_list_assujetti.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once 'ext_tva.class.php';
+require_once NOALYSS_INCLUDE.'/lib/ibutton.class.php';
+require_once 'ext_list_intra.class.php';
+require_once 'ext_list_assujetti.class.php';
 
 extract($_GET, EXTR_SKIP);
 global $cn;

@@ -26,7 +26,7 @@
  * @brief upload operation
  *
  */
-require_once 'class_impdol_operation.php';
+require_once 'impdol_operation.class.php';
 
 // step 1, select a file
 if ( ! isset ($_POST['upload']) && ! isset ($_POST['check']) && ! isset($_POST['transfer']))

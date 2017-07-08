@@ -21,7 +21,7 @@
 
 if (!defined('ALLOWED'))
     die('Appel direct ne sont pas permis');
-require_once DIR_IMPORT_ACCOUNT.'/include/class_impacc_export.php';
+require_once DIR_IMPORT_ACCOUNT.'/include/impacc_export.class.php';
 /**
  * @file
  * @brief Export operation from NOALYSS

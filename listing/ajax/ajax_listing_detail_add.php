@@ -6,8 +6,8 @@
  * @file
  * @brief Ajax file
  */
-require_once $g_listing_home.'/include/class_rapav_listing.php';
-require_once $g_listing_home.'/include/class_rapav_condition.php';
+require_once $g_listing_home.'/include/rapav_listing.class.php';
+require_once $g_listing_home.'/include/rapav_condition.class.php';
 
 ob_start();
 echo HtmlInput::title_box("Nouveau paramètre", $cin);

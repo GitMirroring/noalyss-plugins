@@ -34,14 +34,14 @@ echo create_script($j);
 
 if ( $cn->exist_schema('transform') == false)
   {
-    require_once('include/class_install_transform.php');
+    require_once('include/install_transform.class.php');
 
     $iplugn=new Install_Transform($cn);
     $iplugn->install();
  }
  if ( $cn->get_value('select max(v_id) from transform.version') < $transform_version)
 {
-	require_once('include/class_install_transform.php');
+	require_once('include/install_transform.class.php');
 	$iplugn = new Install_Transform($cn);
 	$iplugn->upgrade($transform_version);
 }

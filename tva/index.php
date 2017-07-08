@@ -62,7 +62,7 @@ case 'param':
 $install=0;
 $cn=Dossier::connect();
 if ( $cn->exist_schema('tva_belge') == false) {
-  require_once('class_install_plugin.php');
+  require_once('install_plugin.class.php');
   $install=1;
   $iplugn=new Install_Plugin($cn);
   $iplugn->install();

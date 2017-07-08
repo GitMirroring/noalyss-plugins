@@ -51,9 +51,9 @@
  */
 require_once 'bootstrap.php';
 
-require_once 'class_transform_representative.php';
-require_once 'class_transform_sql.php';
-require_once 'class_dossier.php';
+require_once 'transform_representative.class.php';
+require_once 'transform_sql.class.php';
+require_once 'dossier.class.php';
 global $cn, $g_parameter;
         $cn = new Database(26);
         $g_parameter = new Own($cn);
