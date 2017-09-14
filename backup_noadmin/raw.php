@@ -42,10 +42,14 @@ else if (defined("phpcompta_user"))
     putenv("PGPORT=".phpcompta_psql_port);
     $port=phpcompta_psql_port;
 }
-
-$database=domaine."dossier".Dossier::id();
+$dos_id=Dossier::id();
+$name=Dossier::name($dos_id);
+$filename=  str_replace(array('/','\\' ,'<','>','"','[',']',':','*',' ','{','}','&'),'_', $name);
+$filename=  str_replace("__", "_", $filename);
+$filename.="-".date('Ymd');
+$database=domaine."dossier".$dos_id;
 $args=" -Fc -Z9 --no-owner -p ".$port." ".$database;
 header('Content-type: application/octet');
-header('Content-Disposition:attachment;filename="'.$database.'.bin"', FALSE);
+header('Content-Disposition:attachment;filename="'.$filename.'.bin"', FALSE);
 
 passthru($cmd.$args, $a);
