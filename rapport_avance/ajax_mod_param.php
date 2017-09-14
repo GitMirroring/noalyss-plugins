@@ -7,7 +7,7 @@
  * @brief Montre le résultat et permet de changer les paramètrages d'un formulaire
  *  uniquement pour ceux ayant un champs de calcul (formule, code tva+poste comptable + totaux intermédiare
  */
-require_once 'include/class_rapav_formulaire.php';
+require_once 'include/rapav_formulaire.class.php';
 if (!isset($_GET['f_id']) && isNum($_GET['f_id']) == 0)
     exit();
 echo '<h1>Paramètre </h1>';

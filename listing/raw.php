@@ -24,8 +24,8 @@
 /*!\file
  * \brief raw file for PDF ewa
  */
-require_once 'include/class_rapav_listing_compute_fiche.php';
-require_once 'include/class_rapav_listing_compute.php';
+require_once 'include/rapav_listing_compute_fiche.class.php';
+require_once 'include/rapav_listing_compute.class.php';
 
 extract($_REQUEST, EXTR_SKIP);
 if ($act == 'export_listing_csv')
@@ -153,7 +153,7 @@ if ($act == 'export_download_all')
 }
 if ( $act=='downloadTemplateListing')
 {
-        require_once 'include/class_rapav_listing.php';
+        require_once 'include/rapav_listing.class.php';
         $id=HtmlInput::default_value_get('id',0);
         
             

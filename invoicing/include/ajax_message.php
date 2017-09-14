@@ -20,7 +20,7 @@
 
 // Copyright 2015 Author Dany De Bontridder danydb@aevalys.eu
 // require_once '.php';
-require_once 'class_invoicing_recorded_message.php';
+require_once 'invoicing_recorded_message.class.php';
 $mr_id=HtmlInput::default_value_get("mr_id", -1);
 switch ($act)
 {

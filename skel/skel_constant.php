@@ -9,7 +9,7 @@
  *  connection
  */
 
-require_once ('class_database.php');
+require_once ('database.class.php');
 require_once 'include/class_SKEL_parameter.php';
 
 global $cn,$g_SKEL_parameter,$gDossier,$g_plugin,$g_access;

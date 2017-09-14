@@ -26,8 +26,8 @@
  * @brief liste des déclarations + modification, création...
  *
  */
-require_once 'class_rapav_formulaire.php';
-require_once 'class_formulaire_param.php';
+require_once 'rapav_formulaire.class.php';
+require_once 'formulaire_param.class.php';
 if ( isset($_POST['form_def_sub']))
 {
 	if (isset($_POST['delete']))

@@ -23,7 +23,7 @@
 /*!\file
  * \brief set up the parameters
  */
-require_once('class_tva_parameter.php');
+require_once('tva_parameter.class.php');
 $cn=Dossier::connect();
 
 // save all the parameters
@@ -64,8 +64,8 @@ if ( isset ($_POST['pi_id'])){
 }
 /* show all the possible parameters */
 $tvap=new Tva_Parameter($cn);
-require_once NOALYSS_INCLUDE.'/lib/class_itva_popup.php';
-require_once NOALYSS_INCLUDE.'/lib/class_iposte.php';
+require_once NOALYSS_INCLUDE.'/lib/itva_popup.class.php';
+require_once NOALYSS_INCLUDE.'/lib/iposte.class.php';
 
 echo dossier::hidden();
 echo HtmlInput::extension();

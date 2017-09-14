@@ -36,15 +36,15 @@ echo create_script($j);
 global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(6913);
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger_sold.php';
-require_once NOALYSS_INCLUDE.'/lib/class_zip_extended.php';
-require_once NOALYSS_INCLUDE.'/lib/class_sendmail.php';
-require_once NOALYSS_INCLUDE.'/lib/class_filetosend.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once NOALYSS_INCLUDE.'/lib/zip_extended.class.php';
+require_once NOALYSS_INCLUDE.'/lib/sendmail.class.php';
+require_once NOALYSS_INCLUDE.'/lib/filetosend.class.php';
 /*
  * Check that schema is created
  */
 if ( $cn->exist_schema ('invoicing') == false) {
-    require_once 'include/class_install_plugin.php';
+    require_once 'include/install_plugin.class.php';
     $plugin_install=new Install_Plugin($cn);
     $plugin_install->create_schema();
 }

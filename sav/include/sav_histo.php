@@ -21,7 +21,7 @@
 
 if (!defined('ALLOWED'))
     die('Appel direct ne sont pas permis');
-require_once 'class_service_after_sale.php';
+require_once 'service_after_sale.class.php';
 /**
  * @file
  * @brief 

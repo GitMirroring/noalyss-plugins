@@ -30,9 +30,9 @@
 global $version_plugin;
 $version_plugin = SVNINFO;
 Extension::check_version(6914);
-require_once NOALYSS_INCLUDE.'/database/class_noalyss_sql.php';
+require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
 require_once 'listing_constant.php';
-require_once NOALYSS_INCLUDE.'/lib/class_impress.php';
+require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
 if ($cn->exist_schema('rapport_advanced') == false )
 {
 	echo_warning(_("Installez d'abord l'extension Rapport Avancé et accèdez-y"));
@@ -40,7 +40,7 @@ if ($cn->exist_schema('rapport_advanced') == false )
 }
 if ( $cn->get_value('select max(version_id) from rapport_advanced.version') < $rapav_version )
 {
-	require_once('include/class_rapav_install.php');
+	require_once('include/rapav_install.class.php');
 	$iplugn = new Rapav_Install($cn);
 	$iplugn->upgrade($rapav_version);
 }

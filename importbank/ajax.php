@@ -17,8 +17,8 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
-require_once('include/class_bank_item.php');
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once('include/bank_item.class.php');
 require_once('bank_constant.php');
 
 extract($_GET, EXTR_SKIP);
@@ -150,7 +150,7 @@ switch($act) {
         /////////////////////////////////////////////////////////////////////
         // Check all the rows or unchecked
         /////////////////////////////////////////////////////////////////////
-        require_once 'include/class_import_bank.php';
+        require_once 'include/import_bank.class.php';
         $import_id=HtmlInput::default_value_get("import_id", 0);
         $checked=HtmlInput::default_value_get("checked", 0);
         $status=HtmlInput::default_value_get("status", 0);

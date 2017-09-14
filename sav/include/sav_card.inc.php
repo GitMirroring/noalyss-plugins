@@ -18,7 +18,7 @@
  */
 
 $action=HtmlInput::default_value_request("sb", "list");
-require_once 'class_service_after_sale.php';
+require_once 'service_after_sale.class.php';
 
 switch ($action) {
     case "list" :

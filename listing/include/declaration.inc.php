@@ -25,8 +25,8 @@
  * @brief Déclaration
  *
  */
-require_once 'class_rapav_listing.php';
-require_once 'class_rapav_listing_compute.php';
+require_once 'rapav_listing.class.php';
+require_once 'rapav_listing_compute.class.php';
 global $cn;
 
 /**

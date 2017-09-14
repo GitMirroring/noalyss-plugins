@@ -53,7 +53,7 @@ switch ($act)
     // Remove a template
     /////////////////////////////////////////////////////////////////////
     case 'rapav_remove_doc_template':
-        require_once 'include/class_rapav_formulaire.php';
+        require_once 'include/rapav_formulaire.class.php';
         $rapav = new Rapav_Formulaire($_GET['f_id']);
         $rapav->remove_doc_template();
         break;

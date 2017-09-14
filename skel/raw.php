@@ -31,7 +31,7 @@ extract ($_REQUEST, EXTR_SKIP);
 /* EXAMPLE
 if ( isset($_REQUEST['pdf_all']))
   {
-    require_once('include/class_pdf_card.php');
+    require_once('include/pdf_card.class.php');
     global $cn;
     $a=new Pdf_Card($cn);
     $a->setDossierInfo(dossier::id());

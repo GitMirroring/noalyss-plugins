@@ -24,7 +24,7 @@
  * \brief this file is included to create a  new VAT declaration
  * 
  */
-require_once('class_ext_tva.php');
+require_once('ext_tva.class.php');
 echo '<div class="content" style="width:80%;margin-left:10%">';
 
 // verify the year

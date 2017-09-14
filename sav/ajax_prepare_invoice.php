@@ -30,7 +30,7 @@ $repair_id=HtmlInput::default_value_get('repair_id', '-1');
 
 if ( $repair_id == -1 || isNumber($repair_id ) == 0 ) throw new Exception(_('Appel invalide'), APPEL_INVALIDE);
 
-require_once 'include/class_sav_transform_invoice.php';
+require_once 'include/sav_transform_invoice.class.php';
 
 $sav=new Service_After_Sale();
 

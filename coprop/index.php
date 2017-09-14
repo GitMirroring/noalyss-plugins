@@ -28,7 +28,7 @@
  * load javascript
  */
 
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
 global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(6913);
@@ -75,7 +75,7 @@ switch($sa)
 $cn=Dossier::connect();
 if ( $cn->exist_schema('coprop') == false)
   {
-    require_once('include/class_install_plugin.php');
+    require_once('include/install_plugin.class.php');
 /**
  * créer fiche immeuble, lot, copropriétaire, ajouter des select dans catégorie lots pour montrer les copro + immeubles
  */
@@ -89,7 +89,7 @@ if ( $cn->exist_schema('coprop') == false)
   $version=$cn->get_value('select max(v_id) from coprop.version');
  if ( $version < COPROP_VERSION)
  {
-	   require_once('include/class_install_plugin.php');
+	   require_once('include/install_plugin.class.php');
 	  $iplugin=new Install_Plugin($cn);
 	  $iplugin->upgrade();
  }

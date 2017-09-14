@@ -21,8 +21,8 @@
 
 
 require_once 'impacc_constant.php';
-require_once DIR_IMPORT_ACCOUNT."/include/class_impacc_tva.php";
-require_once DIR_IMPORT_ACCOUNT."/include/class_impacc_file.php";
+require_once DIR_IMPORT_ACCOUNT."/include/impacc_tva.class.php";
+require_once DIR_IMPORT_ACCOUNT."/include/impacc_file.class.php";
 /**
  * @file
  * @brief Ajax 

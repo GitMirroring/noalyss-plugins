@@ -88,7 +88,7 @@ switch($sa)
 
   if ($cn->exist_schema('impacc') == false)
   {
-    require_once('include/class_install_impacc.php');
+    require_once('include/install_impacc.class.php');
 
     $iplugn=new Install_ImpAcc();
     $iplugn->install($cn);

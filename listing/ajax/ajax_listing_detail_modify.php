@@ -2,8 +2,8 @@
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
 
-require_once $g_listing_home.'/include/class_rapav_listing_formula.php';
-require_once $g_listing_home.'/include/class_rapav_condition.php';
+require_once $g_listing_home.'/include/rapav_listing_formula.class.php';
+require_once $g_listing_home.'/include/rapav_condition.class.php';
 $id=HtmlInput::default_value_get('id',-1);
 if ($id == -1 )
 {

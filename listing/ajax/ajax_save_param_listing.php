@@ -19,9 +19,9 @@
  *    - attribute_card : numérique ad_id
  *
  */
-require_once NOALYSS_INCLUDE.'/lib/class_impress.php';
-require_once $g_listing_home.'/include/class_rapav_listing_param.php';
-require_once $g_listing_home.'/include/class_rapav_condition.php';
+require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
+require_once $g_listing_home.'/include/rapav_listing_param.class.php';
+require_once $g_listing_home.'/include/rapav_condition.class.php';
 $lp_id = HtmlInput::default_value_get('lp_id', -1);
 $formula = new RAPAV_Listing_Param_SQL($lp_id);
 $attr="ACCOUNT";

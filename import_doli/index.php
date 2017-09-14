@@ -27,11 +27,11 @@
 /*
  * load javascript
  */
-require_once 'include/class_import_card.php';
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger.php';
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger_purchase.php';
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger_sold.php';
-require_once NOALYSS_INCLUDE.'/class/class_acc_operation.php';
+require_once 'include/import_card.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_purchase.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_operation.class.php';
 global $cn;
 echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=importation_dolibarr" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
@@ -77,7 +77,7 @@ switch($sa)
 
   if ($cn->exist_schema('impdol') == false)
   {
-    require_once('include/class_install_impdol.php');
+    require_once('include/install_impdol.class.php');
 
     $iplugn=new Install_Impdol();
     $iplugn->install($cn);

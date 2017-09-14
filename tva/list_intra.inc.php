@@ -23,7 +23,7 @@
 /*!\file
  * \brief listing intracom
  */
-require_once('class_ext_list_intra.php');
+require_once('ext_list_intra.class.php');
 echo '<div class="content" style="width:80%;margin-left:10%">';
 
 // verify the year

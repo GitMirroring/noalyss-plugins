@@ -23,7 +23,7 @@
 /*!\file
  * \brief print all the card
  */
-require_once('class_am_card.php');
+require_once('am_card.class.php');
 $a=new Am_Card();
 echo $a->listing();
 echo '<div class="content" style="width:80%;margin-left:10%">';

@@ -26,7 +26,7 @@ if ( ! defined ('ALLOWED') ) die('Appel direct ne sont pas permis');
  * @param Manage the table sav_parameter, display and set the parameter for the
  * table sav_parameter
  */
-require_once 'class_service_after_sale_parameter.php';
+require_once 'service_after_sale_parameter.class.php';
 
 global $g_sav_parameter;
 $save=HtmlInput::default_value_post('save_param', '');

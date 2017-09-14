@@ -4,7 +4,7 @@
  * @file gestion des budgets
  */
 
-require_once 'class_copro_budget.php';
+require_once 'copro_budget.class.php';
 $bud=new Copro_Budget();
 
 if ( isset ($_POST['bud_update']))

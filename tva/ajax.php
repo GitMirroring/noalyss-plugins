@@ -16,12 +16,12 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
-require_once NOALYSS_INCLUDE.'/lib/class_database.php';
-require_once('class_ext_tva.php');
-require_once NOALYSS_INCLUDE.'/lib/class_ibutton.php';
-require_once ('class_ext_list_intra.php');
-require_once ('class_ext_list_assujetti.php');
-require_once NOALYSS_INCLUDE.'/class/class_acc_ledger.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once('ext_tva.class.php');
+require_once NOALYSS_INCLUDE.'/lib/ibutton.class.php';
+require_once ('ext_list_intra.class.php');
+require_once ('ext_list_assujetti.class.php');
+require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
 
 extract($_GET, EXTR_SKIP);
 global $g_parameter,$cn;
@@ -66,7 +66,7 @@ case 'dsp_decl':
    * generate writing
    */
 case 'rw':
-  require_once NOALYSS_INCLUDE.'/class/class_acc_ledger.php';
+  require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
   $count=$cn->get_value('select count(*) from tva_belge.declaration_amount where da_id=$1',array($_REQUEST['p_id']));
   if ( $count == 1 )
     {
