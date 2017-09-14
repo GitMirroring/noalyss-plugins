@@ -296,6 +296,7 @@ as
           $this->cn->execute_script($file.'/../sql/upgrade2.sql');
       }
       } catch (Exception $e) {
+          record_log($e->getTraceAsString());
           $this->cn->rollback;
       }
   }

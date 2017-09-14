@@ -402,7 +402,7 @@ with deb as (
         }
         catch (Exception $ex)
         {
-            error_log($ex->getTraceAsString());
+            record_log($ex->getTraceAsString());
             echo _("Echec dans record")." ".$ex->getMessage();
             throw $ex;
         }
@@ -418,7 +418,7 @@ with deb as (
         }
         catch (Exception $ex)
         {
-            error_log($ex->getTraceAsString());
+            record_log($ex->getTraceAsString());
             echo _("Echec dans result");
             throw $ex;
         }
@@ -466,7 +466,7 @@ with deb as (
         }
         catch (Exception $ex)
         {
-            error_log($ex->getTraceAsString());
+            record_log($ex->getTraceAsString());
             echo _("Echec dans transfer")." ".$ex->getMessage();
             throw $ex;
         }

@@ -60,7 +60,7 @@ class Copro_Budget
 				throw new Exception ('Aucun budget trouvé');
 		} catch (Exception $e)
 		{
-			echo $e->getTraceAsString();
+			record_log($e->getTraceAsString());
 			throw $e;
 		}
 	}
@@ -196,7 +196,7 @@ class Copro_Budget
         }
         catch (Exception $e)
         {
-            $e->getTraceAsString();
+            record_log($e->getTraceAsString());
 			throw $e;
         }
     }
@@ -228,6 +228,7 @@ class Copro_Budget
 			}
 		}
 		catch( Exception $e){
+                    record_log($e->getTraceAsString());
 			throw $e;
 		}
 	}
@@ -256,7 +257,7 @@ class Copro_Budget
 
 		}
 		catch (Exception $exc) {
-			echo $exc->getTraceAsString();
+			record_log($e->getTraceAsString());
 			throw $exc;
 		}
 
@@ -285,7 +286,7 @@ class Copro_Budget
 
 		}
 		catch (Exception $exc) {
-			echo $exc->getTraceAsString();
+			record_log($e->getTraceAsString());
 			throw $exc;
 		}
 
@@ -352,7 +353,7 @@ class Copro_Budget
 		}
 		catch (Exception $exc)
 		{
-			echo $exc->getTraceAsString();
+			record_log($e->getTraceAsString());
 			throw $exc;
 		}
 

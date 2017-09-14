@@ -50,8 +50,8 @@ if (isset($_POST['generate']))
 	catch (Exception $e)
 	{
             echo $e->getMessage();
-            error_log($e->getMessage());
-            error_log($e->getTraceAsString());
+            record_log($e->getMessage());
+            record_log($e->getTraceAsString());
 	}
 }
 
@@ -96,6 +96,7 @@ if (isset($_POST['save']))
 	}
 	catch (Exception $e)
 	{
+            record_log($e->getTraceAsString());
 		echo alert($e->getMessage());
 		$cn->rollback();
 	}

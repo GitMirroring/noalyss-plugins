@@ -213,8 +213,8 @@ class Formulaire_Param extends Formulaire_Param_Sql
 		catch (Exception $exc)
 		{
 			echo $exc->getMessage();
-                        error_log($exc->getMessage());
-                        error_log($exc->getTraceAsString());
+                        record_log($exc->getMessage());
+                        record_log($exc->getTraceAsString());
 			throw $exc;
 		}
 	}
