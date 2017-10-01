@@ -478,7 +478,6 @@ class Import_Bank
                 //-----------------------------------------------------------
                 // Same tiers 
                 //-----------------------------------------------------------
-                echo "same tiers";
                 $fiche_code=HtmlInput::default_value_request("fiche1000", "");
                 $fiche_code=trim($fiche_code);
                 if ($fiche_code  == "" ) {
