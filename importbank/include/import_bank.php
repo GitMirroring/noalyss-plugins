@@ -16,7 +16,10 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
-
+$url=array(
+    "gDossier"=>dossier::id(),
+    "plugin_code"=>$_REQUEST['plugin_code'],
+    "ac"=>$_REQUEST['ac']);
 /*
  * Step 1/4
  */
@@ -24,10 +27,10 @@ if ( ! isset ($_REQUEST ['sb']))
   {
     echo '<div class="content" style="width:80%;margin-left:10%">';
     echo '<form method="get">';
-    $iselect=new ISelect('format');
-    $iselect->value=$cn->make_array('select id,format_name from importbank.format_bank order by format_name');
-    $new=array('value'=>0,'label'=>_('--nouveau--'));
-    $iselect->value[]=$new;
+    
+    
+    $a_format=$cn->get_array(" select id,format_name from importbank.format_bank order by 2");
+    
     require_once('template/import_new.php');
     echo HtmlInput::submit('select_submit','Valider');
     echo HtmlInput::get_to_hidden(array('gDossier','plugin_code','sa','ac'));

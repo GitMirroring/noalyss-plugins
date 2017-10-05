@@ -58,8 +58,9 @@ $array=array (
 	array($url.'&sa=import',_('Importation'),_('Importation de nouveaux fichiers'),1),
 	array($url.'&sa=purge',_('Liste Import '),_('Historique des imports effectués'),5)
 	);
+$http=new HttpInput();
+$sa=$http->request("sa","string","import");
 
-$sa=(isset($_REQUEST['sa']))?$_REQUEST['sa']:1;
 switch($sa)
   {
   case 'import':
@@ -92,28 +93,21 @@ if ($cn->exist_schema('importbank') == false)
  
 /*
  *Menu : import bank, reconciliation operation, purge temporary table
- */
-if ( ! isset($_REQUEST['sa']))
-  {
-    require_once($g_dir_importbank.'/include/import_bank.php');
-    exit();
-  }
-/*
  * Import file
  */
-if ( $_REQUEST['sa']=='import')
+if ($sa=='import')
   {
     require_once($g_dir_importbank.'/include/import_bank.php');
     exit();
   }
 
-if($_REQUEST['sa'] == 'reconc')
+if($sa== 'reconc')
   {
     Import_Bank::reconciliation();
   }
 
 
-if($_REQUEST['sa'] == 'purge')
+if($sa== 'purge')
   {
     echo '<div class="content" style="width:80%;margin-left:10%">';
     $action_form=HtmlInput::default_value_request("form_action", "");
