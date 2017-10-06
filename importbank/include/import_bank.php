@@ -26,16 +26,8 @@ $url=array(
 if ( ! isset ($_REQUEST ['sb']))
   {
     echo '<div class="content" style="width:80%;margin-left:10%">';
-    echo '<form method="get">';
-    
-    
     $a_format=$cn->get_array(" select id,format_name from importbank.format_bank order by 2");
-    
     require_once('template/import_new.php');
-    echo HtmlInput::submit('select_submit','Valider');
-    echo HtmlInput::get_to_hidden(array('gDossier','plugin_code','sa','ac'));
-    echo HtmlInput::hidden('sb','select_form');
-    echo '</form>';
     echo '</div>';
     exit();
   }
