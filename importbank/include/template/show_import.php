@@ -3,6 +3,17 @@
 //see licence.txt
 ?>
 <form id="purge" method="POST">
+    <?php
+$action="onclick=\"select_checkbox('purge')\"";
+echo HtmlInput::button('s','Tout cocher',$action);
+
+$action="onclick=\"unselect_checkbox('purge')\"";
+echo HtmlInput::button('u','Tout décocher',$action);
+echo HtmlInput::hidden('sa',$_REQUEST['sa']);
+echo HtmlInput::hidden('delete','1');
+$action=" onclick=\"return confirm_box('purge','Vous confirmez ?');\"";
+echo HtmlInput::submit('delete','Supprimer la sélection',$action);
+?>
 <table class="table_large">
 	<TR>
 	<th> num transfert</th>

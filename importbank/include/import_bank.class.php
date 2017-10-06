@@ -115,7 +115,7 @@ class Import_Bank
     static function delete($p_array)
     {
         global $cn;
-
+        if ( !array_key_exists("s_del", $p_array)) return;
         $a=$p_array['s_del'];
         for ($i=0; $i<count($a); $i++)
         {

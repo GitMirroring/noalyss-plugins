@@ -148,19 +148,11 @@ if ( ! $remove ):
         if ( $qcode != null ) {
             echo HtmlInput::card_detail($qcode);
         }
-    } else {
-        if ( count($a_suggest) == 1) {
-            $fiche=new Fiche($conx3,$a_suggest[0]['f_id']);
-            $qcode= $fiche->get_quick_code();
-            if ( $qcode != null ) {
-                echo HtmlInput::card_detail($qcode, _('Valide')."?");
-            }
-        } else  if (count($a_suggest) > 1 ){
+    } else { 
             $text= sprintf(_('Possibles %d'),count($a_suggest));
             $js_suggest=sprintf("onclick=\"display_suggest('%s','%s','%s')\"",
                     $dossier_id,$_REQUEST['plugin_code'],$row["id"]);
             echo HtmlInput::anchor($text, "", $js_suggest);
-        }
     }
     ?>
 </td>
