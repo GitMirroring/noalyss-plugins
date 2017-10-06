@@ -19,7 +19,7 @@ switch ($sep_field->selected)
 	  exit();
 }
 
-$str_date=$format_date->display();
+$str_date=$format_date->get_value();
 
 
 $id=$cn->get_value('insert into importbank.import(format_bank_id) values ($1) returning id',
