@@ -92,7 +92,7 @@ class Impacc_File
             }
             catch (Exception $ex)
             {
-                error_log($ex->getTraceAsString());
+                record_log($ex->getTraceAsString());
                 echo _("Format invalide")," : ",$ex->getMessage();
             }
         }

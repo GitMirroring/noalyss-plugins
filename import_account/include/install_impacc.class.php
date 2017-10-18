@@ -43,7 +43,7 @@ class install_impacc
         {
             $p_cn->rollback();
             echo _('ERREUR')." Install_Impacc::install";
-            error_log($e->getTraceAsString());
+            record_log($e->getTraceAsString());
         }
     }
 
