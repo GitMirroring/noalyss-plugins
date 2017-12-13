@@ -1,9 +1,11 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+require_once NOALYSS_INCLUDE."/class/acc_ledger_search.class.php";
 
-$ledger=new Acc_Ledger($cn,0);
-$search_box=$ledger->search_form('ALL',1);
+$ledger=new Acc_Ledger_Search($cn);
+$ledger->set_type("ALL");
+$search_box=$ledger->search_form();
 echo '<div class="content">';
 
 echo '<form method="GET">';
