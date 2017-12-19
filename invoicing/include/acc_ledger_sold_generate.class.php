@@ -19,6 +19,7 @@
  */
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_search.class.php';
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
 class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
 {
@@ -104,7 +105,7 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
         $r.=ICheckbox::toggle_checkbox('sellall',"sel_sale_frm");
         $r.='</th>';
         $r.="<th>Internal</th>";
-        if ($this->type == 'ALL')
+        if ($this->get_type() == 'ALL')
         {
             $r.=th('Journal');
         }
@@ -153,7 +154,7 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
 
             $r.=sprintf('<A class="detail" style="text-decoration:underline" HREF="javascript:modifyOperation(\'%s\',\'%s\')" >%s </A>', $row['jr_id'], $gDossier, $row['jr_internal']);
             $r.="</TD>";
-            if ($this->type == 'ALL')
+            if ($this->get_type() == 'ALL')
                 $r.=td($row['jrn_def_name']);
             // date
             $r.="<TD>";
@@ -346,9 +347,11 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
      */
     function create_document($p_array,$p_doc)
     {
+      $ledger=new Acc_Ledger_Sold($this->db,-1);
+      $ledger->pj=$p_array["e_pj"];
       $internal=$p_array['internal'];  
       $p_array['gen_doc']=$p_doc;
-      return parent::create_document($internal,$p_array);
+      return $ledger->create_document($internal,$p_array);
     }
     static function test_me($p_string = '')
     {

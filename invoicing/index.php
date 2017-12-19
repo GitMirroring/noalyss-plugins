@@ -21,7 +21,7 @@
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 
 /*!\file
- * \brief main file for tva
+ * \brief main file 
  */
 
 /*
@@ -35,7 +35,7 @@ ob_end_clean();
 echo create_script($j);
 global $version_plugin;
 $version_plugin=SVNINFO;
-Extension::check_version(6913);
+Extension::check_version(7000);
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
 require_once NOALYSS_INCLUDE.'/lib/zip_extended.class.php';
 require_once NOALYSS_INCLUDE.'/lib/sendmail.class.php';

@@ -18,7 +18,10 @@
  */
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 require_once 'acc_ledger_sold_generate.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_search.class.php';
+
 $ledger = new Acc_Ledger_Sold_Generate($cn, -1);
+
 $_GET['ledger_type'] = 'VEN';
 //var_dump($_GET);
 $request = HtmlInput::default_value_request('action', -2);
@@ -47,10 +50,11 @@ if ($request <> -2)
         return;
     }
 }
-echo $ledger->display_search_form();
+$ledger_search=new Acc_Ledger_Search('VEN');
+echo $ledger_search->display_search_form();
 // Example
 // Build the sql
-list($sql, $where) = $ledger->build_search_sql($_GET);
+list($sql, $where) = $ledger_search->build_search_sql($_GET);
 // Count nb of line
 $max_line = $cn->count_sql($sql);
 
@@ -71,7 +75,7 @@ $document_to_send->value=array(
 <div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=facturation" target="_blank">Aide</a>
  </div>
 <form method="GET" id="sel_sale_frm" onsubmit="return verify_invoicing()">
-    <span class="notice"> Utiliser le bouton "Filtrer" pour chercher les factures voulues</span>
+    <span class="notice"> Utiliser le bouton "Chercher" pour rechercher les factures voulues</span>
     <?php
     echo HtmlInput::request_to_hidden(array('gDossier', 'ac', 'plugin_code'));
     echo HtmlInput::request_to_hidden(array('date_start', 'date_end'));

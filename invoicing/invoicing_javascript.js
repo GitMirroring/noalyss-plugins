@@ -18,7 +18,7 @@ function inv_get_message(p_dossier,p_ac,p_plugin) {
         parameters:{'gDossier':p_dossier,'plugin_code':p_plugin,'ac':p_ac,'act':'inv_get_message'},
         onSuccess : function (req) {
             remove_waiting_box();
-            add_div({'id':'display_message_box','style':'position:absolute;top:220px;z-index:5','cssclass':'inner_box','html':req.responseText});
+            add_div({'id':'display_message_box','style':'position:fixed;top:30%;z-index:5','cssclass':'inner_box','html':req.responseText});
         }
     })
 }
@@ -63,7 +63,7 @@ function inv_display_message(p_dossier,p_ac,p_plugin,mr_id) {
         method:'get',
         parameters:{'gDossier':p_dossier,'plugin_code':p_plugin,'ac':p_ac,'act':'inv_display_message','mr_id':mr_id},
         onSuccess:function (req) {
-            add_div({'id':'detail_message_box','style':'position:absolute;top:30%;z-index:8','cssclass':'inner_box','html':req.responseText,'drag':1});
+            add_div({'id':'detail_message_box','style':'position:fixed;top:30%;z-index:8','cssclass':'inner_box','html':req.responseText,'drag':1});
             remove_waiting_box();
         }
     });
