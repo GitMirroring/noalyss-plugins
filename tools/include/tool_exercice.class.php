@@ -36,9 +36,13 @@ class Tool_Exercice
 		$from = new ISelect('from_month');
 		$from->selected= HtmlInput::default_value_post('from_month', '');
 		$amonth = array();
+                $month=[_('Janvier'),_('Février'),_('Mars'),_('Avril'),
+                    _('Mai'),_('Juin'),_('Juillet'),_('Août'),_('Septembre'),
+                    _('Octobre'),_('Novembre'),_('Décembre')];
 		for ($i = 1; $i < 13; $i++)
 		{
-			$amonth[] = array("value" => $i, "label" => $i);
+                    $strMonth=$month[($i-1)];
+			$amonth[] = array("value" => $i, "label" => $strMonth);
 		}
 		$from->value = $amonth;
 
