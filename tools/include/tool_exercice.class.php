@@ -51,33 +51,39 @@ class Tool_Exercice
 
 	function fromPost()
 	{
-		$this->exercice = $_POST['p_exercice'];
-		$this->nb_month = $_POST['nb_month'];
-		$this->from = $_POST['from_month'];
-		$this->year= $_POST['year'];
+            try 
+            {
+                $http=new HttpInput();
+		$this->exercice = $http->post('p_exercice','number');
+		$this->nb_month = $http->post('nb_month','number');
+		$this->from = $http->post('from_month','number');
+		$this->year= $http->post('year','number');
+            }catch (Exception $e){
+                throw $e;
+            }
 	}
 
 	function verify()
 	{
 		if (isNumber($this->exercice) == 0)
-			throw new Exception("Exercice n'est pas un nombre");
+			throw new Exception(_("Exercice n'est pas un nombre"));
 
 		if ($this->exercice > COMPTA_MAX_YEAR|| $this->exercice < COMPTA_MIN_YEAR)
-			throw new Exception("Exercice doit être entre ".COMPTA_MAX_YEAR."& ".COMPTA_MIN_YEAR);
+			throw new Exception(sprintf(_("Exercice doit être entre %s et %s "),COMPTA_MAX_YEAR,COMPTA_MIN_YEAR));
 		if (isNumber($this->year) == 0)
-			throw new Exception("Année n'est pas un nombre");
+			throw new Exception(_("Année n'est pas un nombre"));
 
 		if ($this->year > COMPTA_MAX_YEAR|| $this->year < COMPTA_MIN_YEAR)
-			throw new Exception("Année doit être entre ".COMPTA_MAX_YEAR."& ".COMPTA_MIN_YEAR);
+			throw new Exception(sprintf(_("Année doit être entre %s et %s "),COMPTA_MAX_YEAR,COMPTA_MIN_YEAR));
 
 		if (isNumber($this->nb_month) == 0)
-			throw new Exception("Nombre de mois n'est pas un nombre");
+			throw new Exception(_("Nombre de mois n'est pas un nombre"));
 		if ($this->nb_month < 1 || $this->nb_month > 60)
-			throw new Exception("Nombre de mois doit être compris entre 1 & 60 ");
+			throw new Exception(_("Nombre de mois doit être compris entre 1 & 60 "));
 		if (isNumber($this->from) == 0)
-			throw new Exception("Mois de début n'existe pas ");
+			throw new Exception(_("Mois de début n'existe pas "));
 		if ($this->from > 13 || $this->from < 1)
-			throw new Exception("Mois de début n'existe pas ");
+			throw new Exception(_("Mois de début n'existe pas "));
 	}
 
 	function save()
@@ -105,7 +111,7 @@ class Tool_Exercice
 				$date_end = $this->cn->get_value("select to_char(to_date('$date_start','DD.MM.YYYY')+interval '1 month'-interval '1 day','DD.MM.YYYY')");
 				if ($periode->insert($date_start, $date_end, $this->exercice) != 0)
 				{
-					throw new Exception('Erreur insertion période');
+					throw new Exception(_('Erreur insertion période'));
 				}
 				if ($month>11 )
 				{
