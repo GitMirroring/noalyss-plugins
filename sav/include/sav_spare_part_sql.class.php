@@ -31,7 +31,7 @@
 
   @endcode
  */
-require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 
 /**
  * @brief Manage the table service_after_sale.sav_spare_part
