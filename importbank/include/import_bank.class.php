@@ -394,7 +394,7 @@ class Import_Bank
 
     /**
      * Check if the date is in a periode and if the ledger
-     * is closed or not
+     * is closed or not. it return a empty string if open 
      */
     static function is_closed($p_date, $ledger_id)
     {
@@ -406,7 +406,7 @@ class Import_Bank
             $periode->set_ledger($ledger_id);
             $periode->set_periode($per);
             if ($periode->is_closed()==1)
-                return "Période fermée";
+                return _("Période fermée");
             return "";
         }
         catch (Exception $e)
