@@ -403,7 +403,7 @@ class Import_Bank
         {
             $periode=new Periode($cn);
             $per=$periode->find_periode($p_date);
-            $periode->set_jrn($ledger_id);
+            $periode->set_ledger($ledger_id);
             $periode->set_periode($per);
             if ($periode->is_closed()==1)
                 return "Période fermée";
