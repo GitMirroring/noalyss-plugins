@@ -26,7 +26,7 @@
  * @brief handle the data: database level
  *
  */
-require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 
 class formulaire_param_sql extends Noalyss_SQL
 {
@@ -558,7 +558,7 @@ class RAPAV_Listing_Compute_Fiche_SQL extends Noalyss_SQL
 
   @endcode
  */
-require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 
 /**
  * @brief Manage the table rapport_advanced.listing_compute_detail

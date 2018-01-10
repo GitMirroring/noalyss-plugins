@@ -174,7 +174,7 @@ class RAPAV_Account_Tva extends Formulaire_Param_Detail
         $account->value=$this->tmp_val;
 
         $tva = new ITva_Popup("code_tva");
-        $tva->id = HtmlInput::generate_id("code_tva");
+        $tva->id =uniqid("code_tva");
         $tva->set_attribute('gDossier', dossier::id());
         $tva->value=$this->tva_id;
         // Jrn type

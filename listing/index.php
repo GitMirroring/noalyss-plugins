@@ -30,7 +30,7 @@
 global $version_plugin;
 $version_plugin = SVNINFO;
 Extension::check_version(6914);
-require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 require_once 'listing_constant.php';
 require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
 if ($cn->exist_schema('rapport_advanced') == false )

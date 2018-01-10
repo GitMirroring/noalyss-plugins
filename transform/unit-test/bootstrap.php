@@ -28,5 +28,5 @@ require_once 'Framework/Test.php';
 require_once 'Framework/Assert.php';
 require_once 'Framework/TestCase.php';
 require_once 'database.class.php';
-require_once 'own.class.php';
+require_once 'noalyss_parameter_folder.class.php';
 

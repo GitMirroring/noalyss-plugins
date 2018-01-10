@@ -25,7 +25,7 @@
  * @brief Manage the tables of  transform schema
  *
  */
-require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 
 /**
  * @brief Manage the table transform.request

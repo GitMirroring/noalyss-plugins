@@ -25,7 +25,7 @@
  */
 
 require_once('tva_constant.php');
-require_once NOALYSS_INCLUDE.'/class/own.class.php';
+require_once NOALYSS_INCLUDE.'/class/noalyss_parameter_folder.class.php';
 /**
  *@brief transform a string into an arrau without empty element and  duplicate
  * the array is sorted
@@ -131,7 +131,7 @@ class Ext_Tva_Gen
 
   function blank($p_year,$p_periode,$p_flag_quaterly) {
     // load parameter from myown
-    $own=new Own($this->db);
+    $own=new Noalyss_Parameter_Folder($this->db);
     $this->set_parameter("name",$own->MY_NAME);
     $this->set_parameter("num_tva",$own->MY_TVA);
     $this->set_parameter('adress',$own->MY_STREET.",".$own->MY_NUMBER);

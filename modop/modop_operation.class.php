@@ -227,7 +227,7 @@ class Modop_Operation
     {
         if ($this->strict==true)
         {
-            $owner=new Own($this->db);
+            $owner=new Noalyss_Parameter_Folder($this->db);
             $owner->MY_STRICT='Y';
             $owner->save('MY_STRICT');
         }
@@ -250,7 +250,7 @@ class Modop_Operation
     {
         if ($this->toggle==true)
         {
-            $owner=new Own($this->db);
+            $owner=new Noalyss_Parameter_Folder($this->db);
             $owner->MY_PJ_SUGGEST='Y';
             $owner->save('MY_PJ_SUGGEST');
         }

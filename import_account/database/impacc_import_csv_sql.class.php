@@ -22,7 +22,7 @@
 if (!defined('ALLOWED'))
     die('Appel direct ne sont pas permis');
 
-require_once NOALYSS_INCLUDE.'/database/noalyss_sql.class.php';
+require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 require_once NOALYSS_INCLUDE.'/lib/database.class.php';
 
 /**
