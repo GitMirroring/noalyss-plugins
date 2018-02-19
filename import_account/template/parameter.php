@@ -28,7 +28,7 @@
 <table class="result" style="width:60%;margin-left:20%">
 	<tr>
 		<th>Fiche TVA</th>
-		<th>Taux correspondant <?php echo HtmlInput::infobulle(50)?></th>
+		<th>Taux correspondant <?php echo Icon_Action::infobulle(50)?></th>
 	</tr>
 	<?php
 	for ($i = 0; $i < count($atva); $i++):

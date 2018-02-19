@@ -19,7 +19,7 @@
    <fieldset><legend><?php echo _('Opérations')?></legend>
 <table id="fin_item" width="100%" border="0">
 <tr>
-<th colspan="2">code<?HtmlInput::infobulle(0)?></TH>
+<th colspan="2">code<?Icon_Action::infobulle(0)?></TH>
    <th><?php echo _('Commentaire')?></TH>
    <th><?php echo _('Montant')?></TH>
   </tr>

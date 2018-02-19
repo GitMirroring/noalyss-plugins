@@ -214,7 +214,7 @@ class RAPAV_Listing_Compute
                 echo '<table id="'.$form_name.'_tb" style="min-width:100%" class="sortable">';
                 echo '<tr>';
                 if ( $with_sel ) {
-                    echo '<TH sorttable_customkey="1" ><INPUT TYPE="CHECKBOX" onclick="toggle_checkbox(\''.$form_name.'\')">'.HtmlInput::infobulle(17).'</TH>';
+                    echo '<TH sorttable_customkey="1" ><INPUT TYPE="CHECKBOX" onclick="toggle_checkbox(\''.$form_name.'\')">'.Icon_Action::infobulle(17).'</TH>';
                 }
                 for ($e=0;$e<$nb_detail;$e++)
                 {

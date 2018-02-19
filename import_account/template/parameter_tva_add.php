@@ -42,7 +42,7 @@
 			</tr>
 			<tr>
 				<td>
-					Taux dans le fichier <?php echo  HtmlInput::infobulle(50)?>
+					Taux dans le fichier <?php echo  Icon_Action::infobulle(50)?>
 				</td>
 				<td>
 					<?php $w = new INum('pt_rate');echo $w->input();?>

@@ -46,14 +46,14 @@ order by l_timestamp desc,l_description");
 <div id="declaration_list_div">
 <?php
 echo '<span style="display:block">';
-	echo _('Cherche').HtmlInput::infobulle(204);
+	echo _('Cherche').Icon_Action::infobulle(204);
 	echo HtmlInput::filter_table("t_declaration", "0,1,2,3","1");
 	echo '</span>';
 ?>
 <table id="t_declaration" class="sortable">
 	<tr>
 		<th class=" sorttable_sorted_reverse">
-			Date début <?php echo HtmlInput::infobulle(17);?>
+			Date début <?php echo Icon_Action::infobulle(17);?>
 		</th>
 		<th>
 			Date Fin

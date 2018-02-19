@@ -31,7 +31,7 @@ extract ($_REQUEST, EXTR_SKIP);
 $ctl=$t;
 $html='opération non trouvée';
 $extra='';
-$close=HtmlInput::anchor_close($t);
+$close=Icon_Action::close($t);
 $html=$close.$html;
 switch($op)
   {

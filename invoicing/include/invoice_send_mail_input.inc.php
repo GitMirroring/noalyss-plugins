@@ -137,7 +137,7 @@ echo HtmlInput::hidden('sa', 'send');
         <tr>
             <td>
                 <label><?php echo _('Titre'); ?> : </label>
-                <?php echo HtmlInput::infobulle(1000); ?>
+                <?php echo Icon_Action::infobulle(1000); ?>
             </td>
             <td>
                 <?php echo $titre->input(); ?>

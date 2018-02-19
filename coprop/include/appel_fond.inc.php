@@ -175,7 +175,7 @@ $led_appel_fond->selected = (isset($_GET['p_jrn'])) ? $_GET['p_jrn'] : $g_copro_
 
 $copro = new ICard();
 $categorie_appel = new ICard();
-$categorie_appel->label = " Appel de fond : " . HtmlInput::infobulle(0);
+$categorie_appel->label = " Appel de fond : " . Icon_Action::infobulle(0);
 $categorie_appel->name = "w_categorie_appel";
 $categorie_appel->tabindex = 1;
 $categorie_appel->value = isset($_GET['w_categorie_appel']) ? $_GET['w_categorie_appel'] : "";

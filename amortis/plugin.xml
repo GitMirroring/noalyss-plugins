@@ -47,5 +47,8 @@
         <schema>
             amortissement
         </schema>
+        <version>
+            6920
+        </version>
     </plugin>
 </plugins>    

@@ -177,7 +177,7 @@ if ($op->ledger_type=='FIN')
     echo HtmlInput::hidden('ac',$_REQUEST['ac']);
     $Date=new IDate("e_date",$op->array['e_date']);
     $f_date=$Date->input();
-    $label=HtmlInput::infobulle(3);
+    $label=Icon_Action::infobulle(3);
 
     // Ledger (p_jrn)
     //--
@@ -188,7 +188,7 @@ if ($op->ledger_type=='FIN')
 
     if ($wLedger == null) exit ('Pas de journal disponible');
 
-    $label=" Journal ".HtmlInput::infobulle(2) ;
+    $label=" Journal ".Icon_Action::infobulle(2) ;
     $f_jrn=$label.$wLedger->input();
 
     //retrieve bank name
@@ -210,7 +210,7 @@ if ($op->ledger_type=='FIN')
 
     $ibank=new ICard();
     $ibank->readonly=false;
-    $ibank->label="Banque ".HtmlInput::infobulle(0);
+    $ibank->label="Banque ".Icon_Action::infobulle(0);
     $ibank->name="e_bank_account";
     $ibank->value=$e_bank_account;
     $ibank->extra='deb';  // credits
@@ -234,7 +234,7 @@ if ($op->ledger_type=='FIN')
     $wPJ->size=10;
     $wPJ->value=$op->array['e_pj'];
     $f_extrait=$wPJ->input();
-    $label=HtmlInput::infobulle(7);
+    $label=Icon_Action::infobulle(7);
 
     //--------------------------------------------------
     // financial operation

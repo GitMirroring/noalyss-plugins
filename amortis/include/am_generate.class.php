@@ -89,7 +89,7 @@ class Am_Generate
                     exit();
                 }
             }
-            $label=HtmlInput::infobulle(3);
+            $label=Icon_Action::infobulle(3);
             $f_periode=_("Période comptable")." $label ";
         }
         /*

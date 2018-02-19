@@ -96,7 +96,7 @@ class Formulaire_Param_Detail extends Formulaire_Param_Detail_SQL
         $s_date->value[] = array("value" => 1, "label" => 'Date de paiement');
         $s_date->value[] = array("value" => 2, "label" => 'Date d\'échéance');
         echo '<p> Si la date donnée concerne la date de paiement ou d\'écheance, cela limitera la recherche aux journaux VEN et ACH ';
-        echo HtmlInput::infobulle(36);
+        echo Icon_Action::infobulle(36);
         if ( $this->fp_id != -1)
         {
             $s_date->selected=$this->date_paid;
@@ -299,11 +299,11 @@ class RAPAV_Account extends Formulaire_Param_Detail
         echo $sum_type->input();
         echo '</p>';
         echo '<p>';
-        echo _('du poste comptable') . '(1)'." ". HtmlInput::infobulle(203);
+        echo _('du poste comptable') . '(1)'." ". Icon_Action::infobulle(203);
         echo $account->input();
         echo '</p>';
         echo '<p>';
-        echo _(' utilisé avec le poste comptable'). " " . HtmlInput::infobulle(203);
+        echo _(' utilisé avec le poste comptable'). " " . Icon_Action::infobulle(203);
         echo $account_second->input();
         echo '</p>';
          $this->input_date_paiement();
@@ -375,15 +375,15 @@ class RAPAV_Reconcile extends Formulaire_Param_Detail
         echo $sum_type->input();
         echo '</p>';
         echo '<p>';
-        echo 'du poste comptable ' . HtmlInput::infobulle(203);
+        echo 'du poste comptable ' . Icon_Action::infobulle(203);
         echo $account->input();
         echo '</p>';
         echo '<p>';
-        echo ' utilisé avec le poste comptable ' . HtmlInput::infobulle(203);
+        echo ' utilisé avec le poste comptable ' . Icon_Action::infobulle(203);
         echo $account_second->input();
         echo '</p>';
         echo '<p>';
-        echo ' rapproché avec une opération dans la période donnée utilisant le poste comptable ' . HtmlInput::infobulle(203);
+        echo ' rapproché avec une opération dans la période donnée utilisant le poste comptable ' . Icon_Action::infobulle(203);
         echo $account_third->input();
 
         echo '</p>';

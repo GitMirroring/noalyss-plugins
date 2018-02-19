@@ -156,7 +156,7 @@ abstract class RAPAV_Listing_Formula
         $s_date->value[] = array("value" => 1, "label" => 'Date de paiement');
         $s_date->value[] = array("value" => 2, "label" => 'Date d\'échéance');
         echo '<p> Si la date donnée concerne la date de paiement ou d\'écheance, cela limitera la recherche aux journaux VEN et ACH ';
-        echo HtmlInput::infobulle(36);
+        echo Icon_Action::infobulle(36);
         if ($this->data->lp_id != -1)
         {
             $s_date->selected = $this->data->date_paid;

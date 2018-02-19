@@ -36,7 +36,7 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 		Effacer
 	</th>
 	<th style="width:92px">
-		Code <?php echo HtmlInput::infobulle(200)?>
+		Code <?php echo Icon_Action::infobulle(200)?>
 	</th>
 	<th>
 		Libellé

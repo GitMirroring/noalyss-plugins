@@ -133,10 +133,17 @@ class Anc_Grandlivre_Ext extends Anc_GrandLivre
             }
             $class = ($idx % 2 == 0) ? 'even' : 'odd';
             $idx++;
+            // find out exercice
+            $exercice="";
+            if ( $row['jr_tech_per'] != null )
+            {
+                $periode=new Periode($this->db,$row['jr_tech_per']);
+                $exercice=$periode->get_exercice();
+            }
             $r.='<tr class="' . $class . '">';
             $detail = ($row['jr_id'] != null) ? HtmlInput::detail_op($row['jr_id'], $row['jr_internal']) : '';
-            $post_detail = ($row['j_poste'] != null) ? HtmlInput::history_account($row['j_poste'], $row['j_poste']) : '';
-            $card_detail = ($row['f_id'] != null) ? HtmlInput::history_card($row['f_id'], $row['qcode']) : '';
+            $post_detail = ($row['j_poste'] != null) ? HtmlInput::history_account($row['j_poste'], $row['j_poste'],"",$exercice) : '';
+            $card_detail = ($row['f_id'] != null) ? HtmlInput::history_card($row['f_id'], $row['qcode'],"",$exercice) : '';
             $amount_deb = ($row['oa_debit'] == 't') ? $row['oa_amount'] : 0;
             $amount_cred = ($row['oa_debit'] == 'f') ? $row['oa_amount'] : 0;
             $tot_deb = bcadd($tot_deb, $amount_deb);
