@@ -36,7 +36,11 @@ require_once('amortize_javascript.js');
 $j=ob_get_contents();
 ob_end_clean();
 echo create_script($j);
-
+?>
+<script>
+content[400]='<?=_("Filtrer sur quick-code, nom, date d'acquisition ou Année d'achat");?>';
+</script>
+<?php
 $url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&ac='.$_REQUEST['ac'];
 
 $cn=Dossier::connect();;
