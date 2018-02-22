@@ -345,6 +345,7 @@ class Am_Generate
                 if (isset($p_array['ld'.$cred]))
                     $p_post['ld'.$cred]=$p_array['ld'.$cred];
                 $p_post['amount'.$cred]=$p_array['amount'.$cred];
+                $p_post['jr_optype']='NOR';
                 $ledger->save($p_post);
                 $this->saved_operation["internal"][]=$ledger->internal;
                 $this->saved_operation["jr_id"][]=$ledger->jr_id;
@@ -430,6 +431,7 @@ class Am_Generate
                 $p_post['amount'.$cred]=$p_array['amount'.$cred];
             }
         }
+        $p_post['jr_optype']='NOR';
         $ledger->save($p_post);
         $this->saved_operation["internal"][0]=$ledger->internal;
         $this->saved_operation["jr_id"][0]=$ledger->jr_id;
