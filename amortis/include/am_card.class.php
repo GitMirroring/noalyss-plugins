@@ -153,6 +153,10 @@ class Am_Card
   public function input()
   {
     global $cn;
+    $readOnly=FALSE;
+    if ( $this->amortissement->a_id > 0 ) {
+        $readOnly=TRUE;
+    }
     $this->amortissement->load();
     $this->amortissement_detail=new Amortissement_Detail_Sql($cn);
     $array=$this->amortissement_detail->seek(' where a_id=$1 order by ad_year asc',array($this->amortissement->a_id));
@@ -163,12 +167,16 @@ class Am_Card
 
     $p_year=new INum('p_year');
     $p_year->value=$this->amortissement->a_start;
+    $p_year->readOnly=$readOnly;
+    
     $p_number=new INum('p_number');
     $p_number->value=$this->amortissement->a_nb_year;
+    $p_number->readOnly=$readOnly;
 
     $p_date=new IDate('p_date');
     $p_date->value=$this->amortissement->a_date;
-
+    $p_date->readOnly=$readOnly;
+    
     $p_visible=new IText('p_visible');
     $p_visible->size=2;
     $p_visible->value=$this->amortissement->a_visible;
@@ -176,7 +184,10 @@ class Am_Card
     
     $p_card=HtmlInput::hidden('p_card',$card->strAttribut(ATTR_DEF_QUICKCODE));
 
-
+    $p_prorata=new INum("p_prorata");
+    $p_prorata->value=$this->amortissement->a_prorata   ;
+    $p_prorata->readOnly=$readOnly;
+    
     $p_deb=new IPoste('p_deb');
     $p_deb->set_attribute('jrn',0);
     $p_deb->set_attribute('account','p_deb');
@@ -194,6 +205,8 @@ class Am_Card
 
     $p_amount=new INum('p_amount');
     $p_amount->value= $this->amortissement->a_amount;
+    $p_amount->readOnly=$readOnly;
+    
     $select_type=new ISelect('type');
     $select_type->id='select_type_id';
     $select_type->value=array(array('label'=>'--Faites un choix --','value'=>-1),
@@ -232,6 +245,7 @@ class Am_Card
   {
     global $cn;
     $error_msg='';
+    
     if ( isNumber($_POST['p_year']) == null || $_POST['p_year']<1900||$_POST['p_year'] > 3000 ) $error_msg.=_('Année invalide')."\n";
     if ( isNumber($_POST['p_number']) == null )$error_msg.=_ ('Nombre annuités invalide')."\n";
     if ( isNumber($_POST['p_amount']) == null || $_POST['p_amount']==0) $error_msg.=_ ('Montant invalide')."\n";
@@ -249,9 +263,17 @@ class Am_Card
            if ( $cn->get_value('select count(*) from tmp_pcmn where pcm_val=$1',array($_POST['p_cred'])) == 0) $error_msg.=" Poste à créditer incorrect"."\n";
             break;
         case 1:
-           if ( $cn->get_value('select j_poste from vw_poste_qcode where j_qcode=trim(upper($1))',array($_POST['p_card_deb'])) == "") $error_msg.=" Fiche de charge incorrect"."\n";
-           if ( $cn->get_value('select j_poste from vw_poste_qcode where j_qcode=trim(upper($1))',array($_POST['p_card_cred'])) == "") $error_msg.=" Fiche contrepartie incorrect"."\n";
-            break;
+            if ($cn->get_value('select j_poste from vw_poste_qcode where j_qcode=trim(upper($1))',
+                                array($_POST['p_card_deb']))=="")
+                {
+                    $error_msg.=" Fiche de charge incorrect"."\n";
+                }
+                if ($cn->get_value('select j_poste from vw_poste_qcode where j_qcode=trim(upper($1))',
+                                array($_POST['p_card_cred']))=="")
+                {
+                    $error_msg.=" Fiche contrepartie incorrect"."\n";
+                }
+                break;
     }
     $p_new=HtmlInput::default_value_post('p_new',-1);
     /*
@@ -260,8 +282,11 @@ class Am_Card
     if ( $p_new != -1 ) {
         $f_id=$cn->get_value('select f_id from vw_poste_qcode where j_qcode=trim(upper($1))',array($p_card));
         if ( $f_id != "") {
-            if ( $cn->get_value('select count(*) from amortissement.amortissement where f_id = $1',array($f_id)) > 0 )            $error_msg.=_('Matériel déjà dans la liste');
-        }
+     if ( $cn->get_value('select count(*) from amortissement.amortissement where f_id = $1', array($f_id))>0)
+                {
+                    $error_msg.=_('Matériel déjà dans la liste');
+                }
+            }
     }
     /**
      * Check that op_concerned has an internal
