@@ -56,6 +56,7 @@ class Amortissement_Sql extends Noalyss_SQL
             , "a_date"=>"a_date"
             , 'charge'=>'card_deb'
             , 'amorti'=>'card_cred'
+            ,"a_prorata"=>'a_prorata'
         );
         $this->type=array("a_id"=>"numeric",
             "f_id"=>"numeric"
@@ -68,6 +69,7 @@ class Amortissement_Sql extends Noalyss_SQL
             , "a_date"=>"date"
             , 'card_deb'=>'numeric'
             , 'card_cred'=>'numeric'
+            , 'a_prorata'=>'numeric'
         );
         
         $this->date_format='DD.MM.YYYY';

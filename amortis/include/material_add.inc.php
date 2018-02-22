@@ -28,6 +28,7 @@ $p_year=new INum('p_year');
 $p_number=new INum('p_number');
 $p_card=new ICard('p_card');
 $p_date=new IDate('p_date');
+$p_prorata=new INum('p_prorata');
 $p_card->size=25;
 $list=$cn->make_list('select fd_id from fiche_def where frd_id=7');
 if ( $list == '') 
@@ -41,6 +42,7 @@ else
     $p_date->value=HtmlInput::default_value_post('p_date',"");
     $p_year->value=HtmlInput::default_value_post('p_year',"");
     $p_number->value=HtmlInput::default_value_post('p_number',"");
+    $p_prorata->value=HtmlInput::default_value_post('p_prorata',"12");
 
     $p_card->set_attribute('typecard',$list);
     $p_card->set_attribute('label','p_card_label');

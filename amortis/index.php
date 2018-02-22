@@ -21,7 +21,7 @@
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 global $version_plugin;
 $version_plugin=SVNINFO;
-Extension::check_version(6910);
+Extension::check_version(7000);
 /*!\file
  * \brief main entry
  */
@@ -38,7 +38,8 @@ ob_end_clean();
 echo create_script($j);
 ?>
 <script>
-content[400]='<?=_("Filtrer sur quick-code, nom, date d'acquisition ou Année d'achat");?>';
+content[400]="<?=_("Filtrer sur quick-code, nom, date d'acquisition ou Année d'achat");?>";
+content[401]="<?=_("Nombre de mois sur la première année")?>";
 </script>
 <?php
 $url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&ac='.$_REQUEST['ac'];

@@ -18,7 +18,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 ?>
-<h2 class="title">Ajout de matériel</h2>
+<?php echo HtmlInput::title_box(_("Ajout de matériel"), $ctl);?>
 <form method="POST" id="amrt_add_material" onsubmit="confirm_new_material('amrt_add_material');return false;">
 <span style="text-align:center;display:block;font-size:2em" id="p_card_label"  >Nouveau matériel</span>
 <table>
@@ -37,7 +37,7 @@
 </tr>
 
 <tr>
-	<td>Année comptable d'achat</td>
+	<td>Exercice comptable d'achat</td>
 	<td> <?php echo $p_year->input();?></td>
 </tr>
 <tr>
@@ -71,8 +71,8 @@
 	<td><?php echo $p_number->input()?></td>
 </tr>
 <tr>
-	<td></td>
-	<td></td>
+    <td>Prorata<?= Icon_Action::infobulle(401)?></td>
+	<td> <?=$p_prorata->input()?></td>
 </tr>
 <tr>
 	<td></td>

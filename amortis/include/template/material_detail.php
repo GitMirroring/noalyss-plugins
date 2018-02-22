@@ -17,34 +17,42 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+echo HtmlInput::title_box(_("Modification de matériel"),"bxmat");
 ?>
-<h2 class="title">Modification de matériel</h2>
 <form id="amrt_detail" onsubmit="return confirm_save_modify('amrt_detail');return false">
 <?php echo $p_card?>
 <?php echo $a_id?>
 <span style="text-align:center;display:block;font-size:2em" id="p_card_label"  ><?php echo  $card->strAttribut(ATTR_DEF_NAME)?></span>
 <table>
 <tr>
-	<td>Fiche</td>
+	<td><?=_("Fiche")?></td>
 	<td><?php echo HtmlInput::card_detail($card->strAttribut(ATTR_DEF_QUICKCODE))?></td>
 </tr>
 
 <tr>
-	<td>Date Acquisition</td>
+	<td><?=_("Date début amortissement")?></td>
 	<td><?php $p_date->id="amrt_date" ; echo $p_date->input()?></td>
 </tr>
 <tr>
-	<td>Montant à amortir</td>
+	<td><?=_("Montant à amortir")?></td>
 	<td><?php echo $p_amount->input()?></td>
 </tr>
 
 <tr>
-	<td>Année comptable d'achat</td>
+	<td><?=_("Exercice comptable d'achat")?></td>
 	<td> <?php echo $p_year->input();?></td>
 </tr>
 <tr>
     <td>
-        Poste comptable ou fiche
+        <?=_("Prorata : Nombre de mois 1er exercice")?>
+    </td>
+    <td>
+        <?=$p_prorata->input()?>
+    </td>
+</tr>
+<tr>
+    <td>
+        <?=_("Poste comptable ou fiche")?>
     </td>
     <td>
     <?php echo $select_type->input(); ?>
@@ -187,7 +195,7 @@ if ( $annuite !=  $p_amount->value)
    echo HtmlInput::submit('sauver',_('Sauver'));
    $rm=sprintf("remove_mat(%d,'%s',%d)",dossier::id(),$_REQUEST['plugin_code'],$value_a_id);
    echo HtmlInput::button('remove',_('Effacer'),"onclick=\"$rm\" ");
-   echo HtmlInput::button('close',_('Fermer'),"onclick=\"removeDiv('bxmat');refresh_window()\" ");
+   echo HtmlInput::button('close',_('Fermer'),"onclick=\"removeDiv('bxmat');\" ");
 
 ?>
     </p>

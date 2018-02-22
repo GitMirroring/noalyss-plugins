@@ -1,4 +1,4 @@
-content[400]="Filtrer sur quick-code, nom, date d'acquisition ou Année d'achat";
+
 /* This file is part of NOALYSS and is under GPL see licence.txt */
 /**
  *javascript
@@ -64,7 +64,7 @@ function display_material(dossier_id,f_id,plugin_code,target)
      }
     var str_style="top:"+sx+"px;width:auto;height:auto";
 
-    var div={id:target, cssclass:'inner_box',style:str_style,html:loading(),drag:1};
+    var div={id:target, cssclass:'inner_box',style:str_style,html:loading()};
 
     add_div(div);
 
@@ -180,6 +180,7 @@ function confirm_save_modify(obj) {
     smoke.confirm('Confirmez ?',function(e)  { if ( e ) {save_modify(obj);return false;} });
     return false;
 }
+
 function save_modify(obj)
 {
     if ( check_material() != 0 ) { return false;}

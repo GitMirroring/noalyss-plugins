@@ -40,7 +40,6 @@ switch($op)
      */
   case 'add_mat':
     ob_start();
-    echo $close;
     require_once('include/material_add.inc.php');
     $html=ob_get_contents();
     ob_end_clean();

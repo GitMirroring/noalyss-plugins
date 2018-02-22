@@ -36,16 +36,14 @@ $a=$cn->get_value("select a_id from amortissement.amortissement where f_id=$1",
 		  array($f));
 if ( $cn->count() == 0 )
   {
-    echo Icon_Action::close($t);
-    echo '<h2 class="title">'._('Détail de matériel').'</h2>';
+    echo HtmlInput::title_box(_('Détail de matériel',$t));
     echo "<h2 class=\"error\"> "._("Bien à amortir effacé")." </h2>";
-    echo HtmlInput::button('close',"&#10761;","onclick=\"removeDiv('bxmat');refresh_window()\" ");
+    echo HtmlInput::button('close',"&#10761;","onclick=\"removeDiv('bxmat');\" ");
   }
 else
   {
     $mat=new Am_Card();
     $mat->set_material($f);
-    echo Icon_Action::close($t);
     $mat->input();
   }
 ?>
