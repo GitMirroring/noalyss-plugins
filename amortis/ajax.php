@@ -27,6 +27,8 @@
  *@return xml <ctl> the destination object <code> the HTML to display <extra> various usage
  */
 extract ($_REQUEST, EXTR_SKIP);
+$cn=Dossier::connect();
+$http=new HttpInput();
 
 $ctl=$t;
 $html='opération non trouvée';
@@ -77,7 +79,13 @@ switch($op)
     $html=ob_get_contents();
     ob_end_clean();
     break;
-
+  case 'remove_concerned':
+      $ha_id=$http->get("ha_id","number");
+      $cn->exec_sql("update amortissement.amortissement_histo set jr_internal = null where ha_id=$1",[$ha_id]);
+      $concerne=new IConcerned('op_concerne['.$ha_id.']');
+      echo $concerne->input();
+      return;
+      break;
   }
 $xml=escape_xml($html);
 if (headers_sent()) {

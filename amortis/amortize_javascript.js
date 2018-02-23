@@ -36,9 +36,9 @@ function add_material(dossier_id,plugin_code,target)
     add_div(div);
 
 }
-function display_material(dossier_id,f_id,plugin_code,target)
+function display_material(dossier_id,f_id,plugin_code,target,ac)
 {
-    var qs="gDossier="+dossier_id+'&plugin_code='+plugin_code+'&op=display_modify&t='+target+'&f='+f_id;
+    var qs="gDossier="+dossier_id+'&plugin_code='+plugin_code+'&op=display_modify&t='+target+'&f='+f_id+'&ac='+ac;
 
     var action=new Ajax.Request ( 'ajax.php',
 				  {
@@ -250,4 +250,14 @@ function show_selected_material(obj)
     $('cred_use_card_tr_id').show();$('deb_use_card_tr_id').show()}
     if ( obj.value==-1) { $('cred_use_account_tr_id').hide();$('deb_use_account_tr_id').hide() ;
     $('cred_use_card_tr_id').hide();$('deb_use_card_tr_id').hide()}
+}
+function remove_concerned(obj)
+{
+    smoke.confirm("Vous confirmez",function (e) {
+        if (e) {
+            new Ajax.Updater("oc"+obj.ha_id,"ajax.php",{method:'get',
+                parameters:{'gDossier':obj.gDossier,'plugin_code':obj.plugin_code,'ha_id':obj.ha_id,'op':'remove_concerned',t:''}
+            });
+        }
+    })
 }

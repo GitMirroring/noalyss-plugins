@@ -26,7 +26,6 @@ Cherche <?php echo Icon_Action::infobulle(400)?> <?php echo HtmlInput::filter_ta
 <th>Quickcode</th>
 <th class=" sorttable_sorted">
 	Nom
-<span id="sorttable_sortfwdind">&nbsp;&nbsp;&#x25BE;</span>
 </th>
 <th>Date acquisition</th>
 <th>Année achat</th>

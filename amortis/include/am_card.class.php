@@ -362,10 +362,7 @@ class Am_Card
                         $this->amortissement_histo[$i]->jr_internal=null;
                     $this->amortissement_histo[$i]->update();
                 }
-            } /*
-             * remove row from amortissement_detail if ad_amount=0
-             */
-            $cn->exec_sql('delete from amortissement.amortissement_detail where ad_amount=0');
+            } 
         }
         catch (Exception $e)
         {

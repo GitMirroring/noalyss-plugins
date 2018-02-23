@@ -18,10 +18,18 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 echo HtmlInput::title_box(_("Modification de matériel"),"bxmat");
+$http=new HttpInput();
+$plugin_code=$http->request('plugin_code');
+$dossier_id=$http->request('gDossier','number');
+$ac=$http->request('ac');
+bcscale(2);
 ?>
 <form id="amrt_detail" onsubmit="return confirm_save_modify('amrt_detail');return false">
 <?php echo $p_card?>
-<?php echo $a_id?>
+<?php echo $a_id;
+    echo HtmlInput::hidden("ac", $ac);
+        ?>
+    
 <span style="text-align:center;display:block;font-size:2em" id="p_card_label"  ><?php echo  $card->strAttribut(ATTR_DEF_NAME)?></span>
 <table>
 <tr>
@@ -153,14 +161,13 @@ for ($i=0;$i<count($array);$i++):
             <?php
             if ( $x[0]['jr_internal'] != '' ) {
                 $jr_id=$cn->get_value('select jr_id from jrn where jr_internal=$1',array($x[0]['jr_internal']));
-                /**
-                 * @todo : ajout bouton enleve -> ajax
-                 */
-                echo td(HtmlInput::detail_op($jr_id,$x[0]['jr_internal']));
+                $p_javascript=sprintf("remove_concerned({gDossier:'%s','plugin_code':'%s',ha_id:%s,'ac':'%s'})",
+                       $dossier_id,$plugin_code,$x[0]['ha_id'],$ac );
+                echo td(HtmlInput::detail_op($jr_id,$x[0]['jr_internal']).Icon_Action::trash(uniqid(), $p_javascript), ' id = "oc'.$x[0]['ha_id'].'"');
             } else {
              $concerne=new IConcerned('op_concerne['.$x[0]['ha_id'].']');
              $concerne->amount_id=$array[$i]->ad_amount;
-             echo '<td>'.$concerne->input().'</td>';
+             echo '<td  id = "oc'.$x[0]['ha_id'].'">'.$concerne->input().'</td>';
             }
 	}
 	echo td($pct->input() );
@@ -180,7 +187,7 @@ endfor;
 <?php 
 if ( $annuite !=  $p_amount->value)
  {
- 	printf ('<h2 class="error">'._("Différence entre le montant à amortir et le montant amorti = %d'".'</h2>'),nbm($annuite - $p_amount->value));
+ 	printf ('<h2 class="error">'._("Différence entre le montant à amortir %s et le montant amorti %s = %s".'</h2>'),$p_amount->value,$annuite,bcsub($annuite , $p_amount->value));
  }
  ?>
 </fieldset>
