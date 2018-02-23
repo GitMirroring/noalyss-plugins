@@ -132,43 +132,40 @@ for ($i=0;$i<count($array);$i++):
 	$amount=new INum("amount[]");
 	$amount->value=$array[$i]->ad_amount;
 	echo $amount->input();
-        ?>
-
-</td>
-	<?php 
 	$annuite=bcadd($annuite,$array[$i]->ad_amount);
 
 	$x=$cn->get_array('select ha_id,h_pj,jr_internal,h_amount from amortissement.amortissement_histo where a_id=$1 and h_year=$2',
 	                   array($value_a_id,$array[$i]->ad_year));
 	if ( count ($x) == 1)
 	{
-	echo HtmlInput::hidden('h[]',$x[0]['ha_id']);
+            echo HtmlInput::hidden('h[]',$x[0]['ha_id']);
 
-	$done=bcadd($done,$x[0]['h_amount']);
-	$acte=new INum('p_histo[]');
-        $acte->value=$x[0]['h_amount'];
-	echo td($acte->input());
+            $done=bcadd($done,$x[0]['h_amount']);
+            $acte=new INum('p_histo[]');
+            $acte->value=$x[0]['h_amount'];
+            echo td($acte->input());
 
-	$pj=new IText('p_pj[]');
-	$pj->value=$x[0]['h_pj'];
-	echo td($pj->input());
-
-	if ( $x[0]['jr_internal'] != '' ) {
-            $jr_id=$cn->get_value('select jr_id from jrn where jr_internal=$1',array($x[0]['jr_internal']));
-            /**
-             * @todo : ajout bouton enleve -> ajax
-             */
-            echo td(HtmlInput::detail_op($jr_id,$x[0]['jr_internal']));
-            
-            
-	} else {
-	 $concerne=new IConcerned('op_concerne['.$array[$i]->ad_id.']');
-         $concerne->amount_id=$array[$i]->ad_amount;
-         echo '<td>'.$concerne->input().'</td>';
-        }
+            $pj=new IText('p_pj[]');
+            $pj->value=$x[0]['h_pj'];
+            echo td($pj->input());
+?>
+            </td>   
+            <?php
+            if ( $x[0]['jr_internal'] != '' ) {
+                $jr_id=$cn->get_value('select jr_id from jrn where jr_internal=$1',array($x[0]['jr_internal']));
+                /**
+                 * @todo : ajout bouton enleve -> ajax
+                 */
+                echo td(HtmlInput::detail_op($jr_id,$x[0]['jr_internal']));
+            } else {
+             $concerne=new IConcerned('op_concerne['.$x[0]['ha_id'].']');
+             $concerne->amount_id=$array[$i]->ad_amount;
+             echo '<td>'.$concerne->input().'</td>';
+            }
 	}
 	echo td($pct->input() );
 	?>
+
 </tr>
 
 
