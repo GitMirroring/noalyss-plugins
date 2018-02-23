@@ -87,7 +87,7 @@ if ( ! $remove ):
                 ?>
             </th>
 	<TH>N° opération</TH>
-        <th  class=" sorttable_sorted" >Date <span id="sorttable_sortfwdind"><img src="image/up.gif"></span></th>
+        <th  class=" sorttable_sorted" >Date </th>
 	<th>Montant</th>
 	<th>Etat</th>
 	<th>Tiers</th>
