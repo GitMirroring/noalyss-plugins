@@ -9,31 +9,20 @@ function add_material(dossier_id,plugin_code,target)
 
     var action=new Ajax.Request ( 'ajax.php',
 				  {
-				      method:'get',
-				      parameters:qs,
-				      onFailure:error_ajax,
-				      onSuccess:success_add_material
+                                    method:'get',
+                                    parameters:qs,
+                                    onFailure:error_ajax,
+                                    onSuccess:function (req) {
+                                        waiting_box();
+                                        var sx=calcy(120);
+                                        var str_style="top:"+sx+"px;width:80%;height:70%";
+                                        var bxmatElt={id:target, cssclass:'inner_box',style:str_style,html:loading()};
+                                        add_div(bxmatElt);
+                                        remove_waiting_box();
+                                        fill_box(req);
+                                      }
 				  }
 				);
-    if ( $(target))
-    {
-	removeDiv(target);
-    }
-
-    var sx=0;
-    if ( window.scrollY)
-    {
-            sx=window.scrollY+120;
-    }
-     else
-     {
-            sx=document.body.scrollTop+120;
-     }
-    var str_style="top:"+sx+"px;width:80%;height:70%";
-
-    var div={id:target, cssclass:'inner_box',style:str_style,html:loading(),drag:1};
-
-    add_div(div);
 
 }
 function display_material(dossier_id,f_id,plugin_code,target,ac)
