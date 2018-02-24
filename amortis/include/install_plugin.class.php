@@ -302,7 +302,7 @@ as
       }
       } catch (Exception $e) {
           record_log($e->getTraceAsString());
-          $this->cn->rollback;
+          $this->cn->rollback();
       }
   }
 }
