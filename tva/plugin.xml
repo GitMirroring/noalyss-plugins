@@ -27,7 +27,7 @@
             TVA
         </name>
         <description>
-            Plugin obsolete : Cette extension permettait de faire les listings et declarations TVA
+            Plugin  : Cette extension permettait de faire les listings et declarations TVA
         </description>
         <code>
             TVA
@@ -42,7 +42,10 @@
             Dany De Bontridder
         </author>
         <noalyss_version>
-            6723
+            7000
         </noalyss_version>
+        <version>
+            7000
+        </version>
     </plugin>
 </plugins>    
