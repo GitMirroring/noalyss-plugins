@@ -25,40 +25,24 @@
  */
 global $version_plugin;
 $version_plugin=SVNINFO;
-Extension::check_version(6910);
-
+Extension::check_version(7000);
+$http=new HttpInput();
 $url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code']."&ac=".$_REQUEST['ac'];
+
+$sa=$http->request("sa","string","dec");
+
 $array=array (
-	array($url.'&sa=dec',_('Déclaration TVA'),_('Déclaration Trimestriel ou annuel de TVA'),1),
-	array($url.'&sa=li',_('Listing intracommunautaire'),_('Listing intracommunautaire trimestriel'),2),
-	array($url.'&sa=lc',_('Listing Assujetti'),_('Listing des clients assujettis'),3),
-	array($url.'&sa=ltva',_('Liste des déclarations TVA'),_('Historique des déclarations TVA'),4),
-	array($url.'&sa=param',_('Paramètrage '),_('Paramètre pour la TVA'),5)
+	array($url.'&sa=dec',_('Déclaration TVA'),_('Déclaration Trimestriel ou annuel de TVA'),'dec'),
+	array($url.'&sa=li',_('Listing intracommunautaire'),_('Listing intracommunautaire trimestriel'),'li'),
+	array($url.'&sa=lc',_('Listing Assujetti'),_('Listing des clients assujettis'),'lc'),
+	array($url.'&sa=ltva',_('Liste des déclarations TVA'),_('Historique des déclarations TVA'),'ltva'),
+	array($url.'&sa=param',_('Paramètrage '),_('Paramètre pour la TVA'),'param')
 	);
 echo '<script language="javascript">';
 require_once('js_scripts.js');
 echo '</script>';
 
-$sa=(isset($_REQUEST['sa']))?$_REQUEST['sa']:0;
-$def=0;
-switch($sa) {
-case 'dec':
-  $def=1;
-  break;
-case 'li':
-  $def=2;
-  break;
-case 'lc':
-  $def=3;
-  break;
-case 'ltva':
-  $def=4;
-  break;
-case 'param':
-  $def=5;
-  break;
 
-}
 $install=0;
 $cn=Dossier::connect();
 if ( $cn->exist_schema('tva_belge') == false) {
@@ -102,39 +86,34 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 // show menu
-?>
-<h2 class="notice">Attention, ce plugin ne permet que le calcul TVA pour 2012 et régime transitoire en 2013, employez
-		plutôt l'extension "rapport avancé"
-	</h2>
-<?php
-echo ShowItem($array,'H',"mtitle","mtitle",$def,' style="width:80%;margin-left:10%;border-spacing:5;" ');
+echo ShowItem($array,'H',"mtitle","mtitle",$sa,' style="width:80%;margin-left:10%;border-spacing:5;" ');
 ?>
 <div class="content" style="margin-left: 30px">
 <?php
 // include the right file
-if ($def==1) {
+if ($sa=='dec') {
   require_once('decl_tva.inc.php');
   exit();
 }
 
 /* Listing of all */
-if ($def==4) {
+if ($sa=='ltva') {
   require_once('list_tva.inc.php');
   exit();
 }
 /* listing intracomm */
-if ($def==2) {
+if ($sa=='li') {
   require_once('list_intra.inc.php');
   exit();
 }
 /* listing assujetti */
-if ($def==3) {
+if ($sa=='lc') {
   require_once('list_assujetti.inc.php');
   exit();
 }
 
 /* setting */
-if ( $def==5) {
+if ( $sa=='param') {
   require_once('tva_param.inc.php');
   exit();
 }
