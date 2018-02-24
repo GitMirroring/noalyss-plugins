@@ -4,9 +4,9 @@
 ?>
 
 <div id="<?php echo $ctl?>">
-<?php echo Icon_Action::close($ctl)?>
+
 <?php
-echo h2('Détail opération','class="title"');
+echo HtmlInput::title_box('Détail opération',$ctl);
 	if ($bi->id=='')
 	{
 		echo h2('Opération effacée','class="notice"');

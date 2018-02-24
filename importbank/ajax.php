@@ -260,7 +260,8 @@ case 'show':
 	  )
    */
   ob_start();
-  $ctl=$_GET['ctl'];
+  $http=new HttpInput();
+  $ctl=$http->get('ctl');
   $bi=new Bank_Item($id);
   $r='';
   global $msg;
@@ -268,7 +269,7 @@ case 'show':
 
   if (  isset($_GET['remove'] ))
     {
-      $msg="Opération a effacer";
+      $msg=_("Opération a effacer");
       $bi->show_delete($ctl);
 
       $bi_sql=new Temp_Bank_Sql($cn,$id);
@@ -279,7 +280,7 @@ case 'show':
     }
   else   if (  isset($_GET['recup'] ))
     {
-      $msg="Opération récupérée";
+      $msg=_("Opération récupérée");
       $bi_sql=new Temp_Bank_Sql($cn,$id);
       $bi_sql->status='N';
       $bi_sql->update();
@@ -335,7 +336,7 @@ case 'show':
 
 	  $bi_sql->update();
 	      
-	  $msg="Attente";
+	  $msg=_("Attente");
 	  $bi->show_item($ctl);
           $a_extra=array("id"=>$id,"msg"=>$msg_json,"tiers"=>$tiers_json,"concop"=>$concop_json);
           $extra=json_encode($a_extra);

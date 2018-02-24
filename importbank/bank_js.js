@@ -19,7 +19,7 @@ function reconcilie(target,dossier_id,p_id,plugin_code,tiers)
     
     var str_style="top:"+sx+"px;";
 
-    var div={id:target, cssclass:'inner_box',style:str_style,html:loading(),drag:1};
+    var div={id:target, cssclass:'inner_box',style:str_style,html:loading(),drag:0};
 
     add_div(div);
 }
