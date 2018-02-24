@@ -108,15 +108,19 @@ class Coprop_Appel_Fond
             $this->af_percent = 1;
             $this->b_id = null;
             // req date valide
-            if (isDate($p_array['p_date']) == null)
+            if (isDate($p_array['p_date'])==null)
+            {
                 throw new Exception('La date est invalide');
+            }
             $this->af_ledger = $p_array['p_jrn'];
             $this->af_date = $p_array['p_date'];
             $fiche = new Fiche($cn);
             $fiche->get_by_qcode($p_array['w_categorie_appel']);
             //  req  $fiche->id > 0
-            if ($fiche->id < 1)
+            if ($fiche->id<1)
+            {
                 throw new Exception("La fiche pour l'appel de fond n'existe pas");
+            }
             $this->af_card = $fiche->id;
             $this->create_key();
             $this->compute_key($this->cr_id,$this->af_amount);
@@ -133,9 +137,15 @@ class Coprop_Appel_Fond
         try
         {
             // req bud_pct <= 100 && bud_pct > 0
-            if ($p_array['bud_pct'] > 100 || $p_array['bud_pct']<0 ) throw new Exception ('Pourcentage incorrect');
+            if ($p_array['bud_pct']>100||$p_array['bud_pct']<0)
+            {
+                throw new Exception('Pourcentage incorrect');
+            }
             // req date valide
-            if ( isDate($p_array['p_date'])==null) throw new Exception('La date est invalide');
+            if (isDate($p_array['p_date'])==null)
+            {
+                throw new Exception('La date est invalide');
+            }
 
             $this->type="budget";
             $this->b_id=$p_array['b_id'];
@@ -145,12 +155,18 @@ class Coprop_Appel_Fond
             $fiche=new Fiche($cn);
             $fiche->get_by_qcode($p_array['w_categorie_appel']);
             //  req  $fiche->id > 0
-            if ( $fiche->id < 1 ) throw new Exception("La fiche pour l'appel de fond n'existe pas");
+            if ($fiche->id<1)
+            {
+                throw new Exception("La fiche pour l'appel de fond n'existe pas");
+            }
             $this->af_card=$fiche->id;
 			$this->cr_id=null;
 
             $tot_bud=$cn->get_value('select b_amount from coprop.budget where b_id=$1',array($this->b_id));
-            if ($tot_bud <=0  ) throw new Exception ("Ce budget a un montant de 0 ");
+            if ($tot_bud<=0)
+            {
+                throw new Exception("Ce budget a un montant de 0 ");
+            }
 
             $this->af_amount=  bcmul($tot_bud,$this->af_percent);
             $this->create_key();
