@@ -34,8 +34,9 @@ $list=$cn->make_list('select fd_id from fiche_def where frd_id=7');
 if ( $list == '') 
   {
     
-    echo h2info(_('Matériel à amortir'));
+    echo HtmlInput::title_box(_('Matériel à amortir'),'bxmat');
     echo h2(_('Attention pas de catégorie de fiche à amortir'),'class="error"');
+    echo _("Vous devez aller dans CFGCARD pour ajouter une catégorie , puis des fiches de biens à amortir");
   }
 else 
   {
@@ -89,9 +90,11 @@ else
     
     $select_type->javascript=' onchange = "show_selected_material(this);"';
     require_once ('template/material_add.php');
+  ?>
+    <script>
+    show_selected_material($('select_type_id'));
+
+    </script>
+    <?php
   }
   ?>
-<script>
-show_selected_material($('select_type_id'));
-
-</script>
