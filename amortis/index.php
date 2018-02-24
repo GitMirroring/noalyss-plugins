@@ -52,16 +52,19 @@ if ( $cn->exist_schema('amortissement') ==false )
     $plugin=new Install_Plugin($cn);
     $plugin->install();
   }
-if ( $cn->get_value('select max(val) from amortissement.version') < $amortissement_version )
+ 
+// Upgrade plugin if needed
+$current=$cn->get_value('select max(val) from amortissement.version') ;
+if ( $current < $amortissement_version )
 {
         require_once('include/install_plugin.class.php');
 	$iplugn = new Install_Plugin($cn);
-        $current=$cn->get_value('select max(val) from amortissement.version') ;
         for ( $e = $current;$e <= $amortissement_version ; $e++)
         {
             $iplugn->upgrade($e);
         }
 }
+
 $menu=array(
         array($url.'&sa=card','Biens amortissables','Liste des biens amortissables',1),
         array($url.'&sa=report','Rapport','rapport et  tableaux sur les biens amortissables',2),

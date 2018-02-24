@@ -295,6 +295,11 @@ as
           $file=dirname(__FILE__);
           $this->cn->execute_script($file.'/../sql/upgrade2.sql');
       }
+      if ($p_dest == 4 )
+      {
+          $file=dirname(__FILE__);
+          $this->cn->execute_script($file.'/../sql/upgrade3.sql');
+      }
       } catch (Exception $e) {
           record_log($e->getTraceAsString());
           $this->cn->rollback;

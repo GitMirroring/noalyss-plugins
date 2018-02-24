@@ -52,6 +52,7 @@ begin
 end;
 
 $BODY$
-  LANGUAGE plpgsql
+  LANGUAGE plpgsql;
+
 insert into amortissement.version values (3);
 commit;
