@@ -131,6 +131,10 @@ if (isset($_GET['confirm']))
 		$count_col = count($row);
 		if ($count_col == 4)
 		{
+                    if (trim($row[0]) == "")
+                    {
+                        continue;
+                    }
 			$dup = $cn->get_value('select * from tmp_pcmn where pcm_val=$1', array($row[0]));
 			// check duplicate
 			if ($dup == 0)
