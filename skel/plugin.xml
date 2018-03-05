@@ -53,6 +53,6 @@
         <schema>
             skeleton
         </schema>
-	<version>6920</version>
+	<version>7000</version>
     </plugin>
 </plugins>    

@@ -44,5 +44,8 @@
         <noalyss_version>
             6915
         </noalyss_version>
+        <version>
+            7000
+        </version>
     </plugin>
 </plugins>    
