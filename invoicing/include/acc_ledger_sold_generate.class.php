@@ -306,11 +306,11 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
         $item=count($sold->det->array);
         if ( $item ==0)
         {
-            throw new Exception('No Data in Quant_Purchase');
+            throw new Exception('No Data in Quant_sold');
         }
         $array=array();
         
-        $array['e_ech']=$sold->det->jrn_ech;
+        $array['e_ech']=format_date($sold->det->jr_ech);
         $array['e_comm']=$sold->det->jr_comment;
         $array['p_jrn']=$sold->det->jr_def_id;
         $array['nb_item']=$item;
@@ -335,6 +335,10 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
             $array[$idx.$i.'_tva_amount']=bcsub($sold->det->array[$i]['qs_vat'],$sold->det->array[$i]['qs_vat_sided']);
             $array['e_quant'.$i]=$sold->det->array[$i]['qs_quantite'];
         }
+        // Get OTHER_INFO and BON_COMM
+        $cn=Dossier::connect();
+        $array['bon_comm']=$cn->get_value("select ji_value from jrn_info where jr_id=$1 and id_type = 'BON_COMMANDE' ",[$sold->det->jr_id]);
+        $array['other_info']=$cn->get_value("select ji_value from jrn_info where jr_id=$1 and id_type = 'OTHER' ",[$sold->det->jr_id]);
         return $array;
        
         
