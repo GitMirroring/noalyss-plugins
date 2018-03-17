@@ -25,7 +25,7 @@
  */
 global $version_plugin;
 $version_plugin=SVNINFO;
-Extension::check_version(6910);
+Extension::check_version(7000);
 $str=new IConcerned("jr_id");
 $str->value=(isset($_GET['jr_id']))?strtoupper($_GET['jr_id']):'';
 $str->value=(isset($_GET['ext_jr_id']))?strtoupper($_GET['ext_jr_id']):$str->value;
@@ -33,7 +33,13 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 
-
+global $g_parameter;
+if ( $g_parameter->MY_STRICT=='Y') 
+{
+    echo h2(_("Désolé vous ne pouvez pas utiliser ce plugin , vous êtes en mode STRICT"),'class="error"');
+    return;
+}
+    
 
 ?>
 <FORM METHOD="GET">

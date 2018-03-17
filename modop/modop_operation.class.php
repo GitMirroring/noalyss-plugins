@@ -209,15 +209,7 @@ class Modop_Operation
             $this->array['e_amount']=$qp[0]['qf_amount'];
         }
     } // end function format()
-    /**
-      *@brief deactivate the strict mode
-      */
-    function suspend_strict()
-    {
-        global $g_parameter;
-        $g_parameter->MY_STRICT='N';
-       $this->strict=false;
-    }
+
  
     /**
       *@brief deactivate the suggest mode for the receipt number, if
