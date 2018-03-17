@@ -99,4 +99,3 @@ if ( $_POST['jrn_type'] == 'ODS') {
   }
 
 }
-$act->activate_strict();

@@ -218,20 +218,7 @@ class Modop_Operation
         $g_parameter->MY_STRICT='N';
        $this->strict=false;
     }
-    /**
-     *@brief activate strict mode, only if $this->strict=true
-     * @deprecated
-     *@see suspend_receipt
-     */
-    function activate_strict()
-    {
-        if ($this->strict==true)
-        {
-            $owner=new Noalyss_Parameter_Folder($this->db);
-            $owner->MY_STRICT='Y';
-            $owner->save('MY_STRICT');
-        }
-    }
+ 
     /**
       *@brief deactivate the suggest mode for the receipt number, if
       */
