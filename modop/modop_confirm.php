@@ -28,7 +28,6 @@ require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
 require_once 'modop_operation.class.php';
 
 $act=new Modop_Operation($cn,'');
-$act->suspend_strict();
 //----------------------------------------------------------------------
 // ACH
 if ( $_POST['jrn_type'] == 'ACH') {

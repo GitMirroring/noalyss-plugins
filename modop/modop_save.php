@@ -36,7 +36,6 @@ if ( $_POST['jrn_type'] == 'ACH')
     {
         $op=new Modop_Operation($cn,$_POST['ext_jr_internal']);
         $op->suspend_receipt();
-        $op->suspend_strict();
         $pj=$_POST['e_pj'];
         $oldpj=  microtime();
         $cn->exec_sql('update jrn set jr_pj_number=$1  where jr_id=$2',
@@ -116,7 +115,6 @@ if ( $_POST['jrn_type'] == 'VEN')
     {	$cn->start();
         $op=new Modop_Operation($cn,$_POST['ext_jr_internal']);
         $op->suspend_receipt();
-        $op->suspend_strict();
 
 		$oldpj=  microtime();
 		$cn->exec_sql('update jrn set jr_pj_number=$1  where jr_id=$2',
@@ -201,7 +199,6 @@ if ( $_POST['jrn_type'] == 'ODS')
     {
         $op=new Modop_Operation($cn,$_POST['ext_jr_internal']);
         $op->suspend_receipt();
-        $op->suspend_strict();
         $pj=$_POST['e_pj'];
         $_POST['e_pj']=microtime();
         $jrn->save($_POST);
