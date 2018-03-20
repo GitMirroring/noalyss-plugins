@@ -23,6 +23,11 @@
 /*!\file
  * \brief modify a operation
  */
+require_once NOALYSS_INCLUDE.'/class/pre_operation.class.php';
+require_once NOALYSS_INCLUDE.'/class/pre_op_ods.class.php';
+require_once NOALYSS_INCLUDE.'/class/pre_op_ach.class.php';
+require_once NOALYSS_INCLUDE.'/class/pre_op_fin.class.php';
+require_once NOALYSS_INCLUDE.'/class/pre_op_ven.class.php';
 global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
