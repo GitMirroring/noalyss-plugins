@@ -37,7 +37,7 @@ $cn=Dossier::connect();
 /*  we can't modify from a closed periode */
 /*  get periode */
 $sql="select jr_tech_per from jrn where jr_id=$1";
-$periode=$cn->get_value($sql,array(trim($_GET['jr_id'])));
+$periode=$cn->get_value($sql,array(trim($str->value)));
 if ( $cn->count() == 0 )
 {
     alert(_('Opération non trouvée'));
@@ -55,7 +55,7 @@ if ($oPeriode->is_closed() == 1)
 
 /* check if periode is closed */
 // retrieve jrn
-$op=new Modop_Operation($cn,$_GET['jr_id']);
+$op=new Modop_Operation($cn,$str->value);
 try
 {
     $op->format();		/* load format the data into an array with by the class_acc_ledger... */

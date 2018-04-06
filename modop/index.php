@@ -44,8 +44,15 @@ if ( $g_parameter->MY_STRICT=='Y')
     echo h2(_("Désolé vous ne pouvez pas utiliser ce plugin , vous êtes en mode STRICT"),'class="error"');
     return;
 }
+if ( $str->value !="" && strpos(",", $str->value) !== 0 ){
+    $tmp_value=explode(",",$str->value);
+    $str->value=$tmp_value[0];
     
-
+}
+if ( trim($str->value ) != "" && isNumber($str->value) == 0 ) {
+    echo h2(_("Opération invalide"),'class="error"');
+    $str->value=0;
+}
 ?>
 <FORM METHOD="GET">
   <?php echo HtmlInput::extension().dossier::hidden();?>
@@ -62,7 +69,7 @@ $action=(isset ($_REQUEST['action']))?$_REQUEST['action']:'end';
 
   if ( ! isset ($_REQUEST['action']) && isset($_GET['seek'])) {
     /* retrieve and show the accounting */
-    if ( trim($_GET['jr_id'])=='') {
+    if ( $str->value=='') {
       alert(_('Aucune opération demandé')); exit;}
     /*  retrieve and display operation */
     require_once('modop_display.php');
