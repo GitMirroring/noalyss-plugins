@@ -30,6 +30,7 @@
 require_once 'rapav_formulaire.class.php';
 require_once 'formulaire_param_detail.class.php';
 require_once 'rapport_avance_sql.class.php';
+require_once NOALYSS_INCLUDE."/lib/noalyss_csv.class.php";
 
 /**
  * @brief compute, save and display a declaration
@@ -68,40 +69,56 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $title = $a_title[0]['d_title'] . "-" . $a_title[0]['start'] . "-" . $a_title[0]['end'];
         $title = mb_strtolower($title, 'UTF-8');
         $title = str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
-        $out = fopen("php://output", "w");
+        
+        $csv=new Noalyss_Csv($title);
 
-        header('Pragma: public');
-        header('Content-type: application/csv');
-        header('Content-Disposition: attachment;filename="' . $title . '.csv"', FALSE);
+        $csv->send_header();
         if ($p_orient == "list")
         {
-            fputcsv($out, $a_title[0], ";");
+            $csv->add($a_title[0]['d_title']);
+            $csv->add($a_title[0]['start']);
+            $csv->add($a_title[0]['end']);
             
+            $csv->write();
             $a_row = $cn->get_array('select dr_code,dr_libelle,dr_amount,dr_start,dr_end,dr_account
 			from rapport_advanced.declaration_row
 			where d_id=$1 order by dr_order,dr_start', array($p_id));
 
             for ($i = 0; $i < count($a_row); $i++)
             {
-                printf('"%s";"%s";"%s";%s;"%s";"%s"' . "\r\n", $a_row[$i]['dr_code'],$a_row[$i]['dr_account'],$a_row[$i]['dr_libelle'], nb($a_row[$i]['dr_amount']), format_date($a_row[$i]['dr_start']), format_date($a_row[$i]['dr_end'])
-                );
+                
+                $csv->add($a_row[$i]['dr_code']);
+                $csv->add($a_row[$i]['dr_account']);
+                $csv->add($a_row[$i]['dr_libelle']);
+                $csv->add($a_row[$i]['dr_amount'],"number");
+                $csv->add(format_date($a_row[$i]['dr_start']));
+                $csv->add(format_date($a_row[$i]['dr_end']));
+                $csv->write();
             }
         }
         elseif ($p_orient=="table")
         {
-             fputcsv($out, $a_title[0], ";");
+            $csv->add($a_title[0]['d_title']);
+            $csv->add($a_title[0]['start']);
+            $csv->add($a_title[0]['end']);
+            
+            $csv->write();
              // Only the period
              $a_periode = $cn->get_array('select distinct dr_start,dr_end
 			from rapport_advanced.declaration_row
 			where d_id=$1 order by dr_start', array($p_id));
 
              // 3 blank columns
-             printf(';;');
+              $csv->add("");
+              $csv->add("");
+              $csv->add("");
+             
             for ($i = 0; $i < count($a_periode); $i++)
             {
-                printf(';"%s-%s"', format_date($a_periode[$i]['dr_start']), format_date($a_periode[$i]['dr_end']));
+                 $csv->add(format_date($a_periode[$i]['dr_start'])-format_date($a_periode[$i]['dr_end']));
+                
             }
-            printf("\r\n");
+            $csv->write();
             
             // print each code on one line
              $a_row = $cn->get_array('select dr_code,dr_libelle,dr_amount,dr_start,dr_end,dr_account
@@ -112,14 +129,19 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             {
                 if ( $last_code != $a_row[$i]['dr_code'] || $last_lib != $a_row[$i]['dr_libelle'])
                 {
-                    if ($last_code!=""){ printf("\r\n"); }
-                    printf('"%s";"%s";"%s"', $a_row[$i]['dr_account'],$a_row[$i]['dr_code'],$a_row[$i]['dr_libelle']);
+                    if ($last_code!=""){ 
+                        $csv->write(); 
+                        
+                    }
+                    $csv->add ($a_row[$i]['dr_account']);
+                    $csv->add ($a_row[$i]['dr_code']);
+                    $csv->add ($a_row[$i]['dr_libelle']);
                     $last_code=$a_row[$i]['dr_code'];
                     $last_lib=$a_row[$i]['dr_libelle'];
                 }
-                printf(';%s',nb($a_row[$i]['dr_amount']));
+                $csv->add($a_row[$i]['dr_amount'],"number");
             }
-             printf("\r\n");
+             $csv->write();
         }
     }
 
