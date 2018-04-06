@@ -72,7 +72,13 @@ $action=(isset ($_REQUEST['action']))?$_REQUEST['action']:'end';
     if ( $str->value=='') {
       alert(_('Aucune opération demandé')); exit;}
     /*  retrieve and display operation */
+      
     require_once('modop_display.php');
+    ?>
+<script>
+$('jr_id').value="";
+</script>
+<?php
     exit();
   }
 
