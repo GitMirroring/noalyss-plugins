@@ -96,9 +96,9 @@ case 'rw':
 	else
     {
       $ctl='record_write';
-      $r=Icon_Action::close($ctl);
+      $r=HtmlInput::title_box(_('Information'),$ctl);
       $r.="<h2 class=\"info\">Désolé cette opération n'existe pas </h2>";
-      $r.='<span class="notice">Il se peut que l\'information aie été effacée</span>';
+      $r.='<p class="notice">Il se peut que l\'information a été effacée</p>';
       $r.=HtmlInput::button_close($ctl);
     }
   break;
@@ -193,9 +193,9 @@ case 'rm_form':
     }
   $ctl='remove_form';
   $cn->exec_sql($sql,array($_REQUEST['p_id']));
-  $r=Icon_Action::close($ctl);
-  $r.='<h2 class="info"> Information </h2>';
-  $r.='<h2 class="notice">Opération effacée</h2>';
+  $r="";
+  $r.=HtmlInput::title_box(_("Information"), $ctl);
+  $r.='<h2 class="notice">'._('Opération effacée').'</h2>';
   $r.=HtmlInput::button_close($ctl);
   $html=escape_xml($r);
   break;

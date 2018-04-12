@@ -87,7 +87,8 @@ class Ext_Tva extends Ext_Tva_Gen
      $val=$p_array['val'];
      $code=$p_array['tvacode'];
      for ($i=0;$i<count($val);$i++) {
-       $this->$code[$i]=$val[$i];
+         $code_tva=$code[$i];
+       $this->$code_tva=$val[$i];
      }
      $this->start_periode=$p_array['start_periode'];
      $this->end_periode=$p_array['end_periode'];

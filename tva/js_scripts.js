@@ -44,7 +44,7 @@ function remove_form(plugin,dossier,p_id,type) {
     query='gDossier='+dossier+'&plugin_code='+plugin+'&act=rm_form&p_id='+p_id+"&type="+type;
 
     // add a section
-    show_box({id:'remove_form',html:loading(),cssclass:'inner_box',style:'position:absolute;top:0;left:20%;margin-top:10%;',js_error:null,js_success:success_box,qs:query,callback:'ajax.php'});
+    show_box({id:'remove_form',html:loading(),cssclass:'inner_box',style:'position:absolute;top:0;left:20%;margin-top:10%;width:60%',js_error:null,js_success:success_box,qs:query,callback:'ajax.php'});
 }
 
 function success_record_writing(req) {
