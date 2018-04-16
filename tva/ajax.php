@@ -25,7 +25,7 @@ require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
 
 extract($_GET, EXTR_SKIP);
 global $g_parameter,$cn;
-
+$http=new HttpInput();
 $html='';$extra='';$ctl='';
 switch($act) {
 case 'dsp_decl':
@@ -67,7 +67,8 @@ case 'dsp_decl':
    */
 case 'rw':
   require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
-  $count=$cn->get_value('select count(*) from tva_belge.declaration_amount where da_id=$1',array($_REQUEST['p_id']));
+  $p_id=$http->request('p_id','number');
+  $count=$cn->get_value('select count(*) from tva_belge.declaration_amount where da_id=$1',array($p_id));
   if ( $count == 1 )
     {
       $ctl='record_write';
@@ -78,7 +79,7 @@ case 'rw':
 	  {
 		  $r.='<form onsubmit="save_write(this);return false;">';
 		  $decl=new Ext_Tva($cn);
-		  $decl->set_parameter('id',$_GET['p_id']);
+		  $decl->set_parameter('id',$p_id);
 		  $decl->load();
 		  $date=new IDate('pdate');
 		  $r.="Date :".$date->input().'<br>';
@@ -106,7 +107,7 @@ case 'rw':
 case 'sw':
   $ctl='record_write';
   ob_start();
-  echo   '<div style="float:right"><a class="mtitle" href="javascript:void(0)" onclick="removeDiv(\'record_write\')">fermer</a></div>';
+  echo HtmlInput::title_box(_("Enregistrement"), "record_write");
   extract($_GET, EXTR_SKIP);
   try {
     $array=array();
@@ -161,7 +162,7 @@ case 'sw':
    $array['nb_item']=$nb_item;
    $array['e_pj']='';
    $array['e_pj_suggest']='NONE';
-
+   $array['jr_optype']='NOR';
    $array['p_jrn']=$p_jrn;
    $array['mt']=$mt;
 
