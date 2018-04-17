@@ -173,6 +173,7 @@ case 'sw':
    echo   HtmlInput::detail_op($ods->jr_id,'détail opération : '.$ods->internal);
    $ods->with_concerned=false;
    echo $ods->confirm($array,true);
+   echo HtmlInput::button_close("record_write");
   } catch(Exception $e) {
     echo alert($e->getMessage());
   }
