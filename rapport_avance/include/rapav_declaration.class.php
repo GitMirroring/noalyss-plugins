@@ -282,9 +282,15 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 /* -- works only with OOo Calc -- */
                 $searched = 'office:value-type="string"><text:p>' . $value['code'];
                 $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"><text:p>' . $value['code'];
-                $buffer = str_replace($searched, $replaced, $buffer);
+                $buffer = str_ireplace($searched, $replaced, $buffer);
+                
+                /* -- work with libreOffice > 5 -- */
+                 $searched = 'office:value-type="string" calcext:value-type="string"><text:p>' . $value['code'];
+                 $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"  calcext:value-type="float"><text:p>' . $value['code'];
+                 $buffer = str_ireplace($searched, $replaced, $buffer);
+            } else {
+                $buffer = str_replace($value['code'], $value['dr_amount'], $buffer);
             }
-            $buffer = str_replace($value['code'], $value['dr_amount'], $buffer);
         }
         // Do the same but for multiple account
         if ($array_mult==false)
@@ -319,6 +325,11 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                     /* -- works only with OOo Calc -- */
                     $searched='office:value-type="string"><text:p>'.$value['code'];
                     $replaced='office:value-type="float" office:value="'.$value['dr_amount'].'"><text:p>'.$value['code'];
+                    $buffer=preg_replace("/".$searched."/", $replaced, $buffer,1);
+                    
+                    /* -- work with libreOffice > 5 -- */
+                    $searched = 'office:value-type="string" calcext:value-type="string"><text:p>' . $value['code'];
+                    $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"  calcext:value-type="float"><text:p>' . $value['code'];
                     $buffer=preg_replace("/".$searched."/", $replaced, $buffer,1);
                 }
                 $buffer=preg_replace("/".$value['code']."/", $value['dr_amount'],$buffer,1);
