@@ -201,15 +201,24 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                 switch ($value['type'])
                 {
                     case 1:
+                        /* LibreOffice 6 , the test below works only with libreOffice < 5
+                          <table:table-cell office:value-type="string" calcext:value-type="string">
+                            <text:p>10.0000</text:p>
+                            </table:table-cell>
+                          
+                          <table:table-cell office:value-type="float" office:value="10" calcext:value-type="float">
+                            <text:p>10</text:p>
+                            </table:table-cell>
+                         */
                         // Numeric value
                         if ($p_type=='OOo')
                         {
                             $searched = 'office:value-type="string"><text:p>' . $value['code'];
                             $replaced = 'office:value-type="float" office:value="' . $value['ld_value_numeric'] . '"><text:p>' . $value['code'];
-                            $buffer = str_replace($searched, $replaced, $buffer);
+                            $buffer = str_ireplace($searched, $replaced, $buffer);
                         }
                     // everybody
-                        $buffer = str_replace($value['code'], $value['ld_value_numeric'], $buffer);
+                        $buffer = str_ireplace($value['code'], $value['ld_value_numeric'], $buffer);
                     break;
                     case 2:
                         $text=$value['ld_value_text'];
@@ -222,11 +231,11 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
 			    $text=str_replace('"','&quot;',$text);
 			    $text=str_replace("'",'&apos;',$text);
                         }
-                         $buffer = str_replace($value['code'],$text , $buffer);
+                         $buffer = str_ireplace($value['code'],$text , $buffer);
                         break;
                     case 3:
                         // Date Value
-                         $buffer = str_replace($value['code'], $value['ld_value_date'], $buffer);
+                         $buffer = str_ireplace($value['code'], $value['ld_value_date'], $buffer);
                         break;
                     default:
                         throw new Exception(__FILE__.':'.__LINE__.' type inconnu');
