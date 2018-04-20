@@ -213,8 +213,14 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                         // Numeric value
                         if ($p_type=='OOo')
                         {
+                            // openOffice < 5
                             $searched = 'office:value-type="string"><text:p>' . $value['code'];
                             $replaced = 'office:value-type="float" office:value="' . $value['ld_value_numeric'] . '"><text:p>' . $value['code'];
+                            $buffer = str_ireplace($searched, $replaced, $buffer);
+                            
+                            // libreOffice > 4
+                            $searched = 'office:value-type="string" calcext:value-type="string"><text:p>' . $value['code'];
+                            $replaced = 'office:value-type="float" office:value="' . $value['ld_value_numeric'] . '"  calcext:value-type="float"><text:p>' . $value['code'];
                             $buffer = str_ireplace($searched, $replaced, $buffer);
                         }
                     // everybody
