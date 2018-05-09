@@ -22,6 +22,13 @@
 global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
+$http=new HttpInput();
+$ac=$http->request("ac");
+?>
+<script>
+    var ac = '<?php echo $ac?>';
+</script>
+<?php
 /*!\file
  * \brief main entry
  */

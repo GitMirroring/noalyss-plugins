@@ -90,6 +90,7 @@
 	echo HtmlInput::extension();
 	echo dossier::hidden();
         echo HtmlInput::hidden('p_new',1);
+        echo HtmlInput::request_to_hidden(['ac']);
 
 ?>
 </p>

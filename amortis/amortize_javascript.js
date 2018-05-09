@@ -5,7 +5,7 @@
  */
 function add_material(dossier_id,plugin_code,target)
 {
-    var qs="gDossier="+dossier_id+'&plugin_code='+plugin_code+'&op=add_mat&t='+target;
+    var qs={gDossier:dossier_id,plugin_code:plugin_code,op:'add_mat',t:target,ac:ac};
 
     var action=new Ajax.Request ( 'ajax.php',
 				  {
