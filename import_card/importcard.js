@@ -18,7 +18,7 @@
 Format = {
   save:function() {
       var p_name=$("format_name").value;
-      if (String.trim(p_name)==0) {
+      if (trim(p_name)==0) {
           smoke.alert("Nom est vide");
           return false;
       }

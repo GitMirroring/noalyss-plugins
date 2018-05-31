@@ -91,21 +91,21 @@ function check_material()
         $('amrt_date').removeClassName('error');
     }
     // check card is given
-    if ( String.trim($('p_card').value) == "") {
+    if ( trim($('p_card').value) == "") {
             $('p_card').addClassName('error');
         error++;
     } else {
         $('p_card').removeClassName('error');
     }
     // check amount of year
-    if ( String.trim($('p_number').value) == "") {
+    if ( trim($('p_number').value) == "") {
             $('p_number').addClassName('error');
         error++;
     } else {
         $('p_number').removeClassName('error');
     }
     // check year of buy
-    if ( String.trim($('p_year').value) == "" || parseFloat(String.trim($('p_year').value)) < 1970 || parseFloat(String.trim($('p_year').value)) > 2100 )
+    if ( trim($('p_year').value) == "" || parseFloat(trim($('p_year').value)) < 1970 || parseFloat(trim($('p_year').value)) > 2100 )
     {
         $('p_year').addClassName('error');
         error++;
@@ -113,7 +113,7 @@ function check_material()
         $('p_year').removeClassName('error');
     }
     // check year of buy
-    if ( String.trim($('p_amount').value) == "" ) {
+    if ( trim($('p_amount').value) == "" ) {
         $('p_amount').addClassName('error');
         error++;
     } else {
