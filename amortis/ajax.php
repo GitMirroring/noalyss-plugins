@@ -31,7 +31,7 @@ $cn=Dossier::connect();
 $http=new HttpInput();
 
 $ctl=$t;
-$html='opération non trouvée';
+$html=_('opération non trouvée');
 $extra='';
 $close=Icon_Action::close($t);
 $html=$close.$html;
@@ -65,7 +65,7 @@ switch($op)
 
   case 'save_modify':
     ob_start();
-    echo '<span id="result" style="float:left;background:red;color:white">Sauvé</span>';
+    echo '<span id="result" style="float:left;background:red;color:white">'._("Sauvé").'</span>';
 
     require_once('include/material_save.inc.php');
     $f=$cn->get_value("select f_id from fiche join fiche_detail using (f_id) where ad_id=23 and ad_value=$1",array($_POST['p_card']));
