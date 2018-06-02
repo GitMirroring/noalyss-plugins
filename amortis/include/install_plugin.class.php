@@ -300,6 +300,12 @@ as
           $file=dirname(__FILE__);
           $this->cn->execute_script($file.'/../sql/upgrade3.sql');
       }
+      if ($p_dest == 5 )
+      {
+          $file=dirname(__FILE__);
+          $this->cn->execute_script($file.'/../sql/upgrade4.sql');
+      }
+      
       } catch (Exception $e) {
           record_log($e->getTraceAsString());
           $this->cn->rollback();

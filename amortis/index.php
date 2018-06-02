@@ -66,7 +66,7 @@ if ( $current < $amortissement_version )
 {
         require_once('include/install_plugin.class.php');
 	$iplugn = new Install_Plugin($cn);
-        for ( $e = $current;$e <= $amortissement_version ; $e++)
+        for ( $e = $current+1;$e <= $amortissement_version ; $e++)
         {
             $iplugn->upgrade($e);
         }

@@ -270,7 +270,7 @@ class Am_Card
         {
             $error_msg.=_('Prorata 1ère année invalide')."\n";
         }
-        if (isNumber($_POST['p_number'])==null)
+        if (isNumber($_POST['p_number'])==null || $_POST['p_number'] > 99 )
         {
             $error_msg.=_('Nombre annuités invalide')."\n";
         }
