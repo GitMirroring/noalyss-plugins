@@ -163,3 +163,47 @@ function tva_show_param(p_div)
 		alert_box(e.message)
 	}
 }
+
+/**
+ * remove a parameter grid for TVA
+ * from form_parameter.php
+ * @param number p_id table tva_belge.parameter_chld.pi_id
+ * 
+ */
+function delete_param(p_id)
+{
+    smoke.confirm("Confirmation ?", function (e)
+    {
+        if (e)
+        {
+            var param = TvaJSON;
+            param['pi_id'] = p_id;
+            param['act'] = "delete_param";
+            waiting_box();
+            new Ajax.Request(
+                    "ajax.php",
+                    {
+                        method: "get",
+                        parameters: param,
+                        onSuccess: function (req)
+                        {
+                            var answer = req.responseXML;
+                            var html = answer.getElementsByTagName('code');
+                            var code_html = getNodeText(html[0]);
+                            if (code_html == "OK") {
+                                $("tr_" + p_id).hide();
+                            } else {
+                                var extra = answer.getElementsByTagName('extra');
+                                var extra_html = unescape_xml(getNodeText(extra[0]));
+                                smoke.alert(extra_html);
+                            }
+                            remove_waiting_box();
+
+                        }
+
+                    }
+            );
+        }
+    });
+
+}

@@ -22,6 +22,7 @@ require_once NOALYSS_INCLUDE.'/lib/ibutton.class.php';
 require_once ('ext_list_intra.class.php');
 require_once ('ext_list_assujetti.class.php');
 require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
+require_once NOALYSS_INCLUDE."/lib/http_input.class.php";
 
 extract($_GET, EXTR_SKIP);
 global $g_parameter,$cn;
@@ -233,6 +234,23 @@ case 'add_param':
 	$r.=HtmlInput::button_close($ctl);
 	$r.='</form>';
 	break;
+    case 'delete_param':
+        /*
+         * Remove a parameter from form
+         */
+        $r="OK";
+        $extra="";
+        try {
+            $pi_id=$http->request("pi_id","number");
+            $cn->exec_sql("delete from tva_belge.parameter_chld where pi_id=$1",array($pi_id));
+        } catch (Exception $e) {
+            record_log(_('delete_param : echec'));
+            record_log($e->getMessage());
+            record_log($e->getTraceAsString());
+            $r="NOK";
+            $extra=$e->getMessage();
+        }
+        break;
 default:
   $r=var_export($_REQUEST,true);
 }

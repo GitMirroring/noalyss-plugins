@@ -59,9 +59,7 @@ if ( isset ($_POST['save_addparam'])){
 		alert("Ne peut sauver : ".$e->getMessage());
 	}
 }
-if ( isset ($_POST['pi_id'])){
-	$cn->exec_sql("delete from tva_belge.parameter_chld where pi_id=$1",array($_POST['pi_id']));
-}
+
 /* show all the possible parameters */
 $tvap=new Tva_Parameter($cn);
 require_once NOALYSS_INCLUDE.'/lib/itva_popup.class.php';

@@ -38,7 +38,16 @@ $array=array (
 	array($url.'&sa=ltva',_('Liste des déclarations TVA'),_('Historique des déclarations TVA'),'ltva'),
 	array($url.'&sa=param',_('Paramètrage '),_('Paramètre pour la TVA'),'param')
 	);
+$http=new HttpInput();
+$a_param=[ 
+        "gDossier"=>$http->request("gDossier"),
+        'plugin_code'=>$http->request("plugin_code"),
+        'ac'=>$http->request("ac")
+        ];
+
+$param='var TvaJSON='.json_encode($a_param).";";
 echo '<script language="javascript">';
+echo $param;
 require_once('js_scripts.js');
 echo '</script>';
 

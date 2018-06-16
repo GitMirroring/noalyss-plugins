@@ -31,18 +31,15 @@ function show($p_code,$p_desc) {
 	echo "</tr>";
 	for ($i=0;$i<$n_max;$i++)
 	{
-		echo "<tr>";
+		printf( '<tr id="tr_%s">',$a_code[$i]['pi_id']);
 		echo td($a_code[$i]['tva_id']);
 		echo td($a_code[$i]['tva_label']);
 		echo td($a_code[$i]['tva_comment']);
 		echo td($a_code[$i]['tva_rate']);
 		echo td("Poste comptable :".$a_code[$i]['pcm_val']);
 		echo '<td>';
-		echo '<form id="f'.$a_code[$i]['pi_id'].'" method="POST">';
-		echo HtmlInput::hidden("pi_id",$a_code[$i]['pi_id']);
-		echo HtmlInput::hidden("tab",$tab);
-		echo HtmlInput::anchor("Effacer","","onclick=\"if ( confirm('Vous confirmez?')) { $('f".$a_code[$i]['pi_id']."').submit(this);} else {return false;}\"");
-		echo "</form>";
+                $fct=sprintf("delete_param('%s')",$a_code[$i]['pi_id']);
+		echo Icon_Action::trash("$i",$fct);
 		echo '</td>';
 		echo "</tr>";
 	}
