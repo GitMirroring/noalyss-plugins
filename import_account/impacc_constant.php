@@ -55,5 +55,5 @@ $aformat_date=array(
 		    array ('value'=>4,'label'=>'DD.MM.YY','format'=>'d.m.y'),
 		    array ('value'=>5,'label'=>'DD/MM/YY','format'=>'d/m/y'),
 		    array ('value'=>6,'label'=>'DD-MM-YY','format'=>'d-m-y'),
-		    array ('value'=>7,'label'=>'YYYY-MM-DD','format'=>'Y.m.d')
+		    array ('value'=>7,'label'=>'YYYY-MM-DD','format'=>'Y-m-d')
 		    );
