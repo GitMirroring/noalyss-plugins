@@ -999,9 +999,9 @@ class Rapav_dd_Compute extends Rapav_Declaration_Detail
             $search = str_replace(']', '', $search);
             $value = $cn->get_value('select coalesce(sum(dr_amount),0) as value
 				from rapport_advanced.declaration_row where d_id=$1 and dr_code=$2', array($this->d_id, $search));
+            $value="(".$value.")";
             $formula = str_replace($piece, $value, $formula);
         }
-        
         eval('$amount = ' . $formula . ';');
         //
         return $amount;
