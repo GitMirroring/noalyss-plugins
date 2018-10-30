@@ -115,7 +115,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
              
             for ($i = 0; $i < count($a_periode); $i++)
             {
-                 $csv->add(format_date($a_periode[$i]['dr_start'])-format_date($a_periode[$i]['dr_end']));
+                 $csv->add(format_date($a_periode[$i]['dr_start'])."-".format_date($a_periode[$i]['dr_end']));
                 
             }
             $csv->write();
