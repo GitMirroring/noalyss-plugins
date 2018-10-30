@@ -281,15 +281,18 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             {
                 /* -- works only with OOo Calc -- */
                 $searched = 'office:value-type="string"><text:p>' . $value['code'];
-                $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"><text:p>' . $value['code'];
+                $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"><text:p>' . $value['dr_amount'];
                 $buffer = str_ireplace($searched, $replaced, $buffer);
                 
                 /* -- work with libreOffice > 5 -- */
                  $searched = 'office:value-type="string" calcext:value-type="string"><text:p>' . $value['code'];
-                 $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"  calcext:value-type="float"><text:p>' . $value['code'];
+                 $replaced = 'office:value-type="float" office:value="' . $value['dr_amount'] . '"  calcext:value-type="float"><text:p>' . $value['dr_amount'];
                  $buffer = str_ireplace($searched, $replaced, $buffer);
+                 
+                 // -- To remove the value[code]
+                 $buffer = str_ireplace($value['code'], $value['dr_amount'], $buffer);
             } else {
-                $buffer = str_replace($value['code'], $value['dr_amount'], $buffer);
+                $buffer = str_ireplace($value['code'], $value['dr_amount'], $buffer);
             }
         }
         // Do the same but for multiple account
