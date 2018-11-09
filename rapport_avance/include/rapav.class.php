@@ -145,6 +145,7 @@ class RAPAV
         $formula = preg_replace('/>/', '', $formula);
         $formula = preg_replace('/=/', '', $formula);
         $formula = preg_replace('/\?/', '', $formula);
+        $formula = preg_replace('/:/', '', $formula);
 
         // if something remains it should be a mistake
         if ($formula != '')
