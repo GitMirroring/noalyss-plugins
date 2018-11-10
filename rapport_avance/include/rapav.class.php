@@ -126,7 +126,7 @@ class RAPAV
         $errcode = "";
         if (trim($p_formula) == "")
         {
-            $errcode = " Aucune formule trouvée";
+            $errcode = _(" Aucune formule trouvée");
             return 1;
         }
 
