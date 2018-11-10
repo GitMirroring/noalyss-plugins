@@ -150,7 +150,7 @@ class RAPAV
         // if something remains it should be a mistake
         if ($formula != '')
         {
-            $errcode = _(" Erreur dans la formule ") . $formula;
+            $errcode = sprintf(_(" Erreur dans la formule %s") , $formula);
             return 1;
         }
         return 0;
