@@ -162,12 +162,12 @@ class RAPAV
         $errcode = "";
         if (Impress::check_formula($p_formula) == false)
         {
-            $errcode = "Erreur dans votre formule";
+            $errcode = _("Erreur dans votre formule");
             return 1;
         }
         if (trim($p_formula) == "")
         {
-            $errcode = " Aucune formule trouvée";
+            $errcode =_("Aucune formule trouvée");
             return 1;
         }
         return 0;
