@@ -108,25 +108,7 @@ $istep->value = array(
     array('label' => '6 mois', 'value' => 6),
     array('label' => '1 an', 'value' => 7)
 );
-/*
- * For listing
- */
-$date_start_listing = new IDate('p_start');
-$date_end_listing = new IDate('p_end');
-$select_listing = new ISelect('p_listing');
-$select_listing->value = $cn->make_array("select l_id, l_name from rapport_advanced.listing order by 2");
-$select_listing->javascript=' onchange ="generation_fill_condition ();generation_fill_description()"';
-$description_listing = new ITextArea('p_description');
-$description_listing->heigh = 2;
-$description_listing->style = ' class="itextarea" style="margin:0"';
-$description_listing->width = 80;
-$operation_paid = new ISelect('p_operation_paid');
 
-$operation_paid->value = array(
-    array('value' => 0, 'label' => 'Toutes les opérations'),
-    array('value' => 1, 'label' => 'Uniquement les opérations payées'),
-    array('value' => 2, 'label' => 'Uniquement les opérations non payées')
-);
 ?>
 <div id="id_rapport_div" style="display: block">
     <form id="declaration_form_id" method="GET" onsubmit="return validate()">
