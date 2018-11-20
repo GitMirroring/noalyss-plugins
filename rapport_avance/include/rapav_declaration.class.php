@@ -725,12 +725,12 @@ class Rapav_Declaration_Param
      */
     function from_array($p_array)
     {
-        $this->param = new Formulaire_Param();
-        foreach (array('p_id', 'p_code', 'p_libelle', 'p_type', 'p_order', 'f_id', 't_id') as $e)
+        $sql=new formulaire_param_sql($p_array['p_id']);
+        $this->param = new Formulaire_Param($sql);
+         foreach (array('p_id', 'p_code', 'p_libelle', 'p_type', 'p_order', 'f_id', 't_id') as $e)
         {
             $this->param->$e = $p_array[$e];
         }
-        $this->param->load();
         
     }
 
