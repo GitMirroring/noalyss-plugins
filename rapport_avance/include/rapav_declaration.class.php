@@ -617,7 +617,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 $row->dr_end=$p_end;
                 $row->compute_child($a_depending[$j]['pcm_val'], $p_start, $p_end);
                 $row->dr_account=$a_depending[$j]['pcm_val'];
-                $row->param->p_libelle=$a_depending[$j]['pcm_val'].". ".$a_depending[$j]['pcm_lib'];
+                $row->param->p_libelle=$a_depending[$j]['pcm_lib'];
                 $row->param->p_order=$row->param->p_order+$j/1000;
                 // insert into DECLARATION_ROW
                 $row->insert();

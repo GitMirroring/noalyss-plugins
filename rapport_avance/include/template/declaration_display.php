@@ -69,7 +69,7 @@ switch($row['dr_type'])
 		echo HtmlInput::hidden('code[]',$row['dr_id']);
 		echo 
                      '<span style="display:inline-block;width:70%">'.
-                      '['.$row['dr_code']."] ".$row['dr_libelle'].
+                      $row['dr_libelle'].
                       " </span> ".
                      '<span style="display:inline-block;width:29%">'.
                         $input->input()."  $per ".
@@ -92,6 +92,7 @@ switch($row['dr_type'])
 		echo HtmlInput::hidden('code[]',$row['dr_id']);
                 echo 
                      '<span style="display:inline-block;width:70%">'.
+                       $row['dr_account'].'/'.
                        $row['dr_libelle'].
                       " </span> ".
                      '<span style="display:inline-block;width:29%">'.
