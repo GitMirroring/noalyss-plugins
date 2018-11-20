@@ -336,8 +336,8 @@ class RAPAV_Formulaire extends Formulaire_Sql
         {
             $sql=new formulaire_param_sql(-1);
             $obj=new Formulaire_Param($sql);
-            $obj->f_id=$this->f_id;
-            $obj->p_order=10;
+            $obj->obj->f_id=$this->f_id;
+            $obj->obj->p_order=10;
             $obj->add_button();
         }
     }
