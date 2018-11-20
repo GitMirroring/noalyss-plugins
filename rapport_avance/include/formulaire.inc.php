@@ -39,7 +39,7 @@ if (isset($_POST['save_form']))
     }
     else
     {
-        try 
+        try
         {
             $form=new \rapav\RAPAV_Formulaire($f_id);
             $form->f_title=$http->post("f_title");
@@ -51,31 +51,41 @@ if (isset($_POST['save_form']))
             }
             // return to the right place
             $form->reorder();
-        } catch (\Exception $e)  {
+        }
+        catch (\Exception $e)
+        {
             \alert($e->getMessage());
         }
         $form->load_definition();
+        echo '<div id="form_mod_div">';
+
         $form->echo_formulaire();
         $form->input_parameter();
+        echo '</div>';
+
         return;
     }
 }
 if (isset($_POST['add_form']))
 {
-    try 
+    try
     {
-    $form=new rapav\RAPAV_Formulaire();
-    $form->f_title=$http->post("titre");
-    $form->f_description=$http->post("description");
-    $form->insert();
-    $form->load();
-    $form->load_definition();
-    } catch (\Exception $e)
+        $form=new rapav\RAPAV_Formulaire();
+        $form->f_title=$http->post("titre");
+        $form->f_description=$http->post("description");
+        $form->insert();
+        $form->load();
+        $form->load_definition();
+    }
+    catch (\Exception $e)
     {
         \alert($e->getMessage());
     }
+    echo '<div id="form_mod_div">';
+
     $form->echo_formulaire();
     $form->input_parameter();
+    echo '</div>';
     return;
 }
 

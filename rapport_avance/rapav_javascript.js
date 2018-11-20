@@ -6,17 +6,8 @@ content[201] = "Formula TODO";
 content[203] = "Utiliser le % pour indiquer les postes comptables qui en dépendent ex: 70% pour reprendre tous les comptes commençant par 70";
 content[204] = "Filtrer en donnant une date, partie de la description ou de la déclaration";
 
-/**
- *@brief show the definition of a form and let it modify it
- *@param plugin_code code of plugin
- *@param ac code AD
- *@param dossier gDossier
- *@param f_id pk of form_def
- */
-function rapav_form_def(plugin_code, ac, dossier, f_id)
-{
-    try
-    {
+function rapav_form_def(plugin_code, ac, dossier, f_id) {
+    try {
         waiting_box();
         if ($('form_list_div'))
             $('form_list_div').hide();
@@ -24,8 +15,7 @@ function rapav_form_def(plugin_code, ac, dossier, f_id)
         $('form_mod_div').show();
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=mod_form' + "&f_id=" + f_id;
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -37,8 +27,7 @@ function rapav_form_def(plugin_code, ac, dossier, f_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
@@ -46,15 +35,12 @@ function rapav_form_def(plugin_code, ac, dossier, f_id)
  * @brief Add a row to the table in formulaire_definition
  * table id = table_formulaire_definition_id
  */
-function add_row_definition(plugin_code, ac, dossier)
-{
-    try
-    {
+function add_row_definition(plugin_code, ac, dossier) {
+    try {
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=add_row_definition';
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -74,9 +60,7 @@ function add_row_definition(plugin_code, ac, dossier)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
@@ -85,15 +69,12 @@ function add_row_definition(plugin_code, ac, dossier)
  * @brief Add a row to the table in formulaire_parametre
  * table id = table p_id
  */
-function add_param_detail(p_id)
-{
-    try
-    {
+function add_param_detail(p_id) {
+    try {
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + access_code + '&gDossier=' + dossier_id + '&act=add_param_detail' + "&p_id=" + p_id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -107,28 +88,24 @@ function add_param_detail(p_id)
                             id: 'param_detail_div',
                             style: str_style,
                             cssclass: 'inner_box'
-                            
+
                         });
                         $('param_detail_div').innerHTML = req.responseText;
                         req.responseText.evalScripts();
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box("add_param_detail" + e.message);
     }
 }
-function modify_param_detail(plugin_code, ac, dossier, fp_id)
-{
-    try
-    {
+
+function modify_param_detail(plugin_code, ac, dossier, fp_id) {
+    try {
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=modify_param_detail' + "&fp_id=" + fp_id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -142,31 +119,26 @@ function modify_param_detail(plugin_code, ac, dossier, fp_id)
                             id: 'param_detail_div',
                             style: str_style,
                             cssclass: 'inner_box'
-                            
+
                         });
                         $('param_detail_div').innerHTML = req.responseText;
                         req.responseText.evalScripts();
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box("modify_param_detail" + e.message);
     }
 }
 /**
  *@brief display a popup and let you select an existing code
  */
-function rapav_search_code(ac, plugin_code, dossier, f_id)
-{
-    try
-    {
+function rapav_search_code(ac, plugin_code, dossier, f_id) {
+    try {
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_search_code' + "&f_id=" + f_id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -187,29 +159,21 @@ function rapav_search_code(ac, plugin_code, dossier, f_id)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box("rapav_search_code" + e.message);
     }
 }
 /**
  *@brief delete a parameter detail
  */
-function delete_param_detail(plugin_code, ac, dossier, fp_id, p_id, child)
-{
-    try
-    {
-        smoke.confirm("Confirmez-vous l'effacement ?", function (event)
-        {
-            if (event)
-            {
+function delete_param_detail(plugin_code, ac, dossier, fp_id, p_id, child) {
+    try {
+        smoke.confirm("Confirmez-vous l'effacement ?", function (event) {
+            if (event) {
                 waiting_box();
-
                 var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=delete_param_detail' + "&fp_id=" + fp_id;
                 var action = new Ajax.Request(
-                        "ajax.php",
-                        {
+                        "ajax.php", {
                             method: 'get',
                             parameters: querystring,
                             onFailure: error_get_predef,
@@ -227,8 +191,7 @@ function delete_param_detail(plugin_code, ac, dossier, fp_id, p_id, child)
                 );
             }
         });
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e);
     }
 
@@ -236,13 +199,11 @@ function delete_param_detail(plugin_code, ac, dossier, fp_id, p_id, child)
 /**
  * @brief  montre les détails d'un formulaire
  */
-function rapav_form_param(plugin_code, ac, dossier, f_id)
-{
-    try
-    {
+function rapav_form_param(plugin_code, ac, dossier, f_id) {
+    try {
         waiting_box();
         /*--------------------
-         * Save the definition first 
+         * Save the definition first
          */
 
 
@@ -252,8 +213,7 @@ function rapav_form_param(plugin_code, ac, dossier, f_id)
         $('form_mod_div').show();
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=mod_param' + "&f_id=" + f_id;
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -265,32 +225,25 @@ function rapav_form_param(plugin_code, ac, dossier, f_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
 /**
  * @brief montre le div contenant le type de formule pour les rapports
  */
-function show_rapport_formula(p_toshow)
-{
-    try
-    {
+function show_rapport_formula(p_toshow) {
+    try {
         var div = ['new_account_tva_id', 'new_formula_id', 'new_compute_id', 'new_account_id', 'new_reconcile_id'];
         for (var r = 0; r < div.length; r++) {
             $(div[r]).hide();
-            $(div[r] + '_bt').removeClassName ("tabs_selected");
-          $(div[r] + '_bt').addClassName ("tabs");
-
+            $(div[r] + '_bt').removeClassName("tabs_selected");
+            $(div[r] + '_bt').addClassName("tabs");
         }
         $(p_toshow).show();
         $(p_toshow + '_bt').addClassName("tabs_selected");
         $(p_toshow + '_bt').removeClassName("tabs");
-      
-      
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 
@@ -298,20 +251,16 @@ function show_rapport_formula(p_toshow)
 /**
  * @brief montre le div contenant le type de formule pour les listings
  */
-function show_listing_formula(p_toshow)
-{
-    try
-    {
+function show_listing_formula(p_toshow) {
+    try {
         var div = ['new_formula_id', 'new_compute_id', 'new_account_id', 'new_attribute_id'];
         for (var r = 0; r < div.length; r++) {
             $(div[r]).hide();
             $(div[r] + '_bt').style.backgroundColor = "inherit";
-
         }
         $(p_toshow).show();
         $(p_toshow + '_bt').style.backgroundColor = "red";
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 
@@ -319,16 +268,13 @@ function show_listing_formula(p_toshow)
 /**
  * @brief sauve les données pour nouvelle formule, code,...
  */
-function save_param_detail(p_form_id)
-{
-    try
-    {
+function save_param_detail(p_form_id) {
+    try {
         var qs = $(p_form_id).serialize() + '&act=save_param_detail';
         var child = $(p_form_id)['child'];
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: qs,
                     onFailure: error_get_predef,
@@ -339,7 +285,6 @@ function save_param_detail(p_form_id)
                             var acode = answer.getElementsByTagName('code');
                             var ap_id = answer.getElementsByTagName('p_id');
                             var html = answer.getElementsByTagName('html');
-
                             if (acode.length == 0) {
                                 var rec = req.responseText;
                                 alert_box('erreur :' + rec);
@@ -347,14 +292,12 @@ function save_param_detail(p_form_id)
                             var code = acode[0].firstChild.nodeValue;
                             var code_xml = getNodeText(html[0]);
                             var code_html = unescape_xml(code_xml);
-                            if (code == 'ok')
-                            {
+                            if (code == 'ok') {
                                 var afpid = answer.getElementsByTagName('fp_id');
                                 var fp_id = afpid[0].firstChild.nodeValue;
                                 var p_id = ap_id[0].firstChild.nodeValue;
                                 var update = $('tr_' + fp_id);
-                                if (update == undefined)
-                                {
+                                if (update == undefined) {
                                     // Ajoute une ligne avec résultat
                                     var mytable = g("table_" + p_id).tBodies[0];
                                     var nNumberRow = mytable.rows.length;
@@ -369,8 +312,7 @@ function save_param_detail(p_form_id)
                                     $('add_row' + p_id).hide();
                                 }
                             }
-                            if (code == 'nok')
-                            {
+                            if (code == 'nok') {
                                 // montre erreur
                                 $('param_detail_info_div').innerHTML = code_html;
                             }
@@ -386,25 +328,22 @@ function save_param_detail(p_form_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 
     return false;
 }
-function rapav_declaration_display(plugin_code, ac, dossier, d_id)
-{
-    try
-    {
+
+function rapav_declaration_display(plugin_code, ac, dossier, d_id) {
+    try {
         waiting_box();
         $('declaration_list_div').hide();
         $('declaration_display_div').innerHTML = "";
         $('declaration_display_div').show();
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_declaration_display' + "&d_id=" + d_id;
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -416,15 +355,13 @@ function rapav_declaration_display(plugin_code, ac, dossier, d_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
-function rapav_declaration_delete(plugin_code, ac, dossier, d_id)
-{
-    try
-    {
+
+function rapav_declaration_delete(plugin_code, ac, dossier, d_id) {
+    try {
         smoke.confirm(
                 'Confirmez-vous l\'effacement ?',
                 function (e) {
@@ -432,8 +369,7 @@ function rapav_declaration_delete(plugin_code, ac, dossier, d_id)
                         waiting_box();
                         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_declaration_delete' + "&d_id=" + d_id;
                         var action = new Ajax.Request(
-                                "ajax.php",
-                                {
+                                "ajax.php", {
                                     method: 'get',
                                     parameters: querystring,
                                     onFailure: error_get_predef,
@@ -448,8 +384,7 @@ function rapav_declaration_delete(plugin_code, ac, dossier, d_id)
                         );
                     }
                 });
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
@@ -461,22 +396,18 @@ function rapav_declaration_delete(plugin_code, ac, dossier, d_id)
  * @param d_id id
  * @returns {undefined}
  */
-function rapav_form_export(plugin_code, ac, dossier, d_id)
-{
+function rapav_form_export(plugin_code, ac, dossier, d_id) {
     try {
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_form_export' + "&d_id=" + d_id;
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
                     onSuccess: null
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
@@ -493,24 +424,21 @@ function rapav_form_export(plugin_code, ac, dossier, d_id)
  $_REQUEST['gDossier'],
  $this->f_id
  */
-function rapav_remove_doc_template(plugin_code, ac, dossier, f_id)
-{
+function rapav_remove_doc_template(plugin_code, ac, dossier, f_id) {
     smoke.confirm("Confirmez-vous l'effacement de ce modèle ?",
             function (e) {
                 if (e) {
                     try {
                         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_remove_doc_template' + "&f_id=" + f_id;
                         var action = new Ajax.Request(
-                                "ajax.php",
-                                {
+                                "ajax.php", {
                                     method: 'get',
                                     parameters: querystring,
                                     onFailure: error_get_predef,
                                     onSuccess: function () {
-                                        var a_rapav_template=document.getElementsByClassName("span_rapav_template");
-                                        var i=0;
-                                        for (i=0;i<a_rapav_template.length;i++)
-                                        {
+                                        var a_rapav_template = document.getElementsByClassName("span_rapav_template");
+                                        var i = 0;
+                                        for (i = 0; i < a_rapav_template.length; i++) {
                                             a_rapav_template[i].style.textDecoration = 'line-through';
                                             a_rapav_template[i].style.color = 'red';
                                         }
@@ -518,9 +446,7 @@ function rapav_remove_doc_template(plugin_code, ac, dossier, f_id)
                                     }
                                 }
                         );
-
-                    } catch (e)
-                    {
+                    } catch (e) {
                         alert_box(e.message);
                     }
                 }
@@ -533,16 +459,14 @@ function rapav_remove_doc_template(plugin_code, ac, dossier, f_id)
  *    - pc is the plugin CODE
  *    - cin the table to be updated after save
  *    - cout the div to display
- *    
+ *
  */
-function listing_modify(json)
-{
+function listing_modify(json) {
     try {
         var querystring = 'plugin_code=' + json.pc + '&ac=' + json.ac + '&gDossier=' + json.gDossier + '&act=listing_modify' + "&cin=" + json.cin + '&cout=' + json.cout + '&id=' + json.id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -559,7 +483,12 @@ function listing_modify(json)
                             var code_html = getNodeText(html[0]);
                             code_html = unescape_xml(code_html);
                             var position = fixed_position(35, 217) + ";width:auto";
-                            add_div({'id': json.cout, 'cssclass': 'inner_box', 'drag': 1, 'style': position});
+                            add_div({
+                                'id': json.cout,
+                                'cssclass': 'inner_box',
+                                'drag': 1,
+                                'style': position
+                            });
                             $(json.cout).innerHTML = code_html;
                         } catch (e) {
                             alert_box(e.message);
@@ -567,11 +496,8 @@ function listing_modify(json)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
-
     }
 }
 /**
@@ -579,8 +505,7 @@ function listing_modify(json)
  * @param {type} form_id
  * @returns {Boolean}
  */
-function check_listing_add(form_id)
-{
+function check_listing_add(form_id) {
     var str = $(form_id)['name'].value;
     if (str.trim() == '') {
         error_message('Le nom est obligatoire');
@@ -595,10 +520,9 @@ function check_listing_add(form_id)
  *    - ac is the AC CODE
  *    - pc is the plugin CODE
  *    - cin not used
- *    - cout span id where is the name of file 
+ *    - cout span id where is the name of file
  */
-function listing_remove_modele(json)
-{
+function listing_remove_modele(json) {
     if (!confirm('Effacer ? ')) {
         return;
     }
@@ -606,8 +530,7 @@ function listing_remove_modele(json)
         var querystring = 'plugin_code=' + json.pc + '&ac=' + json.ac + '&gDossier=' + json.gDossier + '&act=listing_remove_modele' + "&cin=" + json.cin + '&cout=' + json.cout + '&id=' + json.id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -630,17 +553,14 @@ function listing_remove_modele(json)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
-
     }
 }
 /**
  * Show the definition of a list in a div
- * @param json json object 
- * Attributes are 
+ * @param json json object
+ * Attributes are
  *     - pc
  *     - ac
  *     - gDossier
@@ -649,14 +569,12 @@ function listing_remove_modele(json)
  *     - cout
  *
  */
-function listing_definition(json)
-{
+function listing_definition(json) {
     try {
         var querystring = 'plugin_code=' + json.pc + '&ac=' + json.ac + '&gDossier=' + json.gDossier + '&act=listing_display_definition' + "&cin=" + json.cin + '&cout=' + json.cout + '&id=' + json.id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -680,21 +598,17 @@ function listing_definition(json)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
-
     }
 }
-function listing_detail_modify(json)
-{
+
+function listing_detail_modify(json) {
     try {
         var querystring = 'plugin_code=' + json.pc + '&ac=' + json.ac + '&gDossier=' + json.gDossier + '&act=listing_detail_modify' + "&cin=" + json.cin + '&id=' + json.id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -711,9 +625,13 @@ function listing_detail_modify(json)
                             var code_html = getNodeText(html[0]);
                             code_html = unescape_xml(code_html);
                             var position = fixed_position(451, 217) + ';width:50%';
-                            add_div({'id': json.cin, 'cssclass': 'inner_box', 'drag': 1, 'style': position});
+                            add_div({
+                                'id': json.cin,
+                                'cssclass': 'inner_box',
+                                'drag': 1,
+                                'style': position
+                            });
                             $(json.cin).innerHTML = code_html;
-
                         } catch (e) {
                             alert_box(e.message);
                         }
@@ -721,31 +639,26 @@ function listing_detail_modify(json)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
-
     }
 }
 /**
  * @brief display a form for adding a parameter to the current listing
  * @param  json
- * Attributes are 
+ * Attributes are
  *     - cin      the div to fill
  *     - tb_id    the table to update
- *     - gDossier dossier 
+ *     - gDossier dossier
  *     - ac       the AC code
  *     - pc       plugin_code
  */
-function listing_detail_add(json)
-{
+function listing_detail_add(json) {
     try {
         var querystring = 'plugin_code=' + json.pc + '&ac=' + json.ac + '&gDossier=' + json.gDossier + '&act=listing_detail_add' + "&cin=" + json.cin + '&id=' + json.id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -762,29 +675,29 @@ function listing_detail_add(json)
                             var code_html = getNodeText(html[0]);
                             code_html = unescape_xml(code_html);
                             var position = fixed_position(244, 217) + ';width:60%;height:490px';
-                            add_div({'id': json.cin, 'cssclass': 'inner_box', 'drag': 1, 'style': position});
+                            add_div({
+                                'id': json.cin,
+                                'cssclass': 'inner_box',
+                                'drag': 1,
+                                'style': position
+                            });
                             $(json.cin).innerHTML = code_html;
                             code_html.evalScripts();
-
                         } catch (e) {
                             alert_box(e.message);
                         }
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
-
     }
 }
 /**
  * @brief sauve les données pour nouvelle formule, code,...
  * @param p_form_id id du form
  */
-function save_param_listing(p_form_id)
-{
+function save_param_listing(p_form_id) {
     /**
      * code_id can not be empty
      */
@@ -793,13 +706,11 @@ function save_param_listing(p_form_id)
         $('code_id_span').innerHTML = ' Code ne peut pas être vide';
         return false;
     }
-    try
-    {
+    try {
         var qs = $(p_form_id).serialize() + '&act=save_param_listing&' + $('common_frm').serialize();
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: qs,
                     onFailure: error_get_predef,
@@ -810,7 +721,6 @@ function save_param_listing(p_form_id)
                             var acode = answer.getElementsByTagName('code');
                             var ap_id = answer.getElementsByTagName('l_id');
                             var html = answer.getElementsByTagName('html');
-
                             if (acode.length == 0) {
                                 var rec = req.responseText;
                                 alert_box('erreur :' + rec);
@@ -818,14 +728,12 @@ function save_param_listing(p_form_id)
                             var code = acode[0].firstChild.nodeValue;
                             var code_xml = getNodeText(html[0]);
                             var code_html = unescape_xml(code_xml);
-                            if (code == 'ok')
-                            {
+                            if (code == 'ok') {
                                 var afpid = answer.getElementsByTagName('lp_id');
                                 var fp_id = afpid[0].firstChild.nodeValue;
                                 var p_id = ap_id[0].firstChild.nodeValue;
                                 var update = $('tr_' + fp_id);
-                                if (update == undefined)
-                                {
+                                if (update == undefined) {
                                     // Ajoute une ligne avec résultat
                                     var mytable = g("definition_tb_id").tBodies[0];
                                     var nNumberRow = mytable.rows.length;
@@ -836,10 +744,8 @@ function save_param_listing(p_form_id)
                                     update.innerHTML = code_html;
                                 }
                                 removeDiv('listing_param_input_div_id');
-
                             }
-                            if (code == 'nok')
-                            {
+                            if (code == 'nok') {
                                 // montre erreur
                                 $('info_listing_param_input_div_id').innerHTML = code_html;
                             }
@@ -856,24 +762,22 @@ function save_param_listing(p_form_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
         return false;
     }
 
     return false;
 }
-function listing_detail_remove(dossier, plugin_code, ac, id)
-{
+
+function listing_detail_remove(dossier, plugin_code, ac, id) {
     smoke.confirm('Confirmez-vous effacer ce détail ?', function (event) {
         if (event) {
             try {
                 var query = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=listing_detail_remove' + "&id=" + id;
                 waiting_box();
                 var action = new Ajax.Request(
-                        "ajax.php",
-                        {
+                        "ajax.php", {
                             method: 'get',
                             parameters: query,
                             onFailure: error_get_predef,
@@ -883,24 +787,19 @@ function listing_detail_remove(dossier, plugin_code, ac, id)
                                     var answer = req.responseXML;
                                     var acode = answer.getElementsByTagName('code');
                                     var lp_id = answer.getElementsByTagName('lp_id');
-
                                     if (acode.length == 0) {
                                         var rec = req.responseText;
                                         alert_box('erreur :' + rec);
                                     }
                                     var code = acode[0].firstChild.nodeValue;
-
-                                    if (code == 'ok')
-                                    {
+                                    if (code == 'ok') {
                                         var row = $('tr_' + id);
                                         row.style.color = "red";
                                         row.style.textDecoration = 'line-through';
                                         row.cells[row.cells.length - 1].innerHTML = "";
                                         row.cells[row.cells.length - 2].innerHTML = "";
-
                                     }
-                                    if (code == 'nok')
-                                    {
+                                    if (code == 'nok') {
                                         // montre erreur
                                         alert_box('effacement non possible');
                                     }
@@ -911,27 +810,22 @@ function listing_detail_remove(dossier, plugin_code, ac, id)
                             }
                         }
                 );
-            } catch (e)
-            {
+            } catch (e) {
                 alert_box(e.message);
             }
         }
     });
-
 }
 
 /**
  *@brief display a popup and let you select an existing code
  */
-function listing_search_code(ac, plugin_code, dossier, f_id)
-{
-    try
-    {
+function listing_search_code(ac, plugin_code, dossier, f_id) {
+    try {
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=listing_search_code' + "&f_id=" + f_id;
         waiting_box();
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -951,24 +845,20 @@ function listing_search_code(ac, plugin_code, dossier, f_id)
                     }
                 }
         );
-
-    } catch (e)
-    {
+    } catch (e) {
         alert_box("listing_search_code" + e.message);
     }
 }
-function rapav_listing_display(plugin_code, ac, dossier, d_id)
-{
-    try
-    {
+
+function rapav_listing_display(plugin_code, ac, dossier, d_id) {
+    try {
         $('declaration_list_div').hide();
         $('declaration_display_div').innerHTML = "";
         $('declaration_display_div').show();
         waiting_box();
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_listing_display' + "&d_id=" + d_id;
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -980,23 +870,20 @@ function rapav_listing_display(plugin_code, ac, dossier, d_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
     }
 }
-function rapav_listing_delete(plugin_code, ac, dossier, d_id)
-{
-    try
-    {
+
+function rapav_listing_delete(plugin_code, ac, dossier, d_id) {
+    try {
         if (confirm('Confirmez-vous l\'effacement ?') == false) {
             return;
         }
         waiting_box();
         var querystring = 'plugin_code=' + plugin_code + '&ac=' + ac + '&gDossier=' + dossier + '&act=rapav_listing_delete' + "&d_id=" + d_id;
         var action = new Ajax.Request(
-                "ajax.php",
-                {
+                "ajax.php", {
                     method: 'get',
                     parameters: querystring,
                     onFailure: error_get_predef,
@@ -1009,8 +896,7 @@ function rapav_listing_delete(plugin_code, ac, dossier, d_id)
                     }
                 }
         );
-    } catch (e)
-    {
+    } catch (e) {
         alert_box(e.message);
         return false;
     }
@@ -1020,44 +906,49 @@ function rapav_listing_delete(plugin_code, ac, dossier, d_id)
 /**
  * @brief save the description of a listing
  */
-function modify_rapav_description(plugin_code, ac, dossier, d_id)
-{
+function modify_rapav_description(plugin_code, ac, dossier, d_id) {
 
-    var obj = {'gDossier': dossier
-        , 'plugin_code': plugin_code
-        , 'ac': ac
-        , 'd_id': d_id
-        , 'act': 'modify_rapav_description'
-        , 'comment': $('description').value
+    var obj = {
+        'gDossier': dossier,
+        'plugin_code': plugin_code,
+        'ac': ac,
+        'd_id': d_id,
+        'act': 'modify_rapav_description',
+        'comment': $('description').value
     };
     waiting_box();
     new Ajax.Request('ajax.php', {
         parameters: obj,
         method: 'GET',
-        onSuccess: function ()
-        {
+        onSuccess: function () {
             remove_waiting_box();
-
         }
     })
 }
 
 
-function input_new_param(p_formulaire_id, p_order)
-{
+function input_new_param(p_formulaire_id, p_order) {
     waiting_box();
     new Ajax.Request("ajax.php", {
-        parameters: {"ac": ac, "plugin_code": plugin_code, "act": "input_new_param", "gDossier": dossier_id, form_id: p_formulaire_id, "p_order": p_order},
+        parameters: {
+            "ac": ac,
+            "plugin_code": plugin_code,
+            "act": "input_new_param",
+            "gDossier": dossier_id,
+            form_id: p_formulaire_id,
+            "p_order": p_order
+        },
         method: 'POST',
-        onSuccess: function (req)
-        {
-            var div = add_div({id: "input_new_param_div", cssclass: "inner_box", style: "position:fixed;top:30%"});
+        onSuccess: function (req) {
+            var div = add_div({
+                id: "input_new_param_div",
+                cssclass: "inner_box",
+                style: "position:fixed;top:30%"
+            });
             var intxt = req.responseText;
             div.innerHTML = intxt;
             intxt.evalScripts();
             remove_waiting_box();
-
-
         }
     });
 }
@@ -1065,8 +956,7 @@ function input_new_param(p_formulaire_id, p_order)
  * in the box : input_new_param we check that several element are valid
  * @returns {Boolean} true , if valid otherwise false
  */
-function check_param()
-{
+function check_param() {
     if ($F('p_type') == -1) {
         smoke.alert("Select a value");
         $('p_type').style.borderColor = "red";
@@ -1091,8 +981,7 @@ function check_param()
  * Save the parameter
  * @returns {Boolean}
  */
-function save_new_param()
-{
+function save_new_param() {
     /* check if element are correct */
     if (check_param() == false) {
         return false;
@@ -1101,58 +990,70 @@ function save_new_param()
     var param = $('input_new_param_frm').serialize(true);
     param['act'] = 'save_new_param';
     console.log(param);
-    new Ajax.Request("ajax.php",
-            {
-                method: "POST",
-                parameters: param,
-                onSuccess: function (req) {
-                    remove_waiting_box();
+    new Ajax.Request("ajax.php", {
+        method: "POST",
+        parameters: param,
+        onSuccess: function (req) {
 
-                    var json = req.responseText.evalJSON();
-                    console.log(json);
-                    if (json['status'] == "OK")
-                    {
-                        if (document.getElementById("row_form_" + json.form_param_id))
-                        {
-                            $("row_form_" + json.form_param_id).remove();
-                        }
-
-                        var newdiv = document.createElement("div");
-                        newdiv.id = "row_form_" + json.form_param_id;
-                        newdiv.setAttribute("posrow", parseInt(json.order));
-                        newdiv.innerHTML = json.content;
-                        var form_mod_div = $('form_mod_div')
-                        var a_div = form_mod_div.getElementsByTagName("div");
-                        var e = 0;
-                        var done = false;
-                        for (e = 0; e < a_div.length; e++)
-                        {
-                            console.log("e =" + e);
-                            console.log("position a_div =" + a_div[e].getAttribute("posrow"));
-                            console.log("position order =" + json.order);
-                            if (a_div[e].getAttribute("posrow") && parseInt(a_div[e].getAttribute("posrow")) > parseInt(json.order))
-                            {
-                                done = true;
-                                form_mod_div.insertBefore(newdiv, a_div[e]);
-                                console.log("insert");
-                                break;
-                            }
-                        }
-                        if (done == false) {
-                            form_mod_div.appendChild(newdiv);
-                            console.log("append");
-                        }
-                        newdiv.show();
-                        removeDiv('input_new_param_div');
-                        document.getElementById(newdiv.id).scrollIntoView();
-                        new Effect.Highlight(newdiv, {startcolor: '#FAD4D4', endcolor: '#F78082'});
-
-                    } else {
-                        smoke.alert(json.message);
+            remove_waiting_box();
+            var json = req.responseText.evalJSON();
+            console.log(json);
+            if (json['status'] == "OK") {
+                try {
+                    if (document.getElementById("row_form_" + json.form_param_id)) {
+                        console.log("save_new_param1.remove form");
+                        $("row_form_" + json.form_param_id).remove();
                     }
-
+                    console.log("save_new_param1.create_div");
+                    var newdiv = document.createElement("div");
+                    console.log("save_new_param2.create_div");
+                    newdiv.id = "row_form_" + json.form_param_id;
+                    console.log("save_new_param3.create_div");
+                    newdiv.setAttribute("posrow", parseInt(json.order));
+                    console.log("save_new_param4.create_div");
+                    newdiv.innerHTML = json.content;
+                    console.log("save_new_param5.create_div");
+                    var form_mod_div = $('form_mod_div');
+                    console.log("save_new_param6.create_div");
+                    var a_div = form_mod_div.getElementsByTagName("div");
+                    console.log("save_new_param7.create_div");
+                    console.log("save_new_param8.a_div"+a_div);
+                    var e = 0;
+                    var done = false;
+                    for (e = 0; e < a_div.length; e++) {
+                        console.log("e =" + e);
+                        console.log("position a_div =" + a_div[e].getAttribute("posrow"));
+                        console.log("position order =" + json.order);
+                        if (a_div[e].getAttribute("posrow") && parseInt(a_div[e].getAttribute("posrow")) > parseInt(json.order)) {
+                            done = true;
+                            form_mod_div.insertBefore(newdiv, a_div[e]);
+                            console.log("insert");
+                            break;
+                        }
+                    }
+                    if (done == false) {
+                        form_mod_div.appendChild(newdiv);
+                        console.log("append");
+                    }
+                    newdiv.show();
+                    removeDiv('input_new_param_div');
+                    document.getElementById(newdiv.id).scrollIntoView();
+                    new Effect.Highlight(newdiv, {
+                        startcolor: '#FAD4D4',
+                        endcolor: '#F78082'
+                    });
+                } catch (e) {
+                    console.error(e.getMessage());
+                    alert_box(e.getMessage());
                 }
-            })
+
+
+            } else {
+                smoke.alert(json.message);
+            }
+
+        }
+    })
     return false;
 }
 
@@ -1167,8 +1068,7 @@ function display_detail(p_object) {
     var i = 0;
     for (i = 0; i < children.length; i++) {
         if (children[i].getAttribute("detail") === "formula") {
-            if (p_object.value == 3 || p_object.value == 9)
-            {
+            if (p_object.value == 3 || p_object.value == 9) {
                 children[i].show();
             } else {
                 children[i].hide();
@@ -1182,66 +1082,82 @@ function display_detail(p_object) {
  * @param {type} p_form_param_id
  * @returns {undefined}
  */
-function input_modify_param(p_formulaire_id, p_form_param_id)
-{
+function input_modify_param(p_formulaire_id, p_form_param_id) {
     waiting_box();
     new Ajax.Request("ajax.php", {
-        parameters: {"ac": access_code, "plugin_code": plugin_code, "act": "input_new_param", "gDossier": dossier_id, form_id: p_formulaire_id, "form_param_id": p_form_param_id},
+        parameters: {
+            "ac": access_code,
+            "plugin_code": plugin_code,
+            "act": "input_new_param",
+            "gDossier": dossier_id,
+            form_id: p_formulaire_id,
+            "form_param_id": p_form_param_id
+        },
         method: 'POST',
-        onSuccess: function (req)
-        {
-            var div = add_div({id: "input_new_param_div", cssclass: "inner_box", style: "position:fixed;top:30%"});
+        onSuccess: function (req) {
+            var div = add_div({
+                id: "input_new_param_div",
+                cssclass: "inner_box",
+                style: "position:fixed;top:30%"
+            });
             var intxt = req.responseText;
             div.innerHTML = intxt;
             intxt.evalScripts();
             remove_waiting_box();
-
-
         }
     });
 }
 /**
  * Remove a parameter
- * @param {type} p_form_param_id 
+ * @param {type} p_form_param_id
  * @returns {undefined}
  */
-function input_delete_param(p_form_param_id)
-{
+function input_delete_param(p_form_param_id) {
 
     smoke.confirm("Vous confirmez ?",
-            function (e)
-            {
+            function (e) {
                 if (e) {
                     waiting_box();
-                    new Ajax.Request("ajax.php",
-                            {
-                                parameters: {"ac": access_code, "plugin_code": plugin_code, "act": "input_delete_param", "gDossier": dossier_id, "p_id": p_form_param_id},
-                                method: "POST",
-                                onSuccess: function ()
-                                {
-                                    remove_waiting_box();
-                                    var node = "row_form_" + p_form_param_id;
-                                    console.log("remove node " + node);
-                                    Effect.Fold(node);
-                                }
-                            });
+                    new Ajax.Request("ajax.php", {
+                        parameters: {
+                            "ac": access_code,
+                            "plugin_code": plugin_code,
+                            "act": "input_delete_param",
+                            "gDossier": dossier_id,
+                            "p_id": p_form_param_id
+                        },
+                        method: "POST",
+                        onSuccess: function () {
+                            remove_waiting_box();
+                            var node = "row_form_" + p_form_param_id;
+                            console.log("remove node " + node);
+                            Effect.Fold(node);
+                        }
+                    });
                 }
             });
 }
 
-function form_modify(pf_id)
-{
+function form_modify(pf_id) {
     waiting_box();
-    new Ajax.Request("ajax.php",
-    {
-       method:"GET",
-       parameters: {"ac": access_code, "plugin_code": plugin_code, "act": "form_modify", "gDossier": dossier_id, "f_id":pf_id},
-       onSuccess:function(req) {
-           remove_waiting_box();
-           var box={"id":"form_modify_div","cssclass":"inner_box",style:"position:fixed;top:25%;width:50%;"};
-           var elt=add_div(box);
-           elt.innerHTML=req.responseText;
-           
-       }
+    new Ajax.Request("ajax.php", {
+        method: "GET",
+        parameters: {
+            "ac": access_code,
+            "plugin_code": plugin_code,
+            "act": "form_modify",
+            "gDossier": dossier_id,
+            "f_id": pf_id
+        },
+        onSuccess: function (req) {
+            remove_waiting_box();
+            var box = {
+                "id": "form_modify_div",
+                "cssclass": "inner_box",
+                style: "position:fixed;top:25%;width:50%;"
+            };
+            var elt = add_div(box);
+            elt.innerHTML = req.responseText;
+        }
     });
 }
