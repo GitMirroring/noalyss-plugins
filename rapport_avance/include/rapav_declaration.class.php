@@ -785,7 +785,7 @@ class Rapav_Declaration_Param
     function compute_date($p_start, $p_end)
     {
         global $cn;
-        static $exercice_n=-1;
+        $exercice_n=-1;
         if ($exercice_n==-1)
         {
             $per=$this->find_periode($p_start);
