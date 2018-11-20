@@ -319,6 +319,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
      */
     function input_parameter()
     {
+        
         $http=new \HttpInput();
         $ac=$http->request("ac");
         $plugin_code=$http->request("plugin_code");
