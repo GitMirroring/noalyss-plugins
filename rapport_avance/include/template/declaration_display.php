@@ -84,10 +84,20 @@ switch($row['dr_type'])
 		echo '<p class="notice" > '.$row['dr_libelle'].'</p>';
 		break;
         case 9:
+            if ( $row['dr_amount'] == 0) {
+                continue;
+            }
             	$input=new INum('amount[]',$row['dr_amount']);
 		$input->size=15;
 		echo HtmlInput::hidden('code[]',$row['dr_id']);
-		echo '<p>'.$row['dr_code']." ".$row['dr_account'].$row['dr_libelle']." = ".$input->input()."  $per ".' </p>';
+                echo 
+                     '<span style="display:inline-block;width:35%">'.
+                      '['.$row['dr_code']."] ".$row['dr_libelle'].
+                      " </span> ".
+                     '<span style="display:inline-block;width:50%">'.
+                        $input->input()."  $per ".
+                      " </span> ";
+                
 		break;
 
 }
