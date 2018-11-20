@@ -39,10 +39,8 @@ $script=sprintf("modify_rapav_description('%s','%s','%s','%s')",
 ?>
 <span id="description_flag"></span>
         <textarea label="Description" style="width:75%;height:4em" class="input_text" id="description">
-<?php echo $this->d_description?>
-        
-        
-        </textarea>
+<?php echo $this->d_description?></textarea>
+
   <?php      echo HtmlInput::button_action(_('Modifie description'), $script , 'modify_listing_description','tinybutton'); ?>
   
 <?php 
@@ -69,7 +67,15 @@ switch($row['dr_type'])
 		$input=new INum('amount[]',$row['dr_amount']);
 		$input->size=15;
 		echo HtmlInput::hidden('code[]',$row['dr_id']);
-		echo '<p>'.$row['dr_code']." ".$row['dr_libelle']." = ".$input->input()."  $per ".' </p>';
+		echo 
+                     '<span style="display:inline-block;width:35%">'.
+                      $row['dr_code']." ".$row['dr_libelle'].
+                      " </span> ".
+                     '<span style="display:inline-block;width:50%">'.
+                        $input->input()."  $per ".
+                      " </span> ";
+                
+                     
 		break;
 	case 7:
 		echo '<p>'.$row['dr_libelle'].'</p>';

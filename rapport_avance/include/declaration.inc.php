@@ -27,14 +27,14 @@
  */
 require_once 'rapav_declaration.class.php';
 global $cn;
-$http = new HttpInput();
+$http = new \HttpInput();
 
 /*
  * Save the date (update them)
  */
 if (isset($_POST['save']))
 {
-    $decl = new rapav\Rapav_Declaration();
+    $decl = new \rapav\Rapav_Declaration();
     $decl->d_description =$http->post('p_description');
     $decl->d_id = $http->post('d_id',"number");
     $decl->load();
@@ -82,9 +82,9 @@ if (isset($_GET['compute']))
     {
         $decl->compute($p_form, $p_start, $p_end, $p_step);
         echo '<form class="print" method="POST">';
-        echo HtmlInput::hidden('p_form', $p_form);
+        echo \HtmlInput::hidden('p_form', $p_form);
         $decl->display();
-        echo HtmlInput::submit('save', _('Sauver'));
+        echo \HtmlInput::submit('save', _('Sauver'));
         echo '</form>';
         return;
     }
