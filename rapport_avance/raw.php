@@ -29,12 +29,12 @@ require_once 'include/rapav_declaration.class.php';
 extract($_REQUEST, EXTR_SKIP);
 if ($act == 'rapav_form_export')
 {
-    rapav\RAPAV_Formulaire::export($d_id);
+    \rapav\RAPAV_Formulaire::export($d_id);
 	exit();
 }
 if ($act == 'export_decla_csv')
 {
-        $decl=  new Rapav_Declaration();
+        $decl=  new \rapav\Rapav_Declaration();
         $decl->d_id=$d_id;
         $decl->load();
         $orient=($decl->d_step==0)?"list":"table";
@@ -43,7 +43,7 @@ if ($act == 'export_decla_csv')
 }
 if ($act == 'export_decla_document')
 {
-	$decl = new rapav\Rapav_Declaration();
+	$decl = new \rapav\Rapav_Declaration();
 	$decl->d_id = $id;
 	$decl->load();
 
@@ -87,7 +87,7 @@ if ($act == 'export_decla_document')
 }
 if ($act == 'export_definition_modele')
 {
-	$decl = new rapav\RAPAV_Formulaire();
+	$decl = new \rapav\RAPAV_Formulaire();
 	$decl->f_id = $id;
 	$decl->load();
 

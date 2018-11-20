@@ -53,8 +53,11 @@ if (isset($_POST['save']))
         $decl->d_lob = null;
         $decl->update();
     }
+    $text_save=  '<p class="notice">' . _(' Sauvé ') . date('d-m-Y H:i') . '</p>';
+    
+    echo $text_save;
     $decl->display();
-    echo '<p class="notice">' . _(' Sauvé ') . date('d-m-Y H:i') . '</p>';
+    echo $text_save;
 
     $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
     $ref_csv.="&amp;act=export_decla_csv";
@@ -84,7 +87,9 @@ if (isset($_GET['compute']))
         echo '<form class="print" method="POST">';
         echo \HtmlInput::hidden('p_form', $p_form);
         $decl->display();
+        echo '<p>';
         echo \HtmlInput::submit('save', _('Sauver'));
+        echo '</p>';
         echo '</form>';
         return;
     }
