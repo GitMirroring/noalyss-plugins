@@ -64,7 +64,7 @@ if (isset($_POST['add_form']))
 {
     try 
     {
-    $form=new rapav\RAPAV_Formulaire($f_id);
+    $form=new rapav\RAPAV_Formulaire();
     $form->f_title=$http->post("titre");
     $form->f_description=$http->post("description");
     $form->insert();
