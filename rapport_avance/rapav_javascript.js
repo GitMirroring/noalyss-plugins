@@ -1025,6 +1025,7 @@ function save_new_param() {
                         startcolor: '#FAD4D4',
                         endcolor: '#F78082'
                     });
+                    $('input_new_param_div').remove();
                 } catch (e) {
                     alert_box(e.getMessage());
                 }
