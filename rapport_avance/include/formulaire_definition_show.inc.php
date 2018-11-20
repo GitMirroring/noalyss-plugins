@@ -27,7 +27,7 @@
  *
  */
 echo '<h1>Définition </h1>';
-$form = new RAPAV_formulaire($_REQUEST['f_id']);
+$form = new rapav\RAPAV_formulaire($_REQUEST['f_id']);
 $form->load_definition();
 echo '<form id="form_definition_frm" method="POST" enctype="multipart/form-data" class="print">';
 $form->input_formulaire();

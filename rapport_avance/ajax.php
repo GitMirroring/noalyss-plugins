@@ -3,6 +3,7 @@
 //see licence.txt
 
 $act = HtmlInput::default_value_request('act','');
+$http=new \HttpInput();
 extract($_REQUEST, EXTR_SKIP);
 if ( $act=="") {
     die(_('act invalide'));
@@ -12,8 +13,12 @@ $a_action=explode(',',
         'mod_form,add_row_definition,mod_param,add_param_detail,'.
         'rapav_search_code,save_param_detail,rapav_declaration_display,'.
          'modify_param_detail,'.
-         ',modify_rapav_description,'.
-         'save_definition');
+         ',modify_rapav_description'.
+         ',input_new_param'.
+         ',save_new_param'.
+         ',form_modify'.
+         ',input_delete_param'.
+         ',save_definition');
 if ( in_array($act,$a_action ) == true )
 {
     include 'ajax_'.$act.'.php';
@@ -25,6 +30,7 @@ switch ($act)
     // Delete un formulaire_param_detail
     /////////////////////////////////////////////////////////////////////////
     case 'delete_param_detail':
+        $fp_id=$http->request('fp_id',"number");
         $cn->exec_sql("delete from rapport_advanced.formulaire_param_detail "
                 . " where fp_id=$1", array($fp_id));
         break;
@@ -32,15 +38,16 @@ switch ($act)
     // Delete a saved declaration (from history)
     /////////////////////////////////////////////////////////////////////
     case 'rapav_declaration_delete':
+        $d_id=$http->get("d_id","number");
         $cn->exec_sql("delete from rapport_advanced.declaration where d_id=$1",
-                array($_GET['d_id']));
+                array($d_id));
         break;
     /////////////////////////////////////////////////////////////////////
     // Remove a template
     /////////////////////////////////////////////////////////////////////
     case 'rapav_remove_doc_template':
         require_once 'include/rapav_formulaire.class.php';
-        $rapav = new Rapav_Formulaire($_GET['f_id']);
+        $rapav = new \rapav\Rapav_Formulaire($_GET['f_id']);
         $rapav->remove_doc_template();
         break;
     default:

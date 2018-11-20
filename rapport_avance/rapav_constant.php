@@ -13,6 +13,6 @@ require_once NOALYSS_INCLUDE.'/lib/database.class.php';
 
 global $cn,$rapav_version,$errcode;
 
-$cn=Dossier::connect();;
+$cn=Dossier::connect();
 $rapav_version=6;
 ?>

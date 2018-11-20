@@ -1,5 +1,5 @@
 <?php
-
+namespace rapav;
 /*
  *   This file is part of NOALYSS.
  *
@@ -37,7 +37,7 @@ require_once NOALYSS_INCLUDE."/lib/noalyss_csv.class.php";
  */
 class Rapav_Declaration extends RAPAV_Declaration_SQL
 {
-
+    
     function __construct()
     {
         $this->form = new RAPAV_Formulaire();
@@ -55,7 +55,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
      *           - list : for a list
      *           - table : to have a table (if using step)
      */
-    static function to_csv($p_id,$p_orient="list")
+    static function export_csv($p_id,$p_orient="list")
     {
         global $cn;
         
@@ -70,7 +70,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $title = mb_strtolower($title, 'UTF-8');
         $title = str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
         
-        $csv=new Noalyss_Csv($title);
+        $csv=new \Noalyss_Csv($title);
 
         $csv->send_header();
         if ($p_orient == "list")
@@ -171,7 +171,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         if (strpos($this->d_mimetype, 'vnd.oasis') != 0)
         {
             ob_start();
-            $zip = new Zip_Extended;
+            $zip = new \Zip_Extended;
             if ($zip->open($filename) === TRUE)
             {
                 $zip->extractTo($dirname . DIRECTORY_SEPARATOR);
@@ -211,8 +211,8 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         if ($type == 'OOo')
         {
             ob_start();
-            $zip = new Zip_Extended;
-            $res = $zip->open($this->d_filename, ZipArchive::CREATE);
+            $zip = new \Zip_Extended;
+            $res = $zip->open($this->d_filename, \ZipArchive::CREATE);
             if ($res !== TRUE)
             {
                 echo __FILE__ . ":" . __LINE__ . "cannot recreate zip";
@@ -365,7 +365,15 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         }
         unlink($oname);
     }
-
+    /**
+     * 
+     * @global $cn $cn
+     * @global type $g_parameter
+     * @param type $p_dir
+     * @param type $p_filename
+     * @param type $p_type
+     * @todo missing TVA number or ID of the company
+     */
     function special_tag($p_dir, $p_filename, $p_type)
     {
         global $cn, $g_parameter;
@@ -570,7 +578,8 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
     {
         global $cn;
         $a_depending=$row->get_depending();
-        if ($a_depending==false)
+
+        if ( empty($a_depending)  )
         {
             $row->amount=0;
             $row->dr_start=$p_start;
@@ -609,9 +618,9 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         }
         $s_count++;
         // initialize datetime object
-        $date_start = DateTime::createFromFormat('d.m.Y', $s_start);
-        $date_end = DateTime::createFromFormat('d.m.Y', $s_start);
-        $date_finish = DateTime::createFromFormat('d.m.Y', $p_end);
+        $date_start = \DateTime::createFromFormat('d.m.Y', $s_start);
+        $date_end = \DateTime::createFromFormat('d.m.Y', $s_start);
+        $date_finish = \DateTime::createFromFormat('d.m.Y', $p_end);
 
         $add = $this->get_interval($p_step);
 
@@ -623,7 +632,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         }
         // compute date_end
         $date_end->add($add);
-        $date_end->sub(new DateInterval('P1D'));
+        $date_end->sub(new \DateInterval('P1D'));
         // if date_end > date_finish then stop
         if ($date_end > $date_finish)
             return 0;
@@ -636,14 +645,14 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
     function get_interval($p_step)
     {
         $array_interval = array("", "P7D", "P14D", "P1M", "P2M", "P3M",'P6M','P1Y');
-        return new DateInterval($array_interval[$p_step]);
+        return new \DateInterval($array_interval[$p_step]);
     }
 
     function anchor_document()
     {
-        $url = HtmlInput::request_to_string(array('gDossier', 'ac', 'plugin_code'));
+        $url = \HtmlInput::request_to_string(array('gDossier', 'ac', 'plugin_code'));
         $url = 'extension.raw.php' . $url . '&amp;act=export_decla_document&amp;id=' . $this->d_id;
-        return HtmlInput::anchor($this->d_filename, $url);
+        return \HtmlInput::anchor($this->d_filename, $url);
     }
 
     function display()
@@ -960,7 +969,7 @@ class Rapav_dd_Formula extends Rapav_Declaration_Detail
             $p_start = '01.01.1900';
             $p_end = '01.01.2100';
         }
-        $amount = Impress::parse_formula($cn, "", $this->form->fp_formula, $p_start, $p_end, true, 1, $sql);
+        $amount = \Impress::parse_formula($cn, "", $this->form->fp_formula, $p_start, $p_end, true, 1, $sql);
         return $amount['montant'];
     }
 

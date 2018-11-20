@@ -28,7 +28,7 @@
 require_once 'include/rapav_declaration.class.php';
 global $cn;
 echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt'.$_GET['d_id'],'smallbutton');
-$decl = new Rapav_Declaration();
+$decl = new rapav\Rapav_Declaration();
 $decl->d_id = $_GET['d_id'];
 $decl->load();
 $decl->display();

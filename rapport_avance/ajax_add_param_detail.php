@@ -35,7 +35,7 @@ global $cn;
  */
 $type=$cn->get_value("select p_type from rapport_advanced.formulaire_param"
         . " where p_id=$1",array($p_id));
-$obj=new Formulaire_Param_Detail();
+$obj=new  rapav\Formulaire_Param_Detail();
 if ( $type == 3)
 {
     /*

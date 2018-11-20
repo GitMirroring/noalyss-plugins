@@ -28,49 +28,65 @@
  */
 require_once 'rapav_formulaire.class.php';
 require_once 'formulaire_param.class.php';
-if ( isset($_POST['form_def_sub']))
+$http=new \HttpInput();
+
+if (isset($_POST['save_form']))
 {
-	if (isset($_POST['delete']))
-	{
-		$cn->exec_sql('delete from rapport_advanced.formulaire where f_id=$1',array($_POST['f_id']));
-	}
-	else
-	{
-		try
-		{
-			RAPAV_formulaire::save_definition($_POST);
-			echo '<p class="notice">'._(' dernière sauvegarde ').date('d-m-Y H:i').'</p>';
-		}
-		catch (Exception $exc)
-		{
-			echo '<p class="notice">'._(' Impossible de sauver').$exc->getMessage().'</p>';
-
-			//throw $exc;
-		}
-                echo '<div id="form_mod_div">';
-		require_once 'formulaire_definition_show.inc.php';
-                 echo '<hr>';
-                echo HtmlInput::button_action("Paramètre", sprintf("rapav_form_param('%s','%s','%s','%s')",$_REQUEST['plugin_code'],$_REQUEST['ac'],$_REQUEST['gDossier'],$_REQUEST['f_id'] ));
-                echo '</div>';
-		return;
-	}
+    $f_id=$http->post("f_id", "number");
+    if (isset($_POST['delete']))
+    {
+        $cn->exec_sql('delete from rapport_advanced.formulaire where f_id=$1', array($_POST['f_id']));
+    }
+    else
+    {
+        try 
+        {
+            $form=new \rapav\RAPAV_Formulaire($f_id);
+            $form->f_title=$http->post("f_title");
+            $form->f_description=$http->post("f_description");
+            $form->update();
+            if (isset($_FILES['rapav_template'])&&$_FILES['rapav_template']['name']!="")
+            {
+                \rapav\RAPAV_Formulaire::load_file($form);
+            }
+            // return to the right place
+            $form->reorder();
+        } catch (\Exception $e)  {
+            \alert($e->getMessage());
+        }
+        $form->load_definition();
+        $form->echo_formulaire();
+        $form->input_parameter();
+        return;
+    }
 }
-if (isset ($_POST['add_form']))
+if (isset($_POST['add_form']))
 {
-	$form= new RAPAV_Formulaire();
-	$form->f_title=trim($_POST['titre']);
-	$form->f_description=trim($_POST['description']);
-	$form->insert();
+    try 
+    {
+    $form=new rapav\RAPAV_Formulaire($f_id);
+    $form->f_title=$http->post("titre");
+    $form->f_description=$http->post("description");
+    $form->insert();
+    $form->load();
+    $form->load_definition();
+    } catch (\Exception $e)
+    {
+        \alert($e->getMessage());
+    }
+    $form->echo_formulaire();
+    $form->input_parameter();
+    return;
 }
-if ( isset ($_POST['restore_form'])) {
-	// Sauver fichier
-	if ( $_FILES['form']['name']==""||$_FILES["form"]["error"] != 0)
-	{
-		echo "Fichier non chargé";
-	}
-	Formulaire_Param::from_csv($_FILES['form']['tmp_name']);
 
+if (isset($_POST['restore_form']))
+{
+    // Sauver fichier
+    if ($_FILES['form']['name']==""||$_FILES["form"]["error"]!=0)
+    {
+        echo _("Fichier non chargé");
+    }
+    rapav\RAPAV_Formulaire::import($_FILES['form']['tmp_name']);
 }
-RAPAV_formulaire::listing();
-
+rapav\RAPAV_formulaire::listing();
 ?>

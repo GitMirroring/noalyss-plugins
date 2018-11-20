@@ -1,5 +1,5 @@
 <?php
-
+namespace rapav;
 /*
  *   This file is part of NOALYSS.
  *
@@ -160,7 +160,7 @@ class RAPAV
     {
         global $errcode;
         $errcode = "";
-        if (Impress::check_formula($p_formula) == false)
+        if (\Impress::check_formula($p_formula) == false)
         {
             $errcode = _("Erreur dans votre formule");
             return 1;

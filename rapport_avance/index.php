@@ -29,7 +29,7 @@
 
 global $version_plugin;
 $version_plugin = SVNINFO;
-Extension::check_version(6910);
+Extension::check_version(7000);
 require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 require_once 'rapav_constant.php';
 require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
@@ -55,14 +55,29 @@ $j = ob_get_contents();
 ob_end_clean();
 echo create_script($j);
 
-$url = '?' . dossier::get() . "&plugin_code=" . $_REQUEST['plugin_code'] . "&ac=" . $_REQUEST['ac'];
+$http=new HttpInput();
+
+$plugin_code=$http->request("plugin_code");
+$access_code=$http->request("ac");
+$dossier=dossier::id();
+echo <<<EOF
+<script>
+var access_code='$access_code';
+var plugin_code='$plugin_code';
+var dossier_id='$dossier';
+</script>
+EOF;
+
+$url="?".http_build_query(["gDossier"=>$dossier,"ac"=>$access_code,"plugin_code"=>$plugin_code]);
+        
 $array = array(
 	array($url . '&sa=fo', _('Formulaire'), _('Création, modification, Paramètre'), 1),
- 	array($url . '&sa=de', _('Génération'), _('Génération Déclaration / listing'), 2),
+ 	array($url . '&sa=de', _('Génération'), _('Génération Déclaration '), 2),
 	array($url . '&sa=hi', _('Historique'), _('Historique des déclarations faites'), 3)
 );
 
-$sa = (isset($_REQUEST['sa'])) ? $_REQUEST['sa'] : "fo";
+$sa = $http->request("sa","string","fo");
+
 $def = 0;
 switch ($sa)
 {

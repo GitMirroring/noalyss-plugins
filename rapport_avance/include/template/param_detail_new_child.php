@@ -43,15 +43,15 @@
         <form id="new_paded" method="POST" onsubmit="save_param_detail('new_paded');return false">
             <input type="hidden" value="1" name="child" id="child">
             <p>
-            <?php echo HtmlInput::request_to_hidden(array('gDossier', 'ac', 'plugin_code',
+            <?php echo \HtmlInput::request_to_hidden(array('gDossier', 'ac', 'plugin_code',
     'p_id')) ?>
 
-            <?php echo HtmlInput::hidden('tab', 'new_account_id') ?>
-            <?php echo RAPAV_Account::new_row($p_id) ?>
+            <?php echo \HtmlInput::hidden('tab', 'new_account_id') ?>
+            <?php echo \rapav\RAPAV_Account::new_row($p_id) ?>
             Une ligne par poste comptable qui dépend du poste donné en (1)
             </p>
             <p>
-            <?php echo HtmlInput::submit('save', 'Sauve') ?>
+            <?php echo \HtmlInput::submit('save', 'Sauve') ?>
                 </p>
         </form>
     </div>

@@ -27,18 +27,19 @@
  */
 require_once 'rapav_declaration.class.php';
 global $cn;
+$http = new HttpInput();
 
 /*
  * Save the date (update them)
  */
 if (isset($_POST['save']))
 {
-    $decl = new Rapav_Declaration();
-    $decl->d_description =strip_tags($_GET['p_description']);
-    $decl->d_id = $_POST['d_id'];
+    $decl = new rapav\Rapav_Declaration();
+    $decl->d_description =$http->post('p_description');
+    $decl->d_id = $http->post('d_id',"number");
     $decl->load();
     $decl->to_keep = 'Y';
-    $decl->f_id = $_POST['p_form'];
+    $decl->f_id = $http->post("p_form");
     $decl->save();
     if ($decl->d_step == 0)
     {
@@ -57,7 +58,7 @@ if (isset($_POST['save']))
 
     $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
     $ref_csv.="&amp;act=export_decla_csv";
-    echo HtmlInput::button_anchor("Export CSV", $ref_csv, 'export_id', "", 'small_button');
+    echo HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button');
     if ($decl->d_filename != '' && $decl->d_step == 0)
         echo $decl->anchor_document();
     return;
@@ -67,18 +68,23 @@ if (isset($_POST['save']))
  */
 if (isset($_GET['compute']))
 {
-    $decl = new Rapav_Declaration();
-    if (isDate($_GET['p_start']) == 0 || isDate($_GET['p_end']) == 0)
+    $decl    = new rapav\Rapav_Declaration();
+    $p_start = $http->get("p_start");
+    $p_end   = $http->get("p_end");
+    $p_form  =$http->get("p_form");
+    $p_step  =$http->get("p_step","number");
+    $decl->d_description = $http->get('p_description');
+    
+    if (isDate($p_start) == 0 || isDate($p_end) == 0)
     {
-        alert('Date invalide');
+        alert(_('Date invalide'));
     } else
     {
-        $decl->d_description = $_GET['p_description'];
-        $decl->compute($_GET['p_form'], $_GET['p_start'], $_GET['p_end'], $_GET['p_step']);
+        $decl->compute($p_form, $p_start, $p_end, $p_step);
         echo '<form class="print" method="POST">';
-        echo HtmlInput::hidden('p_form', $_GET['p_form']);
+        echo HtmlInput::hidden('p_form', $p_form);
         $decl->display();
-        echo HtmlInput::submit('save', 'Sauver');
+        echo HtmlInput::submit('save', _('Sauver'));
         echo '</form>';
         return;
     }
@@ -124,11 +130,11 @@ $istep->value = array(
                 </td>
             </tr>
             <tr>
-                <td> Description</td><td> <?php echo $description->input() ?></td>
+                <td><?php echo _("Description")?></td><td> <?php echo $description->input() ?></td>
             </tr>
             <tr>
                 <td>
-                    Date de début
+                    <?php echo _("Date de début")?>
                 </td>
                 <td>
                     <?php echo $date_start->input() ?>
@@ -136,7 +142,7 @@ $istep->value = array(
             </tr>
             <tr>
                 <td>
-                    Date de fin
+                    <?php echo _("Date de fin")?>
                 </td>
                 <td>
                     <?php echo $date_end->input() ?>
@@ -144,7 +150,7 @@ $istep->value = array(
             </tr>
             <tr>
                 <td>
-                    Etape de
+                    <?php echo _("Etape")?>
                 </td>
                 <td>
 <?php echo $istep->input() ?>
@@ -152,20 +158,20 @@ $istep->value = array(
             </tr>
         </table>
         </p>
-<?php echo HtmlInput::submit('compute', 'Générer') ?>
+<?php echo HtmlInput::submit('compute', _('Générer')) ?>
     </form>
 </div>
 
 <script charset="UTF8" lang="javascript">
     function validate() {
         if (check_date_id('<?php echo $date_start->id ?>') == false) {
-            smoke.alert('Date de début incorrecte');
+            smoke.alert('<?php echo _("Date incorrecte")?>');
             $('<?php echo $date_start->id ?>').style.borderColor = 'red';
             $('<?php echo $date_start->id ?>').style.borderWidth = 2;
             return false;
         }
         if (check_date_id('<?php echo $date_end->id ?>') == false) {
-            smoke.alert('Date de fin incorrecte');
+            smoke.alert('<?php echo _("Date incorrecte")?>');
             $('<?php echo $date_end->id ?>').style.borderColor = 'red';
             $('<?php echo $date_end->id ?>').style.borderWidth = 2;
             return false;

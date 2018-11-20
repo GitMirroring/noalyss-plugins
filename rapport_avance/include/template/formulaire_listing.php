@@ -26,62 +26,66 @@
  * @brief display list of formulaire + button
  *
  */
+$http=new HttpInput();
+$access_code=$http->request("ac");
+$plugin_code=$http->request("plugin_code");
+$dossier_id=Dossier::id();
 ?>
 <div id="form_list_div">
-<table class="result">
-	<tr>
-		<th>Nom du formulaire</th>
-		<th>Description</th>
-
-		<th></th>
-		<th></th>
-		<th></th>
-	</tr>
+<?php echo _("Recherche")." ".
+        HtmlInput::filter_table("form_listing_1", "0", 0);?>    
+<table class="result" id="form_listing_1">
 <?php 
 	for ($i=0;$i<count($alist);$i++):
             $class=($i%2==0)?'class="odd"':'class="even"';
 ?>
 	<tr <?php echo $class; ?>>
-		<td>
-			<?php echo h($alist[$i]['f_title'])?>
+		<td >
+                    <?php 
+                    
+                    $js=sprintf("rapav_form_param('%s','%s','%s','%s')",
+                            $plugin_code,
+                            $access_code,
+                            $dossier_id,
+                            $alist[$i]['f_id']);
+                    
+                    
+                    ?>
+                    <a class="mtitle" onclick="<?php echo $js;?>" style="display:block;padding:2px;width: 100%;margin:0px;height:100%">
+                    <span class="highlight"><?php echo h($alist[$i]['f_title'])?></span>
+			( <?php echo h($alist[$i]['f_description'])?> )
+                    </a>
 		</td>
-		<td>
-			<?php echo h($alist[$i]['f_description'])?>
-		</td>
-		<td>
-			<?php echo HtmlInput::anchor('Définition', "",sprintf('onclick="rapav_form_def(\'%s\',\'%s\',\'%s\',\'%s\')"',$_REQUEST['plugin_code'],$_REQUEST['ac'],dossier::id(),$alist[$i]['f_id']))?>
-		</td>
-		<td>
-			<?php echo HtmlInput::anchor('Paramètre', "",sprintf('onclick="rapav_form_param(\'%s\',\'%s\',\'%s\',\'%s\')"',$_REQUEST['plugin_code'],$_REQUEST['ac'],dossier::id(),$alist[$i]['f_id']))?>
-		</td>
-		<td>
-			<?php echo HtmlInput::anchor('Export définition', sprintf("extension.raw.php?plugin_code=%s&ac=%s&gDossier=%s&d_id=%s&act=rapav_form_export",$_REQUEST['plugin_code'],$_REQUEST['ac'],dossier::id(),$alist[$i]['f_id']))?>
-		</td>
+		
 	</tr>
 
 <?php endfor; ?>
 </table>
 	<?php 
-	echo HtmlInput::button("add_form_bt","Ajout d'un formulaire",'onclick="$(\'add_form_div\').show();$(\'add_form_bt\').hide()"');
-echo '<div id="add_form_div" style="display:none">';
+	echo HtmlInput::button("add_form_bt","Ajout d'un formulaire",'onclick="$(\'add_form_div\').show();"');
+echo '<div id="add_form_div" style="display:none" class="inner_box">';
 echo '<form method="POST">';
-echo '<h2> Nouveau formulaire</h2>';
+echo HtmlInput::title_box( _("Nouveau formulaire"),"add_form_div", "hide");
 $name=new IText("titre");
 $description=new IText("description");
+$description->size=80;
+echo h2(_('Formulaire vide'));
 echo '<table>';
-echo tr(td("Titre : ").td($name->input()));
-echo tr(td('Description').td($description->input()));
+echo tr(td(_("Titre ")).td($name->input()));
+echo tr(td(_('Description')).td($description->input()));
 echo '</table>';
-echo HtmlInput::submit ("add_form","Sauver");
+echo HtmlInput::submit ("add_form",_("Sauver"));
 echo '</form>';
 echo '<form enctype="multipart/form-data"  method="POST"> ';
-echo '<h2> Depuis un fichier</h2>';
+echo h2(_('Fichier formulaire'));
 $file=new IFile('form');
 echo $file->input();
-echo HtmlInput::submit ("restore_form","Sauver");
+echo HtmlInput::submit ("restore_form",_("Sauver"));
 echo '</form>';
+echo HtmlInput::button_hide("add_form_div");
 ?>
 </div>
+    
 </div>
 <div id="form_mod_div">
 

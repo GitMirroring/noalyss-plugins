@@ -32,7 +32,7 @@ $comment=strip_tags($comment);
 
 require_once 'include/rapport_avance_sql.class.php';
 
-$list=new RAPAV_Declaration_SQL($id);
+$list=new rapav\RAPAV_Declaration_SQL($id);
 
 $list->d_description=$comment;
 

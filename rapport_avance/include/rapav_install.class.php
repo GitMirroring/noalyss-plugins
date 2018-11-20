@@ -1,5 +1,5 @@
 <?php
-
+namespace rapav;
 /*
  *   This file is part of NOALYSS.
  *

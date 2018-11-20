@@ -35,7 +35,7 @@ $fp_id = HtmlInput::default_value_request('fp_id', '-1');
 switch ($tab)
 {
     case 'account_tva':
-        $acc_tva = new RAPAV_Account_Tva($fp_id);
+        $acc_tva = new rapav\RAPAV_Account_Tva($fp_id);
         $acc_tva->tva_id = $code_tva;
         $acc_tva->tmp_val = $formtva;
         $acc_tva->jrn_def_type = $code_jrn;
@@ -64,7 +64,7 @@ switch ($tab)
         }
         break;
     case 'formula':
-        $acc_formula = new RAPAV_Formula($fp_id);
+        $acc_formula = new rapav\RAPAV_Formula($fp_id);
         $acc_formula->fp_formula = $formula_new;
         $acc_formula->p_id = $p_id;
         $acc_formula->type_detail = 1;
@@ -90,7 +90,7 @@ switch ($tab)
         }
         break;
     case 'compute_id':
-        $acc_compute = new RAPAV_Compute($fp_id);
+        $acc_compute = new rapav\RAPAV_Compute($fp_id);
         $acc_compute->fp_formula = $form_compute;
         $acc_compute->p_id = $p_id;
         $acc_compute->type_detail = 3;
@@ -115,7 +115,7 @@ switch ($tab)
         }
         break;
     case 'new_account_id':
-        $acc_account = new RAPAV_Account($fp_id);
+        $acc_account = new rapav\RAPAV_Account($fp_id);
         $acc_account->tmp_val = $account_first;
         $acc_account->with_tmp_val = $account_second;
         $acc_account->p_id = $p_id;
@@ -161,7 +161,7 @@ switch ($tab)
         break;
 
     case 'new_reconcile_id':
-        $acc_account = new RAPAV_Reconcile($fp_id);
+        $acc_account = new rapav\RAPAV_Reconcile($fp_id);
         $acc_account->tmp_val = $acrec_first;
         $acc_account->with_tmp_val = $acrec_second;
         $acc_account->operation_pcm_val = $acrec_third;
@@ -202,4 +202,3 @@ echo <<<EOF
 <fp_id>$fp_id</fp_id>
 </data>
 EOF;
-?>

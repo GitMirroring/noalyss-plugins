@@ -28,5 +28,5 @@ require_once 'include/formulaire_param.class.php';
  * @brief 
  * @param type $name Descriptionara
  */
-RAPAV_formulaire::save_definition($_REQUEST);
+rapav\RAPAV_formulaire::save_definition($_REQUEST);
 ?>
