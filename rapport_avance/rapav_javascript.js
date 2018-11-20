@@ -989,7 +989,6 @@ function save_new_param() {
     waiting_box();
     var param = $('input_new_param_frm').serialize(true);
     param['act'] = 'save_new_param';
-    console.log(param);
     new Ajax.Request("ajax.php", {
         method: "POST",
         parameters: param,
@@ -997,53 +996,36 @@ function save_new_param() {
 
             remove_waiting_box();
             var json = req.responseText.evalJSON();
-            console.log(json);
             if (json['status'] == "OK") {
                 try {
                     if (document.getElementById("row_form_" + json.form_param_id)) {
-                        console.log("save_new_param1.remove form");
                         $("row_form_" + json.form_param_id).remove();
                     }
-                    console.log("save_new_param1.create_div");
                     var newdiv = document.createElement("div");
-                    console.log("save_new_param2.create_div");
                     newdiv.id = "row_form_" + json.form_param_id;
-                    console.log("save_new_param3.create_div");
                     newdiv.setAttribute("posrow", parseInt(json.order));
-                    console.log("save_new_param4.create_div");
                     newdiv.innerHTML = json.content;
-                    console.log("save_new_param5.create_div");
                     var form_mod_div = $('form_mod_div');
-                    console.log("save_new_param6.create_div");
                     var a_div = form_mod_div.getElementsByTagName("div");
-                    console.log("save_new_param7.create_div");
-                    console.log("save_new_param8.a_div"+a_div);
                     var e = 0;
                     var done = false;
                     for (e = 0; e < a_div.length; e++) {
-                        console.log("e =" + e);
-                        console.log("position a_div =" + a_div[e].getAttribute("posrow"));
-                        console.log("position order =" + json.order);
                         if (a_div[e].getAttribute("posrow") && parseInt(a_div[e].getAttribute("posrow")) > parseInt(json.order)) {
                             done = true;
                             form_mod_div.insertBefore(newdiv, a_div[e]);
-                            console.log("insert");
                             break;
                         }
                     }
                     if (done == false) {
                         form_mod_div.appendChild(newdiv);
-                        console.log("append");
                     }
                     newdiv.show();
-                    removeDiv('input_new_param_div');
                     document.getElementById(newdiv.id).scrollIntoView();
                     new Effect.Highlight(newdiv, {
                         startcolor: '#FAD4D4',
                         endcolor: '#F78082'
                     });
                 } catch (e) {
-                    console.error(e.getMessage());
                     alert_box(e.getMessage());
                 }
 
@@ -1095,6 +1077,7 @@ function input_modify_param(p_formulaire_id, p_form_param_id) {
         },
         method: 'POST',
         onSuccess: function (req) {
+            try {
             var div = add_div({
                 id: "input_new_param_div",
                 cssclass: "inner_box",
@@ -1104,6 +1087,9 @@ function input_modify_param(p_formulaire_id, p_form_param_id) {
             div.innerHTML = intxt;
             intxt.evalScripts();
             remove_waiting_box();
+            } catch (e) { 
+                alert_box(e.getMessage());
+            }
         }
     });
 }
@@ -1130,7 +1116,6 @@ function input_delete_param(p_form_param_id) {
                         onSuccess: function () {
                             remove_waiting_box();
                             var node = "row_form_" + p_form_param_id;
-                            console.log("remove node " + node);
                             Effect.Fold(node);
                         }
                     });
@@ -1139,6 +1124,7 @@ function input_delete_param(p_form_param_id) {
 }
 
 function form_modify(pf_id) {
+    
     waiting_box();
     new Ajax.Request("ajax.php", {
         method: "GET",
