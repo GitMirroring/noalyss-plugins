@@ -35,7 +35,7 @@ $http = new \HttpInput();
 if (isset($_POST['save']))
 {
     $decl = new \rapav\Rapav_Declaration();
-    $decl->d_description =$http->post('p_description');
+    $decl->d_description =$http->post('p_description','string','');
     $decl->d_id = $http->post('d_id',"number");
     $decl->load();
     $decl->to_keep = 'Y';
@@ -77,6 +77,7 @@ if (isset($_GET['compute']))
     $p_form  =$http->get("p_form");
     $p_step  =$http->get("p_step","number");
     $decl->d_description = $http->get('p_description');
+    
     
     if (isDate($p_start) == 0 || isDate($p_end) == 0)
     {

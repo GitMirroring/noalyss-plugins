@@ -686,11 +686,12 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         global $cn;
         try
         {
+            $http=new \HttpInput();
             $cn->start();
             $this->to_keep='Y';
             $this->update();
-            $code=$_POST['code'];
-            $amount=$_POST['amount'];
+            $code=$http->post('code','array',array());
+            $amount=$http->post('amount','array',array());
             for ($i=0; $i<count($code); $i++)
             {
                 $cn->exec_sql('update rapport_advanced.declaration_row set dr_amount=$2 where dr_id=$1',

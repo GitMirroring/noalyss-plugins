@@ -1,4 +1,5 @@
 <?php
+
 /*
  *   This file is part of NOALYSS.
  *
@@ -15,25 +16,57 @@
  *   You should have received a copy of the GNU General Public License
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-*/
+ */
 
 // Copyright 2015 Author Dany De Bontridder danydb@aevalys.eu
 
-// require_once '.php';
-if ( ! defined ('ALLOWED') ) die('Appel direct ne sont pas permis');
-
+if (!defined('ALLOWED'))
+    die('Appel direct ne sont pas permis');
 global $cn;
+require_once NOALYSS_INCLUDE."/lib/inplace_edit.class.php";
 
-$id=HtmlInput::default_value_get('d_id', 0);
-if ($id == 0 ) return;
+$http=new \HttpInput();
+$input=$http->request("input");
+$action=$http->request("ieaction", "string", "display");
+$d_id=$http->request("d_id", "number");
+switch ($action)
+{
+    case "ok":
+        $value=$http->request("value");
+        $in_desc=\Inplace_Edit::build($input);
+        $in_desc->set_callback("ajax.php");
+        $in_desc->add_json_param("ac", $http->request("ac"));
+        $in_desc->add_json_param("plugin_code", $http->request("plugin_code"));
+        $in_desc->add_json_param("gDossier", \Dossier::id());
+        $in_desc->add_json_param("act", "modify_rapav_description");
+        $in_desc->add_json_param("d_id", $d_id);
+        $in_desc->set_value($value);
+        $cn->exec_sql("update rapport_advanced.declaration set d_description=$1 where d_id=$2",
+                [$value,$d_id]);
+        echo $in_desc->value();
+        
+        break;
+    case "display":
+        $in_desc=\Inplace_Edit::build($input);
+        $in_desc->set_callback("ajax.php");
+        $in_desc->add_json_param("ac", $http->request("ac"));
+        $in_desc->add_json_param("plugin_code", $http->request("plugin_code"));
+        $in_desc->add_json_param("gDossier", \Dossier::id());
+        $in_desc->add_json_param("act", "modify_rapav_description");
+        $in_desc->add_json_param("d_id", $d_id);
+        echo $in_desc->ajax_input();
+        break;
+    case "cancel":
+        $in_desc=\Inplace_Edit::build($input);
+        $in_desc->set_callback("ajax.php");
+        $in_desc->add_json_param("ac", $http->request("ac"));
+        $in_desc->add_json_param("plugin_code", $http->request("plugin_code"));
+        $in_desc->add_json_param("gDossier", \Dossier::id());
+        $in_desc->add_json_param("act", "modify_rapav_description");
+        $in_desc->add_json_param("d_id", $d_id);
+        echo $in_desc->value();
+        break;
 
-$comment=HtmlInput::default_value_get('comment', NULL);
-$comment=strip_tags($comment);
-
-require_once 'include/rapport_avance_sql.class.php';
-
-$list=new rapav\RAPAV_Declaration_SQL($id);
-
-$list->d_description=$comment;
-
-$list->update();
+    default:
+        break;
+}

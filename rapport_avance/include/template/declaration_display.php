@@ -20,28 +20,31 @@
 /* $Revision$ */
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
-
+require_once NOALYSS_INCLUDE."/lib/inplace_edit.class.php";
 /**
  * @file
  * @brief display content of a declaration
  *
  */
+$http=new \HttpInput();
 ?>
 <h1><?php echo $this->d_title?></h1>
 <h2> Du <?php echo $this->d_start?> au <?php echo $this->d_end?></h2>
 <?php
-$script=sprintf("modify_rapav_description('%s','%s','%s','%s')",
-                $_REQUEST['plugin_code'],
-                $_REQUEST['ac'],
-                $_REQUEST['gDossier'],
-                $this->d_id
-                );
-?>
-<span id="description_flag"></span>
-        <textarea label="Description" style="width:75%;height:4em" class="input_text" id="description" name="p_description">
-<?php echo $this->d_description?></textarea>
+$desc=new \ITextarea("p_description");
+$desc->id="p_description";
+$desc->value=$this->d_description;
 
-  <?php      echo HtmlInput::button_action(_('Modifie description'), $script , 'modify_listing_description','tinybutton'); ?>
+$in_desc=new \Inplace_Edit($desc);
+$in_desc->set_callback("ajax.php");
+$in_desc->add_json_param("ac", $http->request("ac"));
+$in_desc->add_json_param("plugin_code", $http->request("plugin_code"));
+$in_desc->add_json_param("gDossier", \Dossier::id());
+$in_desc->add_json_param("act", "modify_rapav_description");
+$in_desc->add_json_param("d_id", $this->d_id);
+
+echo $in_desc->input();
+?>
   
 <?php 
 	if ( empty($array) ) { echo 'Aucune donnée'; exit();}
