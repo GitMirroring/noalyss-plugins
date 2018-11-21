@@ -25,7 +25,7 @@
  * @file
  * @brief display a declaration from history but you can't modify it
  */
-require_once 'include/rapav_declaration.class.php';
+require_once  RAPAV_DIR.'/include/rapav_declaration.class.php';
 global $cn;
 echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt'.$_GET['d_id'],'smallbutton');
 $decl = new rapav\Rapav_Declaration();

@@ -17,7 +17,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-require_once 'include/formulaire_param.class.php';
+require_once  RAPAV_DIR.'/include/formulaire_param.class.php';
 
 /**
  * @file
@@ -56,14 +56,14 @@ try
     $row_sql->t_id=$periode_type;
     $row_sql->f_id=$form_id;
     $new_row=new \rapav\Formulaire_Param($row_sql);
-    
+
     // If type of row change then clear Formulaire_Param_Detail
     if ($old_type != $row_sql->p_type ) {
         $new_row->clear_detail();
     }
-    
+
     $new_row->save();
-    
+
 }
 catch (Exception $ex)
 {

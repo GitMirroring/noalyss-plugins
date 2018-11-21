@@ -1,6 +1,7 @@
 <?php
-//This file is part of NOALYSS and is under GPL 
+//This file is part of NOALYSS and is under GPL
 //see licence.txt
+require_once 'rapav_constant.php';
 
 $act = HtmlInput::default_value_request('act','');
 $http=new \HttpInput();
@@ -21,7 +22,7 @@ $a_action=explode(',',
          ',save_definition');
 if ( in_array($act,$a_action ) == true )
 {
-    include 'ajax_'.$act.'.php';
+    include 'ajax/ajax_'.$act.'.php';
     exit();
 }
 switch ($act)
@@ -54,4 +55,3 @@ switch ($act)
         if ( DEBUG) var_dump($_GET);
         die ("Aucune action demandée");
 }
-?>

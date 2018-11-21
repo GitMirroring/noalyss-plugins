@@ -30,8 +30,8 @@
  *
  */
 require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
-require_once 'include/formulaire_param_detail.class.php';
-$fp_id = HtmlInput::default_value_request('fp_id', '-1');
+require_once  RAPAV_DIR.'/include/formulaire_param_detail.class.php';
+$fp_id = \HtmlInput::default_value_request('fp_id', '-1');
 switch ($tab)
 {
     case 'account_tva':

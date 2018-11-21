@@ -21,11 +21,11 @@
 
 if (!defined('ALLOWED'))
     die('Appel direct ne sont pas permis');
-require_once 'include/formulaire_param.class.php';
+require_once  RAPAV_DIR.'/include/formulaire_param.class.php';
 
 /**
  * @file
- * @brief 
+ * @brief
  * @param type $name Descriptionara
  */
 rapav\RAPAV_formulaire::save_definition($_REQUEST);

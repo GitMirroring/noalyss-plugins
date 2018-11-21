@@ -21,7 +21,7 @@
 if (!defined('ALLOWED'))
     die('Appel direct ne sont pas permis');
 
-require_once 'include/rapav_formulaire.class.php';
+require_once  RAPAV_DIR.'/include/rapav_formulaire.class.php';
 /**
  * @file
  * @param Show a form for modifying form : name , description or files
@@ -94,7 +94,7 @@ $form=new \rapav\RAPAV_Formulaire($f_id);
             {
                 echo    '<span id="rapav_new_file" style="display:none">';
                 $file=new \IFile("rapav_template");
-                echo $file->input();    
+                echo $file->input();
                 echo '</span>';
             }
             ?>

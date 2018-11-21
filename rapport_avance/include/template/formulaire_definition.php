@@ -56,21 +56,21 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 	<?php for ($i=0;$i<$max;$i++):?>
 	<tr id="row_<?php echo $i?>">
 		<td>
-			<?php 
+			<?php
 			$a=new ICheckBox('del_row[]',$this->definition[$i]->p_id);
 			echo $a->input();
 			?>
 		</td>
 		<td>
 			<?php echo HtmlInput::hidden('p_id[]',$this->definition[$i]->p_id) ?>
-			<?php 
+			<?php
 				$p_code=new IText('p_code[]',$this->definition[$i]->p_code);
 				$p_code->size="10";
 				echo $p_code->input();
 			?>
 		</td>
 		<td>
-			<?php 
+			<?php
 				$p_libelle=new IText('p_libelle[]',$this->definition[$i]->p_libelle);
 				$p_libelle->size="50";
 				//$p_libelle->css_size="100%";
@@ -78,7 +78,7 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 			?>
 		</td>
 		<td>
-			<?php 
+			<?php
 				$p_type=new ISelect('p_type[]');
 				$p_type->value=$type_row;
 				$p_type->selected=$this->definition[$i]->p_type;
@@ -86,7 +86,7 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 			?>
 		</td>
 		<td>
-			<?php 
+			<?php
 				$p_type_periode=new ISelect('t_id[]');
 				$p_type_periode->value=$type_periode;
 				$p_type_periode->selected=$this->definition[$i]->t_id;
@@ -94,7 +94,7 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 			?>
 		</td>
 		<td>
-			<?php 
+			<?php
 				if ($this->definition[$i]->p_order=='')
 					$value=$i*10;
 				else

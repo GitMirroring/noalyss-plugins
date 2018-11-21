@@ -1,9 +1,9 @@
 <?php
-//This file is part of NOALYSS and is under GPL 
+//This file is part of NOALYSS and is under GPL
 //see licence.txt
 
 // require_once '.php';
-require_once 'include/formulaire_param_detail.class.php';
+require_once  RAPAV_DIR.'/include/formulaire_param_detail.class.php';
 
 $http=new \HttpInput();
 $errcode = 0;
@@ -100,4 +100,4 @@ if ($errcode == 0)
   echo '</form>';
   echo '</div>';
 }
-?>        
+?>

@@ -26,8 +26,8 @@
  * @brief Montre un form pour ajouter une formule
  * retour en XML
  */
-require_once 'include/formulaire_param.class.php';
-require_once 'include/formulaire_param_detail.class.php';
+require_once RAPAV_DIR.'/include/formulaire_param.class.php';
+require_once  RAPAV_DIR.'/include/formulaire_param_detail.class.php';
 
 global $cn;
 /**
@@ -47,6 +47,6 @@ if ( $type == 3)
      * type = child
      */
     $obj->input_new_child($p_id);
-    
+
 }
 ?>

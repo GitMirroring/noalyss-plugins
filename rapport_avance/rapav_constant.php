@@ -1,5 +1,5 @@
-<?php 
-//This file is part of NOALYSS and is under GPL 
+<?php
+//This file is part of NOALYSS and is under GPL
 //see licence.txt
 /**
  *@file
@@ -15,4 +15,5 @@ global $cn,$rapav_version,$errcode;
 
 $cn=Dossier::connect();
 $rapav_version=6;
-?>
+
+define ("RAPAV_DIR",__DIR__);

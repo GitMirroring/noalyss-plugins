@@ -15,10 +15,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
- * 
+ *
  */
 
-require_once 'include/formulaire_param.class.php';
+require_once  RAPAV_DIR.'/include/formulaire_param.class.php';
 /**
  * @file
  * @brief display a box to enter a new Element
@@ -95,4 +95,4 @@ echo \HtmlInput::title_box(_("Ajout élément"), "input_new_param_div");
 <script>
     $('p_code').focus();
     display_detail($('p_type'));
-</script>    
+</script>
