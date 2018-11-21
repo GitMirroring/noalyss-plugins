@@ -439,8 +439,7 @@ function rapav_remove_doc_template(plugin_code, ac, dossier, f_id) {
                                         var a_rapav_template = document.getElementsByClassName("span_rapav_template");
                                         var i = 0;
                                         for (i = 0; i < a_rapav_template.length; i++) {
-                                            a_rapav_template[i].style.textDecoration = 'line-through';
-                                            a_rapav_template[i].style.color = 'red';
+                                            a_rapav_template[i].hide();
                                         }
                                         $('rapav_new_file').style.display = 'block';
                                     }
@@ -1088,7 +1087,7 @@ function input_modify_param(p_formulaire_id, p_form_param_id) {
             div.innerHTML = intxt;
             intxt.evalScripts();
             remove_waiting_box();
-            } catch (e) { 
+            } catch (e) {
                 alert_box(e.getMessage());
             }
         }
@@ -1125,7 +1124,7 @@ function input_delete_param(p_form_param_id) {
 }
 
 function form_modify(pf_id) {
-    
+
     waiting_box();
     new Ajax.Request("ajax.php", {
         method: "GET",

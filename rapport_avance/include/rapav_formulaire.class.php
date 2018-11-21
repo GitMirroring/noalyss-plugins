@@ -287,39 +287,39 @@ class RAPAV_Formulaire extends Formulaire_Sql
     }
 
     /**
-     * @brief display the name and description of the form 
-     * 
+     * @brief display the name and description of the form
+     *
      */
     function echo_formulaire()
     {
         $http=new \HttpInput();
         $ac=$http->request("ac");
         $plugin_code=$http->request("plugin_code");
-    
+
         echo '<div id="form_description">';
         echo '<h1>'.h($this->f_title).'</h1>';
         echo '<p class="info">'.h($this->f_description).'<p>';
         echo '<p>';
-        echo _('Modèle document').' ';
+        echo _('Modèle').' ';
         echo '<span class="span_rapav_template">';
         echo $this->anchor_document();
         echo '</span>';
         echo '</p>';
         echo \HtmlInput::button_action(_("Modifier"), sprintf("form_modify('%s')",$this->f_id));
-        echo \HtmlInput::button_anchor(_('Export définition'), 
+        echo \HtmlInput::button_anchor(_('Export définition'),
                 sprintf("extension.raw.php?plugin_code=%s&ac=%s&gDossier=%s&d_id=%s&act=rapav_form_export",$plugin_code,$ac,\dossier::id(),$this->f_id));
-     
+
         echo '</div>';
         echo '<hr>';
     }
 
     /**
      * @brief input all the form detail of the current
-     * 
+     *
      */
     function input_parameter()
     {
-        
+
         $http=new \HttpInput();
         $ac=$http->request("ac");
         $plugin_code=$http->request("plugin_code");
@@ -485,12 +485,12 @@ class RAPAV_Formulaire extends Formulaire_Sql
             }
             /// Update now the table  rapport_advanced.restore_formulaire_param and set the correct pk
             /// $cn->exec_sql("update rapport_advanced.restore_formulaire_param set p_id=nextval('rapport_advanced.formulaire_param_p_id_seq')");
-            // Insert row by row + detail 
+            // Insert row by row + detail
             $array=$cn->get_array("select p_id,p_code,p_libelle,p_order,f_id,t_id from rapport_advanced.restore_formulaire_param where f_id=$1",
                     array($form->f_id));
             // Prepare stmt for the details
             $cn->prepare('detail',
-                    'select p_id,tmp_val,tva_id,fp_formula,fp_signed, jrn_def_type,tt_id,type_detail,with_tmp_val,type_sum_account,operation_pcm_val,date_paid 
+                    'select p_id,tmp_val,tva_id,fp_formula,fp_signed, jrn_def_type,tt_id,type_detail,with_tmp_val,type_sum_account,operation_pcm_val,date_paid
                                     from  rapport_advanced.restore_formulaire_param_detail where p_id=$1');
             $nb=count($array);
             for ($e=0; $e<$nb; $e++)
@@ -499,7 +499,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
                 $new_pid=$cn->get_value("insert into rapport_advanced.formulaire_param (p_code, p_libelle, p_type, p_order, f_id, t_id)
                                    select   p_code, p_libelle, p_type, p_order, f_id, t_id
 				from rapport_advanced.restore_formulaire_param where p_id=$1 returning p_id", array($array[$e]['p_id']));
-                // Insert detail 
+                // Insert detail
                 $cn->exec_sql("insert into rapport_advanced.formulaire_param_detail
                                         (fp_id,
                                         p_id,
@@ -515,23 +515,23 @@ class RAPAV_Formulaire extends Formulaire_Sql
                                         operation_pcm_val,
                                         jrn_def_id,
                                         date_paid
-                                        ) 
-                                        select 
-                                        nextval('rapport_advanced.formulaire_param_detail_fp_id_seq'), 
-                                        $new_pid, 
-                                            tmp_val, 
-                                            tva_id, 
-                                            fp_formula, 
-                                            fp_signed, 
+                                        )
+                                        select
+                                        nextval('rapport_advanced.formulaire_param_detail_fp_id_seq'),
+                                        $new_pid,
+                                            tmp_val,
+                                            tva_id,
+                                            fp_formula,
+                                            fp_signed,
                                             jrn_def_type,
-                                            tt_id, 
-                                            type_detail, 
-                                            with_tmp_val, 
-                                            type_sum_account, 
+                                            tt_id,
+                                            type_detail,
+                                            with_tmp_val,
+                                            type_sum_account,
                                             operation_pcm_val,
                                             -1,
-                                            date_paid 
-                                            from  
+                                            date_paid
+                                            from
                                             rapport_advanced.restore_formulaire_param_detail where p_id =$1
                                 ", array($array[$e]['p_id']));
             }
