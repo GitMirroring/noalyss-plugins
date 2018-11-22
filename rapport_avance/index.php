@@ -36,14 +36,14 @@ require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
 if ($cn->exist_schema('rapport_advanced') == false )
 {
 	require_once('include/rapav_install.class.php');
-	$iplugn = new Rapav_Install($cn);
+	$iplugn = new \rapav\Rapav_Install($cn);
 	$iplugn->install();
-	echo_warning(_("L'extension est installée, pourriez-vous en vérifier le paramètrage ?"));
+	\echo_warning(_("L'extension est installée, pourriez-vous en vérifier le paramètrage ?"));
 }
 if ( $cn->get_value('select max(version_id) from rapport_advanced.version') < $rapav_version )
 {
 	require_once('include/rapav_install.class.php');
-	$iplugn = new Rapav_Install($cn);
+	$iplugn = new \rapav\Rapav_Install($cn);
 	$iplugn->upgrade($rapav_version);
 }
 /*
