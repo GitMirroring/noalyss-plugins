@@ -33,6 +33,7 @@ require_once 'rapav_formulaire.class.php';
 require_once 'formulaire_param_detail.class.php';
 require_once 'rapport_avance_sql.class.php';
 require_once NOALYSS_INCLUDE."/lib/noalyss_csv.class.php";
+require_once NOALYSS_INCLUDE."/class/periode.class.php";
 
 /**
  * @brief compute, save and display a declaration
@@ -265,7 +266,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 dr_amount,dr_libelle from rapport_advanced.declaration_row where d_id=$1 and dr_type=9 and dr_amount <> 0 order by dr_order",
                     array($this->d_id));
         }
-
+        
         // open the files
         $ifilename=$p_dir.'/'.$p_filename;
         $ifile=fopen($ifilename, 'r');
@@ -289,25 +290,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         // for each code replace in p_filename the code surrounded by << >> by the amount (value) or &lt; or &gt;
         foreach ($array as $key=> $value)
         {
-            if (is_numeric($value['dr_amount']))
-            {
-                /* -- works only with OOo Calc -- */
-                $searched='office:value-type="string"><text:p>'.$value['code'];
-                $replaced='office:value-type="float" office:value="'.$value['dr_amount'].'"><text:p>'.$value['dr_amount'];
-                $buffer=str_ireplace($searched, $replaced, $buffer);
-
-                /* -- work with libreOffice > 5 -- */
-                $searched='office:value-type="string" calcext:value-type="string"><text:p>'.$value['code'];
-                $replaced='office:value-type="float" office:value="'.$value['dr_amount'].'"  calcext:value-type="float"><text:p>'.$value['dr_amount'];
-                $buffer=str_ireplace($searched, $replaced, $buffer);
-
-                // -- To remove the value[code]
-                $buffer=str_ireplace($value['code'], $value['dr_amount'], $buffer);
-            }
-            else
-            {
-                $buffer=str_ireplace($value['code'], $value['dr_amount'], $buffer);
-            }
+            $buffer=\Document::replace_value($buffer,$value['code'],$value['dr_amount'],-1,$p_type);
         }
         // Do the same but for multiple account
         if ($array_mult==false)
@@ -341,22 +324,11 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                         $idx++;
                     }
                 }
-                if (is_numeric($value['dr_amount']))
-                {
-                    /* -- works only with OOo Calc -- */
-                    $searched='office:value-type="string"><text:p>'.$value['code'];
-                    $replaced='office:value-type="float" office:value="'.$value['dr_amount'].'"><text:p>'.$value['code'];
-                    $buffer=preg_replace("/".$searched."/", $replaced, $buffer, 1);
-
-                    /* -- work with libreOffice > 5 -- */
-                    $searched='office:value-type="string" calcext:value-type="string"><text:p>'.$value['code'];
-                    $replaced='office:value-type="float" office:value="'.$value['dr_amount'].'"  calcext:value-type="float"><text:p>'.$value['code'];
-                    $buffer=preg_replace("/".$searched."/", $replaced, $buffer, 1);
-                }
-                $buffer=preg_replace("/".$value['code']."/", $value['dr_amount'], $buffer, 1);
-                $buffer=preg_replace("/".$value['code_lib']."/", $value['dr_libelle'], $buffer, 1);
-                $buffer=preg_replace("/".$value['code_acc']."/", $value['dr_account'], $buffer, 1);
+                
+                 $buffer=\Document::replace_value($buffer,$value['code'],$value['dr_amount'],1,$p_type);
+               
             }
+            
             // clean all unused 
             for ($k=0; $k<$idx; $k++)
             {
@@ -368,6 +340,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 $buffer=preg_replace("/".$code_acc."/", "", $buffer);
             }
         }
+        
         // write to output
         fwrite($ofile, $buffer);
 
@@ -398,6 +371,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         // Retrieve all the code + libelle
         $array[]=array('code'=>'PERIODE_DECLARATION', 'value'=>format_date($this->d_start)." - ".format_date($this->d_end));
         $array[]=array('code'=>'TITRE', 'value'=>$this->d_title);
+        $array[]=array('code'=>'ENTITY_ID', 'value'=>$g_parameter->MY_TVA);
         $array[]=array('code'=>'DOSSIER', 'value'=>$cn->format_name($_REQUEST['gDossier'], 'dos'));
         $array[]=array('code'=>'NAME', 'value'=>$g_parameter->MY_NAME);
         $array[]=array('code'=>'STREET', 'value'=>$g_parameter->MY_STREET);
@@ -410,6 +384,17 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $array[]=array('code'=>'NOTE', 'value'=>$this->d_description);
         $array[]=array('code'=>'TODAY', 'value'=>date('d.m.Y'));
 
+        /// get exercice
+        $periode=new \Periode($cn);
+        try {
+            $periode->find_periode($this->d_start);
+            $exercice=$periode->get_exercice();
+        } catch(Exception $e) {
+            $exercice=" ??? ";
+        }
+        $array[]=array('code'=>'EXERCICE','value'=>$exercice);
+        
+        
         // open the files
         $ifile=fopen($p_dir.'/'.$p_filename, 'r');
 
