@@ -27,15 +27,49 @@
  */
 require_once  RAPAV_DIR.'/include/rapav_declaration.class.php';
 global $cn;
-echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt'.$_GET['d_id'],'smallbutton');
+$http=new \HttpInput();
 $decl = new rapav\Rapav_Declaration();
-$decl->d_id = $_GET['d_id'];
+$decl->d_id = $http->get('d_id','number');
+echo \HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt'.$decl->d_id,'smallbutton');
 $decl->load();
-$decl->display();
-echo $decl->anchor_document();
-echo '<hr>';
+echo '<ul class="aligned-block">';
+echo '<li>';
 $ref=HtmlInput::array_to_string(array('gDossier','plugin_code','d_id'),$_GET,'extension.raw.php?');
 $ref.="&amp;act=export_decla_csv";
-echo HtmlInput::button_anchor("Export CSV",$ref,'export_id','','smallbutton');
+echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'small_button');
+echo     '</li>';
+    
+if ($decl->d_filename != '' && $decl->d_step == 0) {
+    echo '<li>'.
+        $decl->anchor_document().
+        '</li>';
+}
+if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
+    echo '<li>'.
+        $decl->anchor_pdf().
+        '</li>';
+}
+echo '</ul>';
+
+$decl->display();
+echo '<ul class="aligned-block">';
+echo '<li>';
+$ref=HtmlInput::array_to_string(array('gDossier','plugin_code','d_id'),$_GET,'extension.raw.php?');
+$ref.="&amp;act=export_decla_csv";
+echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'small_button');
+echo     '</li>';
+    
+if ($decl->d_filename != '' && $decl->d_step == 0) {
+    echo '<li>'.
+        $decl->anchor_document().
+        '</li>';
+}
+if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
+    echo '<li>'.
+        $decl->anchor_pdf().
+        '</li>';
+}
+echo '</ul>';
+echo '<hr>';
 echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt','smallbutton');
 ?>
