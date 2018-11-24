@@ -383,6 +383,8 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $array[]=array('code'=>'FAX', 'value'=>$g_parameter->MY_FAX);
         $array[]=array('code'=>'NOTE', 'value'=>$this->d_description);
         $array[]=array('code'=>'TODAY', 'value'=>date('d.m.Y'));
+        $array[]=array('code'=>'START_DATE', 'value'=>format_date($this->d_start));
+        $array[]=array('code'=>'END_DATE', 'value'=>format_date($this->d_end));
 
         /// get exercice
         $periode=new \Periode($cn);
@@ -393,6 +395,17 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             $exercice=" ??? ";
         }
         $array[]=array('code'=>'EXERCICE','value'=>$exercice);
+        
+        // interval in days , months or year
+        $date_start=\DateTime::createFromFormat('d.m.Y', $this->d_start);
+        $date_end=\DateTime::createFromFormat('d.m.Y', $this->d_end);
+        $date_end->add(new \DateInterval('P1D'));
+        $interval=$date_start->diff($date_end);
+        $interval_year=$interval->format("%y");
+        $array[]=array('code'=>'INTERVAL_DAY', 'value'=>$interval->format('%a'));
+        $array[]=array('code'=>'INTERVAL_MONTH', 'value'=>$interval->format('%m')+$interval_year*12);
+        $array[]=array('code'=>'INTERVAL_YEAR', 'value'=>$interval_year);
+        
         
         
         // open the files
