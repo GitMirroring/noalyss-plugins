@@ -72,14 +72,16 @@ $form=new \rapav\RAPAV_Formulaire($f_id);
                 echo _("Modèle");
                 ?>
             </span>
-            <span class="span_rapav_template">
+            <span class="span_rapav_template" style="display:inline">
                 <?php
                 if (trim($form->f_filename)!="")
                 {
                     echo $form->anchor_document();
+                    echo '<span style="font-size:130%">';
                     echo \Icon_Action::trash(uniqid(),
                             sprintf("rapav_remove_doc_template('%s','%s','%s','%s');", $http->request("plugin_code"),
                                     $http->request("ac"), \Dossier::id(), $form->f_id));
+                    echo '</span>';
 
                 }
                 else

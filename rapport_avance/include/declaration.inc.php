@@ -61,10 +61,19 @@ if (isset($_POST['save']))
 
     $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
     $ref_csv.="&amp;act=export_decla_csv";
-    echo HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button');
-    if ($decl->d_filename != '' && $decl->d_step == 0)
-        echo $decl->anchor_document();
+    echo '<ul class="aligned-block">';
+    echo '<li>'.
+          HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button').
+          '</li>';
+    
+    if ($decl->d_filename != '' && $decl->d_step == 0) {
+        echo '<li>'.
+            $decl->anchor_document().
+            '</li>';
+    }
+    echo '</ul>';
     return;
+    
 }
 /*
  * compute and propose to modify and save
