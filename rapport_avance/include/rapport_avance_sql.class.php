@@ -186,7 +186,11 @@ class RAPAV_Declaration_SQL extends \Noalyss_SQL
             "d_mimetype" => "d_mimetype",
             "d_size" => "d_size",
             "f_id" => "f_id",
-            'd_step' => 'd_step'
+            'd_step' => 'd_step',
+            "d_pdf_filename" => "d_pdf_filename",
+            "d_pdf_size" => "d_pdf_size",
+            "d_pdf_lob" => "d_pdf_lob"
+            
         );
 
         $this->type = array(
@@ -202,7 +206,10 @@ class RAPAV_Declaration_SQL extends \Noalyss_SQL
             "d_filename" => "text",
             "d_mimetype" => "text",
             "d_size" => "numeric",
-            'd_step' => 'numeric'
+            'd_step' => 'numeric',
+            "d_pdf_filename" => "text",
+            "d_pdf_size" => "numeric",
+            "d_pdf_lob" => "text"
         );
 
         $this->default = array(

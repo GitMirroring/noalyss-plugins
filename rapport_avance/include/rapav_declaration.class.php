@@ -156,7 +156,6 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         // create a temp directory in /tmp to unpack file and to parse it
         $dirname=tempnam($_ENV['TMP'], 'rapav_');
 
-
         unlink($dirname);
         mkdir($dirname);
         chdir($dirname);
@@ -236,8 +235,45 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         {
             $file_to_save=$file_to_parse;
         }
-
         $this->load_document($dirname.DIRECTORY_SEPARATOR.$file_to_save);
+        
+        if (GENERATE_PDF == 'YES') {
+            $this->save_pdf($dirname,$file_to_save);
+        }
+    }
+    
+    private function save_pdf($p_dir,$p_file)
+    {
+        global $cn;
+        // remove extension
+        $ext = strrpos($p_file, ".");
+        $filetosend = substr($p_file, 0, $ext);
+        $filetosend .=".pdf";
+
+//        system(OFFICE . escapeshellarg($p_dir.DIRECTORY_SEPARATOR.$p_file), $status);
+        passthru(OFFICE . escapeshellarg($p_dir.DIRECTORY_SEPARATOR.$p_file), $status);
+        if ($status == 0)
+        {
+            // convert to  PDF success, we save it to the database
+            $cn->start();
+            $this->d_pdf_lob=$cn->lo_import($p_dir.DIRECTORY_SEPARATOR.$filetosend);
+            if ($this->d_pdf_lob==false)
+            {
+                echo_warning(sprintf ( _("ne peut pas importer [%s]"),$filetosend));
+                return 1;
+            }
+            $this->d_pdf_size=filesize($p_file);
+            $date=date('ymd-Hi');
+            $this->d_pdf_filename=$date.'-'.$filetosend;
+            $this->update();
+            $cn->commit();
+        } else {
+            // convert to PDF fails, just a warning message
+            $msg=sprintf ( _("ne peut pas créer le pdf [%s]"),$filetosend);
+            echo_warning($msg);
+            return 1;
+        }
+        return 0;
     }
 
     function parse_document($p_dir, $p_filename, $p_type)
@@ -353,7 +389,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         {
             echo _('Ne peut pas sauver '.$oname.' vers '.$p_dir.'/'.$p_filename.' code d\'erreur ='.$ret);
         }
-        unlink($oname);
+        //unlink($oname);
     }
 
     /**
@@ -461,7 +497,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         {
             echo _('Ne peut pas sauver '.$oname.' vers '.$p_dir.'/'.$p_filename.' code d\'erreur ='.$ret);
         }
-        unlink($oname);
+        //unlink($oname);
     }
 
     function load_document($p_file)
@@ -481,6 +517,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $cn->commit();
     }
 
+    
     /**
      *
      * @global $cn $cn
@@ -669,6 +706,13 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $url=\HtmlInput::request_to_string(array('gDossier', 'ac', 'plugin_code'));
         $url='extension.raw.php'.$url.'&amp;act=export_decla_document&amp;id='.$this->d_id;
         return \HtmlInput::anchor($this->d_filename, $url);
+    }
+    
+    function anchor_pdf()
+    {
+        $url=\HtmlInput::request_to_string(array('gDossier', 'ac', 'plugin_code'));
+        $url='extension.raw.php'.$url.'&amp;act=export_decla_document_pdf&amp;id='.$this->d_id;
+        return \HtmlInput::anchor($this->d_pdf_filename, $url);
     }
 
     function display()

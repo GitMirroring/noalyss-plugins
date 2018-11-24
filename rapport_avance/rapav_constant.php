@@ -14,6 +14,6 @@ require_once NOALYSS_INCLUDE.'/lib/database.class.php';
 global $cn,$rapav_version,$errcode;
 
 $cn=Dossier::connect();
-$rapav_version=6;
+$rapav_version=7;
 
 define ("RAPAV_DIR",__DIR__);

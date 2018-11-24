@@ -34,6 +34,9 @@ $http = new \HttpInput();
  */
 if (isset($_POST['save']))
 {
+    $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
+    $ref_csv.="&amp;act=export_decla_csv";
+    
     $decl = new \rapav\Rapav_Declaration();
     $decl->d_description =$http->post('p_description','string','');
     $decl->d_id = $http->post('d_id',"number");
@@ -51,17 +54,15 @@ if (isset($_POST['save']))
         $decl->d_size = null;
         $decl->d_mimetype = null;
         $decl->d_lob = null;
+        $decl->d_pdf_filename = null;
+        $decl->d_pdf_size = null;
+        $decl->d_pdf_lob = null;
         $decl->update();
     }
     $text_save=  '<p class="notice">' . _(' Sauvé ') . date('d-m-Y H:i') . '</p>';
     
     echo $text_save;
-    $decl->display();
-    echo $text_save;
-
-    $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
-    $ref_csv.="&amp;act=export_decla_csv";
-    echo '<ul class="aligned-block">';
+    echo '<ul class="aligned-block noprint">';
     echo '<li>'.
           HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button').
           '</li>';
@@ -69,6 +70,32 @@ if (isset($_POST['save']))
     if ($decl->d_filename != '' && $decl->d_step == 0) {
         echo '<li>'.
             $decl->anchor_document().
+            '</li>';
+    }
+    if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
+        echo '<li>'.
+            $decl->anchor_pdf().
+            '</li>';
+    }
+    echo '</ul>';
+    $decl->display();
+    echo $text_save;
+
+    $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
+    $ref_csv.="&amp;act=export_decla_csv";
+    echo '<ul class="aligned-block noprint">';
+    echo '<li>'.
+          HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button').
+          '</li>';
+    
+    if ($decl->d_filename != '' && $decl->d_step == 0) {
+        echo '<li>'.
+            $decl->anchor_document().
+            '</li>';
+    }
+    if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
+        echo '<li>'.
+            $decl->anchor_pdf().
             '</li>';
     }
     echo '</ul>';
