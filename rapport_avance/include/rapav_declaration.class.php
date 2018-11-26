@@ -423,13 +423,14 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $array[]=array('code'=>'END_DATE', 'value'=>format_date($this->d_end));
 
         /// get exercice
-        $periode=new \Periode($cn);
-        try {
-            $periode->find_periode($this->d_start);
+        $p_id=$this->find_periode($this->d_start);
+        $exercice=" ??? ";
+        if ($p_id > -1 )
+        {
+            $periode=new \Periode($cn,$p_id);
             $exercice=$periode->get_exercice();
-        } catch(Exception $e) {
-            $exercice=" ??? ";
         }
+        
         $array[]=array('code'=>'EXERCICE','value'=>$exercice);
         
         // interval in days , months or year
@@ -745,6 +746,21 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         {
             alert($e->getTraceAsString());
         }
+    }
+        /**
+     * Find the periode id from the given date
+     * @global type $cn
+     * @param type $p_date
+     * @return type
+     */
+    function find_periode($p_date)
+    {
+        global $cn;
+        $sql="select p_id from parm_periode where p_start <= to_date($1,'DD.MM.YYYY') and p_end >= to_date($1,'DD.MM.YYYY') ";
+        $result=$cn->get_value($sql, array($p_date));
+        if ($result=="")
+            return -1;
+        return $result;
     }
 
 }
