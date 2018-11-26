@@ -195,53 +195,22 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         while (!feof($ifile))
         {
             $buffer = fgets($ifile);
+           
+            
             // for each code replace in p_filename the code surrounded by << >> by the amount (value) or &lt; or &gt;
             foreach ($array as $key => $value)
             {
                 switch ($value['type'])
                 {
                     case 1:
-                        /* LibreOffice 6 , the test below works only with libreOffice < 5
-                          <table:table-cell office:value-type="string" calcext:value-type="string">
-                            <text:p>10.0000</text:p>
-                            </table:table-cell>
-                          
-                          <table:table-cell office:value-type="float" office:value="10" calcext:value-type="float">
-                            <text:p>10</text:p>
-                            </table:table-cell>
-                         */
-                        // Numeric value
-                        if ($p_type=='OOo')
-                        {
-                            // openOffice < 5
-                            $searched = 'office:value-type="string"><text:p>' . $value['code'];
-                            $replaced = 'office:value-type="float" office:value="' . $value['ld_value_numeric'] . '"><text:p>' . $value['code'];
-                            $buffer = str_ireplace($searched, $replaced, $buffer);
-                            
-                            // libreOffice > 4
-                            $searched = 'office:value-type="string" calcext:value-type="string"><text:p>' . $value['code'];
-                            $replaced = 'office:value-type="float" office:value="' . $value['ld_value_numeric'] . '"  calcext:value-type="float"><text:p>' . $value['code'];
-                            $buffer = str_ireplace($searched, $replaced, $buffer);
-                        }
-                    // everybody
-                        $buffer = str_ireplace($value['code'], $value['ld_value_numeric'], $buffer);
+                        $buffer= \Document::replace_value($buffer, $value['code'], $value['ld_value_numeric'], -1, $p_type);
                     break;
                     case 2:
-                        $text=$value['ld_value_text'];
-                        // Text value
-                        if ($p_type == 'OOo') {
-                            // For OOo we need to change some special char 
-                            $text=str_replace('&','&amp;',$text);
-			    $text=str_replace('<','&lt;',$text);
-			    $text=str_replace('>','&gt;',$text);
-			    $text=str_replace('"','&quot;',$text);
-			    $text=str_replace("'",'&apos;',$text);
-                        }
-                         $buffer = str_ireplace($value['code'],$text , $buffer);
+                        $buffer= \Document::replace_value($buffer, $value['code'], $value['ld_value_text'], -1, $p_type);
                         break;
                     case 3:
                         // Date Value
-                         $buffer = str_ireplace($value['code'], $value['ld_value_date'], $buffer);
+                        $buffer= \Document::replace_value($buffer, $value['code'], $value['ld_value_date'], -1, $p_type);
                         break;
                     default:
                         throw new Exception(__FILE__.':'.__LINE__.' type inconnu');
