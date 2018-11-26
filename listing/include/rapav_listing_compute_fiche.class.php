@@ -287,7 +287,32 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         $array[] = array('code' => 'NOTE', 'value' => $this->listing_compute->data->l_description);
         $array[] = array('code' => 'NUM_PIECE', 'value' => $this->number);
         $array[] = array('code' => 'TODAY', 'value' => date('d.m.Y'));
-
+        $array[]=array('code'=>'START_DATE', 'value'=>format_date($this->listing_compute->data->l_start));
+        $array[]=array('code'=>'END_DATE', 'value'=>format_date($this->listing_compute->data->l_end));
+        
+        /// get exercice
+        $p_id=$this->find_periode($this->listing_compute->data->l_start);
+        $exercice=" ??? ";
+        if ($p_id > -1 )
+        {
+            $periode=new \Periode($cn,$p_id);
+            $exercice=$periode->get_exercice();
+        }
+        
+        $array[]=array('code'=>'EXERCICE','value'=>$exercice);
+        
+        // interval in days , months or year
+        $date_start=\DateTime::createFromFormat('d.m.Y', $this->listing_compute->data->l_start);
+        $date_end=\DateTime::createFromFormat('d.m.Y', $this->listing_compute->data->l_end);
+        $date_end->add(new \DateInterval('P1D'));
+        $interval=$date_start->diff($date_end);
+        $interval_year=$interval->format("%y");
+        $array[]=array('code'=>'INTERVAL_DAY', 'value'=>$interval->format('%a'));
+        $array[]=array('code'=>'INTERVAL_MONTH', 'value'=>$interval->format('%m')+$interval_year*12);
+        $array[]=array('code'=>'INTERVAL_YEAR', 'value'=>$interval_year);
+        
+        
+        
         // open the files
         $ifile = fopen($p_dir . '/' . $p_filename, 'r');
 
@@ -679,6 +704,21 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         /** Copy the document in Follow_UP */
         Document::insert_existing_document($action->ag_id, $this->lf_lob, $this->lf_filename, $this->lf_mimetype);
         return $fiche->strAttribut(ATTR_DEF_QUICKCODE).' inclus dans Suivi';
+    }
+    /**
+     * Find the periode id from the given date
+     * @global type $cn
+     * @param type $p_date
+     * @return type
+     */
+    function find_periode($p_date)
+    {
+        global $cn;
+        $sql="select p_id from parm_periode where p_start <= to_date($1,'DD.MM.YYYY') and p_end >= to_date($1,'DD.MM.YYYY') ";
+        $result=$cn->get_value($sql, array($p_date));
+        if ($result=="")
+            return -1;
+        return $result;
     }
 
 }
