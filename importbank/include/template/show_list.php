@@ -76,7 +76,7 @@ if ( ! $remove ):
  
 </form>
 <?php endif; ?>
-<?php echo HtmlInput::filter_table('record_tb_id','1,2,3,4,5,6,7',1); ?>
+<?php echo HtmlInput::filter_table('record_tb_id','1,2,3,4,5,6,7,8,9',1); ?>
 <table id="record_tb_id" class="sortable" >
 	<TR>
             <th class="sorttable_nosort">
@@ -86,15 +86,15 @@ if ( ! $remove ):
                 echo $check_all->input();
                 ?>
             </th>
-	<TH>N° opération</TH>
-        <th  class=" sorttable_sorted" >Date </th>
-	<th>Montant</th>
-	<th>Etat</th>
-	<th>Tiers</th>
-        <th>Contrepartie</th>
-        <th>Opération liée</th>
-	<th>Libellé</th>
-	<th>Extra</th>
+	<TH><?php echo _("n° opération")?></TH>
+        <th  class=" sorttable_sorted" ><?php echo _("Date")?> </th>
+	<th><?php echo _("Montant")?></th>
+	<th><?php echo _("Etat")?></th>
+	<th><?php echo _("Tiers")?></th>
+        <th><?php echo _("Contrepartie")?></th>
+        <th><?php echo _("Opération liée")?></th>
+	<th><?php echo _("Libellé")?></th>
+	<th><?php echo _("Extra")?></th>
 </TR>
 <?php 
 	$gdossier=Dossier::id();
