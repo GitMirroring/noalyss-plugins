@@ -31,7 +31,7 @@ if ( ! isset ($_REQUEST ['sb']))
     echo '</div>';
     exit();
   }
-
+$http=new HttpInput();
 /*
  * Initialize all the fields
  */
@@ -62,12 +62,13 @@ $nb_col=new INum('nb_col');
 /*
  * Step 2 : show the selected format and upload the file
  */
-if ( $_REQUEST ['sb'] == 'select_form')
+$sb=$http->request("sb");
+if ( $sb == 'select_form')
   {
-
-    if ( $_GET['format'] != '0')
+    $p_format=$http->get("format","number");
+    if ( $p_format != '0')
       {
-	$format_bank=new Format_Bank_Sql($cn,$_GET['format']);
+	$format_bank=new Format_Bank_Sql($cn,$p_format);
 	if ($cn->size() == 1)
 	  {
 	    $format->value=$format_bank->format_name;
@@ -94,7 +95,7 @@ if ( $_REQUEST ['sb'] == 'select_form')
 /*
  * Step 3: upload the file, show it and let change the values of the format
  */
-if ( $_POST['sb']=='upload_file')
+if ( $sb =='upload_file')
   {
     $format_id=HtmlInput::default_value_post("format", -1);
     if ( $format_id == -1 ||isNumber($format_id) == 0 )  {
@@ -114,14 +115,14 @@ if ( $_POST['sb']=='upload_file')
      */
     if ( ! isset($_POST['correct_format']))
       {
-	$format->value=$_POST['format_name'];
-	$jrn_def->selected=$_POST['jrn_def'];
-	$sep_field->selected=$_POST['sep_field'];
-	$sep_thousand->selected=$_POST['sep_thous'];
-	$sep_decimal->selected=$_POST['sep_dec'];
-	$format_date->selected=$_POST['format_date'];
-	$nb_col->value=$_POST['nb_col'];
-	$skip->value=$_POST['skip'];
+	$format->value=$http->post('format_name');
+	$jrn_def->selected=$http->post('jrn_def');
+	$sep_field->selected=$http->post('sep_field');
+	$sep_thousand->selected=$http->post('sep_thous');
+	$sep_decimal->selected=$http->post('sep_dec');
+	$format_date->selected=$http->post('format_date');
+	$nb_col->value=$http->post('nb_col');
+	$skip->value=$http->post('skip');
 
 	if ( trim($_FILES['import_file']['name']) == '')
 	  {
@@ -159,17 +160,17 @@ if ( $_POST['sb']=='upload_file')
       }
     else
       {
-	$format->value=$_POST['format_name'];
-	$jrn_def->selected=$_POST['jrn_def'];
-	$sep_field->selected=$_POST['sep_field'];
-	$sep_thousand->selected=$_POST['sep_thous'];
-	$sep_decimal->selected=$_POST['sep_dec'];
-	$format_date->selected=$_POST['format_date'];
-	$nb_col->value=$_POST['nb_col'];
-	$skip->value=$_POST['skip'];
+	$format->value=$http->post('format_name');
+	$jrn_def->selected=$http->post('jrn_def');
+	$sep_field->selected=$http->post('sep_field');
+	$sep_thousand->selected=$http->post('sep_thous');
+	$sep_decimal->selected=$http->post('sep_dec');
+	$format_date->selected=$http->post('format_date');
+	$nb_col->value=$http->post('nb_col');
+	$skip->value=$http->post('skip');
 
 
-	$filename=$_POST['filename'];
+	$filename=$http->post('filename');
 
 	$fbank=fopen($filename,'r');
 	$pos_date=$pos_amount=$pos_lib=$pos_operation_nb=-1;
@@ -177,9 +178,9 @@ if ( $_POST['sb']=='upload_file')
 	$pos_date=$pos_amount=$pos_lib=$pos_operation_nb=$pos_third=$pos_extra=-1;
 
 	// Load the order of the header
-	if ( $_POST['format'] != 0)
+	if ( $http->post('format') != 0)
 	  {
-	    $format_bank=new Format_Bank_Sql($cn,$_POST ['format']);
+	    $format_bank=new Format_Bank_Sql($cn,$http->post('format'));
 	    $pos_date=$format_bank->pos_date;
 	    $pos_amount=$format_bank->pos_amount;
 	    $pos_lib=$format_bank->pos_lib;
@@ -205,28 +206,28 @@ if ( $_POST['sb']=='upload_file')
  * The file is now uploaded, we put in temp and show what has be done, and save the format (or update
  *  if already exist)
  */
-if ( $_POST['sb'] == 'confirm')
+if ($sb == 'confirm')
   {
-    $id=($_POST['format'] == 0)?-1:$_POST['format'];
+    $id=$http->post('format','number',-1);
 
-    $format->value=$_POST['format_name'];
-    $jrn_def->selected=$_POST['jrn_def'];
-    $sep_field->selected=$_POST['sep_field'];
-    $sep_thousand->selected=$_POST['sep_thous'];
-    $sep_decimal->selected=$_POST['sep_dec'];
-    $format_date->selected=$_POST['format_date'];
-    $nb_col->value=$_POST['nb_col'];
-    $skip->value=$_POST['skip'];
+    $format->value=$http->post('format_name');
+    $jrn_def->selected=$http->post('jrn_def');
+    $sep_field->selected=$http->post('sep_field');
+    $sep_thousand->selected=$http->post('sep_thous');
+    $sep_decimal->selected=$http->post('sep_dec');
+    $format_date->selected=$http->post('format_date');
+    $nb_col->value=$http->post('nb_col');
+    $skip->value=$http->post('skip');
 
     $format_bank=new Format_Bank_Sql($cn,$id);
-    $format_bank->format_name=$_POST['format_name'];
-    $format_bank->jrn_def_id=$_POST['jrn_def'];
-    $format_bank->sep_field=$_POST['sep_field'];
-    $format_bank->sep_thousand=$_POST['sep_thous'];
-    $format_bank->sep_decimal=$_POST['sep_dec'];
-    $format_bank->format_date=$_POST['format_date'];
-    $format_bank->nb_col=$_POST['nb_col'];
-    $format_bank->skip=$_POST['skip'];
+    $format_bank->format_name=$http->post('format_name');
+    $format_bank->jrn_def_id=$http->post('jrn_def');
+    $format_bank->sep_field=$http->post('sep_field');
+    $format_bank->sep_thousand=$http->post('sep_thous');
+    $format_bank->sep_decimal=$http->post('sep_dec');
+    $format_bank->format_date=$http->post('format_date');
+    $format_bank->nb_col=$http->post('nb_col');
+    $format_bank->skip=$http->post('skip');
      /**
     * Check that the destination ledger is well configured and the accounting
     * is properly set and existing
@@ -255,14 +256,14 @@ if ( $_POST['sb'] == 'confirm')
 	/*
 	 * Back to step 3 !
 	 */
-	$filename=$_POST['filename'];
+	$filename=$http->post('filename');
 
 	$fbank=fopen($filename,'r');
         $pos_date=$pos_amount=$pos_lib=$pos_operation_nb=$pos_third=$pos_extra=-1;
 	// Load the order of the header
-	if ( $_POST['format'] != 0)
+	if ( $http->post('format') != 0)
 	  {
-	    $format_bank=new Format_Bank_Sql($cn,$_POST ['format']);
+	    $format_bank=new Format_Bank_Sql($cn,$http->post('format'));
 	    $pos_date=$format_bank->pos_date;
 	    $pos_amount=$format_bank->pos_amount;
 	    $pos_lib=$format_bank->pos_lib;
@@ -310,7 +311,7 @@ if ( $_POST['sb'] == 'confirm')
     /*
      *read file and save it into importbank.temp_bank
      */
-    $fbank=fopen($_REQUEST['filename'],'r');
+    $fbank=fopen($http->request('filename'),'r');
     echo '<div class="content" style="width:80%;margin-left:10%">';
     require_once('template/show_transfer.php');
     echo '</div>';
