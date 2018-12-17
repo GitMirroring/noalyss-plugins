@@ -100,15 +100,15 @@ echo HtmlInput::hidden('sb',$sb);
 ?>
 <p>
 </p>
-<ol class="menuv">
-    <li class="menuv">
+<ul class="aligned-block">
+    <li >
         <?php echo HtmlInput::submit('input_file',_('Valider'));?>
     </li>
-    <li class="menuv">
+    <li >
         <?php echo HtmlInput::button_action(_('Effacer'),"confirm_remove()");?>
     </li>
 
-</ol>
+</ul>
     
     
 </form>
