@@ -31,7 +31,7 @@ if ( ! isset ($_REQUEST ['sb']))
     echo '</div>';
     exit();
   }
-
+$http=new HttpInput();
 /*
  * Initialize all the fields
  */
@@ -58,16 +58,16 @@ $skip->value=0;
 $skip->size=5;
 
 $nb_col=new INum('nb_col');
-
 /*
  * Step 2 : show the selected format and upload the file
  */
 if ( $_REQUEST ['sb'] == 'select_form')
   {
+      $format=$http->get("format","number");
 
-    if ( $_GET['format'] != '0')
+      if ( $format != '0')
       {
-	$format_bank=new Format_Bank_Sql($cn,$_GET['format']);
+	$format_bank=new Format_Bank_Sql($cn,$format);
 	if ($cn->size() == 1)
 	  {
 	    $format->value=$format_bank->format_name;
@@ -96,7 +96,7 @@ if ( $_REQUEST ['sb'] == 'select_form')
  */
 if ( $_POST['sb']=='upload_file')
   {
-    $format_id=HtmlInput::default_value_post("format", -1);
+    $format_id=$format=$http->post("format","number",-1);
     if ( $format_id == -1 ||isNumber($format_id) == 0 )  {
         alert(_('Format inconnu'));
         return;
