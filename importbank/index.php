@@ -78,7 +78,7 @@ switch($sa)
   default:
     $default=0;
   }
-echo ShowItem($array,'H','mtitle','mtitle',$default,' style="width:80%;margin-left:10%"');
+echo ShowItem($array,'H','mtitle','mtitle',$default);
 if ($cn->exist_schema('importbank') == false)
   {
     require_once('include/install_plugin.class.php');
@@ -109,7 +109,7 @@ if($sa== 'reconc')
 
 if($sa== 'purge')
   {
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content" >';
     $action_form=HtmlInput::default_value_request("form_action", "");
     $action_form2=HtmlInput::default_value_request("form_action2", "");
     if (isset($_REQUEST['delete']))

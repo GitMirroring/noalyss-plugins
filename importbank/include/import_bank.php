@@ -25,7 +25,7 @@ $url=array(
  */
 if ( ! isset ($_REQUEST ['sb']))
   {
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content" >';
     $a_format=$cn->get_array(" select id,format_name from importbank.format_bank order by 2");
     require_once('template/import_new.php');
     echo '</div>';
@@ -84,7 +84,7 @@ if ( $_REQUEST ['sb'] == 'select_form')
             throw new Exception(_('Nombre de ligne trouvé incorrect'));
          }
       }
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content" >';
     $sb='upload_file';
     require_once ('template/show_field.php');
     echo '</div>';
@@ -151,7 +151,7 @@ if ( $_POST['sb']=='upload_file')
             alert(_('Les séparateurs décimals et de millier doivent être différents'));
             
         }
-	echo '<div class="content" style="width:80%;margin-left:10%">';
+	echo '<div class="content" >';
 	$sb='confirm';
 	require_once ('template/confirm_transfer.php');
 	echo '</div>';
@@ -193,7 +193,7 @@ if ( $_POST['sb']=='upload_file')
         if( $sep_decimal->selected==$sep_thousand->selected ) {
             alert(_('Les séparateurs décimals et de millier doivent être différents'));
         }
-	echo '<div class="content" style="width:80%;margin-left:10%">';
+	echo '<div class="content">';
 	$sb='confirm';
 	require_once ('template/confirm_transfer.php');
 	echo '</div>';
@@ -271,7 +271,7 @@ if ( $_POST['sb'] == 'confirm')
 	    $pos_extra=$format_bank->pos_extra;
 	  }
 
-	echo '<div class="content" style="width:80%;margin-left:10%">';
+	echo '<div class="content">';
 	$sb='confirm';
 	require_once ('template/confirm_transfer.php');
 	echo '</div>';
@@ -311,7 +311,7 @@ if ( $_POST['sb'] == 'confirm')
      *read file and save it into importbank.temp_bank
      */
     $fbank=fopen($_REQUEST['filename'],'r');
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content">';
     require_once('template/show_transfer.php');
     echo '</div>';
   }
