@@ -63,11 +63,11 @@ $nb_col=new INum('nb_col');
  */
 if ( $_REQUEST ['sb'] == 'select_form')
   {
-      $format=$http->get("format","number");
+      $format_id=$http->get("format","number");
 
-      if ( $format != '0')
+      if ( $format_id != '0')
       {
-	$format_bank=new Format_Bank_Sql($cn,$format);
+	$format_bank=new Format_Bank_Sql($cn,$format_id);
 	if ($cn->size() == 1)
 	  {
 	    $format->value=$format_bank->format_name;
