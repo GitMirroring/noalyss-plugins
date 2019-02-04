@@ -137,15 +137,15 @@ ob_end_clean();
 $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
 ?>
 
-<h2>Etape 3/4 : confirmez le transfert</h2>
-                Nom du format  <?php echo hb($format->value); ?>
+<h2><?php echo _("Etape 3/4 : confirmez le transfert")?></h2>
+               <?php echo _("Nom du format");?>  <?php echo hb($format->value); ?>
                 <?php echo HtmlInput::button_action(_('Changer format'), "$('import_bank_format_div').show()",'x','smallbutton')?>
 <div id="import_bank_format_div" class="inner_box" style="width:auto;display:none;">
 <form method="POST"   enctype="multipart/form-data">
     <table>
         <tr>
             <td>
-                Nom du format
+                <?php echo _("Nom du format")?>
             </td>
             <td>
                 <?php echo $format->input() ?>
@@ -153,7 +153,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
         </tr>
         <tr>
             <td>
-                A importer dans le journal de banque
+                <?php echo _("A importer dans le journal de banque")?>
             </td>
             <td>
                 <?php echo $jrn_def->input() ?>
@@ -161,7 +161,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
         </tr>
         <tr>
             <td>
-                Format de date
+                <?php echo _("Format de date")?>
             </td>
             <td>
                 <?php echo $format_date->input() ?>
@@ -170,7 +170,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
 
         <tr>
             <td>
-                Séparateur de champs
+                <?php echo _("Séparateur de champs")?>
             </td>
             <td>
                 <?php echo $sep_field->input() ?>
@@ -179,7 +179,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
 
         <tr>
             <td>
-                Séparateur de millier
+                <?php echo _("Séparateur de millier")?>
             </td>
             <td>
                 <?php echo $sep_thousand->input() ?>
@@ -188,7 +188,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
 
         <tr>
             <td>
-                Séparateur décimal
+                <?php echo _("Séparateur décimal")?>
             </td>
             <td>
                 <?php echo $sep_decimal->input() ?>
@@ -196,7 +196,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
         </tr>
         <tr>
             <td>
-                Ligne d'en-tête à ne pas prendre en considération
+                <?php echo _("Ligne d'en-tête à ne pas prendre en considération")?>
             </td>
             <td>
                 <?php echo $skip->input() ?>
@@ -204,7 +204,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
         </tr>
         <tr>
             <td>
-                Les lignes ayant ce nombre de colonnes sont valides
+                <?php echo _("Les lignes ayant ce nombre de colonnes sont valides")?>
             </td>
             <td>
 <?php echo $nb_col->input() ?>
@@ -216,7 +216,7 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
 
 
     </table>
-    <p class="notice">Les lignes en rouge ne seront pas importées</p>
+    <p class="notice"><?php echo _("Les lignes en rouge ne seront pas importées")?></p>
 <?php
 echo HtmlInput::post_to_hidden(array('gDossier', 'plugin_code', 'sa', 'format'));
 echo HtmlInput::hidden('sb', 'upload_file');
@@ -224,7 +224,7 @@ echo HtmlInput::hidden('filename', $filename);
 ?>
     <ul class="aligned-block">
         <li>
-            <?php echo HtmlInput::submit('correct_format', 'Changer format');?>
+            <?php echo HtmlInput::submit('correct_format', _('Changer format'));?>
         </li>
         <li>
             <?php echo HtmlInput::button_action(_('Fermer'), "$('import_bank_format_div').hide()","closeit","smallbutton");?>
@@ -242,7 +242,7 @@ echo HtmlInput::hidden('filename', $filename);
         echo HtmlInput::hidden('nb_col', $nb_col->value);
 
         echo HtmlInput::hidden('filename', $filename);
-        echo HtmlInput::submit('transfer_submit', 'Enregistrer les opérations');
+        echo HtmlInput::submit('transfer_submit', _('Enregistrer les opérations'));
         ?>
         <table>
             <tr>
@@ -250,8 +250,8 @@ echo HtmlInput::hidden('filename', $filename);
                 $header=new ISelect('header[]');
                 $header->value=$aheader;
 
-                echo th('Ligne n°');
-                echo th('Nbre de colonnes');
+                echo th(_('Ligne n°'));
+                echo th(_('Nbre de colonnes'));
 
                 for ($i=0; $i<$max; $i++)
                 {

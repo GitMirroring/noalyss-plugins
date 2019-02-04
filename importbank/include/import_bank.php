@@ -25,7 +25,7 @@ $url=array(
  */
 if ( ! isset ($_REQUEST ['sb']))
   {
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content" >';
     $a_format=$cn->get_array(" select id,format_name from importbank.format_bank order by 2");
     require_once('template/import_new.php');
     echo '</div>';
@@ -65,10 +65,11 @@ $nb_col=new INum('nb_col');
 $sb=$http->request("sb");
 if ( $sb == 'select_form')
   {
-    $p_format=$http->get("format","number");
+      $format_id=$http->get("format","number");
     if ( $p_format != '0')
+      if ( $format_id != '0')
       {
-	$format_bank=new Format_Bank_Sql($cn,$p_format);
+	$format_bank=new Format_Bank_Sql($cn,$format_id);
 	if ($cn->size() == 1)
 	  {
 	    $format->value=$format_bank->format_name;
@@ -85,7 +86,7 @@ if ( $sb == 'select_form')
             throw new Exception(_('Nombre de ligne trouvé incorrect'));
          }
       }
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content" >';
     $sb='upload_file';
     require_once ('template/show_field.php');
     echo '</div>';
@@ -97,7 +98,7 @@ if ( $sb == 'select_form')
  */
 if ( $sb =='upload_file')
   {
-    $format_id=HtmlInput::default_value_post("format", -1);
+    $format_id=$format=$http->post("format","number",-1);
     if ( $format_id == -1 ||isNumber($format_id) == 0 )  {
         alert(_('Format inconnu'));
         return;
@@ -152,7 +153,7 @@ if ( $sb =='upload_file')
             alert(_('Les séparateurs décimals et de millier doivent être différents'));
             
         }
-	echo '<div class="content" style="width:80%;margin-left:10%">';
+	echo '<div class="content" >';
 	$sb='confirm';
 	require_once ('template/confirm_transfer.php');
 	echo '</div>';
@@ -194,7 +195,7 @@ if ( $sb =='upload_file')
         if( $sep_decimal->selected==$sep_thousand->selected ) {
             alert(_('Les séparateurs décimals et de millier doivent être différents'));
         }
-	echo '<div class="content" style="width:80%;margin-left:10%">';
+	echo '<div class="content">';
 	$sb='confirm';
 	require_once ('template/confirm_transfer.php');
 	echo '</div>';
@@ -272,7 +273,7 @@ if ($sb == 'confirm')
 	    $pos_extra=$format_bank->pos_extra;
 	  }
 
-	echo '<div class="content" style="width:80%;margin-left:10%">';
+	echo '<div class="content">';
 	$sb='confirm';
 	require_once ('template/confirm_transfer.php');
 	echo '</div>';
@@ -312,7 +313,7 @@ if ($sb == 'confirm')
      *read file and save it into importbank.temp_bank
      */
     $fbank=fopen($http->request('filename'),'r');
-    echo '<div class="content" style="width:80%;margin-left:10%">';
+    echo '<div class="content">';
     require_once('template/show_transfer.php');
     echo '</div>';
   }
