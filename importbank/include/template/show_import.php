@@ -12,19 +12,19 @@ echo HtmlInput::button('u','Tout décocher',$action);
 echo HtmlInput::hidden('sa',$_REQUEST['sa']);
 echo HtmlInput::hidden('delete','1');
 $action=" onclick=\"return confirm_box('purge','Vous confirmez ?');\"";
-echo HtmlInput::submit('delete','Supprimer la sélection',$action);
+echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 ?>
 <table class="table_large">
 	<TR>
-	<th> num transfert</th>
-	<Th>Date </Th>
-	<Th>Nom format</Th>
-	<th>Nouveau</th>
-	<th>Transfèré</th>
-	<th>Attente</th>
-	<th>Erreur</th>
-	<th>Effacé</th>
-	<Th>Supprimer </Th>
+	<th><?php echo _("num transfert")?></th>
+	<Th><?php echo _("Date")?> </Th>
+	<Th><?php echo _("Nom format")?></Th>
+	<th><?php echo _("Nouveau")?></th>
+	<th><?php echo _("Transfèré")?></th>
+	<th><?php echo _("Attente")?></th>
+	<th><?php echo _("Erreur")?></th>
+	<th><?php echo _("Effacé")?></th>
+	<Th><?php echo _("Supprimé")?> </Th>
 	<th></th>
 </TR>
 <?php
@@ -93,14 +93,15 @@ echo HtmlInput::button_anchor('Détail',$link.'&id='.$row['id']);
 
 <?php
 $action="onclick=\"select_checkbox('purge')\"";
-echo HtmlInput::button('s','Tout cocher',$action);
+echo HtmlInput::button('s',_('Tout cocher'),$action);
 
 $action="onclick=\"unselect_checkbox('purge')\"";
-echo HtmlInput::button('u','Tout décocher',$action);
+echo HtmlInput::button('u',_('Tout décocher'),$action);
 echo HtmlInput::hidden('sa',$_REQUEST['sa']);
 echo HtmlInput::hidden('delete','1');
-$action=" onclick=\"return confirm_box('purge','Vous confirmez ?');\"";
-echo HtmlInput::submit('delete','Supprimer la sélection',$action);
+$msg=_("Vous confirmez ?");
+$action=" onclick=\"return confirm_box('purge','$msg');\"";
+echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 ?>
 
 </form>

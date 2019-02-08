@@ -61,13 +61,15 @@ $skip->value=0;
 $skip->size=5;
 
 $nb_col=new INum('nb_col');
+
 /*
  * Step 2 : show the selected format and upload the file
  */
-if ( $_REQUEST ['sb'] == 'select_form')
+$sb=$http->request("sb");
+if ( $sb == 'select_form')
   {
       $format_id=$http->get("format","number");
-
+    if ( $p_format != '0')
       if ( $format_id != '0')
       {
 	$format_bank=new Format_Bank_Sql($cn,$format_id);
@@ -97,7 +99,7 @@ if ( $_REQUEST ['sb'] == 'select_form')
 /*
  * Step 3: upload the file, show it and let change the values of the format
  */
-if ( $_POST['sb']=='upload_file')
+if ( $sb =='upload_file')
   {
     $format_id=$http->post("format","number",-1);
     if ( $format_id == -1 ||isNumber($format_id) == 0 )  {
@@ -180,9 +182,9 @@ if ( $_POST['sb']=='upload_file')
 	$pos_date=$pos_amount=$pos_lib=$pos_operation_nb=$pos_third=$pos_extra=-1;
 
 	// Load the order of the header
-	if ( $_POST['format'] != 0)
+	if ( $http->post('format') != 0)
 	  {
-	    $format_bank=new Format_Bank_Sql($cn,$_POST ['format']);
+	    $format_bank=new Format_Bank_Sql($cn,$http->post('format'));
 	    $pos_date=$format_bank->pos_date;
 	    $pos_amount=$format_bank->pos_amount;
 	    $pos_lib=$format_bank->pos_lib;
@@ -208,9 +210,9 @@ if ( $_POST['sb']=='upload_file')
  * The file is now uploaded, we put in temp and show what has be done, and save the format (or update
  *  if already exist)
  */
-if ( $_POST['sb'] == 'confirm')
+if ($sb == 'confirm')
   {
-    $id=($_POST['format'] == 0)?-1:$_POST['format'];
+    $id=$http->post('format','number',-1);
 
     $format->value=$http->post('format_name');
     $jrn_def->selected=$http->post('jrn_def');
@@ -263,9 +265,9 @@ if ( $_POST['sb'] == 'confirm')
 	$fbank=fopen($filename,'r');
         $pos_date=$pos_amount=$pos_lib=$pos_operation_nb=$pos_third=$pos_extra=-1;
 	// Load the order of the header
-	if ( $_POST['format'] != 0)
+	if ( $http->post('format') != 0)
 	  {
-	    $format_bank=new Format_Bank_Sql($cn,$_POST ['format']);
+	    $format_bank=new Format_Bank_Sql($cn,$http->post('format'));
 	    $pos_date=$format_bank->pos_date;
 	    $pos_amount=$format_bank->pos_amount;
 	    $pos_lib=$format_bank->pos_lib;

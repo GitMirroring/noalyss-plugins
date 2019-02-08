@@ -32,7 +32,7 @@ switch ($sep_field->selected)
         $sp=';';
         break;
     default:
-        echo "Séparateur invalide ";
+        echo _("Séparateur invalide");
         exit();
 }
 /**
