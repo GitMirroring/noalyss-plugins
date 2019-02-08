@@ -1,6 +1,8 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+// Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
+
 /*!
  * @file
  * @brief : this file is called from Import_Bank::list_record , it lets you
@@ -9,6 +11,7 @@
  */
 // variable
 $dossier_id=Dossier::id();
+$http=new HttpInput();
 // Duplicate database conx
 //
 $conx2=clone $cn;
@@ -49,13 +52,13 @@ if ( ! $remove ):
 <?php echo HtmlInput::request_to_hidden(array('gDossier','plugin_code','ac','sb','sa','id',$filter->name))?>
 <?php echo HtmlInput::hidden('form_action2','');?>
 <?php echo HtmlInput::submit('delete_record',_('Effacer'),
-        ' onclick="$(\'form_action2\').value=\'delete_record\';"');?>
+        ' onclick="waiting_box();$(\'form_action2\').value=\'delete_record\';"');?>
 <?php echo HtmlInput::submit('transfer_record',_('Transfèrer'),
-        ' onclick="$(\'form_action2\').value=\'transfer_record\';"');?>
+        ' onclick="waiting_box();$(\'form_action2\').value=\'transfer_record\';"');?>
 <?php echo HtmlInput::submit('suggest_record',_('Reconciliation automatique'),
-        ' onclick="$(\'form_action2\').value=\'reconcile_auto\';"');?>
+        ' onclick="waiting_box();$(\'form_action2\').value=\'reconcile_auto\';"');?>
 <?php echo HtmlInput::submit('selected_record',_('Opérations sélectionnées'),
-        ' onclick="$(\'form_action2\').value=\'selected_record\';"');?>
+        ' onclick="waiting_box();$(\'form_action2\').value=\'selected_record\';"');?>
     <select name="select_action" id="select_action">
         <option selected="" value="0"><?php echo _("--choix--")?>
         </option>
@@ -98,7 +101,7 @@ if ( ! $remove ):
 </TR>
 <?php 
 	$gdossier=Dossier::id();
-	$plugin_code=$_REQUEST['plugin_code'];
+	$plugin_code=$http->request('plugin_code');
 	for ($i=0;$i<Database::num_row($ret);$i++):
             $row=Database::fetch_array($ret,$i);
             $suggest=$conx2->execute('get_suggest',array($row['id']));
@@ -151,7 +154,7 @@ if ( ! $remove ):
     } else { 
             $text= sprintf(_('Possibles %d'),count($a_suggest));
             $js_suggest=sprintf("onclick=\"display_suggest('%s','%s','%s')\"",
-                    $dossier_id,$_REQUEST['plugin_code'],$row["id"]);
+                    $dossier_id,$plugin_code,$row["id"]);
             echo HtmlInput::anchor($text, "", $js_suggest);
     }
     ?>
@@ -215,7 +218,7 @@ if ( ! $remove ):
                             'status':<?php echo  $filter->selected;?>,
                             'plugin_code':'<?php echo $plugin_code;?>',
                             'import_id':<?php echo $array[0]['id'];?>,
-                            'ac':'<?php echo $_REQUEST['ac']?>'
+                            'ac':'<?php echo $http->request("ac")?>'
                 },
                 onSuccess:function(req,json){
                     remove_waiting_box();

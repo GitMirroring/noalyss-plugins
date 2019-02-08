@@ -1,14 +1,19 @@
 /* This file is part of NOALYSS and is under GPL see licence.txt */
+/* Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be*/
+
 function reconcilie(target,dossier_id,p_id,plugin_code,tiers)
 {
     var qs="gDossier="+dossier_id+'&plugin_code='+plugin_code+'&act=show&id='+p_id+'&ctl='+target+"&target="+tiers;
-
+    waiting_box();
     var action=new Ajax.Request ( 'ajax.php',
 				  {
 				      method:'get',
 				      parameters:qs,
 				      onFailure:error_box,
-				      onSuccess:success_box
+				      onSuccess:function (req,json) {
+				          success_box(req,json);
+				          remove_waiting_box();
+                      }
 				  }
 				);
     if ( $(target))

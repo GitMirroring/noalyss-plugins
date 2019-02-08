@@ -16,10 +16,13 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+// Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
+
+$http=new HttpInput();
 $url=array(
     "gDossier"=>dossier::id(),
-    "plugin_code"=>$_REQUEST['plugin_code'],
-    "ac"=>$_REQUEST['ac']);
+    "plugin_code"=>$http->request('plugin_code'),
+    "ac"=>$http->request("ac"));
 /*
  * Step 1/4
  */
@@ -96,7 +99,7 @@ if ( $_REQUEST ['sb'] == 'select_form')
  */
 if ( $_POST['sb']=='upload_file')
   {
-    $format_id=$format=$http->post("format","number",-1);
+    $format_id=$http->post("format","number",-1);
     if ( $format_id == -1 ||isNumber($format_id) == 0 )  {
         alert(_('Format inconnu'));
         return;
@@ -114,14 +117,14 @@ if ( $_POST['sb']=='upload_file')
      */
     if ( ! isset($_POST['correct_format']))
       {
-	$format->value=$_POST['format_name'];
-	$jrn_def->selected=$_POST['jrn_def'];
-	$sep_field->selected=$_POST['sep_field'];
-	$sep_thousand->selected=$_POST['sep_thous'];
-	$sep_decimal->selected=$_POST['sep_dec'];
-	$format_date->selected=$_POST['format_date'];
-	$nb_col->value=$_POST['nb_col'];
-	$skip->value=$_POST['skip'];
+	$format->value=$http->post('format_name');
+	$jrn_def->selected=$http->post('jrn_def');
+	$sep_field->selected=$http->post('sep_field');
+	$sep_thousand->selected=$http->post('sep_thous');
+	$sep_decimal->selected=$http->post('sep_dec');
+	$format_date->selected=$http->post('format_date');
+	$nb_col->value=$http->post('nb_col');
+	$skip->value=$http->post('skip');
 
 	if ( trim($_FILES['import_file']['name']) == '')
 	  {
@@ -159,17 +162,17 @@ if ( $_POST['sb']=='upload_file')
       }
     else
       {
-	$format->value=$_POST['format_name'];
-	$jrn_def->selected=$_POST['jrn_def'];
-	$sep_field->selected=$_POST['sep_field'];
-	$sep_thousand->selected=$_POST['sep_thous'];
-	$sep_decimal->selected=$_POST['sep_dec'];
-	$format_date->selected=$_POST['format_date'];
-	$nb_col->value=$_POST['nb_col'];
-	$skip->value=$_POST['skip'];
+	$format->value=$http->post('format_name');
+	$jrn_def->selected=$http->post('jrn_def');
+	$sep_field->selected=$http->post('sep_field');
+	$sep_thousand->selected=$http->post('sep_thous');
+	$sep_decimal->selected=$http->post('sep_dec');
+	$format_date->selected=$http->post('format_date');
+	$nb_col->value=$http->post('nb_col');
+	$skip->value=$http->post('skip');
 
 
-	$filename=$_POST['filename'];
+	$filename=$http->post('filename');
 
 	$fbank=fopen($filename,'r');
 	$pos_date=$pos_amount=$pos_lib=$pos_operation_nb=-1;
@@ -209,24 +212,24 @@ if ( $_POST['sb'] == 'confirm')
   {
     $id=($_POST['format'] == 0)?-1:$_POST['format'];
 
-    $format->value=$_POST['format_name'];
-    $jrn_def->selected=$_POST['jrn_def'];
-    $sep_field->selected=$_POST['sep_field'];
-    $sep_thousand->selected=$_POST['sep_thous'];
-    $sep_decimal->selected=$_POST['sep_dec'];
-    $format_date->selected=$_POST['format_date'];
-    $nb_col->value=$_POST['nb_col'];
-    $skip->value=$_POST['skip'];
+    $format->value=$http->post('format_name');
+    $jrn_def->selected=$http->post('jrn_def');
+    $sep_field->selected=$http->post('sep_field');
+    $sep_thousand->selected=$http->post('sep_thous');
+    $sep_decimal->selected=$http->post('sep_dec');
+    $format_date->selected=$http->post('format_date');
+    $nb_col->value=$http->post('nb_col');
+    $skip->value=$http->post('skip');
 
     $format_bank=new Format_Bank_Sql($cn,$id);
-    $format_bank->format_name=$_POST['format_name'];
-    $format_bank->jrn_def_id=$_POST['jrn_def'];
-    $format_bank->sep_field=$_POST['sep_field'];
-    $format_bank->sep_thousand=$_POST['sep_thous'];
-    $format_bank->sep_decimal=$_POST['sep_dec'];
-    $format_bank->format_date=$_POST['format_date'];
-    $format_bank->nb_col=$_POST['nb_col'];
-    $format_bank->skip=$_POST['skip'];
+    $format_bank->format_name=$http->post('format_name');
+    $format_bank->jrn_def_id=$http->post('jrn_def');
+    $format_bank->sep_field=$http->post('sep_field');
+    $format_bank->sep_thousand=$http->post('sep_thous');
+    $format_bank->sep_decimal=$http->post('sep_dec');
+    $format_bank->format_date=$http->post('format_date');
+    $format_bank->nb_col=$http->post('nb_col');
+    $format_bank->skip=$http->post('skip');
      /**
     * Check that the destination ledger is well configured and the accounting
     * is properly set and existing
@@ -248,14 +251,14 @@ if ( $_POST['sb'] == 'confirm')
     /*
      * Verify that we have at least date + amount, and not duplicate
      */
-    $check=Import_Bank::is_valid_header($_POST['header']);
+    $check=Import_Bank::is_valid_header($http->post('header'));
     if ( $check != '' )
       {
 	alert($check);
 	/*
 	 * Back to step 3 !
 	 */
-	$filename=$_POST['filename'];
+	$filename=$http->post('filename');
 
 	$fbank=fopen($filename,'r');
         $pos_date=$pos_amount=$pos_lib=$pos_operation_nb=$pos_third=$pos_extra=-1;
@@ -281,9 +284,11 @@ if ( $_POST['sb'] == 'confirm')
     /*
      * save the column position for the date, amount,...
      */
-    for($i=0;$i<count($_POST['header']);$i++)
+    $aHeader=$http->post("header");
+    $nb_header=count($aHeader);
+    for($i=0;$i<$nb_header;$i++)
       {
-	switch($_POST['header'][$i])
+	switch($aHeader[$i])
 	  {
 	  case 0:
 	    $format_bank->pos_date=$i;
@@ -310,7 +315,7 @@ if ( $_POST['sb'] == 'confirm')
     /*
      *read file and save it into importbank.temp_bank
      */
-    $fbank=fopen($_REQUEST['filename'],'r');
+    $fbank=fopen($http->request('filename'),'r');
     echo '<div class="content">';
     require_once('template/show_transfer.php');
     echo '</div>';
