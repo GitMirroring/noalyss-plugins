@@ -331,7 +331,7 @@ class Import_Bank
                 $acc_op->amount=$row->amount;
                 $acc_op->f_id=$row->f_id;
                 $acc_op->qcode=$quick_code;
-                $r=$acc_op->insert_jrnx();
+                $j_jrnx_id=$acc_op->insert_jrnx();
 
                 $acc_op->desc=$row->tp_third." ".$row->libelle." ".$row->tp_extra;
                 $jr_id=$acc_op->insert_jrn();
@@ -342,7 +342,7 @@ class Import_Bank
                         array($internal, $jr_id));
 
                 $fin_ledger->insert_quant_fin($card_bank, $jr_id, $row->f_id,
-                        $row->amount);
+					      $row->amount,$j_jrnx_id);
 
                 // insert rapt
                 if (trim($row->tp_rec)!='')
