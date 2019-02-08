@@ -69,7 +69,6 @@ $sb=$http->request("sb");
 if ( $sb == 'select_form')
   {
       $format_id=$http->get("format","number");
-    if ( $p_format != '0')
       if ( $format_id != '0')
       {
 	$format_bank=new Format_Bank_Sql($cn,$format_id);
