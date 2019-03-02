@@ -57,7 +57,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
      * @global $cn database conx
      * @param $p_id pk of rapav_declaration
      * @param $p_orient
-     *        value : 
+     *        value :
      *           - list : for a list
      *           - table : to have a table (if using step)
      */
@@ -236,17 +236,17 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             $file_to_save=$file_to_parse;
         }
         $this->load_document($dirname.DIRECTORY_SEPARATOR.$file_to_save);
-        
+
         if (GENERATE_PDF == 'YES') {
             $this->save_pdf($dirname,$file_to_save);
         }
     }
-    
+
     private function save_pdf($p_dir,$p_file)
     {
         global $cn;
         // remove extension
-        $ext = strrpos($p_file, ".");
+          $ext = strrpos($p_file, ".");
         $filetosend = substr($p_file, 0, $ext);
         $filetosend .=".pdf";
 
@@ -259,7 +259,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             $this->d_pdf_lob=$cn->lo_import($p_dir.DIRECTORY_SEPARATOR.$filetosend);
             if ($this->d_pdf_lob==false)
             {
-                echo_warning(sprintf ( _("ne peut pas importer [%s]"),$filetosend));
+                echo_warning(sprintf ( _("Echec import  [%s]"),$filetosend));
                 return 1;
             }
             $this->d_pdf_size=filesize($p_file);
@@ -269,7 +269,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             $cn->commit();
         } else {
             // convert to PDF fails, just a warning message
-            $msg=sprintf ( _("ne peut pas créer le pdf [%s]"),$filetosend);
+            $msg=sprintf ( _("Echec création PDF [%s]"),$filetosend);
             echo_warning($msg);
             return 1;
         }
@@ -296,13 +296,13 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             $array=$cn->get_array("select '<<'||dr_code||'>>' as code,dr_amount from rapport_advanced.declaration_row where d_id=$1 and dr_type=3",
                     array($this->d_id));
             $array_mult=$cn->get_array("select '<<'||dr_code||'>>' as code,
-                '<<'||dr_code||'_LIB>>' as code_lib, 
-                '<<'||dr_code||'_ACC>>' as code_acc, 
+                '<<'||dr_code||'_LIB>>' as code_lib,
+                '<<'||dr_code||'_ACC>>' as code_acc,
                 dr_account,
                 dr_amount,dr_libelle from rapport_advanced.declaration_row where d_id=$1 and dr_type=9 and dr_amount <> 0 order by dr_order",
                     array($this->d_id));
         }
-        
+
         // open the files
         $ifilename=$p_dir.'/'.$p_filename;
         $ifile=fopen($ifilename, 'r');
@@ -331,7 +331,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         // Do the same but for multiple account
         if ($array_mult==false)
         {
-            
+
         }
         else
         {
@@ -360,12 +360,12 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                         $idx++;
                     }
                 }
-                
+
                  $buffer=\Document::replace_value($buffer,$value['code'],$value['dr_amount'],1,$p_type);
-               
+
             }
-            
-            // clean all unused 
+
+            // clean all unused
             for ($k=0; $k<$idx; $k++)
             {
                 $code=$a_code_clean[$k];
@@ -376,7 +376,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 $buffer=preg_replace("/".$code_acc."/", "", $buffer);
             }
         }
-        
+
         // write to output
         fwrite($ofile, $buffer);
 
@@ -393,7 +393,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
     }
 
     /**
-     * 
+     *
      * @global $cn $cn
      * @global type $g_parameter
      * @param type $p_dir
@@ -430,9 +430,9 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             $periode=new \Periode($cn,$p_id);
             $exercice=$periode->get_exercice();
         }
-        
+
         $array[]=array('code'=>'EXERCICE','value'=>$exercice);
-        
+
         // interval in days , months or year
         $date_start=\DateTime::createFromFormat('d.m.Y', $this->d_start);
         $date_end=\DateTime::createFromFormat('d.m.Y', $this->d_end);
@@ -442,9 +442,9 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $array[]=array('code'=>'INTERVAL_DAY', 'value'=>$interval->format('%a'));
         $array[]=array('code'=>'INTERVAL_MONTH', 'value'=>$interval->format('%m')+$interval_year*12);
         $array[]=array('code'=>'INTERVAL_YEAR', 'value'=>$interval_year);
-        
-        
-        
+
+
+
         // open the files
         $ifile=fopen($p_dir.'/'.$p_filename, 'r');
 
@@ -518,7 +518,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $cn->commit();
     }
 
-    
+
     /**
      *
      * @global $cn $cn
@@ -708,7 +708,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $url='extension.raw.php'.$url.'&amp;act=export_decla_document&amp;id='.$this->d_id;
         return \HtmlInput::anchor($this->d_filename, $url);
     }
-    
+
     function anchor_pdf()
     {
         $url=\HtmlInput::request_to_string(array('gDossier', 'ac', 'plugin_code'));
@@ -870,7 +870,7 @@ class Rapav_Declaration_Param
                 $exercice=$exercice_n;
                 break;
             case 3:
-                
+
                 $exercice=$exercice_n-1;
                 break;
             case 4:
@@ -977,16 +977,16 @@ class Rapav_Declaration_Param
     }
 
     /**
-     * @brief find depending accounting 
+     * @brief find depending accounting
      */
     function get_depending()
     {
         global $cn;
-        $accounting=$cn->get_value(" select tmp_val 
-                from rapport_advanced.formulaire_param_detail 
+        $accounting=$cn->get_value(" select tmp_val
+                from rapport_advanced.formulaire_param_detail
                 where p_id=$1", array($this->param->p_id));
 
-        $array=$cn->get_array("select pcm_val,pcm_lib from  tmp_pcmn  where 
+        $array=$cn->get_array("select pcm_val,pcm_lib from  tmp_pcmn  where
                  pcm_val like $1||'%' order by pcm_val::text", array($accounting));
 
         return $array;
@@ -1194,7 +1194,7 @@ class Rapav_dd_Account_Tva extends Rapav_Declaration_Detail
         {
             $sql="select coalesce(sum(qs_vat),0) as amount
 						from quant_sold join jrnx as jrn1  using (j_id)
-						where qs_vat_code=$1 
+						where qs_vat_code=$1
 						$sql_date
 						and j_poste::text like ($4)  $filter_ledger";
 
