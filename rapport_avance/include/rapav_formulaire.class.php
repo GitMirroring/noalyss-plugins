@@ -276,7 +276,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
             }
             // the upload in the database is successfull
             $p_rapav->f_lob=$oid;
-            $p_rapav->f_filename=$_FILES['rapav_template']['name'];
+            $p_rapav->f_filename=Rapav_Formulaire::normalize_filename($_FILES['rapav_template']['name']);
             $p_rapav->f_mimetype=$_FILES['rapav_template']['type'];
             $p_rapav->f_size=$_FILES['rapav_template']['size'];
 
@@ -553,6 +553,21 @@ class RAPAV_Formulaire extends Formulaire_Sql
             \record_log($exc->getTraceAsString());
             throw $exc;
         }
+    }
+    /**
+     * There is an issue when converting in PDF thank the unoconv utility, it fails with space or accentuated charactere
+     * 
+     * @param type $p_filename
+     */
+    static  function normalize_filename($p_filename)
+    {
+        $result=str_replace(["à","â","ä"],"a",$p_filename);
+        $result=str_replace(["é","è","ë","ê"],"e",$result);
+        $result=str_replace(["ù","ü","û"],"u",$result);
+        $result=str_replace(["ô","ö"],"o",$result);
+        $result=str_replace("ç","c",$result);
+        $result=str_replace(" ","_",$result);
+        return $result;
     }
 
 }
