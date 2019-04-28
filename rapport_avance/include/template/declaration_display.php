@@ -88,7 +88,7 @@ switch($row['dr_type'])
 		break;
         case 9:
             if ( $row['dr_amount'] == 0) {
-                continue;
+                break ;
             }
             	$input=new INum('amount[]',$row['dr_amount']);
 		$input->size=15;

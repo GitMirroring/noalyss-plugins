@@ -19,14 +19,14 @@
 */
 
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
-
-$path='/home/dany/developpement/phpcompta/noalyss/include:..:../include:/usr/share/php/PHPUnit';
-$old_path=  get_include_path();
-set_include_path($old_path.':'.$path);
-require_once 'Framework/SelfDescribing.php';
-require_once 'Framework/Test.php';
-require_once 'Framework/Assert.php';
-require_once 'Framework/TestCase.php';
-require_once 'database.class.php';
-require_once 'noalyss_parameter_folder.class.php';
-
+$NOALYSS_install_transform='/home/dany/developpement/phpcompta/noalyss';
+require_once $NOALYSS_install_transform.'/include/config.inc.php';
+require_once $NOALYSS_install_transform.'/include/constant.php';
+require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once NOALYSS_INCLUDE.'/class/noalyss_parameter_folder.class.php';
+require_once "../include/install_transform.class.php";
+require_once "../include/transform_client.class.php";
+require_once "../include/transform_declarant.class.php";
+require_once "../include/transform_intervat.class.php";
+require_once "../include/transform_representative.class.php";
+require_once "../include/transform_sql.class.php";
