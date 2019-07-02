@@ -276,7 +276,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
             }
             // the upload in the database is successfull
             $p_rapav->f_lob=$oid;
-            $p_rapav->f_filename=$_FILES['rapav_template']['name'];
+            $p_rapav->f_filename=Rapav_Formulaire::normalize_filename($_FILES['rapav_template']['name']);
             $p_rapav->f_mimetype=$_FILES['rapav_template']['type'];
             $p_rapav->f_size=$_FILES['rapav_template']['size'];
 
@@ -445,6 +445,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
             if (isset($first[1]))
                 $form->f_description=$first[1];
             $form->insert();
+          
             // now come the formulaire_param until the keyword RAPAV_DETAIL is met
             while (($csv=\fgetcsv($in, 0, ";"))!=FALSE)
             {
@@ -478,13 +479,16 @@ class RAPAV_Formulaire extends Formulaire_Sql
                 {
                     $t[12]=0;
                 }
+                $t[13]=$form->f_id;
                 $cn->get_array("INSERT INTO rapport_advanced.restore_formulaire_param_detail(
         fp_id, p_id, tmp_val, tva_id, fp_formula, fp_signed, jrn_def_type,
-        tt_id, type_detail, with_tmp_val, type_sum_account, operation_pcm_val,date_paid)
-                            VALUES ($1, $2, $3, $4, $5, $6, $7,$8, $9, $10, $11, $12,$13)", $t);
+        tt_id, type_detail, with_tmp_val, type_sum_account, operation_pcm_val,date_paid,f_id)
+                            VALUES ($1, $2, $3, $4, $5, $6, $7,$8, $9, $10, $11, $12,$13,$14)", $t);
             }
+
             /// Update now the table  rapport_advanced.restore_formulaire_param and set the correct pk
-            /// $cn->exec_sql("update rapport_advanced.restore_formulaire_param set p_id=nextval('rapport_advanced.formulaire_param_p_id_seq')");
+             //$cn->exec_sql("update rapport_advanced.restore_formulaire_param set p_id=nextval('rapport_advanced.formulaire_param_p_id_seq')");
+             $cn->exec_sql("update rapport_advanced.restore_formulaire_param set p_code=null where p_code=''");
             // Insert row by row + detail
             $array=$cn->get_array("select p_id,p_code,p_libelle,p_order,f_id,t_id from rapport_advanced.restore_formulaire_param where f_id=$1",
                     array($form->f_id));
@@ -493,6 +497,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
                     'select p_id,tmp_val,tva_id,fp_formula,fp_signed, jrn_def_type,tt_id,type_detail,with_tmp_val,type_sum_account,operation_pcm_val,date_paid
                                     from  rapport_advanced.restore_formulaire_param_detail where p_id=$1');
             $nb=count($array);
+            
             for ($e=0; $e<$nb; $e++)
             {
                 // Insert first into  rapport_advanced.formulaire_param
@@ -538,6 +543,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
 
 
             $cn->exec_sql('delete from  rapport_advanced.restore_formulaire_param where f_id=$1', array($form->f_id));
+            $cn->exec_sql('delete from  rapport_advanced.restore_formulaire_param_detail where f_id=$1', array($form->f_id));
             $cn->commit();
         }
         catch (\Exception $exc)
@@ -547,6 +553,21 @@ class RAPAV_Formulaire extends Formulaire_Sql
             \record_log($exc->getTraceAsString());
             throw $exc;
         }
+    }
+    /**
+     * There is an issue when converting in PDF thank the unoconv utility, it fails with space or accentuated charactere
+     * 
+     * @param type $p_filename
+     */
+    static  function normalize_filename($p_filename)
+    {
+        $result=str_replace(["à","â","ä"],"a",$p_filename);
+        $result=str_replace(["é","è","ë","ê"],"e",$result);
+        $result=str_replace(["ù","ü","û"],"u",$result);
+        $result=str_replace(["ô","ö"],"o",$result);
+        $result=str_replace("ç","c",$result);
+        $result=str_replace(" ","_",$result);
+        return $result;
     }
 
 }

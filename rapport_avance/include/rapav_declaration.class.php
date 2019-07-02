@@ -249,7 +249,6 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
           $ext = strrpos($p_file, ".");
         $filetosend = substr($p_file, 0, $ext);
         $filetosend .=".pdf";
-
 //        system(OFFICE . escapeshellarg($p_dir.DIRECTORY_SEPARATOR.$p_file), $status);
         passthru(OFFICE . escapeshellarg($p_dir.DIRECTORY_SEPARATOR.$p_file), $status);
         if ($status == 0)
