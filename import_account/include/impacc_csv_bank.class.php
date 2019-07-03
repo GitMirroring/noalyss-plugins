@@ -19,7 +19,7 @@
 
 
 /*!
- * @file 
+ * @file
  * @brief Filter for the Financial format
  *
  */
@@ -57,7 +57,7 @@ class Impacc_Csv_Bank
                 $insert->id_acc=$row[2];
                 $insert->id_pj=$row[3];
                 $insert->id_label=$row[4];
-                $insert->id_amount_novat=$row[5];
+                $insert->id_amount_novat_conv=$row[5];
             }
             $insert->insert();
         }
@@ -69,19 +69,19 @@ class Impacc_Csv_Bank
     {
         bcscale(4);
         $cn=Dossier::connect();
-        
+
         // Get the code_group
         $code_group=$p_row;
-        
+
         // get all rows from this group
         $t=new Impacc_Import_detail_SQL($cn);
         $all_row=$t->collect_objects("where import_id=$1 and id_code_group=$2",
                 array($p_row['import_id'],$p_row['id_code_group']));
-        
+
         // No block due to analytic
         global $g_parameter;
         $g_parameter->MY_ANALYTIC="N";
-        
+
         // Initialise the array
         $array=array();
          // The first row gives all the information , the others of the group
@@ -92,9 +92,9 @@ class Impacc_Csv_Bank
         $array['e_concerned0']="";
         $array['e_other0_comment']=$all_row[0]->id_label;
         // Must be transformed into DD.MM.YYYY
-        $array['dateop0']=$all_row[0]->id_date_conv; 
+        $array['dateop0']=$all_row[0]->id_date_conv;
         $array['e_pj']=$all_row[0]->id_pj;
-        
+
         $array['mt']=microtime();
         $array['jrn_type']='FIN';
         $array["e_other0_amount"]=$all_row[0]->id_amount_novat;
@@ -110,27 +110,27 @@ class Impacc_Csv_Bank
        for ( $i=0;$i< $nb_group;$i++)
        {
             $array=$this->adapt($a_group[$i]);
-            
+
             //Complete the array
             $array["p_jrn"]=$p_ledger->id;
-            
+
             //Receipt
             if (trim($array['e_pj'])=="") $array["e_pj"]=$p_ledger->guess_pj();
             $array['e_pj_suggest']=$p_ledger->guess_pj();
-            
+
             // Because of a bug in Acc_Ledger_Fin we have to unset this
-            // global variable 
+            // global variable
             unset($_FILES);
-            
+
             // Insert
             $p_ledger->insert($array);
-            
+
            // Update this group , status = 2  , jr_id
            // and date_payment
             $cn->exec_sql("update impacc.import_detail set id_status=2 where id_code_group=$1",
                     array($a_group[$i]['id_code_group']));
-            
+
        }
-       
+
     }
 }
