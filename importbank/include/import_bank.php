@@ -212,7 +212,8 @@ if ( $sb =='upload_file')
 if ($sb == 'confirm')
   {
     $id=$http->post('format','number',-1);
-
+    $id=($id==0)?-1:$id;
+    
     $format->value=$http->post('format_name');
     $jrn_def->selected=$http->post('jrn_def');
     $sep_field->selected=$http->post('sep_field');
