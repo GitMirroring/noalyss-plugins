@@ -21,13 +21,12 @@
 <?php echo Icon_Action::close($ctl)?>
 
 <?php
-echo h2info('Détail opération');
-	if ($bi->id=='')
-	{
-		echo h2('Opération effacée','class="notice"');
-		return;
-	}
-echo 		h2('Opération effacée','class="notice"');
+echo h2info(_('Détail opération'));
+echo 		h2(_('Opération effacée'),'class="notice"');
+if ($bi->id=='')
+{
+         return;
+}
 
 ?>
 
