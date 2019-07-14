@@ -145,6 +145,7 @@ class Import_Bank
         $filter->selected=HtmlInput::default_value('fil_status', 0, $_GET);
         $sql_filter='';
         $sql_filter=Import_Bank::convert_status_sql($filter->selected);
+        
         $array=$cn->get_array('select a.id as id,to_char(i_date,\'DD.MM.YYYY HH24:MI\') as i_date,format_name,jrn_def_id
 				from importbank.import as a
 				left join importbank.format_bank as b on (format_bank_id=b.id)
@@ -161,7 +162,9 @@ class Import_Bank
                                 tp_rec,
 				status,
 				libelle,
-		       		tp_third, tp_extra,is_checked
+		       		tp_third, tp_extra,is_checked,
+                                (select count(*) from importbank.duplicate_record where temp_bank_id = temp_bank.id) as
+                                nb_duplicate
 			  FROM importbank.temp_bank
 			  where import_id=$1 $sql_filter
 			  order by tp_date,ref_operation,amount", array($p_id));
@@ -590,66 +593,81 @@ class Import_Bank
      * @brief Try to find the concerned operation, fill the table suggest_bank.
      * 
      * @param type $p_id import.id
-     * @param type $all only checked or all
      */
-    static function reconcile_auto($p_id,$all=true)
+    static function reconcile_auto($p_id)
     {
         $cn=Dossier::connect();
+        try {
+            $cn->start();
+            // clean importbank.suggest_bank
+            $cn->exec_sql("delete 
+                    from importbank.suggest_bank 
+                    where 
+                    temp_bank_id in (select temp_bank.id from importbank.temp_bank where import_id=$1)"
+                    ,[$p_id]);
 
-        $sql="
-            insert into importbank.suggest_bank (temp_bank_id,jr_id,f_id)
-            select distinct tb.id, jrn.jr_id,jrnx.f_id 
-            from 
-            jrnx ,
-            jrn ,
-            importbank.temp_bank as tb ,
-            jrn_info 
-            where
-            jrnx.j_grpt=jrn.jr_grpt_id
-            and  j_date > tb.tp_date - interval '90 days'
-            and j_date < tb.tp_date + interval '90 days'
-            and jrn_info.jr_id = jrn.jr_id
-            and tb.status = 'N'
-            and tb.import_id=$1
-            and jrnx.f_id is not null
-            and ( (amount < 0 and j_debit = false ) or (amount > 0 and j_debit=true))
-            and tb.id not in (select temp_bank_id from importbank.suggest_bank)
-            and jrn_info.id_type in ('OTHER','BON_COMMANDE')
-            and coalesce(jrn_info.ji_value,'') != ''
-            and  
-             ( position ( lower(jrn_info.ji_value) in lower(tb.libelle)) > 0
-             or position ( lower(jrn_info.ji_value) in lower(tb.tp_extra)) > 0
-             )
-        ";
-        $cn->exec_sql($sql,array($p_id));
+            // Find related info from jrn thanks the communication field
+            $sql="
+                insert into importbank.suggest_bank (temp_bank_id,jr_id,f_id)
+                select distinct tb.id, jrn.jr_id,jrnx.f_id 
+                from 
+                jrnx ,
+                jrn ,
+                importbank.temp_bank as tb ,
+                jrn_info 
+                where
+                jrnx.j_grpt=jrn.jr_grpt_id
+                and  j_date > tb.tp_date - interval '90 days'
+                and j_date < tb.tp_date + interval '90 days'
+                and jrn_info.jr_id = jrn.jr_id
+                and tb.status = 'N'
+                and tb.import_id=$1
+                and jrnx.f_id is not null
+                and ( (amount < 0 and j_debit = false ) or (amount > 0 and j_debit=true))
+                and tb.id not in (select temp_bank_id from importbank.suggest_bank)
+                and jrn_info.id_type in ('OTHER','BON_COMMANDE')
+                and coalesce(jrn_info.ji_value,'') != ''
+                and  
+                 ( position ( lower(jrn_info.ji_value) in lower(tb.libelle)) > 0
+                 or position ( lower(jrn_info.ji_value) in lower(tb.tp_extra)) > 0
+                 )
+            ";
+            $cn->exec_sql($sql,array($p_id));
 
-        $sql="
-            insert into importbank.suggest_bank (temp_bank_id,jr_id,f_id)
-            select distinct tb.id, jr_id,jrnx.f_id 
-            from 
-            jrnx ,
-            jrn ,
-            importbank.temp_bank as tb
-            where
-            jrnx.j_grpt=jrn.jr_grpt_id
-            and  j_date > tb.tp_date - interval '80 days'
-            and j_date < tb.tp_date + interval '80 days'
-            and tb.status = 'N'
-            and tb.import_id=$1
-            and abs(amount) = j_montant
-            and ( (amount < 0 and j_debit = false ) or (amount > 0 and j_debit=true))
-            and jrnx.f_id is not null
-            and tb.id not in (select temp_bank_id from importbank.suggest_bank)
-            and not exists (select jrn_rapt.jr_id from jrn_rapt 
-                    where jrn_rapt.jr_id = jrn.jr_id 
-                    or jrn_rapt.jra_concerned =jrn.jr_id)
-            and not exists (select lc.j_id from letter_cred as lc where
-                    lc.j_id=jrnx.j_id or lc.jl_id = jrnx.j_id)
-            and not exists (select ld.j_id from letter_deb as ld where
-                    ld.j_id=jrnx.j_id or ld.jl_id = jrnx.j_id);
-        ";
-        $cn->exec_sql($sql,array($p_id));
-              
+            // Find related info from jrn thanks amount and date
+            $sql="
+                insert into importbank.suggest_bank (temp_bank_id,jr_id,f_id)
+                select distinct tb.id, jr_id,jrnx.f_id 
+                from 
+                jrnx ,
+                jrn ,
+                importbank.temp_bank as tb
+                where
+                jrnx.j_grpt=jrn.jr_grpt_id
+                and  j_date > tb.tp_date - interval '90 days'
+                and j_date < tb.tp_date + interval '90 days'
+                and tb.status = 'N'
+                and tb.import_id=$1
+                and abs(amount) = j_montant
+                and ( (amount < 0 and j_debit = false ) or (amount > 0 and j_debit=true))
+                and jrnx.f_id is not null
+                and tb.id not in (select temp_bank_id from importbank.suggest_bank)
+                and not exists (select jrn_rapt.jr_id from jrn_rapt 
+                        where jrn_rapt.jr_id = jrn.jr_id 
+                        or jrn_rapt.jra_concerned =jrn.jr_id)
+                and not exists (select lc.j_id from letter_cred as lc where
+                        lc.j_id=jrnx.j_id or lc.jl_id = jrnx.j_id)
+                and not exists (select ld.j_id from letter_deb as ld where
+                        ld.j_id=jrnx.j_id or ld.jl_id = jrnx.j_id);
+            ";
+            $cn->exec_sql($sql,array($p_id));
+            $cn->commit();
+        } 
+        catch (Exception $e) {
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$e->getMessage());
+            record_log($e->getTraceAsString());
+            $cn->rollback();
+        }
     }
     /**
      * Convert the status (0 to 5 to importbank.temp_bank.status which is 
@@ -684,4 +702,150 @@ class Import_Bank
         }
         return $sql_filter;
     }
+    /**
+     * @brief find the duplicate into other loading 
+     * 
+     * @param int $p_id : id import
+     */
+    static function find_duplicate($p_id)
+    {
+         // find alread recorded
+        $sql="select
+                tb1.import_id,
+                tb2.id,
+                tb1.id,
+                10
+              from importbank.temp_bank as tb1 
+              , importbank.temp_bank as tb2 
+              where
+                tb2.amount=tb1.amount
+                and to_char(tb1.tp_date,'YYYYMMDD')=to_char(tb1.tp_date,'YYYYMMDD')
+                and tb1.jrn_def_id=tb2.jrn_def_id
+                and tb1.libelle=tb2.libelle
+                and tb1.tp_extra=tb2.tp_extra
+                and tb1.id <> tb2.id
+                and tb1.import_id = $1
+                ";
+        try {
+            $cn=Dossier::connect();
+            $cn->start();
+            $cn->exec_sql("delete from importbank.duplicate_record where import_id=$1 and temp_bank_id2 is not null",[$p_id]);
+            $a_record=$cn->exec_sql(
+                    "insert into importbank.duplicate_record (import_id,temp_bank_id2,temp_bank_id,is_similar) ".
+                    $sql,[$p_id]);
+            $cn->commit();
+        } catch (Exception $ex) {
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$e->getMessage());
+            record_log($e->getTraceAsString());
+            $cn->rollback();
+        }
+        
+        
+    }
+    /**
+     * Find among the recorded operation, the purpose is to avoid to
+     * record twice the same
+     * 
+     * @param int $p_id : id importbank.import
+     */
+    static  function find_recorded($p_id)
+    {
+        // find alread recorded
+        $sql="select
+                tb1.import_id,
+                jr_id,
+                tb1.id,
+                case when trim(tb1.libelle) = trim(j1.jr_comment) then 10
+                else 1
+                end  as is_similar
+              from importbank.temp_bank as tb1 
+                   join jrn as j1 on (j1.jr_def_id=tb1.jrn_def_id)  
+              where
+                j1.jr_montant=abs(tb1.amount) 
+                and to_char(tb1.tp_date,'YYYYMMDD')=to_char(j1.jr_date,'YYYYMMDD')
+                and tb1.status not in ( 'T','D')
+                and tb1.import_id=$1";
+        try {
+            $cn=Dossier::connect();
+            $cn->start();
+            $cn->exec_sql("delete from importbank.duplicate_record where import_id=$1 and temp_bank_id2 is null",[$p_id]);
+            $a_record=$cn->exec_sql(
+                    "insert into importbank.duplicate_record (import_id,jr_id,temp_bank_id,is_similar) ".
+                    $sql,[$p_id]);
+            $cn->commit();
+        } catch (Exception $ex) {
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$e->getMessage());
+            record_log($e->getTraceAsString());
+            $cn->rollback();
+        }
+        
+    }
+    /**
+     * Display box with info about duplicate
+     * @param type $temp_bank_id
+     */
+    static function display_recorded($temp_bank_id)
+    {
+        try {
+            // Find duplicate from importbank.duplicate_record
+            $cn=Dossier::connect();
+            $a_duplicate=$cn->get_array(
+                    "select 
+                        j1.jr_id,j1.jr_date , j1.jr_comment,j1.jr_pj ,
+                        j1.jr_internal,
+                        dr1.is_similar
+                    from 
+                    importbank.duplicate_record as dr1 
+                    join jrn as j1 on (j1.jr_id=dr1.jr_id)
+                    where 
+                    dr1.temp_bank_id=$1
+                    ",[$temp_bank_id]);
+    
+            require 'template/import_bank_display_recorded.php';
+                    
+        } catch (Exception $ex) {
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$eX->getMessage());
+            record_log($ex->getTraceAsString());
+            throw $ex;
+        }
+        
+        
+    }
+    /**
+     * Display box with info about duplicate
+     * @param type $temp_bank_id
+     */
+    static function display_duplicate($temp_bank_id)
+    {
+        try {
+            // Find duplicate from importbank.duplicate_record
+            $cn=Dossier::connect();
+            $a_duplicate=$cn->get_array(
+                    "select 
+                        tb1.import_id,
+                        tb1.libelle,
+                        tb1.amount,
+                        status,
+                        to_char(im1.i_date,'DD.MM.YY') as str_date,
+                        (select min(tp_date) from importbank.temp_bank as tb2 where tb2.import_id=im1.id) as min_date,
+                        (select max(tp_date) from importbank.temp_bank as tb3 where tb3.import_id=im1.id) as max_date
+                    from 
+                    importbank.duplicate_record as dr1 
+                    join importbank.temp_bank as tb1 on (dr1.temp_bank_id2=tb1.id)
+                    join importbank.import as im1 on (tb1.import_id=im1.id)
+                    where 
+                    dr1.temp_bank_id=$1
+                    ",[$temp_bank_id]);
+    
+            require 'template/import_bank_display_duplicate.php';
+                    
+        } catch (Exception $ex) {
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$eX->getMessage());
+            record_log($ex->getTraceAsString());
+            throw $ex;
+        }
+        
+        
+    }
+    
 }

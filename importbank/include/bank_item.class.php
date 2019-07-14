@@ -35,8 +35,10 @@ class Bank_Item
    */
   function show_item($ctl)
   {
-    global $cn,$msg;
-    $id=$_GET['id'];
+    global $cn,$msg,$a_status;
+    $http=new HttpInput();
+    $id=$http->get('id','number');
+    
     $bi=new Temp_Bank_Sql($cn,$id);
     $jrn='';
     if ( $bi->jrn_def_id != '')
@@ -78,20 +80,10 @@ class Bank_Item
 
 	$extra=new IText('tp_extra');
 	$extra->value=$bi->tp_extra;
-	if ( strlen($bi->libelle) > 20)
-	  {
-	    $libelle=new ITextArea('libelle');
-	    $libelle->value=$bi->libelle;
-	    $libelle->heigh=3;
-	    $libelle->width=60;
-
-	  }
-	else
-	  {
-	    $libelle=new IText('libelle');
-	    $libelle->value=$bi->libelle;
-	    $libelle->size=strlen($bi->libelle);
-	  }
+	$libelle=new IText('libelle');
+	$libelle->value=$bi->libelle;
+	$libelle->size=40;
+	
 	$amount=new INum('amount');
 	$amount->value=$bi->amount;
 
@@ -101,16 +93,16 @@ class Bank_Item
 	switch($bi->status)
 	  {
 	  case 'N':
-	    $status='Nouveau';
+	    $status=$a_status['N'];
 	    break;
 	  case 'E':
-	    $status='Erreur : '.$bi->tp_error_msg;
+	    $status=$a_status['E'].':'.$bi->tp_error_msg;
 	    break;
 	  case 'W':
-	    $status='Attente';
+	    $status=$a_status['W'];
 	    break;
 	  case 'T':
-	    $status='Transféré';
+	    $status=$a_status['T'];
 	    $w->readOnly=true;
 	    $wConcerned->readOnly=true;
 	    $amount->readOnly=true;
@@ -121,8 +113,10 @@ class Bank_Item
 
 	    break;
 	  case 'D':
-	    $status='Effacer';
+	    $status=$a_status['D'];
 	    break;
+          default:
+              $status=_("Inconnu");
 
 	  }
       }
@@ -130,7 +124,8 @@ class Bank_Item
     $recup=new ICheckBox('recup');
 
 
-    require_once('template/detail_item.php');
+    require('template/detail_item.php');
+
   }
   function show_delete($ctl)
   {

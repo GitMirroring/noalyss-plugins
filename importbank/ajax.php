@@ -20,8 +20,11 @@
 
 
 require_once NOALYSS_INCLUDE.'/lib/database.class.php';
-require_once('include/bank_item.class.php');
-require_once('bank_constant.php');
+require_once 'include/bank_item.class.php';
+require_once 'include/import_bank.class.php';
+require_once 'bank_constant.php';
+
+$http=new HttpInput();
 
 extract($_GET, EXTR_SKIP);
 $cn=Dossier::connect();
@@ -78,7 +81,8 @@ switch($act) {
     case 'display_suggest':
     ////////////////////////////////////////////////////////////////////
     // If several rows are found for an import bank (temp_bank) then 
-    // display the different possibilities
+    // display the different possibilities.
+    // Display also possible duplicate
     ////////////////////////////////////////////////////////////////////
         $id=HtmlInput::default_value_get("id", 0);
         $plugin_code=HtmlInput::default_value_get('plugin_code',"");
@@ -146,6 +150,7 @@ switch($act) {
         echo '<p style="text-align:center">';
         echo HtmlInput::button_close("display_suggest_box");
         echo '</p>';
+        
         return;
         break;
     case 'check_all':
@@ -178,6 +183,13 @@ switch($act) {
             $cn->exec_sql("update importbank.temp_bank set is_checked = 1 where id= $1  ",
                     array($id));
         }
+        return;
+    case "display_duplicate":
+        echo HtmlInput::title_box(_("Doublon"), "display_duplicate_div_id");
+        $temp_bank_id=$http->request("temp_bank_id","number");
+        Import_Bank::display_duplicate($temp_bank_id);
+        Import_Bank::display_recorded($temp_bank_id);
+        echo HtmlInput::button_close("display_duplicate_div_id");
         return;
     case 'display_tiers':
         ////////////////////////////////////////////////////////////////////
@@ -271,7 +283,7 @@ case 'show':
 
   if (  isset($_GET['remove'] ))
     {
-      $msg=_("Opération a effacer");
+      $msg=_("Opération à effacer");
       $bi->show_delete($ctl);
 
       $bi_sql=new Temp_Bank_Sql($cn,$id);

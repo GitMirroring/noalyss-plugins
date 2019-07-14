@@ -53,14 +53,16 @@ echo create_script($j);
  * Menu
  */
 global $cn;
+$http=new HttpInput();
 
-$url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code']."&ac=".$_REQUEST['ac'];
+$plugin_code=$http->request('plugin_code');
+$ac=$http->request('ac');
+$url="?".http_build_query(["ac"=>$ac ,"plugin_code" => $plugin_code,"gDossier"=>Dossier::id()]);
 
 $array=array (
 	array($url.'&sa=import',_('Importation'),_('Importation de nouveaux fichiers'),1),
 	array($url.'&sa=purge',_('Liste Import '),_('Historique des imports effectués'),5)
 	);
-$http=new HttpInput();
 $sa=$http->request("sa","string","import");
 
 switch($sa)
@@ -93,6 +95,12 @@ if ($cn->exist_schema('importbank') == false)
      $cn->execute_script($g_dir_importbank."/sql/upgrade1.sql");
  }
  
+ // Upgrade to db version 2, for duplicate
+ if ( $cn->get_value("select max(version) from importbank.version") == 1) {
+     $cn->execute_script($g_dir_importbank."/sql/upgrade2.sql");
+     
+ }
+ 
 /*
  *Menu : import bank, reconciliation operation, purge temporary table
  * Import file
@@ -102,12 +110,6 @@ if ($sa=='import')
     require_once($g_dir_importbank.'/include/import_bank.php');
     exit();
   }
-
-if($sa== 'reconc')
-  {
-    Import_Bank::reconciliation();
-  }
-
 
 if($sa== 'purge')
   {
@@ -134,7 +136,7 @@ if($sa== 'purge')
 	Import_Bank::selected_action($_REQUEST);
       }
     /////////////////////////////////////////////////
-    // Reconcile auto
+    // Reconcile auto and find duplicate
     ////////////////////////////////////////////////
     if ($action_form == "reconcile_auto" || $action_form2 == "reconcile_auto")
       {
@@ -143,6 +145,8 @@ if($sa== 'purge')
             throw new Exception(_("Donnée invalide"));
         }
 	Import_Bank::reconcile_auto($id);
+	Import_Bank::find_recorded($id);
+	Import_Bank::find_duplicate($id);
       }
    /*
      * Show all the import

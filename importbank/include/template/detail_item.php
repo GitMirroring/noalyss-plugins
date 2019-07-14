@@ -1,6 +1,10 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+/**
+ * @file
+ * @brief called from Bank_Item::show_item
+ */
 ?>
 
 <div id="<?php echo $ctl?>">
@@ -80,22 +84,29 @@ echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
 	<TD>statut</TD>
 	<td <?php echo $style?> ><?php echo $status?></td>
 </tr>
-<?php if ($bi->status != 'D') : ?>
-<tr>
-	<TD>A effacer</TD>
-	<td><?php echo $remove->input();?>
-</td>
-</tr>
-<?php else :?>
-<tr>
-	<TD>A ne pas effacer</TD>
-	<td><?php echo $recup->input();?>
-</td>
-</tr>
-<?php endif; ?>
+
 </table>
+        <?php
+    // Show duplicate and already imported operation
+    Import_Bank::display_duplicate($bi->id);
+    Import_Bank::display_recorded($bi->id);
+?>
+<?php if ($bi->status != 'D') : ?>
+	<?=_("A effacer")?>
+	<?php echo $remove->input();?>
+<?php else :?>
+	<?=_("A ne pas effacer")?>
+	<?php echo $recup->input();?>
+<?php endif; ?>
+        <ul class='aligned-block'>
+            <li>
+                
 <?php echo HtmlInput::submit('save','Sauve');?>
+            </li>
+            <li>
 <?php echo HtmlInput::button_close($ctl)?>
+            </li>
+        </ul>        
     </div>
 </form>
     <div id="div_suggest_<?php echo $ctl;?>" style="position:float;float:left;">

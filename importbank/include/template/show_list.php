@@ -96,6 +96,7 @@ if ( ! $remove ):
 	<th><?php echo _("Tiers")?></th>
         <th><?php echo _("Contrepartie")?></th>
         <th><?php echo _("Opération liée")?></th>
+        <th><?php echo _("Dup")?></th>
 	<th><?php echo _("Libellé")?></th>
 	<th><?php echo _("Extra")?></th>
 </TR>
@@ -180,6 +181,18 @@ if ( ! $remove ):
     }
     
     ?>
+</td>
+<td>
+<?php
+//-------------
+// Show the amount of duplicate 
+//---------------
+if ( $row['nb_duplicate'] > 0) { 
+    $str=sprintf("display_duplicate(%s)",$row['id']);
+    ?>
+<a class="line" onclick="<?=$str?>"><?=$row['nb_duplicate']?></a>
+    
+<?php }  ?>
 </td>
 <td>
 <?php echo HtmlInput::anchor(h($row['libelle']),"",$javascript )?>
@@ -271,6 +284,36 @@ if ( ! $remove ):
     }
     remove_waiting_box();
  }
-     
+ 
+ function display_duplicate(p_id) {
+     waiting_box();
+     new Ajax.Request('ajax.php',
+            {
+                method:'get',
+                parameters:{'gDossier':<?php echo $dossier_id;?>,
+                            'act':'display_duplicate',
+                            'plugin_code':'<?php echo $plugin_code;?>',
+                            'temp_bank_id':p_id,
+                            'ac':'<?php echo $http->request("ac")?>'
+                },
+                onSuccess:function(req,json){
+                    remove_waiting_box();
+                    var pos=fixed_position(50,100);
+                    // Display a div to select the tiers
+                    var div1= { "id":"display_duplicate_div_id",
+                        "cssclass":"inner_box",
+                        "style":pos,
+                        "html":req.responseText
+                    };
+                    try {
+                        add_div(div1);
+                        req.responseText.evalScripts();
+                    } catch (e) {
+                        error_message(e.getMessage);
+                    }
+                    
+                }
+            });
+ }
     
 </script>
