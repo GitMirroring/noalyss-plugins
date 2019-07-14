@@ -24,7 +24,8 @@
  * \brief contains all the constant for this plugin
  */
 
-global $adecimal,$athousand,$aseparator,$aformat_date,$aheader;
+global $adecimal,$athousand,$aseparator,$aformat_date,$aheader,$a_status;
+
 $adecimal=array(
 		array ('value'=>0,'label'=>' '),
 		array ('value'=>1,'label'=>','),
@@ -58,4 +59,9 @@ $aheader=array(
 	       array('value'=>4,'label'=>_('Tiers')),
 	       array('value'=>5,'label'=>_('Info supplémentaire'))
 	       );
-?>
+$a_status=["T"=>_("Transféré"),
+            "N"=>_("Nouveau"),
+            "D"=>_("Effacé"),
+            "W"=>_("Attente"),
+            "E"=>_("Erreur")
+    ];
