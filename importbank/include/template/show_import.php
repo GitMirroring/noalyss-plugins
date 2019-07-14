@@ -19,6 +19,7 @@ echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 	<th><?php echo _("num transfert")?></th>
 	<Th><?php echo _("Date")?> </Th>
 	<Th><?php echo _("Nom format")?></Th>
+	<Th><?php echo _("Période")?> </Th>
 	<th><?php echo _("Nouveau")?></th>
 	<th><?php echo _("Transfèré")?></th>
 	<th><?php echo _("Attente")?></th>
@@ -60,6 +61,10 @@ $nrec=Database::fetch_array($rec,0);
 </td>
 <td>
 <?php echo h($row['format_name'])?>
+</td>
+
+<td>
+<?php echo $row['min_date'] . " &#x2192;  " .$row['max_date'];?>
 </td>
 
 <td><?php echo $nnew[0]?></td>

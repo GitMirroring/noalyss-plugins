@@ -17,6 +17,7 @@ $http=new HttpInput();
 $conx2=clone $cn;
 $conx3=clone $cn;
 
+
 // Prepare SQL for suggest
 $suggest_sql=$conx2->prepare('get_suggest','
     select id, temp_bank_id,jr_id,f_id 
@@ -38,6 +39,20 @@ $suggest_sql=$conx2->prepare('get_suggest','
 
 
 </h2>
+<h3>
+    <?php
+       $a_date= $conx2->get_array(
+                " select 
+                    (select min(tp_date) from importbank.temp_bank as tb2 where tb2.import_id=im1.id) as min_date,
+                    (select max(tp_date) from importbank.temp_bank as tb3 where tb3.import_id=im1.id) as max_date
+                  from 
+                  importbank.import as im1
+                  where
+                  im1.id=$1",[$http->request("id","number")]
+                );
+       printf (_("Période %s %s %s"),$a_date[0]['min_date'],"&#x2192;",$a_date[0]['max_date']);
+    ?>
+</h3>
 <form method="get">
 
 Filtrer : <?php echo $filter->input()?>

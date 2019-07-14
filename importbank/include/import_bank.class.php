@@ -95,13 +95,21 @@ class Import_Bank
     static function show_import()
     {
         global $cn;
-
-        $ret=$cn->exec_sql('select a.id,to_char(i_date,\'DD.MM.YYYY HH24:MI\') as str_date,format_name,i_date
+        $http=new HttpInput();
+        
+        $ret=$cn->exec_sql('select a.id,to_char(i_date,\'DD.MM.YYYY HH24:MI\') as str_date,format_name,i_date,
+                                (select min(tp_date) from importbank.temp_bank as tb2 where tb2.import_id=a.id) as min_date,
+                                (select max(tp_date) from importbank.temp_bank as tb3 where tb3.import_id=a.id) as max_date
 				from importbank.import as a
 				left join importbank.format_bank as b on (format_bank_id=b.id)
 				order by i_date desc');
-        $link='?'.Dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].
-                '&sb=list&sa='.$_REQUEST['sa']."&ac=".$_REQUEST['ac'];
+        $link='?'.http_build_query([
+            'gDossier'=>Dossier::id(),
+            'plugin_code'=>$http->request('plugin_code'),
+            'ac'=>$http->request('ac'),
+            'sb'=>'list',
+            'sa'=>$http->request('sa')
+        ]);
 
         $status=$cn->prepare('status',
                 'select count(*) from importbank.temp_bank where import_id=$1  and status=$2');
