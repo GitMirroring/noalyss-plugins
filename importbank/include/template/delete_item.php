@@ -66,21 +66,7 @@ echo 		h2('Opération effacée','class="notice"');
 	<td><?php echo $jrn?>
 	</td>
 </tr>
-<!--
-<tr>
-	<TD>Contrepartie
-	</TD>
-<?php $w->readOnly=true;$wConcerned->readOnly=true;?>
-	<td><?php /* $w->input() */ ?><?php /* $w->search() */?><span id="e_third"></span>
-	</td>
-</tr>
-<tr>
-	<TD>reconciliation
-	</TD>
-	<td><?php /* $wConcerned->input();*/ ?>
-	</td>
-</tr>
--->
+
 </table>
 
 </form>
