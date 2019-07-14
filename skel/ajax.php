@@ -1,8 +1,25 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
-$file=HtmlInput::default_value_get('act',null);
-if ($file==null) die(_('No action'));
-require_once 'ajax_'.$file.'.php';   
-echo "</data>";
+
+$http=new Http_Input();
+try 
+{
+    $file=$http->request("act");
+    $a_action=['info'];
+    if ($file in_array ($a_action) ) 
+    {
+            require_once 'ajax_'.$file.'.php';   
+            return;
+    } else {
+        throw new Exception (_("Action invalide") ) ;
+        
+    }
+} catch (Exception $e) {
+    record_log($e->getMessage());
+    record_log($e->getTraceAsString());
+    
+}
+
+
 ?>
