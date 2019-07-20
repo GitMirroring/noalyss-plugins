@@ -24,42 +24,36 @@
  * \brief main file for : change
  *   - skel with code of the plugin
  *   - Route n : with real name
+ * Global variable are defined into constant.php , by default
+ *   - $g_dir : path of the plugin
+ *   - $g_access : $_REQUEST['ac']
+ *   - $g_plugin : $_REQUEST['plugin_code']
+ *   - $gDossier : dossier id
+
  */
 
 /*
  * load javascript
  */
+require_once 'skel_constant.php';
 
 ob_start();
-require_once('skel_javascript.js');
+require_once 'skel_javascript.js';
 $j=ob_get_contents();
 ob_end_clean();
 echo create_script($j);
-global $version_plugin;
-$version_plugin=SVNINFO;
-Extension::check_version(1000);
 
-$url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&ac='.$_REQUEST['ac'];
+$url="?".http_build_query(["gDossier"=>$gDossier,
+        "ac"=>$g_access,
+        "plugin_code"=>$g_plugin]);
+
 
 $menu=array (
-         array($url.'&sa=dec',_('Route 1'),_('Première route'),1),
-         array($url.'&sa=li',_('Route 2'),_('Seconde route'),2)
+         array($url.'&sa=dec',_('Route 1'),_('Première route'),"dec"),
+         array($url.'&sa=li',_('Route 2'),_('Seconde route'),"li")
        );
 
-$sa=(isset($_REQUEST['sa']))?$_REQUEST['sa']:0;
-$def=0;
-switch($sa)
-  {
-  case 'dec':
-    $def=1;
-    break;
-  case 'li':
-    $def=2;
-    break;
-  default :
-     $def=2;
-
-  }
+$sa=$http->request("sa","string","none");
 
 $cn=Dossier::connect();
 if ( $cn->exist_schema('skeleton') == false)
@@ -80,18 +74,18 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 echo '<div class="menu2">';
-echo ShowItem($menu,'H','mtitle ','mtitle ',$def,'class="mtitle"');
+echo ShowItem($menu,'H','mtitle ','mtitle ',$sa,'class="mtitle"');
 echo '</div>';
 
 // include the right file
-if ($def==1)
+if ($sa==1)
   {
     require_once('include/route1.inc.php');
     exit();
   }
 
 /* listing intracomm */
-if ($def==2)
+if ($sa==2)
   {
     require_once('include/route2.inc.php');
     exit();

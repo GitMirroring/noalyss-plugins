@@ -1,5 +1,5 @@
 <?php
-
+namespace skeleton;
 /*
  *   This file is part of NOALYSS.
  *

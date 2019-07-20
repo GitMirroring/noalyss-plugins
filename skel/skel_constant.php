@@ -1,5 +1,5 @@
-<?php 
-//This file is part of NOALYSS and is under GPL 
+<?php
+//This file is part of NOALYSS and is under GPL
 //see licence.txt
 /**
  *@file
@@ -9,13 +9,14 @@
  *  connection
  */
 
-require_once ('database.class.php');
 require_once 'include/class_SKEL_parameter.php';
 
-global $cn,$g_SKEL_parameter,$gDossier,$g_plugin,$g_access;
-$cn=Dossier::connect();;
-$g_SKEL_parameter=new SKEL_Parameter();
-$gDossier=Dossier::id();
-$g_plugin=HtmlInput::default_value_request('plugin_code', "");
-$g_access=HtmlInput::default_value_request('ac', "");
-?>
+global $cn,$gDossier,$g_plugin,$g_access,$g_dir;
+
+$cn=\Dossier::connect();;
+$http=new \HttpInput();
+$g_dir=__DIR__;
+
+$gDossier=\Dossier::id();
+$g_plugin=$http->request('plugin_code');
+$g_access=$http->request('ac');

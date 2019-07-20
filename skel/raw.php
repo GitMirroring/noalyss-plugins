@@ -23,22 +23,19 @@
 /*!\file
  * \brief raw file for PDF ewa
  */
-require_once('amortis_constant.php');
+ require_once 'skel_constant.php';
 
-extract ($_REQUEST, EXTR_SKIP);
 
-/* export all cards in PDF */
-/* EXAMPLE
-if ( isset($_REQUEST['pdf_all']))
-  {
-    require_once('include/pdf_card.class.php');
-    global $cn;
-    $a=new Pdf_Card($cn);
-    $a->setDossierInfo(dossier::id());
-    $a->AliasNbPages('{nb}');
-    $a->AddPage();
-    $a->export();
-    exit();
-  }
-*/
-?>
+ /* export all cards in PDF */
+ /* EXAMPLE
+ if ( isset($_REQUEST['pdf_all']))
+   {
+     require_once('include/pdf_card.class.php');
+     global $cn;
+     $a=new Pdf_Card($cn);
+     $a->setDossierInfo(dossier::id());
+     $a->AliasNbPages('{nb}');
+     $a->AddPage();
+     $a->export();
+     exit();
+   }

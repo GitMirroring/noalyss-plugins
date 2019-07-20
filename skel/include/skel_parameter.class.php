@@ -1,5 +1,5 @@
 <?php
-
+namespace skeleton;
 /*
  *   This file is part of NOALYSS.
  *
@@ -27,7 +27,7 @@
  * replace SKEL by the plugin schema
  *
  */
-class SKEL_Parameter
+class Extension_Parameter
 {
     // constructor
     function __construct() {
@@ -38,7 +38,7 @@ class SKEL_Parameter
             $row=Database::fetch_array($Res,$i);
             $key=$row['pr_id'];
             $elt=$row['pr_value'];
-            
+
             // store value here
             $this->{"$key"}=$elt;
         }
