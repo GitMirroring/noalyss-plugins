@@ -20,6 +20,3 @@ try
     record_log($e->getTraceAsString());
 
 }
-
-
-?>
