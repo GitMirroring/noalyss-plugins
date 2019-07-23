@@ -59,7 +59,7 @@ class Impacc_Csv_Misc_Operation
                 $insert->id_acc=$row[2];
                 $insert->id_pj=$row[3];
                 $insert->id_label=$row[4];
-                $insert->id_amount_novat_conv=$row[5];
+                $insert->setp("id_amount_novat",$row[5]);
                 $insert->id_debit=$row[6];
             }
             $insert->insert();
@@ -117,6 +117,7 @@ class Impacc_Csv_Misc_Operation
         
         $array['mt']=microtime();
         $array['jrn_type']='ODS';
+        $array['jr_optype']='NOR';
         $nb_row=count($all_row);
         for ( $i=0;$i<$nb_row;$i++)
         {
