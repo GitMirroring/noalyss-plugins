@@ -7,7 +7,7 @@ try
 {
     $file=$http->request("act");
     $a_action=['info'];
-    if ($file in_array ($a_action) )
+    if ( in_array ($file,$a_action) )
     {
             require_once 'ajax_'.$file.'.php';
             return;
