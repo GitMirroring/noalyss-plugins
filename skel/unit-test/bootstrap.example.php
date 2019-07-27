@@ -43,7 +43,7 @@ define ('DATABASE',35);
 
 require_once $NOALYSS_HOME."/include/config.inc.php";
 require_once $NOALYSS_HOME."/include/constant.php";
-require_once NOALYSS_INCLUDE."/lib/database.class.php";
+require_once NOALYSS_INCLUDE."/class/database.class.php";
 require_once NOALYSS_INCLUDE."/lib/ac_common.php";
 require_once NOALYSS_INCLUDE."/lib/zip_extended.class.php";
 

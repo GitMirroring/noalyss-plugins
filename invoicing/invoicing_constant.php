@@ -24,7 +24,7 @@
  *  connection
  */
 
-require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once NOALYSS_INCLUDE.'/class/database.class.php';
 
 global $cn,$g_SKEL_parameter;
 $cn=Dossier::connect();;

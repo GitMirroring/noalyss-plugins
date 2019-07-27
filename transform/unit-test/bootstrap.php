@@ -22,7 +22,7 @@
 $NOALYSS_install_transform='/home/dany/developpement/phpcompta/noalyss';
 require_once $NOALYSS_install_transform.'/include/config.inc.php';
 require_once $NOALYSS_install_transform.'/include/constant.php';
-require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once NOALYSS_INCLUDE.'/class/database.class.php';
 require_once NOALYSS_INCLUDE.'/class/noalyss_parameter_folder.class.php';
 require_once "../include/install_transform.class.php";
 require_once "../include/transform_client.class.php";
