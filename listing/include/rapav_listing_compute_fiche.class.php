@@ -17,7 +17,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
-require_once NOALYSS_INCLUDE.'/lib/sendmail.class.php';
+require_once NOALYSS_INCLUDE.'/class/sendmail.class.php';
 require_once NOALYSS_INCLUDE.'/class/follow_up.class.php';
 require_once 'rapport_avance_sql.class.php';
 /**
