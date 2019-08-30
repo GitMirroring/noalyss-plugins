@@ -28,7 +28,7 @@
  * @param pdf convert to pdf
   @endnote
  */
-require_once NOALYSS_INCLUDE.'/lib/sendmail.class.php';
+require_once NOALYSS_INCLUDE.'/class/sendmail.class.php';
 require_once NOALYSS_INCLUDE.'/class/follow_up.class.php';
 require_once 'invoicing_recorded_message.class.php';
 global $cn;

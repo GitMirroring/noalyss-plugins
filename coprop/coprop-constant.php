@@ -25,7 +25,7 @@
  *  connection
  */
 
-require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once NOALYSS_INCLUDE.'/class/database.class.php';
 require_once 'include/copro_parameter.class.php';
 require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
 

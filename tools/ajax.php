@@ -4,7 +4,7 @@
   /*
 EXAMPLE
 require_once 'skel_constant.php';
-require_once NOALYSS_INCLUDE.'/lib/database.class.php';
+require_once NOALYSS_INCLUDE.'/class/database.class.php';
 require_once 'ext_tva.class.php';
 require_once NOALYSS_INCLUDE.'/lib/ibutton.class.php';
 require_once 'ext_list_intra.class.php';

@@ -19,7 +19,7 @@
 
  * 
 */
-require_once NOALYSS_INCLUDE.'/lib/pdf.class.php';
+require_once NOALYSS_INCLUDE.'/class/pdf.class.php';
 
 
 class Pdf_Card extends PDF
