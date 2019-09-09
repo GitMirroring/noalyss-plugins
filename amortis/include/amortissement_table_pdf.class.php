@@ -25,6 +25,8 @@
  * @param type $name Descriptionara
  */
 require_once NOALYSS_INCLUDE.'/class/pdf.class.php';
+require_once NOALYSS_INCLUDE.'/class/pdf_land.class.php';
+
 
 class Amortissement_Table_PDF extends PDFLand
 {
