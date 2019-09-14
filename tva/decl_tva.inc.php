@@ -52,7 +52,6 @@ if (isset($_POST['save'] )) {
   /**
    *@todo add a div for the button generate, get_xml, create ODS, print...
    */
-//   echo '<div style="position:absolute;z-index:14;top:25%;right:30" class="noprint">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</div>';
   echo '</div>';
   exit;
 }
