@@ -238,4 +238,7 @@ T.V.A. réellement due pour la période du 1er au 20 décembre[91]
 </tr>
 </table>
 <span class="notice">*Concerne uniquement la déclaration mensuelle de décembre</span>
+<p>
+</p>
+
 

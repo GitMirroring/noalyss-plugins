@@ -95,9 +95,11 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 // show menu
-echo ShowItem($array,'H',"mtitle","mtitle",$sa,' style="width:80%;margin-left:10%;border-spacing:5;" ');
+echo  '<div class="menu2">';
+echo ShowItem($array,'H',"mtitle","mtitle",$sa);
+echo '</div>';
 ?>
-<div class="content" style="margin-left: 30px">
+<div class="content" style="">
 <?php
 // include the right file
 if ($sa=='dec') {

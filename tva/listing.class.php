@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
   /*
    *   This file is part of NOALYSS.
    *

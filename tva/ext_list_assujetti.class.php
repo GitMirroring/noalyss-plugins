@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
   /*
    *   This file is part of NOALYSS.
    *
@@ -46,20 +47,20 @@ class Ext_List_Assujetti extends Listing {
   static function choose_periode($by_year=false) {
 
     // year
-    $year = new IText('year');
+    $year = new \IText('year');
     $year->size=4;
     $str_year=$year->input();
 
 
-    $str_submit=HtmlInput::submit('decl',_('Afficher'));
-    $str_hidden=HtmlInput::extension().dossier::hidden();
+    $str_submit=\HtmlInput::submit('decl',_('Afficher'));
+    $str_hidden=\HtmlInput::extension().\Dossier::hidden();
     if (isset($_REQUEST['sa']))
-      $str_hidden.=HtmlInput::hidden('sa',$_REQUEST['sa']);
+      $str_hidden.=\HtmlInput::hidden('sa',$_REQUEST['sa']);
     $r='<form class="print" method="get">';
     $r.="Année :".$str_year;
     $r.=$str_submit;
     $r.=$str_hidden;
-	$r.=HtmlInput::request_to_hidden(array('ac'));
+	$r.=\HtmlInput::request_to_hidden(array('ac'));
     $r.='</form>';
     return $r;
   }
@@ -100,16 +101,15 @@ class Ext_List_Assujetti extends Listing {
   }
   function display() {
     $r= '<form class="print" id="readonly">';
-	$r.=HtmlInput::request_to_hidden(array('ac'));
+	$r.=\HtmlInput::request_to_hidden(array('ac'));
     $r.=$this->display_info();
     $r.=$this->display_declaration_amount(true);
     $r.='</form>';
-    $js_remove=sprintf("onclick=\"if ( confirm('%s')){remove_form('%s',%d,%d,'lc');}\"",
-		       "Vous confirmez vouloir effacer ?",
+    $js_remove=sprintf("onclick=\"if ( confirm(content[48])){remove_form('%s',%d,%d,'lc');}\"",
 			$_REQUEST['plugin_code'],
-			dossier::id(),
+			\Dossier::id(),
 			$this->a_id);
-    $r.=HtmlInput::button('Effacer','Effacer',$js_remove);
+    $r.=\HtmlInput::button('Effacer','Effacer',$js_remove);
 
     $r.= create_script("$('readonly').disable();");
     return $r;
@@ -182,7 +182,7 @@ EOF;
 
   function compute(){
     /* retrieve accounting customer */
-    $code_customer=new Acc_Parm_Code($this->db);
+    $code_customer=new \Acc_Parm_Code($this->db);
     $code_customer->p_code='CUSTOMER';
     $code_customer->load();
     $a=$this->find_tva_code('ASSUJETTI');
@@ -209,7 +209,7 @@ EOF;
 
 
       $child->set_parameter('qcode',$all[$i]['j_qcode']);
-      $fiche=new Fiche($this->db);
+      $fiche=new \Fiche($this->db);
       $fiche->get_by_qcode($all[$i]['j_qcode'],false);
       $num_tva=$fiche->strAttribut(ATTR_DEF_NUMTVA);
       $child->set_parameter('tva_num',$num_tva);
@@ -249,10 +249,8 @@ where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >
   function display_declaration_amount($readonly=false) {
     $res='<fieldset><legend>Listing</legend>';
     $res.= '<table id="tb_dsp" class="result" style="width:80%;">';
-    $clean=new IButton('rm_b');
-    $clean->label='Efface ligne';
-    $clean->javascript="deleteRow('tb_dsp',this);";
-
+    $js_clean="deleteRow('tb_dsp',this);";
+    
     $r='';
     $r.=th('QuickCode');
     $r.=th('Name');
@@ -263,11 +261,11 @@ where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >
     $amount=0;$amount_vat=0;
     $res.=tr($r);
     for ($i=0;$i<count($this->aChild);$i++) {
-      $a=new IText('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
-      $b=new IText('name_child[]',$this->aChild[$i]->get_parameter('name_child'));
-      $c=new IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
-      $e=new INum('amount[]',$this->aChild[$i]->get_parameter('amount'));
-      $d=new INum('amount_vat[]',$this->aChild[$i]->get_parameter('amount_vat'));
+      $a=new \IText('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
+      $b=new \IText('name_child[]',$this->aChild[$i]->get_parameter('name_child'));
+      $c=new \IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+      $e=new \INum('amount[]',$this->aChild[$i]->get_parameter('amount'));
+      $d=new \INum('amount_vat[]',$this->aChild[$i]->get_parameter('amount_vat'));
 
       $amount+=round($this->aChild[$i]->get_parameter('amount'),2);
       $amount_vat+=round($this->aChild[$i]->get_parameter('amount_vat'),2);
@@ -276,7 +274,7 @@ where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >
       $r.=td($c->input());
       $r.=td($e->input());
       $r.=td($d->input());
-     if (! $readonly) $r.=td($clean->input());
+     if (! $readonly) $r.=td(\Icon_Action::trash(uniqid(), $js_clean));
       $res.=tr($r);
 
     }

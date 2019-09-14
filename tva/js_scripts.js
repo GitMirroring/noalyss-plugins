@@ -5,7 +5,7 @@ function show_declaration(p_type,p_id) {
 	$('detail').show();
 	$('main').hide();
 	var gDossier=$('gDossier').value;var code=$('plugin_code').value;
-	var queryString='act=dsp_decl&gDossier='+gDossier+'&plugin_code='+code;
+	var queryString='act=dsp_decl&gDossier='+gDossier+'&plugin_code='+code+'&ac='+$('ac').value;
 	queryString+='&type='+p_type+'&id='+p_id;
 	var action=new Ajax.Request ( 'ajax.php',
 				  {
@@ -155,9 +155,10 @@ function tva_show_param(p_div)
 {
 	try{
 		var div=['opin','opout','tvadue','tvaded','divers','lintra','assujetti'];
-		for (var r =0;r<div.length;r++ ) {$(div[r]).hide();  }
+		for (var r =0;r<div.length;r++ ) {$(div[r]).hide();$("tab_"+div[r]).className="tabs";  }
 		$(p_div).show();
 		$('tab').value=p_div;
+                $("tab_"+p_div).className="tabs_selected";
 	} catch(e)
 	{
 		alert_box(e.message)

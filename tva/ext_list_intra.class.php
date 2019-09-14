@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -84,16 +85,16 @@ class Ext_List_Intra extends Listing {
   function display() {
      $r= '<form class="print" id="readonly">';
      $r.=$this->display_info();
-	 $r.=HtmlInput::request_to_hidden(array('ac'));
+	 $r.=\HtmlInput::request_to_hidden(array('ac'));
      $r.=$this->display_declaration_amount();
      $r.='</form>';
      $js_remove=sprintf("onclick=\"if ( confirm('%s')){remove_form('%s',%d,%d,'li');}\"",
 		       "Vous confirmez vouloir effacer ?",
 			$_REQUEST['plugin_code'],
-			dossier::id(),
+			\dossier::id(),
 			$this->i_id);
 
-     $r.=HtmlInput::button('Effacer','Effacer',$js_remove);
+     $r.=\HtmlInput::button('Effacer','Effacer',$js_remove);
      $r.= create_script("$('readonly').disable();");
      return $r;
   }
@@ -165,7 +166,7 @@ for ($e=0;$e<count($this->aChild);$e++){
 
   function compute(){
     /* retrieve accounting customer */
-    $code_customer=new Acc_Parm_Code($this->db);
+    $code_customer=new \Acc_Parm_Code($this->db);
     $code_customer->p_code='CUSTOMER';
     $code_customer->load();
     $a=$this->find_tva_code('CLINTRA');
@@ -207,7 +208,7 @@ EOF;
       } // end switch
 
       $child->set_parameter('qcode',$all[$i]['j_qcode']);
-      $fiche=new Fiche($this->db);
+      $fiche=new \Fiche($this->db);
       $fiche->get_by_qcode($all[$i]['j_qcode'],false);
       $num_tva=$fiche->strAttribut(ATTR_DEF_NUMTVA);
 
@@ -228,9 +229,7 @@ EOF;
     $res='<fieldset><legend>Listing</legend>';
 
     $res.= '<table id="tb_dsp" class="result" style="width:80%;">';
-    $clean=new IButton();
-    $clean->label='Efface ligne';
-    $clean->javascript="deleteRow('tb_dsp',this);";
+    $js_clean="deleteRow('tb_dsp',this);";
 
     $r='';
     $r.=th('QuickCode');
@@ -243,12 +242,12 @@ EOF;
     $amount=0;
     $res.=tr($r);
     for ($i=0;$i<count($this->aChild);$i++) {
-      $a=new IText('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
-      $b=new IText('name_child[]',$this->aChild[$i]->get_parameter('name_child'));
-      $c=new IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
-      $d=new IText('tvacode[]',$this->aChild[$i]->get_parameter('code'));
-      $e=new INum('amount[]',$this->aChild[$i]->get_parameter('amount'));
-      $f=new IText('periode[]',$this->aChild[$i]->get_parameter('periode'));
+      $a=new \IText('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
+      $b=new \IText('name_child[]',$this->aChild[$i]->get_parameter('name_child'));
+      $c=new \IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+      $d=new \IText('tvacode[]',$this->aChild[$i]->get_parameter('code'));
+      $e=new \INum('amount[]',$this->aChild[$i]->get_parameter('amount'));
+      $f=new \IText('periode[]',$this->aChild[$i]->get_parameter('periode'));
 
       $amount+=round($this->aChild[$i]->get_parameter('amount'),2);
       $r=td($a->input());
@@ -257,7 +256,7 @@ EOF;
       $r.=td($d->input());
       $r.=td($e->input());
       $r.=td($f->input());
-      if (! $p_readonly) $r.=td($clean->input());
+      if (! $p_readonly) $r.=td(\Icon_Action::trash(uniqid(), $js_clean));
       $res.=tr($r);
 
     }

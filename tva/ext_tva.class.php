@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -74,7 +75,8 @@ class Ext_Tva extends Ext_Tva_Gen
 			   "country"=>"country",
 			   "flag_periode"=>"flag_periode",
 			   "exercice"=>"exercice",
-			   "periode_dec"=>"periode_dec"
+			   "periode_dec"=>"periode_dec",
+                            "form_id"=>"form_id"
 			   );
 
   /**
@@ -108,11 +110,11 @@ class Ext_Tva extends Ext_Tva_Gen
              d00, d01, d02, d03, d44, d45, d46, d47, d48, d49, d81,
             d82, d83, d84, d85, d86, d87, d88, d54, d55, d56, d57, d61, d63,
             dxx, d59, d62, d64, dyy, d71, d72, d91, start_date, end_date,
-             periodicity,tva_name,num_tva,adress,country,periode_dec,exercice)
+             periodicity,tva_name,num_tva,adress,country,periode_dec,exercice,form_id)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
             $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25,
             $26, $27, $28, $29, $30, $31, $32, to_date($33,'DD.MM.YYYY'), to_date($34,'DD.MM.YYYY'), $35,$36,
-            $37,$38,$39,$40,$41)
+            $37,$38,$39,$40,$41,$42)
              returning da_id;";
       $this->da_id=$this->db->get_value($sql,
 				     array($this->d00, /* 1 */
@@ -156,7 +158,7 @@ class Ext_Tva extends Ext_Tva_Gen
 					   $this->country,	/* 39 */
 					   $this->periode_dec,	/* 40 */
 					   $this->exercice,	/* 41 */
-
+                                           $this->form_id     /* 42 */
 					   ));
   }
 
@@ -196,9 +198,10 @@ class Ext_Tva extends Ext_Tva_Gen
    *@brief compute the amount
    */
   function compute() {
+    
     // check that this exercice exist
     $exist=$this->db->get_value('select count(*) from jrn join parm_periode on (p_id=jr_tech_per) where date_part(\'year\',p_start)=$1',array($this->exercice));
-    if ( $exist==0 ) { alert(_("Cette exercice comptable n'est pas dans ce dossier")); throw  new Exception('INVALYEAR',1 ) ;}
+    if ( $exist==0 ) { alert(_("Cette exercice comptable n'est pas dans ce dossier")); throw  new \Exception('INVALYEAR',1 ) ;}
 
     // set default value 0 for all
     $keys=array_keys($this->variable);
@@ -282,70 +285,85 @@ class Ext_Tva extends Ext_Tva_Gen
    */
 
    function display_declaration_amount() {
-     $itext_00=new INum('val[]',$this->get_parameter('d00')); $str_00=$itext_00->input().HtmlInput::hidden('tvacode[]','d00');
-     $itext_01=new INum('val[]',$this->get_parameter('d01')); $str_01=$itext_01->input().HtmlInput::hidden('tvacode[]','d01');
-     $itext_02=new INum('val[]',$this->get_parameter('d02')); $str_02=$itext_02->input().HtmlInput::hidden('tvacode[]','d02');
-     $itext_03=new INum('val[]',$this->get_parameter('d03')); $str_03=$itext_03->input().HtmlInput::hidden('tvacode[]','d03');
-     $itext_44=new INum('val[]',$this->get_parameter('d44')); $str_44=$itext_44->input().HtmlInput::hidden('tvacode[]','d44');
-     $itext_45=new INum('val[]',$this->get_parameter('d45')); $str_45=$itext_45->input().HtmlInput::hidden('tvacode[]','d45');
-     $itext_46=new INum('val[]',$this->get_parameter('d46')); $str_46=$itext_46->input().HtmlInput::hidden('tvacode[]','d46');
-     $itext_47=new INum('val[]',$this->get_parameter('d47')); $str_47=$itext_47->input().HtmlInput::hidden('tvacode[]','d47');
-     $itext_48=new INum('val[]',$this->get_parameter('d48')); $str_48=$itext_48->input().HtmlInput::hidden('tvacode[]','d48');
-     $itext_49=new INum('val[]',$this->get_parameter('d49')); $str_49=$itext_49->input().HtmlInput::hidden('tvacode[]','d49');
-     $itext_81=new INum('val[]',$this->get_parameter('d81')); $str_81=$itext_81->input().HtmlInput::hidden('tvacode[]','d81');
-     $itext_82=new INum('val[]',$this->get_parameter('d82')); $str_82=$itext_82->input().HtmlInput::hidden('tvacode[]','d82');
-     $itext_83=new INum('val[]',$this->get_parameter('d83')); $str_83=$itext_83->input().HtmlInput::hidden('tvacode[]','d83');
-     $itext_84=new INum('val[]',$this->get_parameter('d84')); $str_84=$itext_84->input().HtmlInput::hidden('tvacode[]','d84');
-     $itext_85=new INum('val[]',$this->get_parameter('d85')); $str_85=$itext_85->input().HtmlInput::hidden('tvacode[]','d85');
-     $itext_86=new INum('val[]',$this->get_parameter('d86')); $str_86=$itext_86->input().HtmlInput::hidden('tvacode[]','d86');
-     $itext_87=new INum('val[]',$this->get_parameter('d87')); $str_87=$itext_87->input().HtmlInput::hidden('tvacode[]','d87');
-     $itext_88=new INum('val[]',$this->get_parameter('d88')); $str_88=$itext_88->input().HtmlInput::hidden('tvacode[]','d88');
+     $itext_00=new \INum('val[]',$this->get_parameter('d00')); $str_00=$itext_00->input().\HtmlInput::hidden('tvacode[]','d00');
+     $itext_01=new \INum('val[]',$this->get_parameter('d01')); $str_01=$itext_01->input().\HtmlInput::hidden('tvacode[]','d01');
+     $itext_02=new \INum('val[]',$this->get_parameter('d02')); $str_02=$itext_02->input().\HtmlInput::hidden('tvacode[]','d02');
+     $itext_03=new \INum('val[]',$this->get_parameter('d03')); $str_03=$itext_03->input().\HtmlInput::hidden('tvacode[]','d03');
+     $itext_44=new \INum('val[]',$this->get_parameter('d44')); $str_44=$itext_44->input().\HtmlInput::hidden('tvacode[]','d44');
+     $itext_45=new \INum('val[]',$this->get_parameter('d45')); $str_45=$itext_45->input().\HtmlInput::hidden('tvacode[]','d45');
+     $itext_46=new \INum('val[]',$this->get_parameter('d46')); $str_46=$itext_46->input().\HtmlInput::hidden('tvacode[]','d46');
+     $itext_47=new \INum('val[]',$this->get_parameter('d47')); $str_47=$itext_47->input().\HtmlInput::hidden('tvacode[]','d47');
+     $itext_48=new \INum('val[]',$this->get_parameter('d48')); $str_48=$itext_48->input().\HtmlInput::hidden('tvacode[]','d48');
+     $itext_49=new \INum('val[]',$this->get_parameter('d49')); $str_49=$itext_49->input().\HtmlInput::hidden('tvacode[]','d49');
+     $itext_81=new \INum('val[]',$this->get_parameter('d81')); $str_81=$itext_81->input().\HtmlInput::hidden('tvacode[]','d81');
+     $itext_82=new \INum('val[]',$this->get_parameter('d82')); $str_82=$itext_82->input().\HtmlInput::hidden('tvacode[]','d82');
+     $itext_83=new \INum('val[]',$this->get_parameter('d83')); $str_83=$itext_83->input().\HtmlInput::hidden('tvacode[]','d83');
+     $itext_84=new \INum('val[]',$this->get_parameter('d84')); $str_84=$itext_84->input().\HtmlInput::hidden('tvacode[]','d84');
+     $itext_85=new \INum('val[]',$this->get_parameter('d85')); $str_85=$itext_85->input().\HtmlInput::hidden('tvacode[]','d85');
+     $itext_86=new \INum('val[]',$this->get_parameter('d86')); $str_86=$itext_86->input().\HtmlInput::hidden('tvacode[]','d86');
+     $itext_87=new \INum('val[]',$this->get_parameter('d87')); $str_87=$itext_87->input().\HtmlInput::hidden('tvacode[]','d87');
+     $itext_88=new \INum('val[]',$this->get_parameter('d88')); $str_88=$itext_88->input().\HtmlInput::hidden('tvacode[]','d88');
 
-     $itext_54=new INum('val[]',$this->get_parameter('d54')); $str_54=$itext_54->input().HtmlInput::hidden('tvacode[]','d54');
-     $itext_55=new INum('val[]',$this->get_parameter('d55')); $str_55=$itext_55->input().HtmlInput::hidden('tvacode[]','d55');
-     $itext_56=new INum('val[]',$this->get_parameter('d56')); $str_56=$itext_56->input().HtmlInput::hidden('tvacode[]','d56');
-     $itext_57=new INum('val[]',$this->get_parameter('d57')); $str_57=$itext_57->input().HtmlInput::hidden('tvacode[]','d57');
-     $itext_63=new INum('val[]',$this->get_parameter('d63')); $str_63=$itext_63->input().HtmlInput::hidden('tvacode[]','d63');
-     $itext_61=new INum('val[]',$this->get_parameter('d61')); $str_61=$itext_61->input().HtmlInput::hidden('tvacode[]','d61');
-     $itext_xx=new INum('val[]',$this->get_parameter('dxx')); $str_xx=$itext_xx->input().HtmlInput::hidden('tvacode[]','dxx');
-     $itext_59=new INum('val[]',$this->get_parameter('d59')); $str_59=$itext_59->input().HtmlInput::hidden('tvacode[]','d59');
-     $itext_62=new INum('val[]',$this->get_parameter('d62')); $str_62=$itext_62->input().HtmlInput::hidden('tvacode[]','d62');
-     $itext_64=new INum('val[]',$this->get_parameter('d64')); $str_64=$itext_64->input().HtmlInput::hidden('tvacode[]','d64');
-     $itext_yy=new INum('val[]',$this->get_parameter('dyy')); $str_yy=$itext_yy->input().HtmlInput::hidden('tvacode[]','dyy');
-     $itext_71=new INum('val[]',$this->get_parameter('d71')); $str_71=$itext_71->input().HtmlInput::hidden('tvacode[]','d71');
-     $itext_72=new INum('val[]',$this->get_parameter('d72')); $str_72=$itext_72->input().HtmlInput::hidden('tvacode[]','d72');
-     $itext_91=new INum('val[]',$this->get_parameter('d91')); $str_91=$itext_91->input().HtmlInput::hidden('tvacode[]','d91');
+     $itext_54=new \INum('val[]',$this->get_parameter('d54')); $str_54=$itext_54->input().\HtmlInput::hidden('tvacode[]','d54');
+     $itext_55=new \INum('val[]',$this->get_parameter('d55')); $str_55=$itext_55->input().\HtmlInput::hidden('tvacode[]','d55');
+     $itext_56=new \INum('val[]',$this->get_parameter('d56')); $str_56=$itext_56->input().\HtmlInput::hidden('tvacode[]','d56');
+     $itext_57=new \INum('val[]',$this->get_parameter('d57')); $str_57=$itext_57->input().\HtmlInput::hidden('tvacode[]','d57');
+     $itext_63=new \INum('val[]',$this->get_parameter('d63')); $str_63=$itext_63->input().\HtmlInput::hidden('tvacode[]','d63');
+     $itext_61=new \INum('val[]',$this->get_parameter('d61')); $str_61=$itext_61->input().\HtmlInput::hidden('tvacode[]','d61');
+     $itext_xx=new \INum('val[]',$this->get_parameter('dxx')); $str_xx=$itext_xx->input().\HtmlInput::hidden('tvacode[]','dxx');
+     $itext_59=new \INum('val[]',$this->get_parameter('d59')); $str_59=$itext_59->input().\HtmlInput::hidden('tvacode[]','d59');
+     $itext_62=new \INum('val[]',$this->get_parameter('d62')); $str_62=$itext_62->input().\HtmlInput::hidden('tvacode[]','d62');
+     $itext_64=new \INum('val[]',$this->get_parameter('d64')); $str_64=$itext_64->input().\HtmlInput::hidden('tvacode[]','d64');
+     $itext_yy=new \INum('val[]',$this->get_parameter('dyy')); $str_yy=$itext_yy->input().\HtmlInput::hidden('tvacode[]','dyy');
+     $itext_71=new \INum('val[]',$this->get_parameter('d71')); $str_71=$itext_71->input().\HtmlInput::hidden('tvacode[]','d71');
+     $itext_72=new \INum('val[]',$this->get_parameter('d72')); $str_72=$itext_72->input().\HtmlInput::hidden('tvacode[]','d72');
+     $itext_91=new \INum('val[]',$this->get_parameter('d91')); $str_91=$itext_91->input().\HtmlInput::hidden('tvacode[]','d91');
 
 
      ob_start();
      require_once('form_decl.php');
      $r=ob_get_contents();
      ob_end_clean();
-     $r.=HtmlInput::hidden('periode_dec',$this->periode_dec);
+     $r.=\HtmlInput::hidden('periode_dec',$this->periode_dec);
      return $r;
 
    }
    function menu() {
+       $http=new \HttpInput();
+       $dossier=\Dossier::id();
+       $plugin_code=$http->request("plugin_code");
+       $ac=$http->request("ac");
      $r='';
      $js_record=sprintf("onclick=\"record_writing('%s',%d,%d)\"",
-			$_REQUEST['plugin_code'],
-			dossier::id(),
+			$plugin_code,
+			$dossier,
 			$this->da_id);
     $js_remove=sprintf("onclick=\"if ( confirm('%s')){remove_form('%s',%d,%d,'da');}\"",
 		       "Vous confirmez vouloir effacer ?",
-			$_REQUEST['plugin_code'],
-			dossier::id(),
+			$plugin_code,
+			$dossier,
 			$this->da_id);
 
      $array=array (
 		   array("javascript:void(0)",_("Ecriture comptable"),_("Création de l'écriture comptable"),1,$js_record),
 		   array("javascript:void(0)",_("Générer fichier"),_("Création du fichier xml"),2),
-		   array("javascript:void(0)",_("Effacement déclaration"),_("Effacement déclaration"),3,$js_remove)
+		   array("javascript:void(0)",_("Effacement déclaration"),_("Effacement déclaration"),3,$js_remove),
+		   array("extension.raw.php?".http_build_query(['gDossier'=>$dossier,
+                                "ac"=>$ac,
+                                "plugin_code"=>$plugin_code,
+                                "op"=>"export_form_pdf",
+                                "da_id"=>$this->da_id])
+                           ,_("Export PDF"),_("Export PDF de la déclaration"),4)
+		   
 		   );
      $r.=ShowItem($array,'V',"mtitle","mtitle");
      return $r;
 
    }
+   /**
+    * Propose accountancy writing for tva
+    * @return string
+    */
    function propose_form() {
      $r='';
      /* take all the vat code */
@@ -363,7 +381,7 @@ class Ext_Tva extends Ext_Tva_Gen
 	 $array=array_unique($array);
 
      $max=count($array);
-     $periode=new Periode($this->db);
+     $periode=new \Periode($this->db);
      $per=$periode->limit_year($this->exercice);
      $periode->p_id=$per['start'];
 
@@ -376,7 +394,7 @@ class Ext_Tva extends Ext_Tva_Gen
       // list($deb,$cred)=explode(',',$array[$i]['tva_poste']);
 		 $deb=$array[$i];
        /* get saldo for DEBIT*/
-       $saldo=new Acc_Account_Ledger($this->db,$deb);
+       $saldo=new \Acc_Account_Ledger($this->db,$deb);
 
        /* get label */
        $lib=$this->db->get_value('select pcm_lib from tmp_pcmn where pcm_val=$1',array($deb));
@@ -388,12 +406,12 @@ class Ext_Tva extends Ext_Tva_Gen
        $result=$saldo->get_solde_detail($cond);
        if ( $result['solde']==0) continue;
 
-       $account=new IText('account['.$idx.']');
+       $account=new \IText('account['.$idx.']');
        $account->value=$deb;
-       $amount=new INum('amount['.$idx.']');
+       $amount=new \INum('amount['.$idx.']');
        $amount->value=abs($result['solde']);
 
-       $ICheckBox=new ICheckBox('deb['.$idx.']');
+       $ICheckBox=new \ICheckBox('deb['.$idx.']');
        if ( $result['debit'] < $result['credit'] ) {
 			 $amount_vat-=$result['solde'];	 $ICheckBox->selected=true;}
        else {
@@ -408,7 +426,7 @@ class Ext_Tva extends Ext_Tva_Gen
      $atva=$this->db->get_value("select pcm_val  from tva_belge.parameter_chld where pcode='ATVA'");
      if ( $atva != ''  ) {
        /* get saldo */
-       $saldo=new Acc_Account_Ledger($this->db,$atva);
+       $saldo=new \Acc_Account_Ledger($this->db,$atva);
        /* get label */
        $lib=$this->db->get_value('select pcm_lib from tmp_pcmn where pcm_val=$1',array($atva));
 
@@ -416,10 +434,10 @@ class Ext_Tva extends Ext_Tva_Gen
 		     $first_day,
 		     $this->end_date);
        $result=$saldo->get_solde_detail($cond);
-       $ICheckBox=new ICheckBox('atva_ic');
-       $account=new IText('atva');
+       $ICheckBox=new \ICheckBox('atva_ic');
+       $account=new \IText('atva');
        $account->value=$atva;
-       $amount=new INum('atva_amount');
+       $amount=new \INum('atva_amount');
        $amount->value=abs($result['solde']);
 
        if ( $result['debit'] < $result['credit'] ) {
@@ -437,7 +455,7 @@ class Ext_Tva extends Ext_Tva_Gen
      $crtva=$this->db->get_value("select pcm_val  from tva_belge.parameter_chld where pcode='CRTVA'");
      if ( $crtva != ''  ) {
        /* get saldo */
-       $saldo=new Acc_Account_Ledger($this->db,$crtva);
+       $saldo=new \Acc_Account_Ledger($this->db,$crtva);
        /* get label */
        $lib=$this->db->get_value('select pcm_lib from tmp_pcmn where pcm_val=$1',array($crtva));
 
@@ -445,10 +463,10 @@ class Ext_Tva extends Ext_Tva_Gen
 		     $first_day,
 		     $this->end_date);
        $result=$saldo->get_solde_detail($cond);
-       $ICheckBox=new ICheckBox('crtva_ic');
-       $account=new IText('crtva');
+       $ICheckBox=new \ICheckBox('crtva_ic');
+       $account=new \IText('crtva');
        $account->value=$crtva;
-       $amount=new INum('crtva_amount');
+       $amount=new \INum('crtva_amount');
        $amount->value=abs($result['solde']);
 
        if ( $result['debit'] > $result['credit']) {
@@ -467,7 +485,7 @@ class Ext_Tva extends Ext_Tva_Gen
      $dttva=$this->db->get_value("select pcm_val  from tva_belge.parameter_chld where pcode='DTTVA'");
      if ( $dttva != ''  ) {
        /* get saldo */
-       $saldo=new Acc_Account_Ledger($this->db,$dttva);
+       $saldo=new \Acc_Account_Ledger($this->db,$dttva);
        /* get label */
        $lib=$this->db->get_value('select pcm_lib from tmp_pcmn where pcm_val=$1',array($dttva));
 
@@ -475,10 +493,10 @@ class Ext_Tva extends Ext_Tva_Gen
 		     $first_day,
 		     $this->end_date);
        $result=$saldo->get_solde_detail($cond);
-       $ICheckBox=new ICheckBox('dttva_ic');
-       $account=new IText('dttva');
+       $ICheckBox=new \ICheckBox('dttva_ic');
+       $account=new \IText('dttva');
        $account->value=$dttva;
-       $amount=new INum('dttva_amount');
+       $amount=new \INum('dttva_amount');
        $amount->value=abs($result['solde']);
 
        if ( $result['credit'] > $result['debit'] ) {
@@ -499,11 +517,11 @@ class Ext_Tva extends Ext_Tva_Gen
 	 /* get label */
 	 $lib=$this->db->get_value('select pcm_lib from tmp_pcmn where pcm_val=$1',array($dttva));
 
-	 $ICheckBox=new ICheckBox('solde_ic');
+	 $ICheckBox=new \ICheckBox('solde_ic');
 	 $ICheckBox->selected=false;
-	 $account=new IText('solde');
+	 $account=new \IText('solde');
 	 $account->value=$dttva;
-	 $amount=new INum('solde_amount');
+	 $amount=new \INum('solde_amount');
 	 $amount->value=abs($amount_vat);
 
 	 /* display row */
@@ -515,11 +533,11 @@ class Ext_Tva extends Ext_Tva_Gen
 	 /* get label */
 	 $lib=$this->db->get_value('select pcm_lib from tmp_pcmn where pcm_val=$1',array($crtva));
 
-	 $ICheckBox=new ICheckBox('solde_ic');
+	 $ICheckBox=new \ICheckBox('solde_ic');
 	 $ICheckBox->selected=true;
-	 $account=new IText('solde');
+	 $account=new \IText('solde');
 	 $account->value=$crtva;
-	 $amount=new INum('solde_amount');
+	 $amount=new \INum('solde_amount');
 	 $amount->value=abs($amount_vat);
 
 	 /* display row */
@@ -533,7 +551,7 @@ class Ext_Tva extends Ext_Tva_Gen
    }
    function display() {
      $r= '<form class="print" id="readonly">';
-	 $r.=HtmlInput::request_to_hidden(array('ac'));
+	 $r.=\HtmlInput::request_to_hidden(array('ac'));
      $r.='<div style="position:absolute;top:150;right:0;width:200;right-margin:3%">';
      $r.=$this->menu();
      $r.='</div>';

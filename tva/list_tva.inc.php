@@ -29,9 +29,9 @@ echo '</div>';
  * \brief show all the declaration by date
  */
 
-echo '<div id="main" class="content" style="width:80%;margin-left:10%">';
+echo '<div id="main" class="content">';
 echo '<form method="get">';
-echo HtmlInput::request_to_hidden(array('ac'));
+echo \HtmlInput::request_to_hidden(array('ac'));
 echo _('Filtrer par ');
 $choice = new ISelect('type');
 $choice->value = array(
@@ -42,15 +42,15 @@ $choice->value = array(
 );
 $choice->selected = (isset($_REQUEST['type'])) ? $_REQUEST['type'] : 0;
 $choice->javascript = ' onchange="submit(this)"';
-echo HtmlInput::extension();
-echo HtmlInput::hidden('sa', 'ltva');
-echo dossier::hidden();
+echo \HtmlInput::extension();
+echo \HtmlInput::hidden('sa', 'ltva');
+echo \dossier::hidden();
 echo $choice->input();
-echo HtmlInput::submit('rc', 'Recharger');
+echo \HtmlInput::submit('rc', 'Recharger');
 echo '</form>';
 
-$url = HtmlInput::request_to_string(array('ac', 'plugin_code', 'gDossier', 'sa', 'type'));
-$sort= new Sort_Table();
+$url = \HtmlInput::request_to_string(array('ac', 'plugin_code', 'gDossier', 'sa', 'type'));
+$sort= new \Sort_Table();
 $sort->add('Date déclaration	', $url, ' order by date_decl asc', ' order by date_decl desc', 'da', 'dd');
 $sort->add('Période	', $url, ' order by exercice asc,periode_dec asc', ' order by exercice desc,periode_dec desc', 'pa', 'pd');
 

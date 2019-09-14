@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,7 +25,7 @@
  * \brief set up the parameters
  */
 require_once('tva_parameter.class.php');
-$cn=Dossier::connect();
+$cn=\Dossier::connect();
 
 // save all the parameters
 if ( isset ($_POST['save_misc']))  {
@@ -50,12 +51,12 @@ if ( isset ($_POST['save_misc']))  {
 if ( isset ($_POST['save_addparam'])){
 	extract ($_POST, EXTR_SKIP);
 	try {
-		if ( trim($tva_id)=="")			throw new Exception("TVA n'existe pas");
-		if ( trim($paccount)=="")			throw new Exception("Poste comptable vide");
+		if ( trim($tva_id)=="")			throw new \Exception("TVA n'existe pas");
+		if ( trim($paccount)=="")			throw new \Exception("Poste comptable vide");
 		if ( $cn->get_value("select count(tva_id) from tva_rate where tva_id=$1",array($tva_id))==0) throw new Exception("TVA $tva_id n'existe pas");
 		$cn->exec_sql("insert into tva_belge.parameter_chld(pcode,tva_id,pcm_val) values ($1,$2,$3::account_type)",
 		array($pcode,$tva_id,$paccount));
-	} catch(Exception $e) {
+	} catch(\Exception $e) {
 		alert("Ne peut sauver : ".$e->getMessage());
 	}
 }
@@ -65,7 +66,7 @@ $tvap=new Tva_Parameter($cn);
 require_once NOALYSS_INCLUDE.'/lib/itva_popup.class.php';
 require_once NOALYSS_INCLUDE.'/lib/iposte.class.php';
 
-echo dossier::hidden();
-echo HtmlInput::extension();
+echo \dossier::hidden();
+echo \HtmlInput::extension();
 echo $tvap->display();
 

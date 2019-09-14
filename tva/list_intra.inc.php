@@ -1,4 +1,5 @@
- <?php
+<?php 
+ namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,7 +25,7 @@
  * \brief listing intracom
  */
 require_once('ext_list_intra.class.php');
-echo '<div class="content" style="width:80%;margin-left:10%">';
+echo '<div class="content" >';
 
 // verify the year
 if ( isset($_REQUEST['year']) && (trim(strlen($_REQUEST['year'])) < 4 || isNumber($_REQUEST['year'] ) == 0 ||$_REQUEST['year'] < 2000||$_REQUEST['year']>2100)) {
@@ -41,7 +42,7 @@ if ( ! isset($_REQUEST['decl']) ){
   exit;
 }
 
-$cn=Dossier::connect();
+$cn=\Dossier::connect();
 if (isset($_POST['save'] )) {
   $save=new Ext_List_Intra($cn);
   $save->from_array($_POST);
@@ -100,20 +101,20 @@ try {
 require_once('form_periode.php');
 
 echo '<form class="print" method="post">';
-echo dossier::hidden();
-echo HtmlInput::extension();
-echo HtmlInput::hidden('start_periode',$tva->start_periode);
-echo HtmlInput::hidden('end_periode',$tva->end_periode);
-echo HtmlInput::hidden('flag_periode',$tva->flag_periode);
-echo HtmlInput::hidden('name',$tva->tva_name);
-echo HtmlInput::hidden('num_tva',$tva->num_tva);
-echo HtmlInput::hidden('adress',$tva->adress);
-echo HtmlInput::hidden('country',$tva->country);
-echo HtmlInput::hidden('periode_dec',$tva->periode_dec);
-echo HtmlInput::hidden('exercice',$tva->exercice);
+echo \dossier::hidden();
+echo \HtmlInput::extension();
+echo \HtmlInput::hidden('start_periode',$tva->start_periode);
+echo \HtmlInput::hidden('end_periode',$tva->end_periode);
+echo \HtmlInput::hidden('flag_periode',$tva->flag_periode);
+echo \HtmlInput::hidden('name',$tva->tva_name);
+echo \HtmlInput::hidden('num_tva',$tva->num_tva);
+echo \HtmlInput::hidden('adress',$tva->adress);
+echo \HtmlInput::hidden('country',$tva->country);
+echo \HtmlInput::hidden('periode_dec',$tva->periode_dec);
+echo \HtmlInput::hidden('exercice',$tva->exercice);
 echo $tva->display_info();
 echo $r;
 echo $tva->display_declaration_amount();
-echo HtmlInput::submit('save',_('Sauvegarde'));
+echo \HtmlInput::submit('save',_('Sauvegarde'));
 echo '</form>';
 echo '</div>';

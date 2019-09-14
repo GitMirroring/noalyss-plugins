@@ -23,26 +23,26 @@
 /*!\file
  * \brief listing intracom
  */
-echo '<div class="content" style="width:80%;margin-left:10%">';
+echo '<div class="content" >';
 require_once('ext_list_assujetti.class.php');
 // verify the year
 if ( isset($_REQUEST['year']) && (trim(strlen($_REQUEST['year'])) < 4 || isNumber($_REQUEST['year'] ) == 0 ||$_REQUEST['year'] < 2000||$_REQUEST['year']>2100)) {
   alert(j(_('Année invalide'.' ['.$_REQUEST['year'].']')));
-  echo Ext_List_Assujetti::choose_periode();
+  echo \belgian_tax\Ext_List_Assujetti::choose_periode();
   echo '</div>';
   exit;
 }
 
 // if the periode is not set we have to ask it
 if ( ! isset($_REQUEST['decl']) ){
-  echo Ext_List_Assujetti::choose_periode(true);
+  echo \belgian_tax\Ext_List_Assujetti::choose_periode(true);
   echo '</div>';
   exit;
 }
 
-$cn=Dossier::connect();
+$cn=\Dossier::connect();
 if (isset($_POST['save'] )) {
-  $save=new Ext_List_Assujetti($cn);
+  $save=new \belgian_tax\Ext_List_Assujetti($cn);
   $save->from_array($_POST);
   $save->insert();
   echo h2info(_('Déclaration sauvée'));
@@ -56,7 +56,7 @@ if (isset($_POST['save'] )) {
   exit;
 }
 
-$tva=new Ext_List_Assujetti($cn);
+$tva=new \belgian_tax\Ext_List_Assujetti($cn);
 
 $str_quaterly='';
 $str_month="";
@@ -72,27 +72,27 @@ try {
   $r=$tva->compute();
 } catch (Exception $e) {
 
-  echo Ext_List_Assujetti::choose_periode();
+  echo \belgian_tax\Ext_List_Assujetti::choose_periode();
   echo '</div>';
   return;
   }
 require_once('form_periode.php');
 echo '<form class="print" method="post">';
-echo dossier::hidden();
-echo HtmlInput::extension();
-echo HtmlInput::hidden('start_periode',$tva->start_periode);
-echo HtmlInput::hidden('end_periode',$tva->end_periode);
-echo HtmlInput::hidden('flag_periode',$tva->flag_periode);
-echo HtmlInput::hidden('name',$tva->tva_name);
-echo HtmlInput::hidden('num_tva',$tva->num_tva);
-echo HtmlInput::hidden('adress',$tva->adress);
-echo HtmlInput::hidden('country',$tva->country);
-echo HtmlInput::hidden('periode_dec',$tva->periode_dec);
-echo HtmlInput::hidden('exercice',$tva->exercice);
+echo \dossier::hidden();
+echo \HtmlInput::extension();
+echo \HtmlInput::hidden('start_periode',$tva->start_periode);
+echo \HtmlInput::hidden('end_periode',$tva->end_periode);
+echo \HtmlInput::hidden('flag_periode',$tva->flag_periode);
+echo \HtmlInput::hidden('name',$tva->tva_name);
+echo \HtmlInput::hidden('num_tva',$tva->num_tva);
+echo \HtmlInput::hidden('adress',$tva->adress);
+echo \HtmlInput::hidden('country',$tva->country);
+echo \HtmlInput::hidden('periode_dec',$tva->periode_dec);
+echo \HtmlInput::hidden('exercice',$tva->exercice);
 echo $tva->display_info();
 echo $r;
 echo $tva->display_declaration_amount();
-echo HtmlInput::submit('save',_('Sauvegarde'));
+echo \HtmlInput::submit('save',_('Sauvegarde'));
 echo '</form>';
 echo '</div>';
 

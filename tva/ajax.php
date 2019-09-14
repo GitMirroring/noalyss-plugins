@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -26,12 +27,12 @@ require_once NOALYSS_INCLUDE."/lib/http_input.class.php";
 
 extract($_GET, EXTR_SKIP);
 global $g_parameter,$cn;
-$http=new HttpInput();
+$http=new \HttpInput();
 $html='';$extra='';$ctl='';
 switch($act) {
 case 'dsp_decl':
   /* the hide button */
-  $button=new IButton('hide');
+  $button=new \IButton('hide');
   $button->label=_('Retour');
   $button->javascript="$('detail').hide();$('main').show();";
   if ( $type == 1) {
@@ -73,23 +74,24 @@ case 'rw':
   if ( $count == 1 )
     {
       $ctl='record_write';
-      $ledger=new Acc_ledger($cn,0);
+      $ledger=new \Acc_ledger($cn,0);
       $sel_ledger=$ledger->select_ledger('ODS',1);
-      $r=HtmlInput::title_box('Génération écriture','record_write');
+      $r=\HtmlInput::title_box('Génération écriture','record_write');
 	  if ($sel_ledger != null)
 	  {
 		  $r.='<form onsubmit="save_write(this);return false;">';
 		  $decl=new Ext_Tva($cn);
 		  $decl->set_parameter('id',$p_id);
 		  $decl->load();
-		  $date=new IDate('pdate');
+		  $date=new \IDate('pdate');
+                  $r.=\HtmlInput::hidden("p_id",$p_id);
 		  $r.="Date :".$date->input().'<br>';
 		  $r.="Choix du journal : ".$sel_ledger->input();
 		  $r.=$decl->propose_form();
-		  $r.=HtmlInput::hidden('mt',microtime(true));
-		  $r.=HtmlInput::extension();
-		  $r.=dossier::hidden();
-		  $r.=HtmlInput::submit('save','Sauver','onclick="return confirm(\'Vous confirmez ? \')"');
+		  $r.=\HtmlInput::hidden('mt',microtime(true));
+		  $r.=\HtmlInput::extension();
+		  $r.=\Dossier::hidden();
+		  $r.=\HtmlInput::submit('save','Sauver','onclick="return confirm(content[47])"');
 		  $r.='</form>';
 		} else {
 			$r.='<h2 class="error"> Aucun journal accessible</h2>';
@@ -98,23 +100,28 @@ case 'rw':
 	else
     {
       $ctl='record_write';
-      $r=HtmlInput::title_box(_('Information'),$ctl);
+      $r=\HtmlInput::title_box(_('Information'),$ctl);
       $r.="<h2 class=\"info\">Désolé cette opération n'existe pas </h2>";
       $r.='<p class="notice">Il se peut que l\'information a été effacée</p>';
-      $r.=HtmlInput::button_close($ctl);
+      $r.=\HtmlInput::button_close($ctl);
     }
   break;
 
 case 'sw':
   $ctl='record_write';
+  $p_id=$http->request('p_id','number');
+  $decl=new Ext_Tva($cn);
+  $decl->set_parameter('id',$p_id);
+  $decl->load();
+  
   ob_start();
-  echo HtmlInput::title_box(_("Enregistrement"), "record_write");
+  echo \HtmlInput::title_box(_("Enregistrement"), "record_write");
   extract($_GET, EXTR_SKIP);
   try {
     $array=array();
     $array['e_date']=$pdate;
     /* give automatically the periode */
-    $periode=new Periode($cn);
+    $periode=new \Periode($cn);
     $periode->find_periode($pdate);
     $array['period']=$periode->p_id;
     $nb_item=count($account);
@@ -166,15 +173,15 @@ case 'sw':
    $array['jr_optype']='NOR';
    $array['p_jrn']=$p_jrn;
    $array['mt']=$mt;
-
-   $array['desc']='Extension TVA : écriture générée';
-   $ods=new Acc_Ledger($cn,$p_jrn);
+  
+   $array['desc']=sprintf(_("Déclaration TVA %s au %s"),$decl->start_date,$decl->end_date);
+   $ods=new \Acc_Ledger($cn,$p_jrn);
    $ods->save($array);
    echo h2info("Sauvée : ajoutez le numéro de pièce");
-   echo   HtmlInput::detail_op($ods->jr_id,'détail opération : '.$ods->internal);
+   echo   \HtmlInput::detail_op($ods->jr_id,'détail opération : '.$ods->internal);
    $ods->with_concerned=false;
    echo $ods->confirm($array,true);
-   echo HtmlInput::button_close("record_write");
+   echo \HtmlInput::button_close("record_write");
   } catch(Exception $e) {
     echo alert($e->getMessage());
   }
@@ -195,33 +202,33 @@ case 'rm_form':
       break;
     }
   $ctl='remove_form';
-  $cn->exec_sql($sql,array($_REQUEST['p_id']));
+  $cn->exec_sql($sql,array($http->request('p_id')));
   $r="";
-  $r.=HtmlInput::title_box(_("Information"), $ctl);
+  $r.=\HtmlInput::title_box(_("Information"), $ctl);
   $r.='<h2 class="notice">'._('Opération effacée').'</h2>';
-  $r.=HtmlInput::button_close($ctl);
+  $r.=\HtmlInput::button_close($ctl);
   $html=escape_xml($r);
   break;
 case 'add_param':
 	$ctl="paramadd_id";
-	$r=HtmlInput::title_box("Ajout paramètre",$ctl);
+	$r=\HtmlInput::title_box("Ajout paramètre",$ctl);
 	$r.='<h3>'._('Pour la grille ').$pcode.'</h3>';
 	// TVA input
-	$text = new ITva_Popup('tva_id');
+	$text = new \ITva_Popup('tva_id');
 	$text->add_label('tva_label');
 	$text->js = 'onchange="set_tva_label(this);"';
 	$text->with_button(true);
 
 	// Accounting
-	$iposte=new IPoste('paccount');
-	$iposte->set_attribute('gDossier',Dossier::id());
+	$iposte=new \IPoste('paccount');
+	$iposte->set_attribute('gDossier',\Dossier::id());
 	$iposte->set_attribute('jrn',0);
 	$iposte->set_attribute('account','paccount');
 	$iposte->set_attribute('label','paccount_label');
 
 
 	$r.='<form method="POST" id="faddparm"onsubmit="return confirm(\'Vous confirmez ?\');" style="margin-left:15px">';
-	$r.=HtmlInput::request_to_hidden(array("tab","gDossier","plugin_code","ac","pcode"));
+	$r.=\HtmlInput::request_to_hidden(array("tab","gDossier","plugin_code","ac","pcode"));
 	$r.=_(" Code TVA ");
 	$r.=$text->input();
 	$r.='<span id="tva_label" style="display:block"></span>';
@@ -230,8 +237,8 @@ case 'add_param':
 
 	$r.='<span id="paccount_label" style="display:inline"></span>';
 	$r.='<span style="display:block"></span>';
-	$r.=HtmlInput::submit("save_addparam","Sauver");
-	$r.=HtmlInput::button_close($ctl);
+	$r.=\HtmlInput::submit("save_addparam","Sauver");
+	$r.=\HtmlInput::button_close($ctl);
 	$r.='</form>';
 	break;
     case 'delete_param':

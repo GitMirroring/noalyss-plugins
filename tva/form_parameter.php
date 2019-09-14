@@ -7,7 +7,7 @@ function show($p_code,$p_desc) {
 	global $cn,$tab;
 	echo "<h2>".h($p_code)." ".$p_desc."</h2>";
 	$plugin_code=$_REQUEST['plugin_code'];
-	$dossier=Dossier::id();
+	$dossier=\Dossier::id();
 	$a_code=$cn->get_array("
 			select pi_id, pc.tva_id,tva_label,tva_comment,tva_rate, pcm_val
 			from tva_belge.parameter_chld as pc
@@ -17,7 +17,7 @@ function show($p_code,$p_desc) {
 	if (sizeof($a_code) == 0) {
 		echo '<span class="notice" style="display:block">Aucun paramètre donné </span>';
 
-		echo HtmlInput::button("add_param","Ajout paramètre","onclick=\"show_addparam('$p_code','$plugin_code','$dossier','$tab');\"");
+		echo \HtmlInput::button("add_param","Ajout paramètre","onclick=\"show_addparam('$p_code','$plugin_code','$dossier','$tab');\"");
 		return;
 	}
 	$n_max=sizeof($a_code);
@@ -44,23 +44,27 @@ function show($p_code,$p_desc) {
 		echo "</tr>";
 	}
 	echo "</table>";
-	echo HtmlInput::button("add_param","Ajout paramètre","onclick=\"show_addparam('$p_code','$plugin_code','$dossier','$tab');\"");
+	echo \HtmlInput::button("add_param","Ajout paramètre","onclick=\"show_addparam('$p_code','$plugin_code','$dossier','$tab');\"");
 }
 ?>
 <?php 
 	$tab_default=(isset ($_REQUEST['tab']))?$_REQUEST['tab']:'opout';
 ?>
-<a href="javascript:void(0)" class="line" onclick="tva_show_param('opout')">Opération à la sortie</a>&nbsp;
-<a href="javascript:void(0)" class="line" style="" onclick="tva_show_param('opin')">Opération à l'entrée </a>&nbsp;
-<a href="javascript:void(0)" class="line" onclick="tva_show_param('tvadue')">TVA Due</a>&nbsp;
-<a href="javascript:void(0)" class="line" onclick="tva_show_param('tvaded')">TVA Déductible</a>&nbsp;
-<a href="javascript:void(0)" class="line" onclick="tva_show_param('lintra')">Listing Client Intracomm.</a>&nbsp;
-<a href="javascript:void(0)" class="line" onclick="tva_show_param('assujetti')">Listing Client assujetti.</a>&nbsp;
-<a href="javascript:void(0)" class="line" onclick="tva_show_param('divers')">Divers</a>
+<ul class="tabs">
+    
+<li class="tabs" id="tab_opout"><a onclick="tva_show_param('opout')">Opération à la sortie</a></li>
+<li class="tabs" id="tab_opin"><a style="" onclick="tva_show_param('opin')">Opération à l'entrée </a></li>
+<li class="tabs" id="tab_tvadue"><a onclick="tva_show_param('tvadue')">TVA Due</a></li>
+<li class="tabs" id="tab_tvaded"><a onclick="tva_show_param('tvaded')">TVA Déductible</a></li>
+<li class="tabs" id="tab_lintra"><a onclick="tva_show_param('lintra')">Listing Client Intracomm.</a></li>
+<li class="tabs" id="tab_assujetti"><a onclick="tva_show_param('assujetti')">Listing Client assujetti.</a></li>
+<li class="tabs" id="tab_divers"><a onclick="tva_show_param('divers')">Divers</a>
+</ul>
+<div style="clear:both"></div>
 <form method="POST">
 	<?php 
-	echo HtmlInput::hidden('tab',$tab_default);
-	echo HtmlInput::request_to_hidden(array('gDossier','ac','plugin_code','sa'));
+	echo \HtmlInput::hidden('tab',$tab_default);
+	echo \HtmlInput::request_to_hidden(array('gDossier','ac','plugin_code','sa'));
 	?>
 <div style="display:none" id="opout">
 <h1><?php echo _("Opération à la sortie");?></h1>
@@ -123,7 +127,7 @@ function show($p_code,$p_desc) {
 	<?php 
 	$atva=$cn->get_value("select pcm_val from tva_belge.parameter_chld where pcode='ATVA'");
 	$ip_tva=new IPoste('ATVA',$atva);
-	$ip_tva->set_attribute('gDossier',Dossier::id());
+	$ip_tva->set_attribute('gDossier',\Dossier::id());
 	$ip_tva->set_attribute('jrn',0);
 	$ip_tva->set_attribute('account','ATVA');
 	$ip_tva->set_attribute('label','ATVA_label');
@@ -141,7 +145,7 @@ function show($p_code,$p_desc) {
 	<?php 
 	$crtva=$cn->get_value("select pcm_val from tva_belge.parameter_chld where pcode='CRTVA'");
 	$ip_tva=new IPoste('CRTVA',$crtva);
-	$ip_tva->set_attribute('gDossier',Dossier::id());
+	$ip_tva->set_attribute('gDossier',\Dossier::id());
 	$ip_tva->set_attribute('jrn',0);
 	$ip_tva->set_attribute('account','CRTVA');
 	$ip_tva->set_attribute('label','CRTVA_label');
@@ -159,7 +163,7 @@ function show($p_code,$p_desc) {
 	<?php 
 	$dttva=$cn->get_value("select pcm_val from tva_belge.parameter_chld where pcode='DTTVA'");
 	$ip_tva=new IPoste('DTTVA',$dttva);
-	$ip_tva->set_attribute('gDossier',Dossier::id());
+	$ip_tva->set_attribute('gDossier',\Dossier::id());
 	$ip_tva->set_attribute('jrn',0);
 	$ip_tva->set_attribute('account','DTTVA');
 	$ip_tva->set_attribute('label','DTTVA_label');
@@ -174,7 +178,7 @@ function show($p_code,$p_desc) {
 </tr>
 
 </TABLE>
-	<?php echo HtmlInput::submit("save_misc","Sauver")?>
+	<?php echo \HtmlInput::submit("save_misc","Sauver")?>
 </fieldset>
 </div>
 <div style="display:none" id="lintra">

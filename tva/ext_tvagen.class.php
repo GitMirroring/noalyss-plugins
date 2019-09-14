@@ -1,4 +1,5 @@
 <?php
+namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -48,8 +49,10 @@ function get_array_nodup($p_string) {
 
 class Ext_Tva_Gen
 {
+    protected $form_id; //!< form id SQL form.id
   function __construct($p_cn) {
     $this->db=$p_cn;
+    $this->form_id=1;
   }
   public function get_parameter($p_string) {
     if ( array_key_exists($p_string,$this->variable) ) {
@@ -57,7 +60,7 @@ class Ext_Tva_Gen
       return $this->$idx;
     }
     else
-      throw new Exception (__FILE__.":".__LINE__.'Erreur attribut inexistant');
+      throw new \Exception (__FILE__.":".__LINE__.'Erreur attribut inexistant');
   }
   public function set_parameter($p_string,$p_value) {
     if ( array_key_exists($p_string,$this->variable) ) {
@@ -65,7 +68,7 @@ class Ext_Tva_Gen
       $this->$idx=$p_value;
     }
     else
-      throw new Exception (__FILE__.":".__LINE__.'Erreur attribut inexistant');
+      throw new \Exception (__FILE__.":".__LINE__.'Erreur attribut inexistant');
 
 
   }
@@ -81,11 +84,11 @@ class Ext_Tva_Gen
 
   static function choose_periode($by_year=false) {
     require_once NOALYSS_INCLUDE.'/lib/iradio.class.php';
-    $monthly=new IRadio('periodic');
+    $monthly=new \IRadio('periodic');
     $monthly->value=1;
 
     // month
-    $month=new ISelect('bymonth');
+    $month=new \ISelect('bymonth');
     $array=array ();
     for ($i=0;$i<12;$i++) {
       $array[$i]['value']=$i+1; $array[$i]['label']=sprintf('%02d',($i+1));
@@ -95,30 +98,30 @@ class Ext_Tva_Gen
     $str_monthly=$monthly->input();
     $str_month=$month->input();
     // year
-    $year = new IText('year');
+    $year = new \IText('year');
     $year->size=4;
     $str_year=$year->input();
 
     // Tri
-    $quater=new ISelect('byquaterly');
+    $quater=new \ISelect('byquaterly');
     $array=array();
     for ($i=0;$i<4;$i++) {
       $array[$i]['value']=$i+1; $array[$i]['label']=sprintf('%02d',($i+1));
     }
     $quater->value=$array;
-    $quaterly=new IRadio('periodic');
+    $quaterly=new \IRadio('periodic');
     $quaterly->value=2;
     $str_quaterly=$quaterly->input();
     $str_quater=$quater->input();
 
-    $str_submit=HtmlInput::submit('decl',_('Afficher'));
-    $str_hidden=HtmlInput::extension().dossier::hidden();
+    $str_submit=\HtmlInput::submit('decl',_('Afficher'));
+    $str_hidden=\HtmlInput::extension().\dossier::hidden();
     if (isset($_REQUEST['sa']))
-      $str_hidden.=HtmlInput::hidden('sa',$_REQUEST['sa']);
-	$str_hidden.=HtmlInput::request_to_hidden(array('ac'));
+      $str_hidden.=\HtmlInput::hidden('sa',$_REQUEST['sa']);
+	$str_hidden.=\HtmlInput::request_to_hidden(array('ac'));
     $str_byyear='';
     if ( $by_year == true ) {
-      $yearly=new IRadio('periodic');
+      $yearly=new \IRadio('periodic');
       $yearly->value=3;
       $str_byyear=$yearly->input();
     }
@@ -131,7 +134,7 @@ class Ext_Tva_Gen
 
   function blank($p_year,$p_periode,$p_flag_quaterly) {
     // load parameter from myown
-    $own=new Noalyss_Parameter_Folder($this->db);
+    $own=new \Noalyss_Parameter_Folder($this->db);
     $this->set_parameter("name",$own->MY_NAME);
     $this->set_parameter("num_tva",$own->MY_TVA);
     $this->set_parameter('adress',$own->MY_STREET.",".$own->MY_NUMBER);
@@ -180,14 +183,14 @@ class Ext_Tva_Gen
    *@brief display the information about the company
    */
   function display_info(){
-    $itva=new IText('num_tva',$this->num_tva);$str_tva=$itva->input();
-    $iname=new IText('name',$this->tva_name); $str_name=$iname->input();
-    $iadress=new IText('adress',$this->adress);$str_adress=$iadress->input();
-    $icountry=new IText('country',$this->country);$str_country=$icountry->input();
+    $itva=new \IText('num_tva',$this->num_tva);$str_tva=$itva->input();
+    $iname=new \IText('name',$this->tva_name); $str_name=$iname->input();
+    $iadress=new \IText('adress',$this->adress);$str_adress=$iadress->input();
+    $icountry=new \IText('country',$this->country);$str_country=$icountry->input();
 
     /* date */
 
-    if (isset($this->date_decl)) { $idate=new IText('date',format_date($this->date_decl));$str_date=$idate->input();}
+    if (isset($this->date_decl)) { $idate=new \IText('date',format_date($this->date_decl));$str_date=$idate->input();}
 
     /* periode */
 
