@@ -51,6 +51,7 @@ echo $in_desc->input();
 
 	// Create infobulle
 	echo HtmlInput::hidden('d_id',$this->d_id);
+echo "<p></p>";
 for ($i=0;$i<count($array);$i++):
 	$row=$array[$i];
 if ($this->d_step <> 0 ) $per= $row['dr_start']." : ".$row['dr_end'];
@@ -78,7 +79,7 @@ switch($row['dr_type'])
                      '<span style="display:inline-block;width:70%">'.
                       $row['dr_libelle'].
                       " </span> ".
-                     '<span style="display:inline-block;width:29%">'.
+                '<span style="display:inline-block;width:29%">'.
                         $input->input()."  $per ".
                       " </span> ";
                 
@@ -105,7 +106,7 @@ switch($row['dr_type'])
                        $row['dr_account'].'/'.
                        $row['dr_libelle'].
                       " </span> ".
-                     '<span style="display:inline-block;width:29%">'.
+                '<span style="display:inline-block;width:29%">'.
                         $input->input()."  $per ".
                       " </span> ";
                 

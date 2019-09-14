@@ -775,6 +775,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $nb_row=(empty($a_row))?0:count($a_row);
         $step = $cn->get_value("select d_step from rapport_advanced.declaration where d_id=$1",[$p_id]);
         $add=1;
+        $idx=0;
         for ($i=0; $i<$nb_row; $i++)
         {
             $row=$a_row[$i];
@@ -789,39 +790,55 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                     $pdf->setFont("DejaVu", "B", 10);
                     $pdf->write_cell(0,7,$row["dr_libelle"],1,0,"c");
                     $pdf->line_new();
+                    $idx=0;
                     break;
                 case 2:
                     // Title 2
-                    $pdf->setFont("DejaVu", "U", 9);
+                    $pdf->setFont("DejaVu", "U", 10);
                     $pdf->write_cell(140,7,$row["dr_libelle"],0,0,"c");
                     $pdf->line_new();
+                    $idx=0;
                     break;
                 case 6:
                     // Title 3
-                    $pdf->setFont("DejaVu", "", 8);
+                    $pdf->setFont("DejaVu", "BI", 9);
                     $pdf->write_cell(120,7,$row["dr_libelle"],0,"b","c");
                     $pdf->line_new();
+                    $idx=0;
                     break;
                 case 3:
                     // >Formule
-                    $pdf->setFont("DejaVu", "", 7);
+                    if ( $per != "") {
+                        $fill=$pdf->is_fill($i);
+                        $idx++;
+                    } else {
+                        $fill=0;
+                    }
+                    $pdf->setFont("DejaVu", "", 9);
                     $pdf->write_cell(5,6,"");
-                    $pdf->longLine(80,5,$row["dr_libelle"],0);
-                    $pdf->write_cell(50,6,nbm($row['dr_amount'],2),0,0,'R');
+                    $pdf->longLine(80,5,$row["dr_libelle"],0,"",$fill);
+                    $pdf->write_cell(50,6,nbm($row['dr_amount'],2),0,0,'R',$fill);
+                    if ( $per != "" ) {
+                        $pdf->setFont("DejaVuCond", "", 6);
+                        $pdf->write_cell(50,6,$per,0,0,'R');
+                    }
+                    
                     $pdf->line_new();
                     break;
                 
                 case 7:
+                    $idx=0;
                     // -> Text
-                    $pdf->setFont("DejaVu", "", 7);
+                    $pdf->setFont("DejaVu", "I", 9);
                     $pdf->write_cell(5,6,"");
                     $pdf->longLine(80,6,$row["dr_libelle"],0);
                     $pdf->line_new();
                     break;
                 case 8:
+                    $idx=0;
                     // Notice
-                    $pdf->setFont("DejaVu", "B", 7);
-                    $pdf->SetTextColor(100,0.1,0.1);
+                    $pdf->setFont("DejaVu", "B", 9);
+                     $pdf->SetTextColor(255,0.1,0.1);
                     $pdf->longLine(80,6,$row["dr_libelle"]);
                     $pdf->SetTextColor(0,0,0);
                     $pdf->line_new();
@@ -832,10 +849,21 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                     {
                         continue;
                     }
-                    $pdf->setFont("DejaVu", "", 7);
-                    $pdf->write_cell(10,5,"");
-                    $pdf->longLine(75,5,$row["dr_account"]."/".$row["dr_libelle"]);
-                    $pdf->write_cell(50,5,nbm($row['dr_amount'],2),0,0,'R');
+                    if ( $per != "") {
+                        $fill=$pdf->is_fill($i);
+                        $idx++;
+                    } else {
+                        $fill=0;
+                    }
+
+                    $pdf->setFont("DejaVu", "", 9);
+                    $pdf->write_cell(10,5,"",0,0,'',$fill);
+                    $pdf->longLine(75,5,$row["dr_account"]."/".$row["dr_libelle"],0,'',$fill);
+                    $pdf->write_cell(50,5,nbm($row['dr_amount'],2),0,0,'R',$fill);
+                    if ( $per != "" ) {
+                        $pdf->setFont("DejaVuCond", "", 9);
+                        $pdf->write_cell(50,6,$per,0,0,'R');
+                    }
                     $pdf->line_new();
                     break;
             }

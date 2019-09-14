@@ -73,7 +73,7 @@ class TVA_Pdf_Writer extends \Pdf
         $array=$this->cn->get_array("select * from tva_belge.form_detail where form_id=$1 order by fd_order", [$form_id]);
 
         $nb_array=count($array);
-        $this->SetFont("DejaVu", "", "7");
+        $this->SetFont("DejaVu", "", "9");
         for ($i=0; $i<$nb_array; $i++)
         {
             $row=$array[$i];
@@ -81,12 +81,12 @@ class TVA_Pdf_Writer extends \Pdf
             switch ($row["fd_type"])
             {
                 case "h1":
-                    $this->setFont("DejaVu", "B", "9");
+                    $this->setFont("DejaVu", "B", "12");
                     $this->LongLine(190, 8, $row["fd_label"], 1);
 
                     break;
                 case "h2":
-                    $this->setFont("DejaVu", "U", "8");
+                    $this->setFont("DejaVu", "U", "9");
                     $this->LongLine(140, 8, $row["fd_label"]);
                     $attr=$row['fd_tva_code'];
                     if ($attr!=""&&isset($this->form->$attr))
@@ -95,7 +95,7 @@ class TVA_Pdf_Writer extends \Pdf
                     }
                     break;
                 case "t":
-                    $this->SetFont("DejaVu", "", "7");
+                    $this->SetFont("DejaVu", "", "9");
                     $this->write_cell(5, 8, "");
 
                     $attr=$row['fd_tva_code'];
