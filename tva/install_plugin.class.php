@@ -238,5 +238,5 @@ foreach ($array as $code=>$value) {
   $this->cn->exec_sql('insert into tva_belge.parameter(pcode,pvalue,paccount) values ($1,$2,$3)',
 		      array($code,$value[0],$value[1]));
   }
-}
+    }
 }

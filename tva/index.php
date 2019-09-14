@@ -63,6 +63,7 @@ if ( $cn->exist_schema('tva_belge') == false) {
   $def=5;
 }
 
+
 // check schema
 $a=$cn->exist_column('assujetti_chld','ac_periode','tva_belge');
 if ( $a == false)
@@ -87,9 +88,14 @@ if ( $cn->exist_table("version","tva_belge")==false)
 {
 
   $file=dirname(__FILE__)."/sql/patch2.sql";
-		$cn->execute_script($file);
-		if ( $install == 0 ) echo_warning(_("Mise à jour du plugin, pourriez-vous en vérifier le paramètrage ?"));
-		$def=5;
+    $cn->execute_script($file);
+    if ( $install == 0 ) echo_warning(_("Mise à jour du plugin, pourriez-vous en vérifier le paramètrage ?"));
+    $def=5;
+    }
+if ( $cn->get_value("select max(id) from tva_belge.version") == 1 ) {
+    $file=dirname(__FILE__)."/sql/patch3.sql";
+    $cn->execute_script($file);
+    $def=5;
 }
 echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=tva" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.

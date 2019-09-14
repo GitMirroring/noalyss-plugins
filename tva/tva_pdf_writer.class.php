@@ -87,8 +87,12 @@ class TVA_Pdf_Writer extends \Pdf
                     break;
                 case "h2":
                     $this->setFont("DejaVu", "U", "8");
-                    $this->LongLine(190, 8, $row["fd_label"]);
-
+                    $this->LongLine(140, 8, $row["fd_label"]);
+                    $attr=$row['fd_tva_code'];
+                    if ($attr!=""&&isset($this->form->$attr))
+                    {
+                        $this->write_cell(40, 5, nbm($this->form->$attr,2), 0, 0, 'R');
+                    }
                     break;
                 case "t":
                     $this->SetFont("DejaVu", "", "7");
