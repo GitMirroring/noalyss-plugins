@@ -173,8 +173,8 @@ case 'sw':
    $array['jr_optype']='NOR';
    $array['p_jrn']=$p_jrn;
    $array['mt']=$mt;
-  
-   $array['desc']=sprintf(_("Déclaration TVA %s au %s"),$decl->start_date,$decl->end_date);
+   $periodicy = array(1=>_("Mois"),2=>_("Trimestre"));
+   $array['desc']=sprintf(_("Déclaration TVA %s %s  %s"),$decl->periode_dec,$periodicy[$decl->periodicity],$decl->exercice);
    $ods=new \Acc_Ledger($cn,$p_jrn);
    $ods->save($array);
    echo h2info("Sauvée : ajoutez le numéro de pièce");

@@ -183,13 +183,13 @@ function show($p_code,$p_desc) {
 </div>
 <div style="display:none" id="lintra">
 	<?php $tab="lintra";?>
-<fieldset><legend>Listing intracommunautaires</legend>
+<fieldset><h1>Listing intracommunautaires</h1>
 <?php echo show("CLINTRA",_("Code TVA pour clients  Intracommunataire"))?>
 </fieldset>
 </div>
 	<div style="display:none" id="assujetti">
 	<?php $tab="assujetti";?>
-<fieldset><legend>Listing Client nationaux</legend>
+<fieldset><h1>Listing Client nationaux</h1>
 <?php echo show("ASSUJETTI",_("Code TVA pour clients  nationaux"))?>
 </fieldset>
 </div>
