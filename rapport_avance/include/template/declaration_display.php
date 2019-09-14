@@ -58,15 +58,19 @@ $per=(isset($per))?$per:"";
 switch($row['dr_type'])
 {
 	case 1:
+            // Title 1
 		echo '<h1  class="title">'.$row['dr_libelle'].'</h1>';
 		break;
 	case 2:
+            // Title 2
 		echo '<h2  class="title">'.$row['dr_libelle'].'</h2>';
 		break;
 	case 6:
+            // Title 3
 		echo '<h3  class="title">'.$row['dr_libelle'].'</h3>';
 		break;
 	case 3:
+            // Formula
 		$input=new INum('amount[]',$row['dr_amount']);
 		$input->size=15;
 		echo HtmlInput::hidden('code[]',$row['dr_id']);
@@ -81,12 +85,15 @@ switch($row['dr_type'])
                      
 		break;
 	case 7:
+                // text
 		echo '<p>'.$row['dr_libelle'].'</p>';
 		break;
 	case 8:
+                // NOtice
 		echo '<p class="notice" > '.$row['dr_libelle'].'</p>';
 		break;
         case 9:
+            // Account children
             if ( $row['dr_amount'] == 0) {
                 break ;
             }

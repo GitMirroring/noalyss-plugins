@@ -34,8 +34,13 @@ $http = new \HttpInput();
  */
 if (isset($_POST['save']))
 {
+    // export in CSV
     $ref_csv = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
     $ref_csv.="&amp;act=export_decla_csv";
+    
+    // export in PDF
+    $ref_pdf = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
+    $ref_pdf.="&amp;act=export_pdf";
     
     $decl = new \rapav\Rapav_Declaration();
     $decl->d_description =$http->post('p_description','string','');
@@ -64,7 +69,11 @@ if (isset($_POST['save']))
     echo $text_save;
     echo '<ul class="aligned-block noprint">';
     echo '<li>'.
-          HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button').
+          HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'button').
+          '</li>';
+    
+    echo '<li>'.
+          HtmlInput::button_anchor(_("Export PDF"), $ref_pdf, 'export_id', "", 'button').
           '</li>';
     
     if ($decl->d_filename != '' && $decl->d_step == 0) {
@@ -85,9 +94,10 @@ if (isset($_POST['save']))
     $ref_csv.="&amp;act=export_decla_csv";
     echo '<ul class="aligned-block noprint">';
     echo '<li>'.
-          HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'small_button').
+          HtmlInput::button_anchor(_("Export CSV"), $ref_csv, 'export_id', "", 'button').
           '</li>';
     
+
     if ($decl->d_filename != '' && $decl->d_step == 0) {
         echo '<li>'.
             $decl->anchor_document().
@@ -98,6 +108,10 @@ if (isset($_POST['save']))
             $decl->anchor_pdf().
             '</li>';
     }
+        echo '<li>'.
+          HtmlInput::button_anchor(_("Export PDF"), $ref_pdf, 'export_id', "", 'button').
+          '</li>';
+    
     echo '</ul>';
     return;
     

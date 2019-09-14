@@ -34,9 +34,17 @@ echo \HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('de
 $decl->load();
 echo '<ul class="aligned-block">';
 echo '<li>';
+
+// export in CSV
 $ref=HtmlInput::array_to_string(array('gDossier','plugin_code','d_id'),$_GET,'extension.raw.php?');
 $ref.="&amp;act=export_decla_csv";
-echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'small_button');
+
+// export in PDF
+$ref_pdf = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
+$ref_pdf.="&amp;act=export_pdf";
+echo '<ul class="aligned-block">';
+echo '<li>';
+echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'button');
 echo     '</li>';
     
 if ($decl->d_filename != '' && $decl->d_step == 0) {
@@ -49,6 +57,10 @@ if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
         $decl->anchor_pdf().
         '</li>';
 }
+echo '<li>'.
+        HtmlInput::button_anchor(_("Export PDF"), $ref_pdf, 'export_id', "", 'button').
+'</li>';
+
 echo '</ul>';
 
 $decl->display();
@@ -56,7 +68,7 @@ echo '<ul class="aligned-block">';
 echo '<li>';
 $ref=HtmlInput::array_to_string(array('gDossier','plugin_code','d_id'),$_GET,'extension.raw.php?');
 $ref.="&amp;act=export_decla_csv";
-echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'small_button');
+echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'button');
 echo     '</li>';
     
 if ($decl->d_filename != '' && $decl->d_step == 0) {
@@ -69,7 +81,14 @@ if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
         $decl->anchor_pdf().
         '</li>';
 }
+// export in PDF
+echo '<li>'.
+        HtmlInput::button_anchor(_("Export PDF"), $ref_pdf, 'export_id', "", 'button').
+'</li>';
+
 echo '</ul>';
 echo '<hr>';
+
 echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt','smallbutton');
+
 ?>

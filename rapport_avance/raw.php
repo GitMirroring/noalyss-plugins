@@ -174,4 +174,8 @@ if ($act == 'export_definition_modele')
 
 	$cn->commit();
 }
-?>
+if ( $act == "export_pdf") 
+{
+    
+    \rapav\Rapav_Declaration::export_pdf($http->request("d_id"));
+}

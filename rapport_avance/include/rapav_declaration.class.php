@@ -34,6 +34,8 @@ require_once 'formulaire_param_detail.class.php';
 require_once 'rapport_avance_sql.class.php';
 require_once NOALYSS_INCLUDE."/lib/noalyss_csv.class.php";
 require_once NOALYSS_INCLUDE."/class/periode.class.php";
+require_once NOALYSS_INCLUDE.'/class/pdf.class.php';
+
 
 /**
  * @brief compute, save and display a declaration
@@ -65,25 +67,14 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
     {
         global $cn;
 
-        $a_title=$cn->get_array("select d_title
-			,to_char(d_start,'DD.MM.YYYY') as start
-			,to_char(d_end,'DD.MM.YYYY') as end
-			from
-			rapport_advanced.declaration
-			where
-			d_id=$1 ", array($p_id));
-        $title=$a_title[0]['d_title']."-".$a_title[0]['start']."-".$a_title[0]['end'];
-        $title=mb_strtolower($title, 'UTF-8');
-        $title=str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
-
+        $title=self::get_title($p_id);
+        
         $csv=new \Noalyss_Csv($title);
 
         $csv->send_header();
         if ($p_orient=="list")
         {
-            $csv->add($a_title[0]['d_title']);
-            $csv->add($a_title[0]['start']);
-            $csv->add($a_title[0]['end']);
+            $csv->add($title);
 
             $csv->write();
             $a_row=$cn->get_array('select dr_code,dr_libelle,dr_amount,dr_start,dr_end,dr_account
@@ -104,9 +95,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         }
         elseif ($p_orient=="table")
         {
-            $csv->add($a_title[0]['d_title']);
-            $csv->add($a_title[0]['start']);
-            $csv->add($a_title[0]['end']);
+            $csv->add($title);
 
             $csv->write();
             // Only the period
@@ -761,8 +750,129 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             return -1;
         return $result;
     }
+    /**
+     * 
+     * @param int $p_id
+     */
+    static function export_pdf($p_id)
+    {
+        global $cn;
+        $title=self::get_title($p_id, FALSE);
+        $pdf=new \PDF($cn);
+        $pdf->setDossierInfo($title, 'UTF8');
+        $pdf->AliasNbPages();
 
+        $pdf->SetAuthor('NOALYSS OpenSource');
+        $pdf->SetTitle($title, 'UTF8');
+
+        $a_row=$cn->get_array('select * from rapport_advanced.declaration_row where d_id=$1 order by dr_order,dr_start',
+                array($p_id));
+
+        $pdf->addPage();
+        $pdf->setFont("DejaVu", "B", 15);
+        $pdf->write_cell(0, 14, $title, 0, 1, "c");
+        $pdf->line_new();
+        $nb_row=(empty($a_row))?0:count($a_row);
+        $step = $cn->get_value("select d_step from rapport_advanced.declaration where d_id=$1",[$p_id]);
+        $add=1;
+        for ($i=0; $i<$nb_row; $i++)
+        {
+            $row=$a_row[$i];
+            
+            $per=($step<>0)?$row['dr_start']." : ".$row['dr_end']:"";
+            
+            switch ($row['dr_type'])
+            {
+                case 1:
+                    // Title 1
+                    if ( $add == 0 )  { $pdf->addPage();} else {$add=0;}
+                    $pdf->setFont("DejaVu", "B", 10);
+                    $pdf->write_cell(0,7,$row["dr_libelle"],1,0,"c");
+                    $pdf->line_new();
+                    break;
+                case 2:
+                    // Title 2
+                    $pdf->setFont("DejaVu", "U", 9);
+                    $pdf->write_cell(140,7,$row["dr_libelle"],0,0,"c");
+                    $pdf->line_new();
+                    break;
+                case 6:
+                    // Title 3
+                    $pdf->setFont("DejaVu", "", 8);
+                    $pdf->write_cell(120,7,$row["dr_libelle"],0,"b","c");
+                    $pdf->line_new();
+                    break;
+                case 3:
+                    // >Formule
+                    $pdf->setFont("DejaVu", "", 7);
+                    $pdf->write_cell(5,6,"");
+                    $pdf->longLine(80,5,$row["dr_libelle"],0);
+                    $pdf->write_cell(50,6,nbm($row['dr_amount'],2),0,0,'R');
+                    $pdf->line_new();
+                    break;
+                
+                case 7:
+                    // -> Text
+                    $pdf->setFont("DejaVu", "", 7);
+                    $pdf->write_cell(5,6,"");
+                    $pdf->longLine(80,6,$row["dr_libelle"],0);
+                    $pdf->line_new();
+                    break;
+                case 8:
+                    // Notice
+                    $pdf->setFont("DejaVu", "B", 7);
+                    $pdf->SetTextColor(100,0.1,0.1);
+                    $pdf->longLine(80,6,$row["dr_libelle"]);
+                    $pdf->SetTextColor(0,0,0);
+                    $pdf->line_new();
+                    break;
+                case 9:
+                     // Account children
+                    if ($row['dr_amount']==0)
+                    {
+                        continue;
+                    }
+                    $pdf->setFont("DejaVu", "", 7);
+                    $pdf->write_cell(10,5,"");
+                    $pdf->longLine(75,5,$row["dr_account"]."/".$row["dr_libelle"]);
+                    $pdf->write_cell(50,5,nbm($row['dr_amount'],2),0,0,'R');
+                    $pdf->line_new();
+                    break;
+            }
+            
+        }
+ 
+        $pdf->output(self::get_title($p_id, TRUE),'D');
+        
+    }
+
+    /**
+     * Return the name of the form
+     * 
+     * @param int $p_id declaration.d_id
+     * @return string
+     */
+    static function get_title($p_id,$p_escape=TRUE)
+    {
+        global $cn;
+        $a_title=$cn->get_array("select d_title
+             ,to_char(d_start,'DD.MM.YYYY') as start
+             ,to_char(d_end,'DD.MM.YYYY') as end
+             from
+             rapport_advanced.declaration
+             where
+             d_id=$1 ", array($p_id));
+         $title=$a_title[0]['d_title']."-".$a_title[0]['start']."-".$a_title[0]['end'];
+         if ( $p_escape == TRUE )
+         {
+            $title=mb_strtolower($title, 'UTF-8');
+            $title=str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
+         }
+         return $title;
+ 
+    }
 }
+
 
 /**
  * @brief Match each row of a form, this row can have several details
@@ -1571,5 +1681,4 @@ class Rapav_dd_Reconcile extends Rapav_Declaration_Detail
     }
 
 }
-
 ?>
