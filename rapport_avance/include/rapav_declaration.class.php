@@ -856,7 +856,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                         $fill=0;
                     }
 
-                    $pdf->setFont("DejaVu", "", 9);
+                    $pdf->setFont("DejaVuCond", "I", 9);
                     $pdf->write_cell(10,5,"",0,0,'',$fill);
                     $pdf->longLine(75,5,$row["dr_account"]."/".$row["dr_libelle"],0,'',$fill);
                     $pdf->write_cell(50,5,nbm($row['dr_amount'],2),0,0,'R',$fill);
