@@ -96,13 +96,13 @@ if ($cn->exist_schema('importbank') == false)
  }
  
  // Upgrade to db version 2, for duplicate
- if ( $cn->get_value("select max(version) from importbank.version") == 1) {
+ if ( $cn->get_value("select  count(*) from importbank.version") == 1) {
      $cn->execute_script($g_dir_importbank."/sql/upgrade2.sql");
      
  }
  
  // Upgrade to db version 3, for changing name
- if ( $cn->get_value("select max(version) from importbank.version") == 2) {
+ if ( $cn->get_value("select  count(*) from importbank.version") == 2) {
      $cn->execute_script($g_dir_importbank."/sql/upgrade3.sql");
      
  }
