@@ -101,6 +101,12 @@ if ($cn->exist_schema('importbank') == false)
      
  }
  
+ // Upgrade to db version 3, for changing name
+ if ( $cn->get_value("select max(version) from importbank.version") == 2) {
+     $cn->execute_script($g_dir_importbank."/sql/upgrade3.sql");
+     
+ }
+ 
 /*
  *Menu : import bank, reconciliation operation, purge temporary table
  * Import file

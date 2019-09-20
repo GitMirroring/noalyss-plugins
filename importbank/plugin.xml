@@ -20,7 +20,7 @@
 --><plugins>
     <plugin>
         <name>
-              Import CSV banque
+              Import Banque
         </name>
         <description>
             Importation de fichiers CSV dans les journaux financiers
