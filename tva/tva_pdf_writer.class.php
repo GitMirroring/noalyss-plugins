@@ -165,8 +165,35 @@ class TVA_Pdf_Writer extends \Pdf
             $this->line_new();
         }
         // compute filename for PDF
-        $file_name=sprintf("tva-%s-%s-%s.pdf",$this->form->tva_name,$this->form->exercice,$this->form->periode_dec);
-        $this->output($file_name, 'D');
+        
+        $this->output($this->build_file_name(), 'D');
     }
+    /***
+     * @brief
+     * Correct the name of the file , remove forbidden character and
+     * add extension and date
+     */
+    private  function build_file_name()
+    {
+        
 
+        if (trim(strlen($this->form->tva_name))==0) {
+           $file="declaration";
+        } else {
+            $file=$this->form->tva_name;
+        }
+        
+        $file_name=sprintf("tva-%s-%s-%s.pdf",$this->form->tva_name,$this->form->exercice,$this->form->periode_dec);
+        
+        $file_name=str_replace(";", "", $file_name);
+        $file_name=str_replace("/", "", $file_name);
+        $file_name=str_replace(":", "", $file_name);
+        $file_name=str_replace("*", "", $file_name);
+        $file_name=str_replace(" ", "_", $file_name);
+        $file_name=str_replace(">", "", $file_name);
+        $file_name=str_replace("<", "", $file_name);
+        $file_name=str_replace("?", "", $file_name);
+        $file_name=strtolower($file_name);
+        return $file_name;
+    }
 }
