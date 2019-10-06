@@ -164,8 +164,9 @@ class TVA_Pdf_Writer extends \Pdf
             }
             $this->line_new();
         }
-
-        $this->output('pdf-decl', 'D');
+        // compute filename for PDF
+        $file_name=sprintf("tva-%s-%s-%s.pdf",$this->form->tva_name,$this->form->exercice,$this->form->periode_dec);
+        $this->output($file_name, 'D');
     }
 
 }
