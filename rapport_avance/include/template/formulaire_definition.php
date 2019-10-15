@@ -28,27 +28,28 @@
  */
 $type_row=$cn->make_array("select p_type,p_description from rapport_advanced.type_row order by p_description");
 $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.periode_type order by t_description");
+$http=new \HttpInput();
 ?>
 <table id="table_formulaire_definition_id" class="result" style="table-layout: auto">
 	<thead>
 	<tr>
 	<th>
-		Effacer
+		<?php echo _('Effacer');?>
 	</th>
 	<th style="width:92px">
-		Code <?php echo Icon_Action::infobulle(200)?>
+		<?php echo _('Code')?> <?php echo Icon_Action::infobulle(200)?>
 	</th>
 	<th>
-		Libellé
+		<?php echo _('Libellé')?>
 	</th>
 	<th style="width:92px">
-		Type de ligne
+		<?php echo _('Type de ligne')?>
 	</th>
 	<th>
-		Période
+		<?php echo _('Période')?>
 	</th>
 	<th style="width:92px">
-		Ordre d'apparition
+		<?php echo _("Ordre d'apparition")?>
 	</th>
 	</tr>
 	</thead>
@@ -110,8 +111,8 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 	</tbody>
 </table>
 <p>
-<?php echo HtmlInput::button_anchor("Ajout d'une ligne","javascript:void(0)","add_def",
-		sprintf('onclick="add_row_definition(\'%s\',\'%s\',\'%s\')"',$_REQUEST['plugin_code'],$_REQUEST['ac'],$_REQUEST['gDossier']))?>
+<?php echo HtmlInput::button_anchor(_("Ajout d'une ligne"),"javascript:void(0)","add_def",
+		sprintf('onclick="add_row_definition(\'%s\',\'%s\',\'%s\')"',$http->request('plugin_code'),$http->request('ac'),$http->request('gDossier')))?>
 </p>
 <p>
 	<?php
@@ -124,9 +125,9 @@ $type_periode=$cn->make_array("select t_id,t_description from rapport_advanced.p
 	else {
 		$remove_doc=  HtmlInput::anchor("Efface", "",
 				sprintf("onclick=\"rapav_remove_doc_template('%s','%s','%s','%s')\"",
-						$_REQUEST['plugin_code'],
-						$_REQUEST['ac'],
-						$_REQUEST['gDossier'],
+						$http->request('plugin_code'),
+						$http->request('ac'),
+						$http->request('gDossier'),
 						$this->f_id
 				));
 		echo '<span id="rapav_template"> '.$this->anchor_document().'</span>';
