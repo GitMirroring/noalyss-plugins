@@ -29,6 +29,8 @@ namespace rapav;
  */
 require_once 'rapport_avance_sql.class.php';
 require_once 'formulaire_param.class.php';
+require_once NOALYSS_INCLUDE."/lib/output_html_tab.class.php";
+require_once NOALYSS_INCLUDE."/lib/html_tab.class.php";
 
 class RAPAV_Formulaire extends Formulaire_Sql
 {
@@ -82,18 +84,24 @@ class RAPAV_Formulaire extends Formulaire_Sql
             $this->definition[$i]=clone $o;
         }
     }
-
+    /**
+     * Input the form
+     * @deprecated
+     */
     function input_formulaire()
     {
+        throw new Exception("OBSOLETE ".__DIR__);
         $this->load();
         require_once 'template/formulaire_titre.php';
     }
 
     /**
      * input the definition
+     * @deprecated
      */
     function input_definition()
     {
+        throw new Exception("OBSOLETE ".__DIR__);
         $max=count($this->definition);
         global $cn;
 
