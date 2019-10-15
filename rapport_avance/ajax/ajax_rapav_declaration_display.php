@@ -47,6 +47,10 @@ echo '<li>';
 echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'button');
 echo     '</li>';
     
+
+echo '<li>'.
+        HtmlInput::button_anchor(_("Export PDF"), $ref_pdf, 'export_id', "", 'button').
+'</li>';
 if ($decl->d_filename != '' && $decl->d_step == 0) {
     echo '<li>'.
         $decl->anchor_document().
@@ -57,10 +61,6 @@ if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
         $decl->anchor_pdf().
         '</li>';
 }
-echo '<li>'.
-        HtmlInput::button_anchor(_("Export PDF"), $ref_pdf, 'export_id', "", 'button').
-'</li>';
-
 echo '</ul>';
 
 $decl->display();
