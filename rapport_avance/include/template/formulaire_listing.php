@@ -30,6 +30,7 @@ $http=new HttpInput();
 $access_code=$http->request("ac");
 $plugin_code=$http->request("plugin_code");
 $dossier_id=Dossier::id();
+
 ?>
 <div id="form_list_div">
 <?php echo _("Recherche")." ".
@@ -66,23 +67,52 @@ $dossier_id=Dossier::id();
 echo '<div id="add_form_div" style="display:none;position:fixed;top:30%;" class="inner_box" >';
 echo '<form method="POST">';
 echo HtmlInput::title_box( _("Nouveau formulaire"),"add_form_div", "hide");
+$tab_blank=new \Html_Tab("new_rapav",_("Nouveau"));
+
 $name=new IText("titre");
 $description=new IText("description");
 $description->size=80;
+ob_start();
 echo h2(_('Formulaire vide'));
 echo '<table>';
 echo tr(td(_("Titre ")).td($name->input()));
 echo tr(td(_('Description')).td($description->input()));
 echo '</table>';
+echo '<ul class="aligned-block">';
+echo '<li>';
 echo HtmlInput::submit ("add_form",_("Sauver"));
+echo '</li>';
+echo '<li>';
+echo HtmlInput::button_hide("add_form_div");
+echo '</li>';
+echo '</ul>';
 echo '</form>';
+$tab_blank->set_content(ob_get_contents());
+ob_end_clean();
+
+$tab_file=new \Html_Tab("file_rapav",_("Fichier"));
+ob_start();
 echo '<form enctype="multipart/form-data"  method="POST"> ';
 echo h2(_('Fichier formulaire'));
 $file=new IFile('form');
 echo $file->input();
+echo '<ul class="aligned-block">';
+echo '<li>';
 echo HtmlInput::submit ("restore_form",_("Sauver"));
-echo '</form>';
+echo '</li>';
+echo '<li>';
 echo HtmlInput::button_hide("add_form_div");
+echo '</li>';
+echo '</ul>';
+echo '</form>';
+$tab_file->set_content(ob_get_contents());
+ob_end_clean();
+
+$output=new \Output_Html_Tab();
+$output->add($tab_blank);
+$output->add($tab_file);
+$output->output();
+echo create_script($output->build_js("new_rapav"));
 ?>
 </div>
 
