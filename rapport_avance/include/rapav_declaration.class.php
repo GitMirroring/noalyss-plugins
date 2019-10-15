@@ -74,7 +74,8 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         $csv->send_header();
         if ($p_orient=="list")
         {
-            $csv->add($title);
+            
+            self::get_title_csv($csv,$p_id);
 
             $csv->write();
             $a_row=$cn->get_array('select dr_code,dr_libelle,dr_amount,dr_start,dr_end,dr_account
@@ -898,6 +899,26 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
          }
          return $title;
  
+    }
+    /**
+     * Return the name of the form + date in CSV Format
+     * @param \Noalyss_CSV $p_csv CSV Object
+     * @param int $p_id declaration.d_id
+     * @return none
+     */
+    static function get_title_csv($p_csv,$p_id)
+    {
+        global $cn;
+        $a_title=$cn->get_array("select d_title
+             ,to_char(d_start,'DD.MM.YYYY') as start
+             ,to_char(d_end,'DD.MM.YYYY') as end
+             from
+             rapport_advanced.declaration
+             where
+             d_id=$1 ", array($p_id));
+        $p_csv->add($a_title[0]['d_title']);
+        $p_csv->add($a_title[0]['start']);
+        $p_csv->add($a_title[0]['end']);
     }
 }
 
