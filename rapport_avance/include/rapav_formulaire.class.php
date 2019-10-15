@@ -452,6 +452,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
             $form->f_title=$first[0];
             if (isset($first[1]))
                 $form->f_description=$first[1];
+            $form->f_description=$form->f_description." ".date("Ymd-H:i");
             $form->insert();
           
             // now come the formulaire_param until the keyword RAPAV_DETAIL is met
