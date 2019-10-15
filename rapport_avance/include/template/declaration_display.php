@@ -58,6 +58,10 @@ if ($this->d_step <> 0 ) $per= $row['dr_start']." : ".$row['dr_end'];
 $per=(isset($per))?$per:"";
 switch($row['dr_type'])
 {
+	case 10:
+            // Title 0
+		echo '<h1  class="title" Style="font-size:2.2rem;border:solid 1px black"">'.$row['dr_libelle'].'</h1>';
+		break;
 	case 1:
             // Title 1
 		echo '<h1  class="title">'.$row['dr_libelle'].'</h1>';

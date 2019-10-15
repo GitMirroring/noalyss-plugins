@@ -68,6 +68,10 @@ class Formulaire_Param
                 return new Formulaire_Notice($form);
             case 9:
                 return new Formulaire_Child($form);
+            case 10:
+                return new formulaire_Title0($form);
+            default:
+                throw new \Exception("Unknow type","RAPAV_FP1");
         }
     }
 
@@ -225,7 +229,28 @@ class formulaire_title1 extends Formulaire_Param
     }
 
 }
+/**
+ * @brief display title level 1
+ */
+class formulaire_title0 extends Formulaire_Param
+{
 
+    function display()
+    {
+        echo '<h1 class="title" Style="font-size:2.2rem;border:solid 1px black">', h($this->get_text()).'</h1>';
+    }
+
+    function input()
+    {
+        echo '<h1 class="title" Style="font-size:2.2rem;border:solid 1px black">',
+        sprintf(" [%s] ", $this->get_order()),
+        h($this->get_text());
+        $this->modify_button();
+        $this->delete_button();
+        echo '</h1>';
+    }
+
+}
 /**
  * @brief display title level 1
  */

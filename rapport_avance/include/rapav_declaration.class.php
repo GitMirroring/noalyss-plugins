@@ -770,7 +770,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 array($p_id));
 
         $pdf->addPage();
-        $pdf->setFont("DejaVu", "B", 15);
+        $pdf->setFont("DejaVu", "B", 14);
         $pdf->write_cell(0, 14, $title, 0, 1, "c");
         $pdf->line_new();
         $nb_row=(empty($a_row))?0:count($a_row);
@@ -785,9 +785,16 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             
             switch ($row['dr_type'])
             {
+                case 10:
+                    if ( $add == 0 ) $pdf->AddPage ();
+                    $add=0;
+                    $pdf->setFont("DejaVu", "B", 14);
+                    $pdf->write_cell(0,14,$row["dr_libelle"],1,0,"C");
+                    $pdf->line_new();
+                    $idx=0;
+                    break;
                 case 1:
                     // Title 1
-                    if ( $add == 0 )  { $pdf->addPage();} else {$add=0;}
                     $pdf->setFont("DejaVu", "B", 10);
                     $pdf->write_cell(0,7,$row["dr_libelle"],1,0,"c");
                     $pdf->line_new();
@@ -803,7 +810,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 case 6:
                     // Title 3
                     $pdf->setFont("DejaVu", "BI", 9);
-                    $pdf->write_cell(120,7,$row["dr_libelle"],0,"b","c");
+                    $pdf->write_cell(120,7,$row["dr_libelle"],0,"B","c");
                     $pdf->line_new();
                     $idx=0;
                     break;
