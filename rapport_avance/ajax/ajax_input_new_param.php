@@ -62,6 +62,7 @@ echo \HtmlInput::title_box(_("Ajout élément"), "input_new_param_div");
         <?php
         echo _("Libelle");
         $p_libelle=new IText("p_libelle");
+        $p_libelle->size=80;
         $p_libelle->value=$row->p_libelle;
         echo $p_libelle->input();
         ?>
