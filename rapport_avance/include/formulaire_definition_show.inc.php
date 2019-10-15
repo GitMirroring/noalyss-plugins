@@ -20,14 +20,16 @@
 /* $Revision$ */
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
-
+throw new Exception("OBSOLETE ".__DIR__);
 /**
  * @file
  * @brief
- *
+ *@deprecated
  */
-echo '<h1>Définition </h1>';
-$form = new rapav\RAPAV_formulaire($_REQUEST['f_id']);
+$http=new \HttpInput();
+
+echo '<h1>'._("Définition").'</h1>';
+$form = new rapav\RAPAV_formulaire($http->request('f_id',"number"));
 $form->load_definition();
 echo '<form id="form_definition_frm" method="POST" enctype="multipart/form-data" class="print">';
 $form->input_formulaire();
