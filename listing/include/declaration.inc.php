@@ -28,7 +28,7 @@
 require_once 'rapav_listing.class.php';
 require_once 'rapav_listing_compute.class.php';
 global $cn;
-
+$http=new HttpInput();
 /**
  * Generate all the document
  */
@@ -36,7 +36,7 @@ if (isset($_GET['generate_document']))
 {
     echo '<h1>' . _('Etape') . " 3 /3  </h1>";
     $listing = new RAPAV_Listing_Compute();
-    $listing->load($_GET['lc_id']);
+    $listing->load($http->get('lc_id'));
     if ($listing->has_template() == true)
     {
         $listing->generate($_GET['numerotation']);
@@ -62,10 +62,10 @@ if (isset($_POST['save_listing']))
     echo '<h1>' . _('Etape') . " 2/3 </h1>";
     echo h2(_("Exporter en CSV ou passer à l'étape suivante"));
     $listing = new RAPAV_Listing_Compute();
-    $listing->load($_POST['lc_id']);
+    $listing->load($http->post('lc_id'));
     if (isset($_POST['selected_card']))
     {
-        $listing->keep($_POST['lc_id']);
+        $listing->keep($http->post('lc_id'));
         $listing->save_selected($_POST['selected_card']);
     }
     $listing->set_comment($_POST['description']);
@@ -90,17 +90,17 @@ if (isset($_POST['save_listing']))
 if (isset($_GET['compute_listing']))
 {
     $listing = new RAPAV_Listing_Compute();
-    if (isDate($_GET['p_start']) == 0 || isDate($_GET['p_end']) == 0)
+    if (isDate($http->get('p_start')) == 0 || isDate($http->get('p_end')) == 0)
     {
         alert('Date invalide');
     } else
     {
         echo '<h1>' . _('Etape') . " 1/3 </h1>";
         echo h2(_('Sélectionner les lignes que vous vous voulez conserver'));
-        $listing->data->setp('description', $_GET['p_description']);
-        $p_listing = new Rapav_Listing($_GET['p_listing']);
-        $listing->filter_operation($_GET['p_operation_paid']);
-        $listing->compute($p_listing, $_GET['p_start'], $_GET['p_end']);
+        $listing->data->setp('description', $http->get('p_description'));
+        $p_listing = new Rapav_Listing($http->get('p_listing'));
+        $listing->filter_operation($http->get('p_operation_paid'));
+        $listing->compute($p_listing, $http->get('p_start'), $http->get('p_end'));
         
         // Delete thanks condition
         $cond=new RAPAV_Condition();        
@@ -123,10 +123,13 @@ $date_end_listing = new IDate('p_end');
 $select_listing = new ISelect('p_listing');
 $select_listing->value = $cn->make_array("select l_id, l_name from rapport_advanced.listing order by 2");
 $select_listing->javascript=' onchange ="generation_fill_condition ();generation_fill_description()"';
+$select_listing->selected=$http->get("listing_id","number",0);
+
 $description_listing = new ITextArea('p_description');
 $description_listing->heigh = 2;
 $description_listing->style = ' class="itextarea" style="margin:0"';
 $description_listing->width = 80;
+
 $operation_paid = new ISelect('p_operation_paid');
 $hidden = HtmlInput::array_to_hidden(array('gDossier', 'ac', 'plugin_code', 'sa'), $_GET);
 
