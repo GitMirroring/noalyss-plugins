@@ -6,6 +6,9 @@ $http=new \HttpInput();
 <table class="result" id="listing_tb_id">
     <tr>
         <th>
+            
+        </th>
+        <th>
             Nom
         </th>
         <th>
