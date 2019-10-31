@@ -292,20 +292,20 @@ class Am_Card
                 break;
             case 0:
                 if ($cn->get_value('select count(*) from tmp_pcmn where pcm_val=$1', array($_POST['p_deb']))==0)
-                    $error_msg.=" Poste de charge incorrect"."\n";
+                    $error_msg.=_(" Poste de charge incorrect")."\n";
                 if ($cn->get_value('select count(*) from tmp_pcmn where pcm_val=$1', array($_POST['p_cred']))==0)
-                    $error_msg.=" Poste à créditer incorrect"."\n";
+                    $error_msg.=_(" Poste à créditer incorrect")."\n";
                 break;
             case 1:
                 if ($cn->get_value('select j_poste from vw_poste_qcode where j_qcode=trim(upper($1))',
                                 array($_POST['p_card_deb']))=="")
                 {
-                    $error_msg.=" Fiche de charge incorrect"."\n";
+                    $error_msg.=_(" Fiche de charge incorrect")."\n";
                 }
                 if ($cn->get_value('select j_poste from vw_poste_qcode where j_qcode=trim(upper($1))',
                                 array($_POST['p_card_cred']))=="")
                 {
-                    $error_msg.=" Fiche contrepartie incorrect"."\n";
+                    $error_msg.=_(" Fiche contrepartie incorrect")."\n";
                 }
                 break;
         }
