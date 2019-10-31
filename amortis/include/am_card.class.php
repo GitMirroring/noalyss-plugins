@@ -63,10 +63,10 @@ class Am_Card
      */
     public function add_card()
     {
-        $add=new IButton('add_card');
+        $add=new \IButton('add_card');
+        $http=new \HttpInput();
         $add->label=_("Ajout d'un bien à amortir");
-        $add->javascript=sprintf("add_material(%d,'%s','bxmat')", dossier::id(), $_REQUEST['plugin_code']
-        );
+        $add->javascript=sprintf("add_material(%d,'%s','bxmat')", dossier::id(), $http->request('plugin_code'));
         return $add;
     }
 
@@ -328,7 +328,7 @@ class Am_Card
          * Check that op_concerned has an internal
          * and only one
          */
-        $nb_histo=count($this->amortissement_histo);
+        $nb_histo=( empty($this->amortissement_histo)) ?0 : count($this->amortissement_histo);
         for ($i=0; $i<$nb_histo; $i++)
         {
             $jr_id=$this->amortissement_histo[$i]->jr_id;
