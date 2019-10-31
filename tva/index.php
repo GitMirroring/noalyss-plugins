@@ -27,7 +27,8 @@ global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
 $http=new HttpInput();
-$url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code']."&ac=".$_REQUEST['ac'];
+
+$url='?'.dossier::get().'&plugin_code='.$http->request('plugin_code')."&ac=".$http->request('ac');
 
 $sa=$http->request("sa","string","dec");
 
@@ -38,7 +39,6 @@ $array=array (
 	array($url.'&sa=ltva',_('Liste des déclarations TVA'),_('Historique des déclarations TVA'),'ltva'),
 	array($url.'&sa=param',_('Paramètrage '),_('Paramètre pour la TVA'),'param')
 	);
-$http=new HttpInput();
 $a_param=[ 
         "gDossier"=>$http->request("gDossier"),
         'plugin_code'=>$http->request("plugin_code"),
@@ -55,9 +55,9 @@ echo '</script>';
 $install=0;
 $cn=Dossier::connect();
 if ( $cn->exist_schema('tva_belge') == false) {
-  require_once('install_plugin.class.php');
+  require_once 'install_plugin.class.php';
   $install=1;
-  $iplugn=new Install_Plugin($cn);
+  $iplugn=new \belgian_tax\Install_Plugin($cn);
   $iplugn->install();
   echo_warning(_("L'extension est installée, pourriez-vous en vérifier le paramètrage ?"));
   $def=5;
