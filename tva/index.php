@@ -55,7 +55,7 @@ echo '</script>';
 $install=0;
 $cn=Dossier::connect();
 if ( $cn->exist_schema('tva_belge') == false) {
-  require_once 'install_plugin.class.php';
+  require_once __DIR__.'/install_plugin.class.php';
   $install=1;
   $iplugn=new \belgian_tax\Install_Plugin($cn);
   $iplugn->install();
