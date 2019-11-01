@@ -51,7 +51,7 @@ function display_material(dossier_id,f_id,plugin_code,target,ac)
      {
             sx=document.body.scrollTop+120;
      }
-    var str_style="top:"+sx+"px;width:auto;height:auto";
+    var str_style="top:"+sx+"px;";
 
     var div={id:target, cssclass:'inner_box',style:str_style,html:loading()};
 

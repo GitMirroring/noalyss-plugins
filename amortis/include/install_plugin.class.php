@@ -1,4 +1,5 @@
 <?php
+namespace amortiz;
   /*
    *   This file is part of NOALYSS.
    *

@@ -51,7 +51,6 @@ switch($op)
      */
   case 'save_new_material':
     ob_start();
-    echo $close;
     require_once('include/material_new.inc.php');
     $html=ob_get_contents();
     ob_end_clean();

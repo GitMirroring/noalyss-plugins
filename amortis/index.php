@@ -32,7 +32,7 @@ $ac=$http->request("ac");
 /*!\file
  * \brief main entry
  */
-require_once('amortis_constant.php');
+require_once __DIR__.'/amortis_constant.php';
 require_once NOALYSS_INCLUDE.'/class/database.class.php';
 require_once NOALYSS_INCLUDE.'/class/dossier.class.php';
 /*
@@ -49,14 +49,14 @@ content[400]="<?=_("Filtrer sur quick-code, nom, date d'acquisition ou Année d'
 content[401]="<?=_("Nombre de mois sur la première année")?>";
 </script>
 <?php
-$url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&ac='.$_REQUEST['ac'];
+$url='?'.dossier::get().'&plugin_code='.$http->request('plugin_code').'&ac='.$http->request('ac');
 
-$cn=Dossier::connect();;
+$cn=Dossier::connect();
 
 if ( $cn->exist_schema('amortissement') ==false )
   {
-    require_once('include/install_plugin.class.php');
-    $plugin=new Install_Plugin($cn);
+    require_once __DIR__.'/include/install_plugin.class.php';
+    $plugin=new \amortiz\Install_Plugin($cn);
     $plugin->install();
   }
  
@@ -65,7 +65,7 @@ $current=$cn->get_value('select max(val) from amortissement.version') ;
 if ( $current < $amortissement_version )
 {
         require_once('include/install_plugin.class.php');
-	$iplugn = new Install_Plugin($cn);
+	$iplugn = new \amortiz\Install_Plugin($cn);
         for ( $e = $current+1;$e <= $amortissement_version ; $e++)
         {
             $iplugn->upgrade($e);
@@ -73,14 +73,14 @@ if ( $current < $amortissement_version )
 }
 
 $menu=array(
-        array($url.'&sa=card','Biens amortissables','Liste des biens amortissables',1),
-        array($url.'&sa=report','Rapport','rapport et  tableaux sur les biens amortissables',2),
-        array($url.'&sa=util','Utilitaire','Génération écriture comptable',3)
+        array($url.'&sa=card',_('Biens amortissables'),_('Liste des biens amortissables'),1),
+        array($url.'&sa=report',_('Rapport'),_('rapport et  tableaux sur les biens amortissables'),2),
+        array($url.'&sa=util',_('Utilitaire'),_('Génération écriture comptable'),3)
       );
 
 
-$sa=(isset($_REQUEST['sa']))?$_REQUEST['sa']:'card';
-$_REQUEST['sa']=$sa;
+$sa=$http->request('sa',"string","card");
+
 $def=0;
 
 switch($sa)
