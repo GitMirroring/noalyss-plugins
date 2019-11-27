@@ -29,6 +29,7 @@ require_once NOALYSS_INCLUDE.'/class/pre_op_ach.class.php';
 require_once NOALYSS_INCLUDE.'/class/pre_op_fin.class.php';
 require_once NOALYSS_INCLUDE.'/class/pre_op_ven.class.php';
 global $version_plugin;
+$http=new HttpInput();
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
 $str=new IConcerned("jr_id");
@@ -70,13 +71,13 @@ $action=(isset ($_REQUEST['action']))?$_REQUEST['action']:'end';
   if ( ! isset ($_REQUEST['action']) && isset($_GET['seek'])) {
     /* retrieve and show the accounting */
     if ( $str->value=='') {
-      alert(_('Aucune opération demandé')); exit;}
+      alert(_('Aucune opération demandée')); exit;}
     /*  retrieve and display operation */
       
     require_once('modop_display.php');
     ?>
 <script>
-$('jr_id').value="";
+$('jr_id').value="<?php echo trim($http->get("jr_id","string",""));?> ";
 </script>
 <?php
     exit();

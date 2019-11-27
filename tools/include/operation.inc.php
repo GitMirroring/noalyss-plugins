@@ -3,8 +3,7 @@
 //see licence.txt
 require_once NOALYSS_INCLUDE."/class/acc_ledger_search.class.php";
 
-$ledger=new Acc_Ledger_Search($cn);
-$ledger->set_type("ALL");
+$ledger=new Acc_Ledger_Search("ALL");
 $search_box=$ledger->search_form();
 echo '<div class="content">';
 
