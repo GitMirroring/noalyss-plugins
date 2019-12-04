@@ -437,7 +437,7 @@ class Import_Bank
         global $cn;
         $ledger=new Acc_Ledger_Fin($cn, $p_ledger);
         // does ledger exist ?
-        if ($ledger->id==-1||$ledger->type!='FIN')
+        if ($ledger->id==-1||$ledger->get_type()!='FIN')
         {
             alert(_('Journal financier mal configuré'));
             return;
