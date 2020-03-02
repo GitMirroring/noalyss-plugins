@@ -369,7 +369,7 @@ class Ext_Tva extends Ext_Tva_Gen
      /* take all the vat code */
      $array=$this->db->get_array("select tva_poste from tva_rate");
 
-     if ( empty($array)) return 'aucun compte pour la tva';
+     if ( empty($array)) return _('aucun compte pour la tva');
 
 	 $str_tva="";$sep="";
 	 for ($i=0;$i<count($array);$i++) {
