@@ -147,6 +147,7 @@ if ($op->ledger_type=='ODS')
     echo HtmlInput::submit('save','Sauve');
     echo HtmlInput::hidden('ext_jr_id',$op->jr_id);
     echo HtmlInput::hidden('ext_jr_internal',$op->jr_internal);
+    echo Html_Input_Noalyss::ledger_add_item("M");
     echo HtmlInput::button('add',_('Ajout d\'une ligne'),'onClick="quick_writing_add_row()"');
     echo '</form>';
     echo '<div class="info">'.

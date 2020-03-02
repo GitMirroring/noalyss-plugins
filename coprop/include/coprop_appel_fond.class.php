@@ -243,8 +243,8 @@ class Coprop_Appel_Fond
         echo HtmlInput::extension().dossier::hidden();
         echo HtmlInput::hidden('action', 'confirm');
         echo HtmlInput::hidden('af_id', $this->id);
+	echo Html_Input_Noalyss::ledger_add_item("M");
         echo HtmlInput::submit('save', 'Sauve');
-        echo HtmlInput::button('add', _('Ajout d\'une ligne'), 'onClick="quick_writing_add_row()"');
         echo '</form>';
         echo '<div class="info">'.
         _('Débit').' = <span id="totalDeb"></span>  '.
