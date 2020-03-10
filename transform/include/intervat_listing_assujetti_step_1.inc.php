@@ -34,6 +34,7 @@ $h_tva_compute_date->value = array(
     array('value' => 1, 'label' => _('Par date paiement')),
     array('value' => 2, 'label' => _('Par date opération'))
 );
+$h_tva_compute_date->selected=2;
 $start_date = new IDate('p_start_date');
 $start_date->id = "p_start_date_id";
 $start_date->value = HtmlInput::default_value_post('p_start_date', '');

@@ -19,6 +19,7 @@
  */
 
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
+
 $act = HtmlInput::default_value_get('act', null);
 global $cn;
 switch ($act)
@@ -63,6 +64,8 @@ switch ($act)
         echo $in;
         break;
     case 'listing_assujetti_csv':
+        require_once NOALYSS_INCLUDE."/lib/noalyss_csv.class.php";
+
         $request_id = HtmlInput::default_value_get('r_id', null);
 
         if ($request_id == null)
@@ -77,17 +80,21 @@ switch ($act)
                 r_id=$1"
                 ,array($request_id)
                 );
-
+        
         $file = "listing_assujetti" . date('d.m.y.hi') . ".csv";
-        $ref = $_ENV['TMP'] . "/" . $file;
-        header('Content-type: application/csv');
-        header('Pragma: public');
-        header('Content-Disposition: attachment;filename="' . $file . '"', FALSE);
+        $export_csv=new \Noalyss_Csv($file);
+        $export_csv->send_header();
+        $export_csv->write_header(array(_("Nom"),_("NumTVA"),_("Montant VAT"),_("Montant HTVA")));
+        
         $nb=count($aclient);
         $handle_file=fopen('php://output','w');
         for ($i=0;$i<$nb;$i++)
         {
-            fputcsv($handle_file, $aclient[$i], ";");
+            $export_csv->add($aclient[$i]['c_name']);
+            $export_csv->add($aclient[$i]['c_vatnumber']);
+            $export_csv->add($aclient[$i]['c_amount_vat'],"number");
+            $export_csv->add($aclient[$i]['c_amount_novat'],"number");
+            $export_csv->write();
         }
         break;
 }
