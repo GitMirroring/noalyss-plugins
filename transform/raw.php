@@ -84,7 +84,10 @@ switch ($act)
         $file = "listing_assujetti" . date('d.m.y.hi') . ".csv";
         $export_csv=new \Noalyss_Csv($file);
         $export_csv->send_header();
-        $export_csv->write_header(array(_("Nom"),_("NumTVA"),_("Montant VAT"),_("Montant HTVA")));
+        $export_csv->write_header(array(_("Nom"),_("NumTVA")
+            ,_("Montant HTVA")
+            ,_("Montant VAT")
+            ));
         
         $nb=count($aclient);
         $handle_file=fopen('php://output','w');
@@ -92,8 +95,8 @@ switch ($act)
         {
             $export_csv->add($aclient[$i]['c_name']);
             $export_csv->add($aclient[$i]['c_vatnumber']);
-            $export_csv->add($aclient[$i]['c_amount_vat'],"number");
             $export_csv->add($aclient[$i]['c_amount_novat'],"number");
+            $export_csv->add($aclient[$i]['c_amount_vat'],"number");
             $export_csv->write();
         }
         break;
