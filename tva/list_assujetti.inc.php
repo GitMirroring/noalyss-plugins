@@ -24,14 +24,20 @@
  * \brief listing intracom
  */
 echo '<div class="content" >';
+if  (defined("DEBUG")) echo __FILE__;
+
 require_once('ext_list_assujetti.class.php');
+$http=new \HttpInput();
+$year=$http->request("year","string","x");
 // verify the year
-if ( isset($_REQUEST['year']) && (trim(strlen($_REQUEST['year'])) < 4 || isNumber($_REQUEST['year'] ) == 0 ||$_REQUEST['year'] < 2000||$_REQUEST['year']>2100)) {
-  alert(j(_('Année invalide'.' ['.$_REQUEST['year'].']')));
-  echo \belgian_tax\Ext_List_Assujetti::choose_periode();
-  echo '</div>';
-  exit;
+
+if ( isset($_REQUEST['year']) && (trim(strlen($year)) < 4 || isNumber($year) == 0 ||$year < 2000|| $year >2100)) {
+    alert(j(_('Année invalide'.' ['.$year.']')));
+    echo \belgian_tax\Ext_List_Assujetti::choose_periode();
+    echo '</div>';
+    exit;
 }
+
 
 // if the periode is not set we have to ask it
 if ( ! isset($_REQUEST['decl']) ){
@@ -60,12 +66,12 @@ $tva=new \belgian_tax\Ext_List_Assujetti($cn);
 
 $str_quaterly='';
 $str_month="";
-$str_year=$_GET['year'];
+$str_year=$year;
 $str_byyear='1';
 $str_quater='';
 $str_hidden='';$str_submit='';$str_monthly='';
 $by_year=true;
-$tva->blank($_REQUEST['year'],1,3);
+$tva->blank($year,1,3);
 
 
 try {

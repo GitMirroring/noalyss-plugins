@@ -30,6 +30,8 @@ echo '</div>';
  */
 
 echo '<div id="main" class="content">';
+if  (defined("DEBUG")) echo __FILE__;
+
 echo '<form method="get">';
 echo \HtmlInput::request_to_hidden(array('ac'));
 echo _('Filtrer par ');

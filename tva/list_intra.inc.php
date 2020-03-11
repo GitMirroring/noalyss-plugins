@@ -26,14 +26,18 @@
  */
 require_once('ext_list_intra.class.php');
 echo '<div class="content" >';
-
+ if  (defined("DEBUG")) echo __FILE__;
+ $http=new \HttpInput();
+ $year=$http->request("year","string","x");
 // verify the year
-if ( isset($_REQUEST['year']) && (trim(strlen($_REQUEST['year'])) < 4 || isNumber($_REQUEST['year'] ) == 0 ||$_REQUEST['year'] < 2000||$_REQUEST['year']>2100)) {
-  alert(j(_('Année invalide'.' ['.$_REQUEST['year'].']')));
-  echo Ext_List_Intra::choose_periode();
-  echo '</div>';
-  exit;
-}
+
+ if ( isset($_REQUEST['year']) && (trim(strlen($year)) < 4 || isNumber($year) == 0 ||$year < 2000|| $year >2100)) {
+     alert(j(_('Année invalide'.' ['.$year.']')));
+     echo Ext_List_Intra::choose_periode();
+     echo '</div>';
+     exit;
+ }
+
 
 // if the periode is not set we have to ask it
 if ( ! isset($_REQUEST['decl']) ){
@@ -59,34 +63,38 @@ if (isset($_POST['save'] )) {
 }
 
 $tva=new Ext_List_Intra($cn);
+$periodic=$http->request("periodic","number");
 
 /* by month */
-if ( $_REQUEST['periodic']==1) {
+if ($periodic==1) {
   $str_monthly='';
-  $str_month=$_GET['bymonth'];$str_year=$_GET['year'];$str_quaterly="";$str_hidden='';$str_submit='';$str_quater='-';
-  $tva->blank($_REQUEST['year'],$_GET['bymonth'],1);
+  $str_month=$http->get("bymonth","number");
+  $str_year=$http->get("year","number");
+  $str_quaterly="";$str_hidden='';$str_submit='';$str_quater='-';
+  $tva->blank($str_year,$str_month,1);
 
 }
 
 /* by quater */
-if ($_REQUEST['periodic'] == 2) {
+if ($periodic == 2) {
   $str_quaterly='';
   $str_month="-";
-  $str_year=$_GET['year'];
-  $str_quater=$_REQUEST['byquaterly'];
+  $str_quater=$http->get("byquaterly","number");
+  $str_year=$http->get("year","number");
   $str_hidden='';$str_submit='';$str_monthly='';
-  $tva->blank($_REQUEST['year'],$_GET['byquaterly'],2);
+  $tva->blank($str_year,$str_quater,2);
 }
 /* by year */
-if ($_REQUEST['periodic'] == 3) {
+if ($periodic == 3) {
   $str_quaterly='';
   $str_month="";
-  $str_year=$_GET['year'];
+  $str_year=$http->get("year","number");
+  $str_quater=$http->get("byquaterly","number");
   $str_byyear='1';
-  $str_quater='';
+  $str_quater='0';
   $str_hidden='';$str_submit='';$str_monthly='';
   $by_year=true;
-  $tva->blank($_REQUEST['year'],$_GET['byquaterly'],3);
+  $tva->blank($str_year,$str_quater,3);
 }
 
 try {

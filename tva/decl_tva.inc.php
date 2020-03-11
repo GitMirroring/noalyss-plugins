@@ -25,12 +25,15 @@ namespace  belgian_tax;
  * \brief this file is included to create a  new VAT declaration
  * 
  */
-require_once('ext_tva.class.php');
-echo '<div class="content" >';
+require_once 'ext_tva.class.php';
+if  (defined("DEBUG")) echo __FILE__;
 
+echo '<div class="content" >';
+$http=new \HttpInput();
+$year=$http->request("year","string","x");
 // verify the year
-if ( isset($_REQUEST['year']) && (trim(strlen($_REQUEST['year'])) < 4 || isNumber($_REQUEST['year'] ) == 0 ||$_REQUEST['year'] < 2000||$_REQUEST['year']>2100)) {
-  alert(j(_('Année invalide'.' ['.$_REQUEST['year'].']')));
+if ( isset($_REQUEST['year']) && (trim(strlen($year)) < 4 || isNumber($year) == 0 ||$year < 2000|| $year >2100)) {
+  alert(j(_('Année invalide'.' ['.$year.']')));
   echo Ext_Tva::choose_periode();
   echo '</div>';
   exit;
@@ -61,8 +64,9 @@ $tva=new Ext_Tva($cn);
 /* by month */
 if ( $_REQUEST['periodic']==1) {
   $str_monthly='';
-  $str_month=$_GET['bymonth'];$str_year=$_GET['year'];$str_quaterly="";$str_hidden='';$str_submit='';$str_quater='-';
-  $tva->blank($_REQUEST['year'],$_GET['bymonth'],1);
+  $bymonth=$http->get("bymonth","number");
+  $str_month=$bymonth;$str_year=$year;$str_quaterly="";$str_hidden='';$str_submit='';$str_quater='-';
+  $tva->blank($year,$bymonth,1);
 
 }
 
@@ -70,10 +74,10 @@ if ( $_REQUEST['periodic']==1) {
 if ($_REQUEST['periodic'] == 2) {
   $str_quaterly='';
   $str_month="-";
-  $str_year=$_GET['year'];
-  $str_quater=$_REQUEST['byquaterly'];
+  $str_year=$http->get("year","number");
+  $str_quater=$http->request('byquaterly');
   $str_hidden='';$str_submit='';$str_monthly='';
-  $tva->blank($_REQUEST['year'],$_GET['byquaterly'],2);
+  $tva->blank($str_year,$str_quater,2);
 }
 try {
   $r=$tva->compute();

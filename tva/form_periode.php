@@ -14,7 +14,7 @@
 <?php
 if (isset ($by_year) && $by_year == true ) :
 ?>
-<?php echo _('Par année')?> <?php echo $str_byyear?><br/>
+ <?php echo $str_byyear?> <?php echo _('Par année')?>
 <?php
 echo HtmlInput::request_to_hidden(array('ac'));
 endif;
