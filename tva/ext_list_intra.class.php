@@ -83,18 +83,19 @@ class Ext_List_Intra extends Listing {
 
   }
   function display() {
+      $http=new \HttpInput();
      $r= '<form class="print" id="readonly">';
      $r.=$this->display_info();
 	 $r.=\HtmlInput::request_to_hidden(array('ac'));
      $r.=$this->display_declaration_amount();
      $r.='</form>';
-     $js_remove=sprintf("onclick=\"if ( confirm('%s')){remove_form('%s',%d,%d,'li');}\"",
-		       "Vous confirmez vouloir effacer ?",
-			$_REQUEST['plugin_code'],
+     $js_remove=sprintf("onclick=\"if ( confirm(content[50])){remove_form('%s',%d,%d,'li');}\"",
+			$http->request('plugin_code'),
 			\dossier::id(),
 			$this->i_id);
 
-     $r.=\HtmlInput::button('Effacer','Effacer',$js_remove);
+     $r.=\HtmlInput::button(_('Effacer'),_('Effacer'),$js_remove);
+     // ask for CSV export
      $r.= create_script("$('readonly').disable();");
      return $r;
   }

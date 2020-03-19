@@ -28,6 +28,8 @@ namespace belgian_tax;
 require_once('listing.class.php');
 require_once(NOALYSS_INCLUDE.'/class/fiche.class.php');
 require_once('tva_parameter.class.php');
+require_once NOALYSS_INCLUDE."/lib/noalyss_csv.class.php";
+
 class Ext_List_Assujetti extends Listing {
   protected $variable = array(
 			      "id"=>"a_id",
@@ -109,10 +111,18 @@ class Ext_List_Assujetti extends Listing {
 			$_REQUEST['plugin_code'],
 			\Dossier::id(),
 			$this->a_id);
-    $r.=\HtmlInput::button('Effacer','Effacer',$js_remove);
+    $r.='<div>';
 
-    $r.= create_script("$('readonly').disable();");
-    return $r;
+      $r.='</div>';
+      $r.='<form method="get" action="extension.raw.php">';
+      $r.=\HtmlInput::button(uniqid(),_('Effacer'),$js_remove);
+      $r.=\HtmlInput::hidden("op","exportcsv");
+      $r.=\HtmlInput::hidden("a_id",$this->a_id);
+      $r.=\HtmlInput::request_to_hidden(["year","sa","ac","plugin_code","gDossier"]);
+      $r.=\HtmlInput::submit("expcsv001",_("Export CSV"));
+      $r.='</form>';
+      $r.= create_script("$('readonly').disable();");
+      return $r;
   }
   function load() {
     $sql="select * from tva_belge.assujetti where a_id=$1";
@@ -291,6 +301,37 @@ where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >
     $res.='</table>';
     $res.='</fieldset>';
     return $res;
+  }
+
+    /**
+     * export in CSV
+     * @param $p_id pk : tva_belge.assujetti.a_id
+     */
+  function export_csv($p_id)
+  {
+      $sql="
+      select a.exercice,ac_tvanum,ac_amount, ac_vat ,ac_name
+from tva_belge.assujetti a  join tva_belge.assujetti_chld  using (a_id)
+where 
+a_id=$1
+      ";
+      $a_row=$this->db->get_array($sql,array($p_id));
+      if ( empty($a_row)) { return; }
+      $nb_row=count($a_row);
+      $csv=new \Noalyss_Csv(sprintf("listing-customer-%s",$a_row[0]['exercice']));
+      $csv->send_header();
+      $csv->write_header([_("tva"),_("montant HTVA"),_("montant tva")]);
+
+      for ($i=0;$i<$nb_row;$i++)
+      {
+        $csv->add($a_row[$i]["ac_name"]);
+        $csv->add($a_row[$i]["ac_tvanum"]);
+        $csv->add($a_row[$i]["ac_amount"],"number");
+        $csv->add($a_row[$i]["ac_vat"],"number");
+        $csv->write();
+      }
+
+
   }
 }
 
