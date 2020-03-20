@@ -118,7 +118,8 @@ class Ext_List_Assujetti extends Listing {
       $r.=\HtmlInput::button(uniqid(),_('Effacer'),$js_remove);
       $r.=\HtmlInput::hidden("op","exportcsv");
       $r.=\HtmlInput::hidden("a_id",$this->a_id);
-      $r.=\HtmlInput::request_to_hidden(["year","sa","ac","plugin_code","gDossier"]);
+      $r.=\HtmlInput::hidden("sa","lc");
+      $r.=\HtmlInput::request_to_hidden(["year","ac","plugin_code","gDossier"]);
       $r.=\HtmlInput::submit("expcsv001",_("Export CSV"));
       $r.='</form>';
       $r.= create_script("$('readonly').disable();");
@@ -320,7 +321,7 @@ a_id=$1
       $nb_row=count($a_row);
       $csv=new \Noalyss_Csv(sprintf("listing-customer-%s",$a_row[0]['exercice']));
       $csv->send_header();
-      $csv->write_header([_("tva"),_("montant HTVA"),_("montant tva")]);
+      $csv->write_header([_("nom"),_("tva"),_("montant HTVA"),_("montant tva")]);
 
       for ($i=0;$i<$nb_row;$i++)
       {

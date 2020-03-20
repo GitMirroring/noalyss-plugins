@@ -93,8 +93,15 @@ class Ext_List_Intra extends Listing {
 			$http->request('plugin_code'),
 			\dossier::id(),
 			$this->i_id);
+      $r.='<form method="get" action="extension.raw.php">';
+      $r.=\HtmlInput::button(uniqid(),_('Effacer'),$js_remove);
+      $r.=\HtmlInput::hidden("op","exportcsv");
+      $r.=\HtmlInput::hidden("sa","li");
+      $r.=\HtmlInput::hidden("i_id",$this->i_id);
+      $r.=\HtmlInput::request_to_hidden(["year","ac","plugin_code","gDossier"]);
+      $r.=\HtmlInput::submit("expcsv002",_("Export CSV"));
+      $r.='</form>';
 
-     $r.=\HtmlInput::button(_('Effacer'),_('Effacer'),$js_remove);
      // ask for CSV export
      $r.= create_script("$('readonly').disable();");
      return $r;
@@ -276,6 +283,38 @@ EOF;
     $res.='</fieldset>';
     return $res;
   }
+    /**
+     * export in CSV
+     * @param $p_id pk : tva_belge.assujetti.a_id
+     */
+    function export_csv($p_id)
+    {
+        $sql="
+        select 
+               i.exercice,ic_tvanum,ic_amount, ic_periode ,ic_name
+        from 
+                tva_belge.intracomm i   join tva_belge.intracomm_chld   using (i_id)
+        where 
+        i_id=$1;
+      ";
+        $a_row=$this->db->get_array($sql,array($p_id));
+        if ( empty($a_row)) { return; }
+        $nb_row=count($a_row);
+        $csv=new \Noalyss_Csv(sprintf("listing-intra-%s",$a_row[0]['exercice']));
+        $csv->send_header();
+        $csv->write_header([_("Nom"),_("N° TVA"),_("Montant")]);
+
+        for ($i=0;$i<$nb_row;$i++)
+        {
+            $csv->add($a_row[$i]["ic_name"]);
+            $csv->add($a_row[$i]["ic_tvanum"]);
+            $csv->add($a_row[$i]["ic_amount"],"number");
+
+            $csv->write();
+        }
+
+
+    }
 }
 
 class Ext_List_Intra_Child extends Ext_List_Intra {

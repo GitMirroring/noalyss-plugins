@@ -22,7 +22,7 @@
 require_once(NOALYSS_INCLUDE.'/lib/iselect.class.php');
 require_once NOALYSS_INCLUDE.'/lib/sort_table.class.php';
 
-echo '<div id="detail" style="display:none; width:80%;margin-left:10%">';
+echo '<div id="detail" style="display:none;">';
 echo '<image src="image/loading.gif" border="0" alt="Chargement...">';
 echo '</div>';
 /**\file

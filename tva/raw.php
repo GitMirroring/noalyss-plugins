@@ -27,6 +27,8 @@ require_once NOALYSS_INCLUDE."/lib/http_input.class.php";
 require_once 'ext_tva.class.php';
 require_once 'tva_pdf_writer.class.php';
 require_once 'ext_list_assujetti.class.php';
+require_once 'ext_list_intra.class.php';
+
 
 $http=new \HttpInput();;
 $operation=$http->get("op");
@@ -48,9 +50,23 @@ if ( $operation == "export_form_pdf" ) {
 // export csv
 //----------------------------------------------------------------------------------------------------------------
 if ($operation == "exportcsv") {
-    // expcsv001 for "assujetti" year : sa == lc
-    $decl=new Ext_List_Assujetti($cn);
-    $decl->export_csv($http->get("a_id","number"));
+    $sa=$http->get("sa");
+    switch ($sa)
+    {
+        case "lc":
+            // expcsv001 for "assujetti" year : sa == lc
+            $decl=new Ext_List_Assujetti($cn);
+            $decl->export_csv($http->get("a_id","number"));
+            break;
+        case "li":
+            // expcsv001 for "intra" year : sa == li
+            $decl=new Ext_List_Intra($cn);
+            $decl->export_csv($http->get("i_id","number"));
+            break;
+        default:
+            record_log("tva.raw.php67");
+            record_log(print_r($_GET,true));
+    }
 
 
 }
