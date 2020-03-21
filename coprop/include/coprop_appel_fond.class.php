@@ -243,7 +243,16 @@ class Coprop_Appel_Fond
         echo HtmlInput::extension().dossier::hidden();
         echo HtmlInput::hidden('action', 'confirm');
         echo HtmlInput::hidden('af_id', $this->id);
-	echo Html_Input_Noalyss::ledger_add_item("M");
+        //@todo noalyss version 7202
+        if (file_exists(NOALYSS_INCLUDE."/class/html_input_noalyss.class.php")) {
+            
+            require_once NOALYSS_INCLUDE."/class/html_input_noalyss.class.php";
+            echo Html_Input_Noalyss::ledger_add_item("M");
+            
+        } else {
+            echo HtmlInput::button('add', _('Ajout d\'une ligne'), 'onClick="quick_writing_add_row()"');
+        }
+        
         echo HtmlInput::submit('save', 'Sauve');
         echo '</form>';
         echo '<div class="info">'.
