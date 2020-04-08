@@ -322,4 +322,3 @@ if ($sb == 'confirm')
     require_once('template/show_transfer.php');
     echo '</div>';
   }
-?>
