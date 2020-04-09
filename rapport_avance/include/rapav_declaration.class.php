@@ -349,8 +349,10 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                         $idx++;
                     }
                 }
-
+                
                  $buffer=\Document::replace_value($buffer,$value['code'],$value['dr_amount'],1,$p_type);
+                 $buffer=\Document::replace_value($buffer,$value['code_lib'],$value['dr_libelle'],1,$p_type);
+                 $buffer=\Document::replace_value($buffer,$value['code_acc'],$value['dr_account'],1,$p_type);
 
             }
 
