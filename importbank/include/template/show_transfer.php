@@ -57,7 +57,7 @@ while( ($row=fgetcsv($fbank,0,$sp)) !== false)
                     break;
                 case 2:
                     $libelle=utf8_encode($array_row[$i]);
-                   $libelle=iconv("UTF-8","UTF-8//IGNORE",$libelle);
+                   $libelle=iconv("UTF-8","UTF-8//TRANSLIT",$libelle);
                     break;
                 case 3:
                     $operation_nb=preg_replace('/[^[:print:]]/', '',
@@ -65,12 +65,12 @@ while( ($row=fgetcsv($fbank,0,$sp)) !== false)
                     break;
                 case 4:
                     $third=utf8_encode($array_row[$i]);
-                    $third=iconv("UTF-8","UTF-8//IGNORE",$third);
+                    $third=iconv("UTF-8","UTF-8//TRANSLIT",$third);
                     break;
                 case 5:
                     $extra=utf8_encode(preg_replace('/[^[:print:]]/', '',
                                     $array_row[$i]));
-                    $extra=iconv("UTF-8","UTF-8//IGNORE",$extra);
+                    $extra=iconv("UTF-8","UTF-8//TRANSLIT",$extra);
                     break;
             }
             if ($_POST['header'][$i]!='-1')
