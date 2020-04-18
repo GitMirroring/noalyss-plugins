@@ -18,7 +18,7 @@
 */
 ?>
 
-<form accept-charset="utf-8" method="post">
+<form accept-charset="utf-8" method="post" id="input_format">
     <?php echo $hidden?>
     <table>
     <tr>

@@ -33,12 +33,16 @@ if (!defined('ALLOWED'))
     <?php
         echo _("Choix modèle"),$select_template->input();
     ?>
+    <p>
+    <?=_("Après avoir cliqué sur utiliser, appliquer le format")?>
+    </p>
     <ul class="aligned-block">
         <li><?php echo HtmlInput::button("close", _("Fermer"),'onclick="$(\'template_format\').hide();$(\'show_template\').show()"');?></li>
-        <li><?php echo HtmlInput::button("template_use", _("Utiliser"),'onclick="$(\'template_format\').hide();Format.apply();$(\'show_template\').show()"');?></li>
+        <li><?php echo HtmlInput::button("template_use", _("Utiliser"),'onclick="$(\'template_format\').hide();Format.apply();$(\'show_template\').show();"');?></li>
         
     </ul>
 </div>
+
 <p>
     <?php 
         $button = new IButton ("show_template",_("Utiliser un modèle d'import"));

@@ -300,7 +300,16 @@ class Import_Card
 				$col_count++;
 				echo td($row[$i]);
 				$attr = sprintf('av_text%d', $head_col[$i]);
-				$array[$attr] = $row[$i];
+                                if ($this->format->f_unicode_encoding == "Y") {
+                                    $array[$attr] = $row[$i];
+                                } else {
+                                    // encoding latin1 remove invalid char from windows cp 1252
+                                    $array[$attr]=utf8_encode($row[$i]);
+                                    $array[$attr]=iconv("UTF-8","UTF-8//TRANSLIT",$array[$attr]);
+                                    $array[$attr]=mb_scrub($array[$attr]);
+
+                                    $array[$attr] = $row[$i];
+                                }
                                 if ( $head_col [$i] == ATTR_DEF_QUICKCODE) {
                                     $qcode=$row[$i];
                                 }

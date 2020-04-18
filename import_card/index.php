@@ -73,6 +73,8 @@ if ($_REQUEST['sa']=='import')
     /* We receive a file , we save and record an id for it */
     $upload->save_file();
     $upload->get_post_format();
+    // Propose a template
+    $upload->show_template();
     $upload->propose_format();
     $upload->test_import();
     exit();
