@@ -26,7 +26,7 @@
  */
 require_once('ext_list_intra.class.php');
 echo '<div class="content" >';
- if  (defined("DEBUG")) echo __FILE__;
+ if  (DEBUG) echo __FILE__;
  $http=new \HttpInput();
  $year=$http->request("year","string","x");
 // verify the year

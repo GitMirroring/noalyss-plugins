@@ -24,7 +24,7 @@
  * \brief listing intracom
  */
 echo '<div class="content" >';
-if  (defined("DEBUG")) echo __FILE__;
+if  (DEBUG) echo __FILE__;
 
 require_once('ext_list_assujetti.class.php');
 $http=new \HttpInput();

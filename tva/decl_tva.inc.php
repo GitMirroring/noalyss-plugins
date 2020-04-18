@@ -26,7 +26,7 @@ namespace  belgian_tax;
  * 
  */
 require_once 'ext_tva.class.php';
-if  (defined("DEBUG")) echo __FILE__;
+if  (DEBUG) echo __FILE__;
 
 echo '<div class="content" >';
 $http=new \HttpInput();

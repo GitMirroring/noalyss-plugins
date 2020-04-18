@@ -26,7 +26,7 @@ namespace belgian_tax;
  */
 require_once('tva_parameter.class.php');
 $cn=\Dossier::connect();
-if  (defined("DEBUG")) echo __FILE__;
+if  (DEBUG) echo __FILE__;
 
 // save all the parameters
 if ( isset ($_POST['save_misc']))  {
