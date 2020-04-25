@@ -8,15 +8,18 @@ $cn->start();
 $row_count=0;$max=0;
 switch ($sep_field->selected)
 {
-	case '1':
-		$sp=',';
-		break;
-	case '2':
-		$sp=';';
-		break;
-	default :
-	  echo _("Séparateur de champs inconnu");
-	  exit();
+    case '1':
+        $sp=',';
+        break;
+    case '2':
+        $sp=';';
+        break;
+    case '3':
+        $sp="\t";
+        break;
+    default :
+      echo _("Séparateur de champs inconnu");
+      exit();
 }
 
 $str_date=$format_date->get_value();

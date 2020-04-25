@@ -39,7 +39,8 @@ $athousand=array(
 		 );
 $aseparator=array(
 		  array ('value'=>1,'label'=>','),
-		  array ('value'=>2,'label'=>';')
+		  array ('value'=>2,'label'=>';'),
+		  array ('value'=>3,'label'=>'Tabulation')
 		  );
 $aformat_date=array(
 		    array ('value'=>1,'label'=>'DD.MM.YYYY','format'=>'d.m.Y'),

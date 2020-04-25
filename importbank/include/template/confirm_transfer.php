@@ -31,6 +31,9 @@ switch ($sep_field->selected)
     case 2:
         $sp=';';
         break;
+    case 3:
+        $sp="\t";
+        break;
     default:
         echo _("Séparateur invalide");
         exit();
