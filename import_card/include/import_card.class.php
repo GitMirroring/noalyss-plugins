@@ -306,9 +306,10 @@ class Import_Card
                                     // encoding latin1 remove invalid char from windows cp 1252
                                     $array[$attr]=utf8_encode($row[$i]);
                                     $array[$attr]=iconv("UTF-8","UTF-8//TRANSLIT",$array[$attr]);
-                                    $array[$attr]=mb_scrub($array[$attr]);
+                                    
+                                    // remove char which cannot be translated (mb_scrub PHP7.2)
+                                    if ( function_exists('mb_scrub') )  { $array[$attr]=mb_scrub($array[$attr]);}
 
-                                    $array[$attr] = $row[$i];
                                 }
                                 if ( $head_col [$i] == ATTR_DEF_QUICKCODE) {
                                     $qcode=$row[$i];
