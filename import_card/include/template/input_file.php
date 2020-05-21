@@ -29,7 +29,7 @@ echo _("Pour importer des données, c'est-à-dire transformer des fichiers CSV (
    echo _("Par défaut, correspond à un export CSV depuis Calc (OpenOffice.org ou libreoffice)");?>
 </p>
 
-<form method="POST" enctype="multipart/form-data">
+<form method="POST" enctype="multipart/form-data" onsubmit="waiting_box();return true">
 <?php echo $hidden?>
 
 <?php echo _("Fichier à charger");?></td><TD> <?php echo $file->input()?>

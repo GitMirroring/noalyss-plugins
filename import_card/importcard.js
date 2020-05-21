@@ -36,7 +36,7 @@ Format = {
           "format_save":1
       };
       new Ajax.Request("ajax.php",{
-          method:"post",
+          method:"get",
           parameters:request,
           onSuccess:function(req) {
               $('format_save_div').update(req.responseText);

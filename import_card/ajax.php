@@ -26,17 +26,30 @@ if (!defined('ALLOWED'))     die('Appel direct ne sont pas permis');
  * @brief manage the ajax calls
  */
 require_once __DIR__."/include/impcard_format_sql.class.php";
+$http=new HttpInput();
 /// Save a format
-if (isset($_POST["format_save"])) {
-    $format_id=HtmlInput::default_value_post("format_id", 0);
-    $name=HtmlInput::default_value_post("format_name", "");
+if (isset($_GET["format_save"])) {
+    $format_id=$http->get("format_id","number",0);
+    $name=$http->get("format_name","string","");
     if ( $format_id == 0 || trim($name)=="")
     {
         echo "Paramètre invalide";
         return;
     }
     $format=new Importcard_Format_SQL($cn,$format_id);
-    $format->f_name=html_entity_decode($name,ENT_COMPAT | ENT_HTML401,"utf-8");
+    
+    // if name exist , create new name
+    $ix=0;
+    do {
+        $dup = $cn->get_value ("select count(*) from importcard.format where upper(f_name)=upper($1)",[$name]);
+        if ($dup > 0 ) {
+            $ix++;
+            $name=sprintf("%s-%d",$name,$ix);
+        }
+        
+    } while ($dup > 0);
+    
+    $format->f_name=$name;
     $format->f_saved=1;
     $format->save();
     printf(_("Sauvegarde du modèle %s"), $name);

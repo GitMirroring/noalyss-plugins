@@ -18,7 +18,7 @@
 */
 ?>
 
-<form accept-charset="utf-8" method="post" id="input_format">
+<form accept-charset="utf-8" method="post" id="input_format" onsubmit="waiting_box();return true">
     <?php echo $hidden?>
     <table>
     <tr>
