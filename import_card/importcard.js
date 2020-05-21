@@ -79,20 +79,18 @@ Format = {
               var header=document.getElementsByName("head_col[]");
               for (i=0;i<header.length;i++){
                   var t=header[i];
-                  if ( json.f_position[i] <= header.length) 
-                  {
-                      
-                    for (e=0;e<t.options.length;e++ ) {
+                  t.selectedIndex=-1;   
+                  for (e=0;e<t.options.length;e++ ) {
                         if ( t.options[e].value==json.f_position[i]) {
                             t.selectedIndex=e;
-                        }
-                    }   
-                  } else {
-                      t.selectedIndex=-1;
-                  }
+                         }
+                   }   
+                                       
+                }
               }
               
-          }
+          
+      
       });
       return true;
       
