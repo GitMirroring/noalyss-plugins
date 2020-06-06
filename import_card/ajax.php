@@ -40,11 +40,12 @@ if (isset($_GET["format_save"])) {
     
     // if name exist , create new name
     $ix=0;
+    $orig_name=$name;
     do {
         $dup = $cn->get_value ("select count(*) from importcard.format where upper(f_name)=upper($1)",[$name]);
         if ($dup > 0 ) {
             $ix++;
-            $name=sprintf("%s-%d",$name,$ix);
+            $name=sprintf("%s-%d",$orig_name,$ix);
         }
         
     } while ($dup > 0);
