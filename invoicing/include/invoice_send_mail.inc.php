@@ -81,7 +81,7 @@ mkdir($dirname);
 $cn->start();
 foreach ($_GET['sel_sale'] as $key => $value)
 {
-    $a_invoice = $cn->get_array("select jr_id,jr_pj_name,jr_pj,qs_client 
+    $a_invoice = $cn->get_array("select jr_id,jr_pj_name,jr_pj,qs_client ,jr_pj_type
             from jrn join quant_sold on (jr_internal=qs_internal) 
             where jr_id = $1", array($value));
     $invoice = $a_invoice[0];
@@ -154,7 +154,8 @@ foreach ($_GET['sel_sale'] as $key => $value)
              */
             $action = new Follow_Up($cn);
             $a_follow['ag_dest'] = $ag_dest;
-            $ag_comment =  _("Envoi facture") ." ". _('date ').date("d/m/Y H:i")." " . $invoice['jr_pj_name']." "._(' à ').$dest_mail."\n"._('sujet'). " ".$subject."\n".$message;
+            $ag_comment =  _("Envoi facture") ." ". _('date ').date("d/m/Y H:i")." " . $invoice['jr_pj_name'].
+                    " "._(' à ').$dest_mail."\n"._('sujet'). " ".$subject."\n".$message;
             $a_follow['ag_comment']=$ag_comment;
             $a_follow['ag_title']=$ag_title;
             $a_follow['ag_timestamp']=$ag_timestamp;
@@ -172,6 +173,72 @@ foreach ($_GET['sel_sale'] as $key => $value)
         } catch (Exception $e)
         {
             $feedback[] = _('Envoi echoué') . " " . $e->getMessage() . " $dest_qcode $dest_name $dest_mail ";
+        }
+        try
+        {
+            /**
+             * Save generated document in follow-up
+             * 
+             */
+            $cn->start();
+            $document=new Document($cn);
+            $document->ag_id=$action->ag_id;
+            $document->d_filename=basename($file);
+            $document->d_number=1;
+            $document->d_description=$file;
+            $document->d_mimetype=$invoice['jr_pj_type'];
+            $document->d_lob=$cn->lo_import($file);
+            if ( $document->d_lob == false )
+            {
+                echo "ne peut pas importer [$file]";
+                return 1;
+            }
+
+            $sql="insert into document(ag_id,d_lob,d_number,d_filename,d_mimetype)
+             values ($1,$2,$3,$4,$5)";
+
+            $cn->exec_sql($sql,      array($document->ag_id,
+                                             $document->d_lob,
+                                             $document->d_number,
+                                             $document->d_filename,
+                                             $document->d_mimetype));
+            $cn->commit();
+            
+            /*
+             * Save also PDF if any
+             */
+            if ( file_exists($filetosend)) {
+                $cn->start();
+                $document=new Document($cn);
+                $document->ag_id=$action->ag_id;
+                $document->d_filename=basename($filetosend);
+                $document->d_number=1;
+                $document->d_description=$filetosend;
+                $document->d_mimetype="application/pdf";
+                $document->d_lob=$cn->lo_import($filetosend);
+                if ( $document->d_lob == false )
+                {
+                    echo "ne peut pas importer [$filetosend]";
+                    return 1;
+                }
+
+                $sql="insert into document(ag_id,d_lob,d_number,d_filename,d_mimetype)
+                 values ($1,$2,$3,$4,$5)";
+
+                $cn->exec_sql($sql,      array($document->ag_id,
+                                                 $document->d_lob,
+                                                 $document->d_number,
+                                                 $document->d_filename,
+                                                 $document->d_mimetype));
+                $cn->commit();
+
+            }
+        }
+        catch (Exception $exc)
+        {
+            $feedback[] = _('echec chargement fichier') . " $document->d_filename " . $exc->getMessage() ;
+            error_log($exc->getTraceAsString());
+            error_log($exc->getMessage());
         }
     } else if ($invoice['jr_pj_name'] == "" || $invoice['jr_pj'] == "")
     {
