@@ -102,10 +102,7 @@ echo HtmlInput::hidden('sa', 'send');
                 'select_message_bt_id', 
                 'smallbutton');?>
     </p>
-    <h2 class="note"><?php echo _('Inclure dans le suivi') ?> </h2>
-    <p>
-        <input type="checkbox" name="save_followup"> <?php echo _("Sauver dans le suivi"); ?>
-    </p>
+    <h2 class="note"><?php echo _('Inclus dans le suivi') ?> </h2>
     <table>
         <tr>
             <td>
@@ -164,23 +161,22 @@ echo HtmlInput::hidden('sa', 'send');
 <script>
     function verify_invoicing()
     {
-        if ($('invoice_radio').checked) {
-            if ($('email_from').value.trim() == "") {
-                $('email_from').style.border = "solid 2px red";
-                $('email_from_span').innerHTML = " Obligatoire";
-                return false;
-            } else {
-                $('email_from_span').hide();
-                $('email_from').style.border = "";
-            }
-            if ($('email_subject').value.trim() == "") {
-                $('email_subject').style.border = "solid 2px red";
-                $('email_subject_span').innerHTML = " Obligatoire";
-                return false;
-            } else {
-                $('email_subject_pan').hide();
-                $('email_subject').style.border = "";
-            }
+        if ($('email_from').value.trim() == "") {
+            $('email_from').style.border = "solid 2px red";
+            $('email_from_span').innerHTML = " Obligatoire";
+            return false;
+        } else {
+            $('email_from_span').hide();
+            $('email_from').style.border = "";
         }
+        if ($('email_subject').value.trim() == "") {
+            $('email_subject').style.border = "solid 2px red";
+            $('email_subject_span').innerHTML = " Obligatoire";
+            return false;
+        } else {
+            $('email_subject_pan').hide();
+            $('email_subject').style.border = "";
+        }
+            
     }
 </script>
