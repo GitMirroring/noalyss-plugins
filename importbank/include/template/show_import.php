@@ -5,7 +5,7 @@
 <form id="purge" method="POST">
     <?php
     $http=new \HttpInput();
-    $sa=$http->get_request("sa");
+    $sa=$http->request("sa");
 $action="onclick=\"select_checkbox('purge')\"";
 echo HtmlInput::button('s','Tout cocher',$action);
 
