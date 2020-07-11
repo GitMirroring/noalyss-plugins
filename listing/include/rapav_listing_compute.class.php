@@ -124,6 +124,7 @@ class RAPAV_Listing_Compute
 
                     if ($compute->sig == 'COMP')
                     {
+                        tracedebug ("compute",$compute,"#1. compute object to compute later");
                         $a_later[] = clone $compute;
                     } else
                     {
@@ -144,8 +145,10 @@ class RAPAV_Listing_Compute
                  */
                 for ($i = 0; $i < $nb_later; $i++)
                 {
+                    tracedebug ("compute",$a_later[$i],"#2. object to compute ".$i);
                     $a_later[$i]->set_listing_compute($this->data->lc_id);
                     $a_later[$i]->compute($p_date_start, $p_date_end);
+                    tracedebug ("compute",$a_later[$i],"#3. result compute before saving ".$i);
                     $a_later[$i]->save_computed();
                 }
             }

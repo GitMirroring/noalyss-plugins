@@ -506,12 +506,20 @@ class RAPAV_Formula_Compute extends RAPAV_Listing_Formula
            
         }
         /** Protect against division by zero */
-        if (strpos("1" . $formula, "/0.0000") != 0)
+            tracedebug("listing", $formula," formula ");
+        if (
+                strpos("1" . $formula, "/0.0000") != 0 ||
+                strpos("1" . $formula.";", "/0;") != 0 
+                )
         {
             $amount = 0;
         } else
         {
             eval('$amount = ' . $formula . ';');
+            // if result overflows
+            if ($amount == INF ) { $amount = 0; }
+                        
+
         }
         //
         $this->detail->ld_value_numeric = $amount;
