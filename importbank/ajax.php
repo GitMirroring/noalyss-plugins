@@ -320,17 +320,34 @@ case 'show':
               $status='W';
               $msg_json='<span style=\"color:red;background-color:white\">Attente</span>';
               $tiers_json=HtmlInput::card_detail(trim(strtoupper($_GET['fiche'.$id])));
+              
+              // find all linked operations
               if ($concerned!=null)
                 {
-                    $internal=$cn->get_value("select jr_internal from jrn where jr_id=$1",
-                            array($_GET['e_concerned'.$id]));
+                  $reconcile_operation=$http->get("e_concerned".$id);
+                  
+                  // if several operation have been choosed
+                  if ( strpos($reconcile_operation,",")) {
+                      $a_reconcile_operation=explode(",",$reconcile_operation);
+                  } else {
+                      $a_reconcile_operation=array($reconcile_operation);
+                  }
+                  $nb_reconcile=count($a_reconcile_operation);
+                  for ($i=0;$i < $nb_reconcile;$i++)
+                  {
+                      $internal=$cn->get_value("select jr_internal from jrn where jr_id=$1",
+                            array($a_reconcile_operation[$i]));
                     if ($internal!="")
                     {
-                        $concop_json=HtmlInput::detail_op($_GET['e_concerned'.$id],
+                        $concop_json.=HtmlInput::detail_op($_GET['e_concerned'.$id],
                                         $internal);
+                        
                     }
+                  }
+                    
                 }
             }
+            
 	  if ($f_id == '') {
               $f_id=null;
               $status='N';
@@ -339,14 +356,14 @@ case 'show':
           
 	  $bi_sql=new Temp_Bank_Sql($cn,$id);
 	  $bi_sql->f_id=$f_id;
-	  $rec=$_GET['e_concerned'.$id];
+	  $rec=$http->get("e_concerned".$id);
 	  $bi_sql->tp_rec=(trim($rec) != '')?trim($rec):null;
 	  $bi_sql->status=$status;
-	  $bi_sql->libelle=$_GET['libelle'];
-	  $bi_sql->amount=$_GET['amount'];
-	  $bi_sql->tp_extra=$_GET['tp_extra'];
-	  $bi_sql->tp_third=$_GET['tp_third'];
-	  $bi_sql->tp_date=$_GET['tp_date'];
+	  $bi_sql->libelle=$http->get('libelle');
+	  $bi_sql->amount=$http->get('amount');
+	  $bi_sql->tp_extra=$http->get('tp_extra');
+	  $bi_sql->tp_third=$http->get('tp_third');
+	  $bi_sql->tp_date=$http->get('tp_date');
 
 	  $bi_sql->update();
 	      
