@@ -154,7 +154,7 @@ class Import_Card
             
             // If there is no column head set , then load the default order of the card attribute
             if ( is_array($head_col) ) {
-                $this->format->f_position = join($head_col,",");
+                $this->format->f_position = join(",",$head_col);
             } else {
                 $a_attribute=$cn->make_list(
                 "select ad_id from jnt_fic_attr join attr_def using(ad_id) where fd_id=$1 
