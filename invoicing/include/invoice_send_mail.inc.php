@@ -78,7 +78,7 @@ $dirname = tempnam($_ENV['TMP'], 'invoice');
 unlink($dirname);
 umask(0);
 mkdir($dirname);
-$cn->start();
+
 foreach ($_GET['sel_sale'] as $key => $value)
 {
     $a_invoice = $cn->get_array("select jr_id,jr_pj_name,jr_pj,qs_client ,jr_pj_type
@@ -95,7 +95,9 @@ foreach ($_GET['sel_sale'] as $key => $value)
      */
     if ($invoice['jr_pj_name'] != "" && $invoice['jr_pj'] != "" && $dest_mail != "" && $dest_mail != NOTFOUND)
     {
+        $cn->start();
         // -- send mail --//
+        
         $file = $dirname . '/' . $invoice['jr_pj_name'];
         $cn->lo_export($invoice['jr_pj'], $file);
         $filetosend = $file;
@@ -169,6 +171,7 @@ foreach ($_GET['sel_sale'] as $key => $value)
             $action->save();
             $action->operation = $value;
             $action->insert_operation();
+            $cn->commit();
 // return $fiche->strAttribut(ATTR_DEF_QUICKCODE) . ' inclus dans Suivi';
         } catch (Exception $e)
         {
