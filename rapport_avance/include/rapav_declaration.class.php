@@ -857,7 +857,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                      // Account children
                     if ($row['dr_amount']==0)
                     {
-                        continue;
+                        continue 2;
                     }
                     if ( $per != "") {
                         $fill=$pdf->is_fill($i);
@@ -880,7 +880,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             
         }
  
-        $pdf->output(self::get_title($p_id, TRUE),'D');
+        $pdf->output(self::get_title($p_id, TRUE).".pdf",'D');
         
     }
 
