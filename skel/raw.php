@@ -27,7 +27,7 @@
 
 
  /* export all cards in PDF 
- /* EXAMPLE
+ EXAMPLE
  if ( isset($_REQUEST['pdf_all']))
    {
      require_once('include/pdf_card.class.php');
@@ -39,3 +39,4 @@
      $a->export();
      exit();
    }
+  */
