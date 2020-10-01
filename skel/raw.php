@@ -26,7 +26,7 @@
  require_once 'skel_constant.php';
 
 
- /* export all cards in PDF */
+ /* export all cards in PDF 
  /* EXAMPLE
  if ( isset($_REQUEST['pdf_all']))
    {
