@@ -33,7 +33,9 @@ $http=new HttpInput();
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
 $str=new IConcerned("jr_id");
-$str->set_singleOperation(TRUE);
+if (method_exists($str , "set_singleOperation")) {
+    $str->set_singleOperation(TRUE);
+}
 $str->value=(isset($_GET['jr_id']))?strtoupper($http->get('jr_id') ):'';
 $str->value=(isset($_GET['ext_jr_id']))?strtoupper($http->get('ext_jr_id' ) ):$str->value;
 echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=modification_d_operation" target="_blank">Aide</a>'.
