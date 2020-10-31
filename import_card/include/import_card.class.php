@@ -239,9 +239,10 @@ class Import_Card
 		$duplicate = 0;
 		$valid_qcode = 0;
 		$valid_accounting = 0;
+                $valid_active=0;
                 // Data from DB
                 $head_col = explode(",",$this->format->f_position);
-                
+                $str_duplicate="";
                 
 		for ($i = 0; $i < count($head_col); $i++)
 		{
@@ -253,9 +254,13 @@ class Import_Card
 				$valid_qcode = 1;
 			if ($head_col[$i] == ATTR_DEF_ACCOUNT)
 				$valid_accounting = 1;
+                        if ($head_col[$i] == ATTR_DEF_ACTIF) $valid_active=1;
 			for ($e = $i + 1; $e < count($head_col); $e++)
-				if ($head_col[$i] == $head_col[$e] && $head_col[$e] != -1)
+				if ($head_col[$i] == $head_col[$e] && $head_col[$e] != -1) {
 					$duplicate++;
+					$str=$cn->get_value("select ad_text from attr_def where ad_id = $1",array($head_col[$e]));
+					$str_duplicate=$str_duplicate.sprintf(_("%s dans la col %s & %s <br>"),$str,$i,$e);
+				}
 		}
 		if ($valid_col == 0)
 		{
@@ -269,7 +274,7 @@ class Import_Card
 		}
 		if ($duplicate != 0)
 		{
-			alert(_('Vous avez défini plusieurs fois la même colonne'));
+			alert(_('Vous avez défini plusieurs fois la même colonne')." ".$str_duplicate);
 			return -1;
 		}
 		/*
@@ -314,6 +319,9 @@ class Import_Card
                                 if ( $head_col [$i] == ATTR_DEF_QUICKCODE) {
                                     $qcode=$row[$i];
                                 }
+                                if ( $head_col [$i] == ATTR_DEF_ACTIF) {
+                                    $actif=($row[$i] == 0||$row[$i]==""||$row[$i]=='N')?0:1;
+                                }
 			}
 			/*
 			 * If no quick code is given we compute it ourself
@@ -324,6 +332,16 @@ class Import_Card
 				$array[$attr] = '';
                                 
 			}
+                        /*
+                         * $actif must be one or zero , default 1
+                         */
+                        if ( $valid_active == 0 ) {
+                            $attr = sprintf('av_text%d', ATTR_DEF_ACTIF);
+                            $array[$attr] = '1';
+                        } else {
+                            $attr = sprintf('av_text%d', ATTR_DEF_ACTIF);
+                            $array[$attr] = $actif;
+                        }
 			/*
 			 * Force the creating of an accounting
 			 */
