@@ -500,7 +500,6 @@ class RAPAV_Listing_Compute
         $ofiche=new RAPAV_Listing_Compute_Fiche();
         $r_fiche=$ofiche->seek (" where lc_id = $1",array($this->data->lc_id));
         $nb_fiche=Database::num_row($r_fiche);
-        if (isNumber($p_id)==0) {$p_id=0;}
         $a_result=array();
         /* For each card */
         $cn->start();
