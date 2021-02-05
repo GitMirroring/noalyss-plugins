@@ -180,15 +180,16 @@ class RAPAV_Listing_Compute
     function display($with_sel,$form_name="")
     {
         global $cn;
+        $http=new HttpInput();
         echo "<h1>{$this->data->l_name} </h1> <h2> Du  {$this->data->l_start} au {$this->data->l_end}</h2>";
         $ofiche=new RAPAV_Listing_Compute_Fiche_SQL();
         $r_fiche=$ofiche->seek (" where lc_id = $1",array($this->data->lc_id));
         $nb_fiche=Database::num_row($r_fiche);
         $comment=new ITextarea('description_listing');
         $script=sprintf("modify_listing_description('%s','%s','%s','%s')",
-                $_REQUEST['plugin_code'],
-                $_REQUEST['ac'],
-                $_REQUEST['gDossier'],
+                $http->request('plugin_code'),
+                $http->request('ac'),
+                $http->request('gDossier'),
                 $this->data->lc_id
                 );
         echo '<span id="description_flag"></span>';
@@ -256,9 +257,9 @@ class RAPAV_Listing_Compute
             }
             if ( $fiche->lf_filename != "")
             {
-                $arg=array("gDossier"=>$_REQUEST['gDossier'],
-                    "plugin_code"=>$_REQUEST['plugin_code'],
-                    "ac"=>$_REQUEST['ac'],
+                $arg=array("gDossier"=>Dossier::id(),
+                    "plugin_code"=>$http->request('plugin_code'),
+                    "ac"=>$http->request('ac'),
                     'act'=>'show_file',
                     'lf_id'=>$fiche->lf_id);
                 $href=  "extension.raw.php?".http_build_query($arg);
@@ -270,9 +271,9 @@ class RAPAV_Listing_Compute
             }
             if ( $fiche->lf_pdf != "")
             {
-                $arg=array("gDossier"=>$_REQUEST['gDossier'],
-                    "plugin_code"=>$_REQUEST['plugin_code'],
-                    "ac"=>$_REQUEST['ac'],
+                $arg=array("gDossier"=>Dossier::id(),
+                    "plugin_code"=>$http->request('plugin_code'),
+                    "ac"=>$http->request('ac'),
                     'act'=>'show_pdf',
                     'lf_id'=>$fiche->lf_id);
                 $href=  "extension.raw.php?".http_build_query($arg);
@@ -365,7 +366,6 @@ class RAPAV_Listing_Compute
         $ofiche=new RAPAV_Listing_Compute_Fiche();
         $r_fiche=$ofiche->seek (" where lc_id = $1",array($this->data->lc_id));
         $nb_fiche=Database::num_row($r_fiche);
-        if (isNumber($p_id)==0) {$p_id=0;}
         /* For each card */
         for ($i = 0;$i < $nb_fiche;$i++)
         {

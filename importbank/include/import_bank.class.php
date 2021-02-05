@@ -319,7 +319,8 @@ class Import_Bank
                 // Finances
 
                 $seq=$cn->get_next_seq('s_grpt');
-                $p_user=$_SESSION['g_user'];
+                global $g_user;
+                $p_user=$g_user->login;
 
                 $acc_op=new Acc_Operation($cn);
                 $acc_op->amount=$row->amount;

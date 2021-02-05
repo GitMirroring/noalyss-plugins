@@ -62,8 +62,13 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
         $gDossier = dossier::id();
         $amount_paid = 0.0;
         $amount_unpaid = 0.0;
-        $limit = ($_SESSION['g_pagesize'] != -1) ? " LIMIT " . $_SESSION['g_pagesize'] : "";
-        $offset = ($_SESSION['g_pagesize'] != -1) ? " OFFSET " . Database::escape_string($offset) : "";
+        
+        // for compatibility with NOALYSS < 8003
+        if ( !defined ('SESSION_KEY')) { define("SESSION_KEY","");}
+        
+        $limit = ($_SESSION[SESSION_KEY.'g_pagesize'] != -1) ? " LIMIT " . $_SESSION[SESSION_KEY.'g_pagesize'] : "";
+        $offset = ($_SESSION[SESSION_KEY.'g_pagesize'] != -1) ? " OFFSET " . Database::escape_string($offset) : "";
+        
         $order = "  order by jr_date_order asc,jr_internal asc";
         // Sort
         $url = "?" . CleanUrl();
@@ -359,18 +364,6 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
     }
     static function test_me($p_string = '')
     {
-         $_SESSION['g_user']='phpcompta';
-        $_SESSION['g_pass']='phpcompta';
-        global $g_user;
-        $cn=Dossier::connect();
-        $g_user=new User($cn);
-        $a=new Acc_Operation($cn);
-        $a->jr_id=2889;
-        $b=$a->get_quant();
-        var_dump($b);
-        $c=new Acc_Ledger_Sold_Generate($cn,$b->det->jr_def_id);
-        $array=$c->convert_to_array($b);
-        var_dump($array);
-        echo $c->create_document($array, 8);
+       
     }
 }

@@ -133,7 +133,7 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         $this->load_document($dirname . DIRECTORY_SEPARATOR . $file_to_save);
     }
     /**
-     * Replace into the file, the tags from the DB
+     * replace into the file, the tags from the DB
      * @param $p_dir path
      * @param $p_filename filename (modele)
      * @param $p_type mimetype of the file (OOo) 
@@ -232,7 +232,7 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         unlink($oname);
     }
     /**
-     * Replace special tags (PERIODE_DECLARATION, TITRE, DOSSIER, NAME... 
+     * replace special tags (PERIODE_DECLARATION, TITRE, DOSSIER, NAME... 
      * into the file
      * @param $p_dir path
      * @param $p_filename filename (modele)
@@ -337,7 +337,7 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         unlink($oname);
     }
     /**
-     * Replace into the file the history tags
+     * replace into the file the history tags
      *     -  Code _DATE date of operation
      *     -  Code _ECH limit date of operation
      *     -  Code _MONTANT_OPERATION amount of operation
