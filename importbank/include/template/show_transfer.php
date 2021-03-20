@@ -130,7 +130,7 @@ while( ($row=fgetcsv($fbank,0,$sp)) !== false)
             }else {
             echo _("Echec import");
             alert($ex->getMessage());
-            if ( DEBUG ) {
+            if ( DEBUGNOALYSS > 0 ) {
                 var_dump($ex->getTraceAsString());
             }
             $cn->rollback();

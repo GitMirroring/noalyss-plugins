@@ -58,7 +58,7 @@ switch ($act)
         $rapav->remove_doc_template();
         break;
     default:
-        if ( DEBUG) var_dump($_GET);
+        if ( DEBUGNOALYSS > 0) var_dump($_GET);
         die ("Aucune action demandée");
 }
 ?>

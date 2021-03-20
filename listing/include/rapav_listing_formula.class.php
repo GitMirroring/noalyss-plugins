@@ -773,7 +773,7 @@ class RAPAV_Formula_Account extends RAPAV_Listing_Formula
                 break;
 
             default:
-                if (DEBUG)
+                if (DEBUGNOALYSS > 0)
                     var_dump($this);
                 die(__FILE__ . ":" . __LINE__ . " UNKNOW SUM TYPE");
                 break;

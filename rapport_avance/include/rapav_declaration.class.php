@@ -1582,7 +1582,7 @@ class Rapav_dd_Account extends Rapav_Declaration_Detail
                 break;
 
             default:
-                if (DEBUG)
+                if (DEBUGNOALYSS > 0)
                     var_dump($this);
                 die(__FILE__.":".__LINE__." UNKNOW SUM TYPE");
                 break;
@@ -1727,7 +1727,7 @@ class Rapav_dd_Reconcile extends Rapav_Declaration_Detail
                 break;
 
             default:
-                if (DEBUG)
+                if (DEBUGNOALYSS > 0)
                     var_dump($this);
                 die(__FILE__.":".__LINE__." UNKNOW SUM TYPE");
                 break;
