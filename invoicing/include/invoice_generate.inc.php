@@ -52,7 +52,7 @@ require_once 'acc_ledger_sold_generate.class.php';
         if ($document <> -1 ){
         ?>
         <li>
-            <?php echo $generate->create_document($array, $_GET['document']); ?>
+            <?php echo $generate->create_document($array, $document); ?>
         </li>
         <?php
         } else {

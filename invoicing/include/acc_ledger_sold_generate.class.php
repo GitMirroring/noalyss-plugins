@@ -322,6 +322,7 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
         $array['ledger_type']=$sold->signature;
         $array['e_date']=  format_date($sold->det->jr_date);
         $array['e_pj']=  $sold->det->jr_pj_number;
+        $array['jr_date_paid']=$sold->det->jr_date_paid;
         
         $this->pj=$array['e_pj'];
         $array['internal']=$sold->det->jr_internal;

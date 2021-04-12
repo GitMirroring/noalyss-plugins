@@ -238,13 +238,25 @@ where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >
                                   )
      and qs_vat_code not in ($a)
 ";
+      $exclude_autoliquidation_sql="select coalesce(sum(qs_vat_sided),0) from quant_sold
+where qs_client = $1  and j_id in (select distinct j_id from jrnx where  j_date >= to_date($2,'DD.MM.YYYY')
+                                  and j_date <= to_date($3,'DD.MM.YYYY')
+                                  )
+     and qs_vat_code in ($a)
+";
       $excl=$this->db->get_value($exclude,array($fiche->id,
 						$this->start_periode,
 						$this->end_periode));
       $amount_vat=$this->db->get_value($sq,array($fiche->id,
 						 $this->start_periode,
 						 $this->end_periode));
-      $amount=$all[$i]['amount']-$amount_vat-$excl;
+      $exclude_autoliquidation=$this->db->get_value($exclude_autoliquidation_sql,array($fiche->id,
+						 $this->start_periode,
+						 $this->end_periode));
+      $amount=bcsub($all[$i]['amount'],$amount_vat,2);
+      $amount=bcsub($amount,$excl,2);
+      $amount=bcadd($amount,$exclude_autoliquidation,2);
+      
       $child->set_parameter('amount',$amount);
       $child->set_parameter('amount_vat',$amount_vat);
 
