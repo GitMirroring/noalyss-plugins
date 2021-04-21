@@ -116,7 +116,7 @@ echo td(nbm($tot_amort),"align=\"right\"");
 </tr>
 <tr>
 <?php 
-echo td(_("Valeur net "));
+echo td(_("Valeur nette "));
 echo td(nbm($tot_net),"align=\"right\"");
 
 ?>

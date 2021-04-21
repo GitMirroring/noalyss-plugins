@@ -68,10 +68,10 @@ class Amortissement_Material_PDF extends PDFLand
             $this->write_cell($this->col_size['date.purch'], 8, format_date($ret[$i]['a_date']), 0, 0, 'L', $fill);
             $this->write_cell($this->col_size['year.purch'], 8, $ret[$i]['a_start'], 0, 0, 'C', $fill);
             $this->write_cell($this->col_size['#amort'], 8, round($ret[$i]['a_nb_year']), 0, 0, 'R', $fill);
-            $this->write_cell($this->col_size['amount.purch'], 8, nb($ret[$i]['a_amount']), 0, 0, 'R', $fill);
-            $this->write_cell($this->col_size['amount.amort'], 8, nb($ret[$i]['amort_done']), 0, 0, 'R', $fill);
+            $this->write_cell($this->col_size['amount.purch'], 8, nbm($ret[$i]['a_amount']), 0, 0, 'R', $fill);
+            $this->write_cell($this->col_size['amount.amort'], 8, nbm($ret[$i]['amort_done']), 0, 0, 'R', $fill);
             $delta=bcsub($ret[$i]['a_amount'],$ret[$i]['amort_done']);
-            $this->write_cell($this->col_size['amount.delta'], 8, nb($delta), 0, 0, 'R', $fill);
+            $this->write_cell($this->col_size['amount.delta'], 8, nbm($delta), 0, 0, 'R', $fill);
             
             $tot_purchase=bcadd($tot_purchase,$ret[$i]['a_amount']);
             $tot_amorti=bcadd($tot_amorti,$ret[$i]['amort_done']);
@@ -80,11 +80,11 @@ class Amortissement_Material_PDF extends PDFLand
         $this->line_new();
         }
         $deca=$this->col_size['qcode']+$this->col_size['name']+$this->col_size['date.purch']+$this->col_size['year.purch']+$this->col_size['#amort'];
-        $this->write_cell($deca+$this->col_size['amount.purch'],8,nb($tot_purchase) ,0,0,'R',0);
-        $this->write_cell($this->col_size['amount.amort'],8,nb($tot_amorti) ,0,0,'R',0);
-        $this->write_cell($this->col_size['amount.delta'],8,nb($tot_remain) ,0,0,'R',0);
+        $this->write_cell($deca+$this->col_size['amount.purch'],8,nbm($tot_purchase) ,0,0,'R',0);
+        $this->write_cell($this->col_size['amount.amort'],8,nbm($tot_amorti) ,0,0,'R',0);
+        $this->write_cell($this->col_size['amount.delta'],8,nbm($tot_remain) ,0,0,'R',0);
         $this->line_new();
-        $this->Output('listing-amort.pdf', 'I');
+        $this->Output('listing-amort.pdf', 'D');
     }
 
 }

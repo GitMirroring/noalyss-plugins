@@ -146,7 +146,7 @@ class Pdf_Card extends PDF
 	      }// for all year
 	    if ($i < count($array)) $this->AddPage();
         } // for ... all card
-	$this->Output('toutes_les_fiches.pdf','I');
+	$this->Output('toutes_les_fiches.pdf','D');
     }
 }
 ?>
