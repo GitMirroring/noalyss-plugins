@@ -27,20 +27,29 @@
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_purchase.class.php';
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
 require_once('modop_operation.class.php');
+$http=new \HttpInput();
 $_POST['jr_optype']='NOR';
 /* ---------------------------------------------------------------------- */
 // Purchase
 /* ---------------------------------------------------------------------- */
 if ($_POST['jrn_type']=='ACH')
 {
-    $jrn=new Acc_Ledger_Purchase($cn, $_POST['p_jrn']);
+    $jrn=new Acc_Ledger_Purchase($cn, $http->post('p_jrn','number'));
     try
     {
-        $op=new Modop_Operation($cn, $_POST['ext_jr_internal']);
+        $op=new Modop_Operation($cn, $http->post("ext_jr_internal"));
         $op->suspend_receipt();
         $pj=$_POST['e_pj'];
         $oldpj=microtime();
-        $cn->exec_sql('update jrn set jr_pj_number=$1  where jr_id=$2', array($oldpj, $_POST['ext_jr_id']));
+        $cn->exec_sql('update jrn set jr_pj_number=$1  where jr_id=$2', array($oldpj,  $http->post("ext_jr_id")));
+        // get the old repo to save the stock
+        $repo=$cn->get_value("select distinct r_id from stock_goods 
+                where 
+                j_id in (select j_id from jrnx join jrn on j_grpt=jr_grpt_id where jr_id=$1)",
+                    array($http->post("ext_jr_id")));
+        if ($repo != "") {
+            $_POST['repo']=$repo;
+        }
         $new_internal=$jrn->insert($_POST);
     }
     catch (Exception $e)
@@ -54,32 +63,32 @@ if ($_POST['jrn_type']=='ACH')
     $cn->start();
     /* in stock_goods */
     $cn->exec_sql('delete from stock_goods where j_id in (select j_id from jrnx join jrn on (j_grpt=jr_grpt_id) where jr_id=$1)',
-            array($_POST['ext_jr_id']));
+            array( $http->post("ext_jr_id")));
 
     /* in jrnx */
     $cn->exec_sql('delete from jrnx where j_grpt in (select jr_grpt_id from jrn where jr_id=$1)',
-            array($_POST['ext_jr_id']));
+            array( $http->post("ext_jr_id")));
 
     /* in jrn, retrieve info to reattach the receipt */
-    $attach=$cn->get_array('select jr_pj,jr_pj_name,jr_pj_type from jrn where jr_id=$1', array($_POST['ext_jr_id']));
+    $attach=$cn->get_array('select jr_pj,jr_pj_name,jr_pj_type from jrn where jr_id=$1', array( $http->post("ext_jr_id")));
 
     // delete old data from jrn
-    $cn->exec_sql('delete from jrn where jr_id=$1', array($_POST['ext_jr_id']));
+    $cn->exec_sql('delete from jrn where jr_id=$1', array($http->post("ext_jr_id")));
 
     $cn->exec_sql('update jrn set jr_id=$1,jr_internal=$2,jr_pj_number=$3 where jr_internal=$4',
-            array($_POST['ext_jr_id'], $_POST['ext_jr_internal'], $pj, $new_internal));
+            array( $http->post("ext_jr_id"),  $http->post("ext_jr_internal"), $pj, $new_internal));
     if ($attach[0]['jr_pj_name']!=''&&!isset($_POST['gen_invoice']))
     {
         $cn->exec_sql('update jrn set jr_pj=$1,jr_pj_type=$2,jr_pj_name=$3 where jr_id=$4',
-                array($attach[0]['jr_pj'], $attach[0]['jr_pj_type'], $attach[0]['jr_pj_name'], $_POST['ext_jr_id']));
+                array($attach[0]['jr_pj'], $attach[0]['jr_pj_type'], $attach[0]['jr_pj_name'],  $http->post("ext_jr_id")));
     }
     /* in quant_purchase */
     $cn->exec_sql('update quant_purchase set qp_internal=$1 where qp_internal=$2',
-            array($_POST['ext_jr_internal'], $new_internal));
+            array( $http->post("ext_jr_internal"), $new_internal));
 
     $cn->commit();
     echo '<h2 class="info"> '._('Enregistrement').' </h2>';
-    echo "<h2 >"._('Opération sauvée').$_POST['ext_jr_internal'];
+    echo "<h2 >"._('Opération sauvée'). $http->post("ext_jr_internal");
     if ($jrn->pj!='')
         echo ' Piece : '.h($jrn->pj);
     echo "</h2>";
@@ -91,9 +100,9 @@ if ($_POST['jrn_type']=='ACH')
     $obj=new Acc_Ledger_Info($cn);
     $obj->save_extra($jrn->jr_id, $_POST);
     printf('<a class="line" style="display:inline" href="javascript:modifyOperation(%d,%d)">%s</a><hr>',
-            $_POST['ext_jr_id'], dossier::id(), $new_internal);
+             $http->post("ext_jr_id"), dossier::id(), $new_internal);
     // Feedback
-    $jrn->internal=$_POST['ext_jr_internal'];
+    $jrn->internal= $http->post("ext_jr_internal");
     echo $jrn->confirm($_POST, true);
     if (isset($jrn->doc))
     {
@@ -109,16 +118,24 @@ if ($_POST['jrn_type']=='ACH')
 /* ---------------------------------------------------------------------- */
 if ($_POST['jrn_type']=='VEN')
 {
-    $jrn=new Acc_Ledger_Sold($cn, $_POST['p_jrn']);
+    $jrn=new Acc_Ledger_Sold($cn, $http->post('p_jrn','number'));
     $pj=$_POST['e_pj'];
     try
     {
         $cn->start();
-        $op=new Modop_Operation($cn, $_POST['ext_jr_internal']);
+        $op=new Modop_Operation($cn,  $http->post("ext_jr_internal"));
         $op->suspend_receipt();
 
         $oldpj=microtime();
-        $cn->exec_sql('update jrn set jr_pj_number=$1  where jr_id=$2', array($oldpj, $_POST['ext_jr_id']));
+        $cn->exec_sql('update jrn set jr_pj_number=$1  where jr_id=$2', array($oldpj,  $http->post("ext_jr_id")));
+        // get the old repo to save the stock
+        $repo=$cn->get_value("select distinct r_id from stock_goods 
+                where 
+                j_id in (select j_id from jrnx join jrn on j_grpt=jr_grpt_id where jr_id=$1)",
+                    array($http->post("ext_jr_id")));
+        if ($repo != "") {
+            $_POST['repo']=$repo;
+        }
         $new_internal=$jrn->insert($_POST);
     }
     catch (Exception $e)
@@ -132,33 +149,33 @@ if ($_POST['jrn_type']=='VEN')
 
     /* in stock_goods */
     $cn->exec_sql('delete from stock_goods where j_id in (select j_id from jrnx join jrn on (j_grpt=jr_grpt_id) where jr_id=$1)',
-            array($_POST['ext_jr_id']));
+            array( $http->post("ext_jr_id")));
 
     /* in jrnx */
     $cn->exec_sql('delete from jrnx where j_grpt in (select jr_grpt_id from jrn where jr_id=$1)',
-            array($_POST['ext_jr_id']));
+            array( $http->post("ext_jr_id")));
 
     /* in jrn */
-    $attach=$cn->get_array('select jr_pj,jr_pj_name,jr_pj_type from jrn where jr_id=$1', array($_POST['ext_jr_id']));
+    $attach=$cn->get_array('select jr_pj,jr_pj_name,jr_pj_type from jrn where jr_id=$1', array( $http->post("ext_jr_id")));
 
-    $cn->exec_sql('delete from jrn where jr_id=$1', array($_POST['ext_jr_id']));
+    $cn->exec_sql('delete from jrn where jr_id=$1', array( $http->post("ext_jr_id")));
     $cn->exec_sql('update jrn set jr_id=$1,jr_internal=$2,jr_pj_number=$3 where jr_internal=$4',
-            array($_POST['ext_jr_id'], $_POST['ext_jr_internal'], $pj, $new_internal));
+            array( $http->post("ext_jr_id"),  $http->post("ext_jr_internal"), $pj, $new_internal));
 
     if ($attach[0]['jr_pj_name']!=''&&!isset($_POST['gen_invoice']))
     {
         $cn->exec_sql('update jrn set jr_pj=$1,jr_pj_type=$2,jr_pj_name=$3 where jr_id=$4',
-                array($attach[0]['jr_pj'], $attach[0]['jr_pj_type'], $attach[0]['jr_pj_name'], $_POST['ext_jr_id']));
+                array($attach[0]['jr_pj'], $attach[0]['jr_pj_type'], $attach[0]['jr_pj_name'],  $http->post("ext_jr_id")));
     }
 
     /* in quant_sold */
     $cn->exec_sql('update quant_sold set qs_internal=$1 where qs_internal=$2',
-            array($_POST['ext_jr_internal'], $new_internal));
+            array( $http->post("ext_jr_internal"), $new_internal));
 
     $cn->commit();
     /* Show button  */
     echo '<h2 class="info"> Enregistrement </h2>';
-    $jr_id=$_POST['ext_jr_id'];
+    $jr_id= $http->post("ext_jr_id");
 
     echo "<h2 >"._('Opération sauvée');
     if ($jrn->pj!='')
@@ -171,7 +188,7 @@ if ($_POST['jrn_type']=='VEN')
 
     printf('<a class="line" style="display:inline" href="javascript:modifyOperation(%d,%d)">%s</a><hr>', $jr_id,
             dossier::id(), $new_internal);
-    $jrn->internal=$_POST['ext_jr_internal'];
+    $jrn->internal= $http->post("ext_jr_internal");
     echo $jrn->confirm($_POST, true);
     /* Show link for Invoice */
     if (isset($jrn->doc))
@@ -193,10 +210,10 @@ if ($_POST['jrn_type']=='VEN')
 /* ---------------------------------------------------------------------- */
 if ($_POST['jrn_type']=='ODS')
 {
-    $jrn=new Acc_Ledger($cn, $_POST['p_jrn']);
+    $jrn=new Acc_Ledger($cn, $http->post('p_jrn','number'));
     try
     {
-        $op=new Modop_Operation($cn, $_POST['ext_jr_internal']);
+        $op=new Modop_Operation($cn,  $http->post("ext_jr_internal"));
         $op->suspend_receipt();
         $pj=$_POST['e_pj'];
         $_POST['e_pj']=microtime();
@@ -213,17 +230,17 @@ if ($_POST['jrn_type']=='ODS')
 
     /* in jrnx */
     $cn->exec_sql('delete from jrnx where j_grpt in (select jr_grpt_id from jrn where jr_id=$1)',
-            array($_POST['ext_jr_id']));
+            array( $http->post("ext_jr_id")));
 
     /* in jrn */
-    $attach=$cn->get_array('select jr_pj,jr_pj_name,jr_pj_type from jrn where jr_id=$1', array($_POST['ext_jr_id']));
-    $cn->exec_sql('delete from jrn where jr_id=$1', array($_POST['ext_jr_id']));
+    $attach=$cn->get_array('select jr_pj,jr_pj_name,jr_pj_type from jrn where jr_id=$1', array( $http->post("ext_jr_id")));
+    $cn->exec_sql('delete from jrn where jr_id=$1', array( $http->post("ext_jr_id")));
     $cn->exec_sql('update jrn set jr_id=$1,jr_internal=$2,jr_pj_number=$3 where jr_internal=$4',
-            array($_POST['ext_jr_id'], $_POST['ext_jr_internal'], $pj, $new_internal));
+            array( $http->post("ext_jr_id"),  $http->post("ext_jr_internal"), $pj, $new_internal));
     if ($attach[0]['jr_pj_name']!='')
     {
         $cn->exec_sql('update jrn set jr_pj=$1,jr_pj_type=$2,jr_pj_name=$3 where jr_id=$4',
-                array($attach[0]['jr_pj'], $attach[0]['jr_pj_type'], $attach[0]['jr_pj_name'], $_POST['ext_jr_id']));
+                array($attach[0]['jr_pj'], $attach[0]['jr_pj_type'], $attach[0]['jr_pj_name'],  $http->post("ext_jr_id")));
     }
 
     $cn->commit();
@@ -250,6 +267,10 @@ if ($_POST['jrn_type']=='FIN')
         {
             throw new Exception('Date invalide', 2);
         }
+        $ledger=new Acc_Ledger_Fin($cn,$p_jrn);
+        if ( $ledger->get_currency()->get_id() > 0 ){
+            throw new Exception ( _("Désolé impossible de modifier les journaux financier en devise") );
+        }
         $fiche=new fiche($cn);
         $fiche->get_by_qcode($e_bank_account);
         if ($fiche->empty_attribute(ATTR_DEF_ACCOUNT)==true)
@@ -267,7 +288,7 @@ if ($_POST['jrn_type']=='FIN')
     }
     catch (Exception $e)
     {
-        echo $e->getMessage();
+        echo h2($e->getMessage() ,'class="error"');
         exit();
     }
 
