@@ -99,7 +99,7 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 echo '<div class="topmenu">';
-echo ShowItem($menu,'H','mtitle ','mtitle ',$def,'class="mtitle"');
+echo ShowItem($menu,'H','nav-item ','nav-link',$def,'nav nav-pills nav-level2');
 echo '</div>';
 
 /* List + add and modify card */

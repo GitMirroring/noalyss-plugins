@@ -64,7 +64,7 @@ switch($sa)
     break;
   }
 
-echo ShowItem($menu,'H','mtitle ','mtitle ',$def,' style="width:80%;margin-left:10%;border-collapse: separate;border-spacing:  5px;"');
+echo ShowItem($menu,'H','nav-item ','nav-link',$def,'nav nav-fill nav-pills nav-level2');
 
 /* Importat files */
 if ($def==1)

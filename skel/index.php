@@ -74,7 +74,7 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 echo '<div class="menu2">';
-echo ShowItem($menu,'H','mtitle ','mtitle ',$sa,'class="mtitle"');
+echo ShowItem($menu,'H','nav-item ','nav-link',$sa,'nav nav-fill nav-pills nav-level2');
 echo '</div>';
 
 // include the right file

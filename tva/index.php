@@ -102,7 +102,7 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
 '</div>';
 // show menu
 echo  '<div class="menu2">';
-echo ShowItem($array,'H',"mtitle","mtitle",$sa);
+echo ShowItem($array,'H','nav-item ','nav-link',$sa,'nav nav-fill nav-pills nav-level2');
 echo '</div>';
 ?>
 <div class="content" style="">

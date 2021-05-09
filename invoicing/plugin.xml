@@ -43,9 +43,7 @@
         <author>
             Dany De Bontridder
         </author>
-        <noalyss_version>
-            7000
-        </noalyss_version>
+        <noalyss_version>9000</noalyss_version>
         <version>7114</version>
     </plugin>
 </plugins>

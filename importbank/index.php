@@ -82,7 +82,7 @@ switch($sa)
   default:
     $default=0;
   }
-echo ShowItem($array,'H','mtitle','mtitle',$default);
+echo ShowItem($array,'H','nav-item','nav-link',$default,'nav nav-pills nav-level3');
 if ($cn->exist_schema('importbank') == false)
   {
     require_once('include/install_plugin.class.php');

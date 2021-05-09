@@ -353,10 +353,10 @@ class Ext_Tva extends Ext_Tva_Gen
                                 "plugin_code"=>$plugin_code,
                                 "op"=>"export_form_pdf",
                                 "da_id"=>$this->da_id])
-                           ,_("Export PDF"),_("Export PDF de la déclaration"),4)
+                           ,_("Expor PDF"),_("Export PDF de la déclaration"),4)
 		   
 		   );
-     $r.=ShowItem($array,'V',"mtitle","mtitle");
+     $r.=ShowItem($array,'V');
      return $r;
 
    }

@@ -26,7 +26,8 @@
 global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(6910);
-
+$http=new HttpInput();
+        
 /*
  * load javascript
  */
@@ -36,14 +37,19 @@ $j=ob_get_contents();
 ob_end_clean();
 echo create_script($j);
 
-$url='?'.dossier::get()."&plugin_code=".$_REQUEST['plugin_code']."&ac=".$_REQUEST['ac'];
+$url='?'.http_build_query(array(
+            "gDossier"=>Dossier::id(),
+            "plugin_code"=>$http->request('plugin_code'),
+            "ac"=>$http->request('ac')
+        ));
 $array=array (
          array($url.'&sa=op',_('Opération'),_('Changer poste comptable ou fiche'),1),
          array($url.'&sa=pj',_('Pièce'),_('Rénuméroter des pièces justificative'),2),
          array($url.'&sa=exp',_('Export'),_('Exporter les opérations'),4)
        );
 
-$sa=(isset($_REQUEST['sa']))?$_REQUEST['sa']:"";
+$sa=$http->request("sa","string","");
+
 $def=0;
 switch($sa)
   {
@@ -60,11 +66,11 @@ switch($sa)
 
 $cn=Dossier::connect();
 // show menu
-echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=outil_comptable" target="_blank">Aide</a>'.
+echo '<div style="float:right"><a class="mtitle" style="font-size:140%ray" href="http://wiki.noalyss.eu/doku.php?id=outil_comptable" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 
-echo ShowItem($array,'H','mtitle ','mtitle ',$def,' style="width:80%;margin-left:10%;border-collapse: separate;border-spacing:  5px;"');
+echo ShowItem($array,'H','nav-item ','nav-link',$def,'nav nav-pills nav-level2');
 require_once('include/tool_function.php');
 echo '<div class="content" style="width:80%;margin-left:10%">';
 // include the right file

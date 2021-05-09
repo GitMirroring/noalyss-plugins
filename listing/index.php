@@ -81,7 +81,7 @@ echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="ht
  '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>' .
  '</div>';
 
-echo ShowItem($array, 'H', 'mtitle ', 'mtitle ', $def, ' style="width:80%;margin-left:10%;border-collapse: separate;border-spacing:  5px;"');
+echo ShowItem($array, 'H', 'nav-item ', 'nav-link', $def, ' nav nav-pills nav-level3');
 echo '<div class="content" style="width:80%;margin-left:10%">';
 // include the right file
 if ($def == 0)
