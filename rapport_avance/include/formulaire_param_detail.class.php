@@ -138,19 +138,18 @@ class RAPAV_Formula extends Formulaire_Param_Detail
 
     function input()
     {
-        $account=new \IPoste("formula_new", "", "form_id");
+        $account=new \ITextarea("formula_new", "", "form_id");
         if ($this->fp_id!=-1)
         {
             $account->value=$this->fp_formula;
         }
         $account->size=50;
         $account->label=_("Recherche poste");
-        $account->set_attribute('gDossier', \Dossier::id());
-        $account->set_attribute('bracket', 1);
-        $account->set_attribute('no_overwrite', 1);
-        $account->set_attribute('noquery', 1);
-        $account->set_attribute('account', $account->id);
+       
         echo $account->input();
+        echo \HtmlInput::button_action(_("Cherche poste, fiche , analytique"), 
+                                sprintf('search_account_card({gDossier:%s,target:\'%s\'})',\Dossier::id(),
+                                        $account->id));
         $this->input_date_paiement();
         $this->input_ledger();
     }
