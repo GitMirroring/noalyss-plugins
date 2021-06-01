@@ -179,8 +179,13 @@ foreach ($_GET['sel_sale'] as $key => $value)
         } catch (Exception $e)
         {
             $feedback[] ='I181 '. _('Envoi echoué') . " " . $e->getMessage() . " $dest_qcode $dest_name $dest_mail ";
-            $feedback[] = $e->getMessage();
-            record_log($e->getMessage()." ".$e->getTraceAsString());
+            if ( $e->getCode() == EMAIL_LIMIT) {
+                $feedback[] = _("Limite email que vous pouvez envoyer est atteinte, contactez votre administrateur");
+            } else {
+                $feedback[] = $e->getMessage();
+                
+                record_log($e->getMessage()." ".$e->getTraceAsString());
+            }
             
         }
         try
