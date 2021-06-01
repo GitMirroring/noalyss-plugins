@@ -106,7 +106,7 @@ foreach ($_GET['sel_sale'] as $key => $value)
          */
         if (GENERATE_PDF != "YES" && $pdf != 'null')
         {
-            $feedback[] = _('Pas de conversion en PDF disponible');
+            $feedback[] ='I109 '. _('Pas de conversion en PDF disponible');
             continue;
         }
         if (GENERATE_PDF == 'YES' && $pdf == 'on')
@@ -122,8 +122,11 @@ foreach ($_GET['sel_sale'] as $key => $value)
             passthru(OFFICE . escapeshellarg($file), $status);
             if ($status == 1)
             {
-                $feedback[] = "Cannot convert to PDF , email not sent for " .
+                $feedback[] = 'I125 '."Cannot convert to PDF , email not sent for " .
                         $dest_mail . " qcode = " . $dest_qcode . " name = " . $dest_name;
+                continue;
+            } elseif ( !file_exists($filetosend)) {
+                $feedback[] = 'I129 '.sprintf(_(" PDF pour %s non généré "),$filetosend );
                 continue;
             }
         }
@@ -175,7 +178,10 @@ foreach ($_GET['sel_sale'] as $key => $value)
 // return $fiche->strAttribut(ATTR_DEF_QUICKCODE) . ' inclus dans Suivi';
         } catch (Exception $e)
         {
-            $feedback[] = _('Envoi echoué') . " " . $e->getMessage() . " $dest_qcode $dest_name $dest_mail ";
+            $feedback[] ='I181 '. _('Envoi echoué') . " " . $e->getMessage() . " $dest_qcode $dest_name $dest_mail ";
+            $feedback[] = $e->getMessage();
+            record_log($e->getMessage()." ".$e->getTraceAsString());
+            
         }
         try
         {
@@ -239,16 +245,16 @@ foreach ($_GET['sel_sale'] as $key => $value)
         }
         catch (Exception $exc)
         {
-            $feedback[] = _('echec chargement fichier') . " $document->d_filename " . $exc->getMessage() ;
+            $feedback[] = 'I248 '._('echec chargement fichier') . " $document->d_filename " . $exc->getMessage() ;
             error_log($exc->getTraceAsString());
             error_log($exc->getMessage());
         }
     } else if ($invoice['jr_pj_name'] == "" || $invoice['jr_pj'] == "")
     {
-        $feedback[] = _('Aucune pièce à envoyer') . " $dest_qcode $dest_name $dest_mail";
+        $feedback[] ='I254 '. _('Aucune pièce à envoyer') . " $dest_qcode $dest_name $dest_mail";
     } else if ($dest_mail == "" || $dest_mail == NOTFOUND)
     {
-        $feedback[] = _('Aucune adresse email trouvée') . " $dest_qcode $dest_name $dest_mail";
+        $feedback[] ='I57 '. _('Aucune adresse email trouvée') . " $dest_qcode $dest_name $dest_mail";
     }
 }
 $cn->commit();

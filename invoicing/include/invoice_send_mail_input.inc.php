@@ -67,7 +67,6 @@ echo HtmlInput::request_to_hidden(array('gDossier', 'ac', 'plugin_code','action'
 echo HtmlInput::request_to_hidden(array('sel_sale'));
 echo HtmlInput::hidden('sa', 'send');
 ?>
-
     <h2 class="note"><?php echo _('Envoi uniquement à ceux ayant une adresse email et une facture') ?> </h2>
     <p>
         <input type="checkbox" name="pdf"> <?php echo _('Conversion en PDF'); ?>
@@ -161,7 +160,7 @@ echo HtmlInput::hidden('sa', 'send');
 <script>
     function verify_invoicing()
     {
-        if ($('email_from').value.trim() == "") {
+        if ($('email_from').value.trim() === "") {
             $('email_from').style.border = "solid 2px red";
             $('email_from_span').innerHTML = " Obligatoire";
             return false;
@@ -169,14 +168,15 @@ echo HtmlInput::hidden('sa', 'send');
             $('email_from_span').hide();
             $('email_from').style.border = "";
         }
-        if ($('email_subject').value.trim() == "") {
+        if ($('email_subject').value.trim() === "") {
             $('email_subject').style.border = "solid 2px red";
             $('email_subject_span').innerHTML = " Obligatoire";
             return false;
         } else {
-            $('email_subject_pan').hide();
+            $('email_subject_span').hide();
             $('email_subject').style.border = "";
         }
-            
+        waiting_box();
+        return true;
     }
 </script>
