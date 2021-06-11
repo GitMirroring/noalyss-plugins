@@ -100,6 +100,7 @@ foreach ($_GET['sel_sale'] as $key => $value)
         
         $file = $dirname . '/' . $invoice['jr_pj_name'];
         $cn->lo_export($invoice['jr_pj'], $file);
+        $cn->commit();
         $filetosend = $file;
         /*
          * convert to PDF
@@ -111,9 +112,11 @@ foreach ($_GET['sel_sale'] as $key => $value)
         }
         if (GENERATE_PDF == 'YES' && $pdf == 'on')
         {
+            $cn->start();
             // convert to PDF
             $cn->lo_export($invoice['jr_pj'], $file);
-
+            $cn->commit();
+            
             // remove extension
             $ext = strrpos($file, ".");
             $filetosend = substr($file, 0, $ext);
@@ -151,6 +154,7 @@ foreach ($_GET['sel_sale'] as $key => $value)
         $sendmail->add_file($ofile);
         try
         {
+            $cn->start();
             $sendmail->compose();
             $sendmail->send();
             $feedback[] = _('Envoi facture ') . $invoice['jr_pj_name'] . _(' destinataire ') . $dest_qcode . " " . $dest_name . " " . $dest_mail;
@@ -178,12 +182,12 @@ foreach ($_GET['sel_sale'] as $key => $value)
 // return $fiche->strAttribut(ATTR_DEF_QUICKCODE) . ' inclus dans Suivi';
         } catch (Exception $e)
         {
+            $cn->rollback();
             $feedback[] ='I181 '. _('Envoi echoué') . " " . $e->getMessage() . " $dest_qcode $dest_name $dest_mail ";
             if ( $e->getCode() == EMAIL_LIMIT) {
                 $feedback[] = _("Limite email que vous pouvez envoyer est atteinte, contactez votre administrateur");
             } else {
                 $feedback[] = $e->getMessage();
-                
                 record_log($e->getMessage()." ".$e->getTraceAsString());
             }
             
@@ -205,6 +209,7 @@ foreach ($_GET['sel_sale'] as $key => $value)
             if ( $document->d_lob == false )
             {
                 echo "ne peut pas importer [$file]";
+                $cn->rollback();
                 return 1;
             }
 

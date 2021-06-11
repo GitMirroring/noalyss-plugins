@@ -534,7 +534,9 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         $file=$_ENV['TMP']."/".$this->lf_filename;
         
         $cn->lo_export($this->lf_lob,$file);
+        $cn->commit();
         
+        $cn->start();
         // remove extension
         $ext=  strrpos($this->lf_filename,".");
         $dst_file=  substr($this->lf_filename, 0, $ext);
@@ -542,6 +544,10 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         passthru(OFFICE.escapeshellarg($file),$status);
         // reload it into database
         $this->lf_pdf=$cn->lo_import($_ENV['TMP']."/".$dst_file);
+        if ( $this->lf_pdf == false ){
+            $cn->rollback();
+            throw new Exception("LC546 PDF not created");
+        }
         $this->lf_pdf_filename=$dst_file;
         $this->update();
         $cn->commit();
