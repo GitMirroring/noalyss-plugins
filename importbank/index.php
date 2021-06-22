@@ -91,6 +91,7 @@ if ($cn->exist_schema('importbank') == false)
     $iplugn->install();
 
   }
+
  if ( $cn->get_value("select count(*) from importbank.version") == 0 ) {
      $cn->execute_script($g_dir_importbank."/sql/upgrade1.sql");
  }
@@ -106,7 +107,11 @@ if ($cn->exist_schema('importbank') == false)
      $cn->execute_script($g_dir_importbank."/sql/upgrade3.sql");
      
  }
- 
+// Upgrade to db version 3, for changing name
+if ( $cn->get_value("select  max(id) from importbank.version") == 3) {
+    $cn->execute_script($g_dir_importbank."/sql/upgrade4.sql");
+
+}
 /*
  *Menu : import bank, reconciliation operation, purge temporary table
  * Import file
