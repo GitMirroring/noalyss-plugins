@@ -11,7 +11,7 @@
 
 require_once NOALYSS_INCLUDE.'/class/database.class.php';
 
-global $cn;
+global $cn,$amortissement_version;
 $cn=Dossier::connect();;
 
 function detail_material($f_id,$p_label)

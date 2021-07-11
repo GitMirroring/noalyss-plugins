@@ -21,12 +21,12 @@
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 global $version_plugin;
 $version_plugin=SVNINFO;
-Extension::check_version(7000);
+Extension::check_version(9000);
 $http=new HttpInput();
 $ac=$http->request("ac");
 ?>
 <script>
-    var ac = '<?php echo $ac?>';
+    const ac = '<?php echo $ac?>';
 </script>
 <?php
 /*!\file
@@ -35,6 +35,8 @@ $ac=$http->request("ac");
 require_once __DIR__.'/amortis_constant.php';
 require_once NOALYSS_INCLUDE.'/class/database.class.php';
 require_once NOALYSS_INCLUDE.'/class/dossier.class.php';
+
+global $amortissement_version;
 /*
  * load javascript
  */
