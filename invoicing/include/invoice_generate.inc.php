@@ -34,7 +34,7 @@
   'document' => string '8' (length=1)
  * @endcode
  */
-require_once 'acc_ledger_sold_generate.class.php';
+require_once 'Acc_Ledger_Sale_generate.class.php';
 //--- take all the invoices
 ?>
 <h1> Génération de factures</h1>
@@ -46,7 +46,7 @@ require_once 'acc_ledger_sold_generate.class.php';
         $operation = new Acc_Operation($cn);
         $operation->jr_id = $value;
         $op_sale = $operation->get_quant();
-        $generate = new Acc_Ledger_Sold_Generate($cn, $op_sale->det->jr_def_id);
+        $generate = new Acc_Ledger_Sale_Generate($cn, $op_sale->det->jr_def_id);
         $array = $generate->convert_to_array($op_sale);
         $document=HtmlInput::default_value_get("document",-1);
         if ($document <> -1 ){

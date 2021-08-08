@@ -35,7 +35,7 @@ class Modop_Operation
     /**
      *@brief retrieve data from jrnx, jrn, quant_xxx and format them to
      * usable for the acc_leger input function
-     *@see Acc_Ledger::input(),Acc_Ledger_Purchase::input(),Acc_Ledger_Sold::input(),
+     *@see Acc_Ledger::input(),Acc_Ledger_Purchase::input(),Acc_Ledger_Sale::input(),
      */
     function format()
     {

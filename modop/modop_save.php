@@ -25,7 +25,7 @@
  * \brief save the operation
  */
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_purchase.class.php';
-require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sale.class.php';
 require_once('modop_operation.class.php');
 $http=new \HttpInput();
 $_POST['jr_optype']='NOR';
@@ -118,7 +118,7 @@ if ($_POST['jrn_type']=='ACH')
 /* ---------------------------------------------------------------------- */
 if ($_POST['jrn_type']=='VEN')
 {
-    $jrn=new Acc_Ledger_Sold($cn, $http->post('p_jrn','number'));
+    $jrn=new Acc_Ledger_Sale($cn, $http->post('p_jrn','number'));
     $pj=$_POST['e_pj'];
     try
     {

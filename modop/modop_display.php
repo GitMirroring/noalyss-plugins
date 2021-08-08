@@ -27,7 +27,7 @@ require_once('modop_operation.class.php');
 require_once NOALYSS_INCLUDE.'/lib/icard.class.php';
 require_once NOALYSS_INCLUDE.'/lib/ipopup.class.php';
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_purchase.class.php';
-require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sale.class.php';
 require_once NOALYSS_INCLUDE.'/class/periode.class.php';
 echo js_include('acc_ledger.js');
 //----------------------------------------------------------------------
@@ -105,7 +105,7 @@ if ($op->ledger_type=='VEN')
 
     try
     {
-        $jrn=new Acc_Ledger_Sold($cn,$op->array['p_jrn']);
+        $jrn=new Acc_Ledger_Sale($cn,$op->array['p_jrn']);
         $op->suspend_receipt();
 
         echo '<FORM enctype="multipart/form-data"  METHOD="POST" class="print">';

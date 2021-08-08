@@ -24,7 +24,7 @@
  * \brief confirm operation before save it but verify first
  */
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_purchase.class.php';
-require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sale.class.php';
 require_once 'modop_operation.class.php';
 
 $act=new Modop_Operation($cn,'');
@@ -53,7 +53,7 @@ if ( $_POST['jrn_type'] == 'ACH') {
 //----------------------------------------------------------------------
 // VEN
 if ( $_POST['jrn_type'] == 'VEN') {
-  $jrn=new Acc_Ledger_Sold($cn,$_POST['p_jrn']);
+  $jrn=new Acc_Ledger_Sale($cn,$_POST['p_jrn']);
   try {
   $a=$jrn->confirm($_POST);
   echo '<FORM enctype="multipart/form-data" METHOD="POST">';

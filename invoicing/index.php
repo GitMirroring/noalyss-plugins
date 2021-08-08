@@ -36,7 +36,7 @@ echo create_script($j);
 global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
-require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sale.class.php';
 require_once NOALYSS_INCLUDE.'/lib/zip_extended.class.php';
 require_once NOALYSS_INCLUDE.'/class/sendmail.class.php';
 require_once NOALYSS_INCLUDE.'/lib/filetosend.class.php';

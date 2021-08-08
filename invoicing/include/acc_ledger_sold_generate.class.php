@@ -20,8 +20,8 @@
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_search.class.php';
-require_once NOALYSS_INCLUDE.'/class/acc_ledger_sold.class.php';
-class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
+require_once NOALYSS_INCLUDE.'/class/acc_ledger_sale.class.php';
+class Acc_Ledger_Sale_Generate extends Acc_Ledger_Sale
 {
 
     /**
@@ -357,7 +357,7 @@ class Acc_Ledger_Sold_Generate extends Acc_Ledger_Sold
      */
     function create_document($p_array,$p_doc)
     {
-      $ledger=new Acc_Ledger_Sold($this->db,-1);
+      $ledger=new Acc_Ledger_Sale($this->db,-1);
       $ledger->pj=$p_array["e_pj"];
       $internal=$p_array['internal'];  
       $p_array['gen_doc']=$p_doc;
