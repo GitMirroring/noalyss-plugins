@@ -23,7 +23,6 @@
  * @brief
  *
  */
-require_once NOALYSS_INCLUDE.'/class/fiche_attr.class.php';
 require_once 'rapport_avance_sql.class.php';
 
 class RAPAV_Condition
@@ -99,7 +98,7 @@ class RAPAV_Condition
         {
             $attribute_id=$cn->get_value("select ad_id from rapport_advanced.listing_param where lp_id=$1",
                     array($this->data->lp_id));
-            $fiche=new Fiche_Attr($cn, $attribute_id);
+            $fiche=new Attr_Def_SQL($cn, $attribute_id);
             switch ($fiche->ad_type)
             {
                 case "numeric":

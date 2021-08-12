@@ -17,7 +17,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
-require_once 'Acc_Ledger_Sale_generate.class.php';
+require_once 'acc_ledger_sale_generate.class.php';
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_search.class.php';
 
 $ledger = new Acc_Ledger_Sale_Generate($cn, -1);
