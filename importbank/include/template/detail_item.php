@@ -37,6 +37,7 @@ echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
 	<TD>Contrepartie
 	</TD>
 	<td><?php echo $w->input()?><?php echo $w->search()?>
+              <?=$str_add_button?>
 	</td>
 </tr>
 <tr>
@@ -52,6 +53,7 @@ echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
     </TD>
     <td>
 	<?php echo $third->input()?>
+      
     </td>
 </tr>
 <tr>

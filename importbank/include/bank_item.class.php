@@ -60,6 +60,12 @@ class Bank_Item
         $w->autocomplete=1;
         $w->choice="choice_suggest".$ctl;
         $w->choice_create=0;
+        $js_script="this.elementId='{$w->name}';this.jrn={$w->jrn}; select_card_type(this);";
+        $str_add_button=Icon_Action::icon_add(uniqid(), $js_script);
+         
+        
+        
+        
 	$wConcerned=new IConcerned();
 	$wConcerned->name="e_concerned".$id;
 	$wConcerned->amount_id=abs($bi->amount);
