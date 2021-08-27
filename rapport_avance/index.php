@@ -94,10 +94,12 @@ switch ($sa)
 
 $cn = Dossier::connect();
 // show menu
-echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=rapav:noalyss" target="_blank">Aide</a>' .
- '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>' .
- '</div>';
-
+echo '<div style="float:right" class="nav-level3  nav-pills">'.
+     '<a class="nav-link" href="http://wiki.noalyss.eu/doku.php?id=rapav:noalyss" target="_blank" style="display:inline">'.
+      _("Aide").
+      '</a>'.
+'<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>'.
+'</div>';
 echo ShowItem($array, 'H', 'nav-item ', 'nav-link ', $def, 'nav nav-pills nav-level3');
 echo '<div class="content" style="width:80%;margin-left:10%">';
 // include the right file

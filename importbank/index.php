@@ -36,10 +36,10 @@ global $version_plugin;
 $version_plugin=SVNINFO;
 Extension::check_version(7000);
 global $cn;
-echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=importation_de_banque" target="_blank">'.
+echo '<div style="float:right" class="nav-level3  nav-pills"><a class="nav-link"  href="http://wiki.noalyss.eu/doku.php?id=importation_de_banque" target="_blank">'.
         _("Aide").
         '</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>'.
 '</div>';
 $cn=Dossier::connect();
 

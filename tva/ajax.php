@@ -119,6 +119,8 @@ case 'sw':
   extract($_GET, EXTR_SKIP);
   try {
     $array=array();
+    $array['p_currency_code']=0;
+    $array['p_currency_rate']=1;
     $array['e_date']=$pdate;
     /* give automatically the periode */
     $periode=new \Periode($cn);
