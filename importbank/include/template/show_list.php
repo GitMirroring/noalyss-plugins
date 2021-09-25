@@ -94,7 +94,7 @@ if ( ! $remove ):
  
 </form>
 <?php endif; ?>
-<?php echo HtmlInput::filter_table('record_tb_id','1,2,3,4,5,6,7,8,9',1); ?>
+<?php echo HtmlInput::filter_table('record_tb_id','1,2,3,4,5,6,7,8,9,10',1); ?>
 <table id="record_tb_id" class="sortable" >
 	<TR>
             <th class="sorttable_nosort">
