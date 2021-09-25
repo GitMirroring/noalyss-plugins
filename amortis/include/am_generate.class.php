@@ -189,6 +189,8 @@ class Am_Generate
             }
         }
         $array+=array('nb_item'=>$idx);
+        $array["p_currency_code"]=0;
+        $array["p_currency_rate"]=1;
         $ledger=new Acc_Ledger($cn, $p_array['p_jrn']);
         $ledger->with_concerned=false;
         $list=new ISelect('grouped');
@@ -239,6 +241,8 @@ class Am_Generate
         echo HtmlInput::hidden('p_date', $p_array['p_date']);
         echo HtmlInput::hidden('p_jrn', $p_array['p_jrn']);
         echo HtmlInput::hidden('plugin_code', $p_array['plugin_code']);
+        echo HtmlInput::hidden("p_currency_code",0);
+        echo HtmlInput::hidden("p_currency_rate",1);
         for ($i=0; $i<count($p_array['a_id']); $i++)
         {
             echo HtmlInput::hidden('a_id[]', $p_array['a_id'][$i]);
