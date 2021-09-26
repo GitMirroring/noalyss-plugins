@@ -41,6 +41,6 @@
         <schema>
             amortissement
         </schema>
-        <version>9001</version>
+        <version>9002</version>
     </plugin>
 </plugins>
