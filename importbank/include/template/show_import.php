@@ -1,6 +1,7 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+if ( DEBUGNOALYSS  > 1) { echo __FILE__; }
 ?>
 <form id="purge" method="POST">
     <?php
@@ -31,7 +32,8 @@ echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 	<th></th>
 </TR>
 <?php
-	for ($i=0;$i<Database::num_row($ret);$i++):
+$nb_row=Database::num_row($ret);
+for ($i=0;$i<$nb_row;$i++):
 
 	if ($i%2 == 0 )
 		$class='class="even"';
@@ -79,7 +81,7 @@ $nrec=Database::fetch_array($rec,0);
 <td>
 <?php 
     $select=new ICheckBox('s_del[]',$row['id']);
-
+    $select->set_range("ck_row");
 echo $select->input()
 ?>
 </td>
@@ -109,6 +111,9 @@ echo HtmlInput::hidden('delete','1');
 $msg=_("Vous confirmez ?");
 $action=" onclick=\"return confirm_box('purge','$msg');\"";
 echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
+if ( $nb_row > 0 ) {
+    echo ICheckBox::javascript_set_range("ck_row");
+}
 ?>
 
 </form>

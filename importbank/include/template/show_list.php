@@ -16,7 +16,7 @@ $http=new HttpInput();
 //
 $conx2=clone $cn;
 $conx3=clone $cn;
-
+if ( DEBUGNOALYSS  > 1) { echo __FILE__; }
 
 // Prepare SQL for suggest
 $suggest_sql=$conx2->prepare('get_suggest','
@@ -118,7 +118,8 @@ if ( ! $remove ):
 <?php 
 	$gdossier=Dossier::id();
 	$plugin_code=$http->request('plugin_code');
-	for ($i=0;$i<Database::num_row($ret);$i++):
+	$nb_row=Database::num_row($ret);
+	for ($i=0;$i<$nb_row;$i++):
             $row=Database::fetch_array($ret,$i);
             $suggest=$conx2->execute('get_suggest',array($row['id']));
             $a_suggest = Database::fetch_all($suggest);
@@ -138,6 +139,7 @@ if ( ! $remove ):
     $check->javascript=$checked_js;
     $check->value=$row['is_checked'];
     $check->set_check(1);
+    $check->set_range("ck_row_list");
     echo $check->input();
     ?>
 </td>
@@ -232,6 +234,9 @@ if ( $row['nb_duplicate'] > 0) {
 <?php echo HtmlInput::submit('transfer_record',_('Transfèrer'),
         ' onclick="$(\'form_action\').value=\'transfer_record\';"');?>
 </form>
+<?php
+    echo ICheckBox::javascript_set_range("ck_row_list");
+?>
 <script>
     $('select_action').onchange=function(){
         
