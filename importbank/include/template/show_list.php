@@ -12,6 +12,8 @@
 // variable
 $dossier_id=Dossier::id();
 $http=new HttpInput();
+$plugin_code=$http->request('plugin_code');
+
 // Duplicate database conx
 //
 $conx2=clone $cn;
@@ -27,6 +29,135 @@ $suggest_sql=$conx2->prepare('get_suggest','
     temp_bank_id=$1');
         
 ?>
+<script>
+
+    function impb_check_all() {
+    waiting_box();
+    var check=($('check_all').checked)?1:0;
+    var gDossier='<?php echo $dossier_id; ?>';
+    var plugin_code='<?php echo $plugin_code; ?>';
+   
+    var tb=document.getElementById('record_tb_id');
+    var a=tb.getElementsByTagName('input');
+    
+    
+    var i=0;
+     for (i = 0 ; i < a.length;i++) {
+        if (a[i].id == 'check_all') {continue;}
+
+        // Avoid selecting the no visible row
+        if (! a[i].parentNode.parentNode.visible()) {
+            continue;
+        }
+
+        if ( check == 0)   {
+              a[i].checked=false;
+        } else {
+              a[i].checked=true;
+        }
+        var row_id=a[i].id;
+        row_id=row_id.replace(/temp_bank/,"");
+        impb_check_item(gDossier,plugin_code,row_id);
+     
+    }
+    remove_waiting_box();
+ }
+ 
+ function display_duplicate(p_id) {
+     waiting_box();
+     new Ajax.Request('ajax.php',
+            {
+                method:'get',
+                parameters:{'gDossier':<?php echo $dossier_id;?>,
+                            'act':'display_duplicate',
+                            'plugin_code':'<?php echo $plugin_code;?>',
+                            'temp_bank_id':p_id,
+                            'ac':'<?php echo $http->request("ac")?>'
+                },
+                onSuccess:function(req,json){
+                    remove_waiting_box();
+                    var pos=fixed_position(50,100);
+                    // Display a div to select the tiers
+                    var div1= { "id":"display_duplicate_div_id",
+                        "cssclass":"inner_box",
+                        "style":pos,
+                        "html":req.responseText
+                    };
+                    try {
+                        add_div(div1);
+                        req.responseText.evalScripts();
+                    } catch (e) {
+                        error_message(e.getMessage);
+                    }
+                    
+                }
+            });
+ }
+var lastcheck = null;
+var endcheck = null;
+
+/**
+ * For each checkbox , add an event on click
+ * @param {string} p_range_name name of the checkbox object
+ * @returns {undefined}
+ */
+ var  importbankjs={
+        activate_checkbox_range : function (p_range_name) {
+            let node_lstCheckBox = document.getElementsByClassName(p_range_name);
+            var aCheckBox=Array.from(node_lstCheckBox)
+            if (aCheckBox == undefined) {
+                console.error("activate_checkbox_range_failed")
+            }
+
+            aCheckBox.forEach(elt => elt.addEventListener ('click',function (event) {
+                    importbankjs.checkbox_set_range(event, elt, p_range_name);
+                },false));
+        },
+
+
+        /**
+         * Check or uncheck checkbox if shift key is pressed and between the last checked elemet and the current one
+         * @param {type} evt event
+         * @param {type} elt Dom element 
+         * @param {type} p_name name of range
+         */
+        checkbox_set_range : function (evt, elt, p_name) {
+            waiting_box();
+            if (!evt.shiftKey) {
+                lastcheck = elt;
+                return;
+            }
+            var aName = document.getElementsByClassName(p_name);
+
+            var from = 0;
+            var end = 0;
+            for (var i = 0; i < aName.length; i++) {
+                if (aName[i] == elt) {
+                    endcheck = aName[i];
+                    from = i;
+                }
+                if (aName[i] == lastcheck) {
+                    end = i;
+                }
+            }
+            if (from > end) {
+                let a = from;
+                from = end;
+                end = a;
+            }
+            var check = (aName[from].checked) ? true : false;
+            for (x = from; x <= end; x++) {
+                aName[x].click();
+                aName[x].checked = check;
+            }
+            remove_waiting_box();
+    }
+ };
+ 
+ 
+
+</script>
+
 <h2 class="info"> 
     
     <?php 
@@ -117,7 +248,7 @@ if ( ! $remove ):
 </TR>
 <?php 
 	$gdossier=Dossier::id();
-	$plugin_code=$http->request('plugin_code');
+	
 	$nb_row=Database::num_row($ret);
 	for ($i=0;$i<$nb_row;$i++):
             $row=Database::fetch_array($ret,$i);
@@ -234,9 +365,6 @@ if ( $row['nb_duplicate'] > 0) {
 <?php echo HtmlInput::submit('transfer_record',_('Transfèrer'),
         ' onclick="$(\'form_action\').value=\'transfer_record\';"');?>
 </form>
-<?php
-    echo ICheckBox::javascript_set_range("ck_row_list");
-?>
 <script>
     $('select_action').onchange=function(){
         
@@ -270,70 +398,8 @@ if ( $row['nb_duplicate'] > 0) {
                     }
                     
                 }
-            })
-        }
-    }
-    function impb_check_all() {
-    waiting_box();
-    var check=($('check_all').checked)?1:0;
-    var gDossier='<?php echo $dossier_id; ?>';
-    var plugin_code='<?php echo $plugin_code; ?>';
-   
-    var tb=document.getElementById('record_tb_id');
-    var a=tb.getElementsByTagName('input');
-    
-    
-    var i=0;
-     for (i = 0 ; i < a.length;i++) {
-        if (a[i].id == 'check_all') {continue;}
-
-        // Avoid selecting the no visible row
-        if (! a[i].parentNode.parentNode.visible()) {
-            continue;
-        }
-
-        if ( check == 0)   {
-              a[i].checked=false;
-        } else {
-              a[i].checked=true;
-        }
-        var row_id=a[i].id;
-        row_id=row_id.replace(/temp_bank/,"");
-        impb_check_item(gDossier,plugin_code,row_id);
-     
-    }
-    remove_waiting_box();
- }
- 
- function display_duplicate(p_id) {
-     waiting_box();
-     new Ajax.Request('ajax.php',
-            {
-                method:'get',
-                parameters:{'gDossier':<?php echo $dossier_id;?>,
-                            'act':'display_duplicate',
-                            'plugin_code':'<?php echo $plugin_code;?>',
-                            'temp_bank_id':p_id,
-                            'ac':'<?php echo $http->request("ac")?>'
-                },
-                onSuccess:function(req,json){
-                    remove_waiting_box();
-                    var pos=fixed_position(50,100);
-                    // Display a div to select the tiers
-                    var div1= { "id":"display_duplicate_div_id",
-                        "cssclass":"inner_box",
-                        "style":pos,
-                        "html":req.responseText
-                    };
-                    try {
-                        add_div(div1);
-                        req.responseText.evalScripts();
-                    } catch (e) {
-                        error_message(e.getMessage);
-                    }
-                    
-                }
             });
- }
-    
+        }
+    }
+    importbankjs.activate_checkbox_range("ck_row_list");
 </script>
