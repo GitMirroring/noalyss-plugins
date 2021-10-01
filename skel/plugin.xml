@@ -47,6 +47,6 @@
         <schema>
             skeleton
         </schema>
-	<version>9002</version>
+	<version>9003</version>
     </plugin>
 </plugins>
