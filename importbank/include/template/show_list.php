@@ -29,19 +29,24 @@ $suggest_sql=$conx2->prepare('get_suggest','
     temp_bank_id=$1');
         
 ?>
+
 <script>
 
-    function impb_check_all() {
+/**
+ * Check all the operations
+ * @returns {undefined}
+ */
+ function impb_check_all() {
     waiting_box();
     var check=($('check_all').checked)?1:0;
     var gDossier='<?php echo $dossier_id; ?>';
     var plugin_code='<?php echo $plugin_code; ?>';
-   
+
     var tb=document.getElementById('record_tb_id');
     var a=tb.getElementsByTagName('input');
-    
-    
-    var i=0;
+
+
+    var i=0;nb=a.length;
      for (i = 0 ; i < a.length;i++) {
         if (a[i].id == 'check_all') {continue;}
 
@@ -57,11 +62,11 @@ $suggest_sql=$conx2->prepare('get_suggest','
         }
         var row_id=a[i].id;
         row_id=row_id.replace(/temp_bank/,"");
-        impb_check_item(gDossier,plugin_code,row_id);
-     
+        impb_check_item(gDossier,plugin_code,row_id,false);
+
     }
     remove_waiting_box();
- }
+}
  
  function display_duplicate(p_id) {
      waiting_box();
@@ -265,7 +270,7 @@ if ( ! $remove ):
     <?php
     // Display a check button and update automatically in ajax the table
     // temp_checked
-    $checked_js = sprintf("onclick=\"impb_check_item(%d,'%s','%s')\"",$dossier_id,$plugin_code,$row['id']);
+    $checked_js = sprintf("onclick=\"impb_check_item(%d,'%s','%s',true)\"",$dossier_id,$plugin_code,$row['id']);
     $check = new ICheckBox(sprintf('temp_bank%s',$row['id']));
     $check->javascript=$checked_js;
     $check->value=$row['is_checked'];

@@ -1,5 +1,6 @@
 /* This file is part of NOALYSS and is under GPL see licence.txt */
 /* Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be*/
+var nb=0;
 
 function reconcilie(target,dossier_id,p_id,plugin_code,tiers)
 {
@@ -76,11 +77,11 @@ function success_bank_info(req,json)
  * @param p_plugin_code
  * @param p_row_id temp_bank.id
  */
-function impb_check_item(p_dossier,p_plugin_code,p_row_id)
+function impb_check_item(p_dossier,p_plugin_code,p_row_id,waiting)
 {
     var name_checkbox='temp_bank';
     var status=($(name_checkbox+p_row_id).checked)?1:0;
-    waiting_box();
+    if ( waiting) { waiting_box(); }
     new Ajax.Request('ajax.php', {
         method:'get',
         parameters : {'gDossier':p_dossier,
@@ -91,7 +92,8 @@ function impb_check_item(p_dossier,p_plugin_code,p_row_id)
                       
                     },
        onSuccess:function(req) {
-            remove_waiting_box();
+            if ( waiting ) { remove_waiting_box();}
+            
         }
                     
        });
