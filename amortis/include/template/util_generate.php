@@ -73,7 +73,8 @@ Cochez ce qu'il faut amortir
  */
 $am=new Amortissement_Sql($cn);
 $ret=$am->seek ("where a_visible='Y' ");
-for ( $i =0;$i<Database::num_row($ret);$i++):
+$nb_mat = Database::num_row($ret);
+for ( $i =0;$i< $nb_mat;$i++):
         $array=$am->next($ret,$i);
 	echo HtmlInput::hidden('a_id[]',$array->a_id);
 	$ck=new ICheckBox('p_ck'.$i);
@@ -82,6 +83,7 @@ for ( $i =0;$i<Database::num_row($ret);$i++):
 ?>
 <tr>
 <?php 
+$ck->set_range("ck_mat_amort");
 if ( isset($_POST['p_ck'.$i])) $ck->selected=true;else $ck->selected=false;
  $view=detail_material($array->f_id,$fiche->get_quick_code());
 ?>
@@ -99,3 +101,4 @@ endfor;
 </form>
 <?php echo HtmlInput::button('check_all','Sélectionner tout',' onclick="select_checkbox(\'gen_amort\')"');?>
 <?php echo HtmlInput::button('check_none','Tout Désélectionner ',' onclick="unselect_checkbox(\'gen_amort\')"');?>
+<?php if ( $nb_mat > 0) { echo $ck->javascript_set_range("ck_mat_amort");}?>
