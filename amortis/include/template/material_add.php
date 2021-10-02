@@ -24,7 +24,10 @@
 <table>
 <tr>
 	<td>Fiche</td>
-	<td><?php echo $p_card->input()?><?php echo $p_card->search()?></td>
+	<td>
+            <?php echo $p_card->input()?><?php echo $p_card->search()?>
+            <?=$card_new?>
+        </td>
 </tr>
 <tr>
 	<td>Date d'acquisition</td>
@@ -60,11 +63,16 @@
 </tr>
 <tr id="deb_use_card_tr_id">
 	<td>Fiche de charge pour amortissement (déb) </td>
-	<td><?php echo $p_card_deb->input()?><?php echo $p_card_deb->search()?></td>
+	<td><?php echo $p_card_deb->input()?><?php echo $p_card_deb->search()?>
+        
+        <?=$card_deb_new?>
+        </td>
 </tr>
 <tr id="cred_use_card_tr_id">
 	<td>Fiche amortissement en contrepartie</td>
-	<td><?php echo $p_card_cred->input();?><?php echo $p_card_cred->search()?></td>
+	<td><?php echo $p_card_cred->input();?><?php echo $p_card_cred->search()?>
+        <?=$card_cred_new?>
+        </td>
 </tr>
 <tr>
 	<td>Nombre d'années amortissement</td>

@@ -31,6 +31,7 @@ $p_date=new IDate('p_date');
 $p_prorata=new INum('p_prorata');
 $p_card->size=25;
 $list=$cn->make_list('select fd_id from fiche_def where frd_id=7');
+$list_all=$cn->make_list('select fd_id from fiche_def ');
 if ( $list == '') 
   {
     
@@ -58,7 +59,8 @@ else
     $p_card->set_function('fill_data');
     $p_card->set_dblclick("fill_ipopcard(this);");
     $p_card->value=$http->post('p_card',"string",'');
-    
+    $card_new_js = "this.filter='{$list}';this.elementId='p_card';select_card_type(this);";
+    $card_new =Icon_Action::icon_add(uniqid(), $card_new_js);
     $p_deb=new IPoste('p_deb');
     $p_deb->set_attribute('jrn',0);
     $p_deb->set_attribute('account','p_deb');
@@ -76,14 +78,19 @@ else
     
     $p_amount=new INum('p_amount');
     $p_amount->value=$http->post('p_amount',"string",'');
+   
+    $card_js="this.filter='$list_all';select_card_type(this)";
     
     $p_card_deb=new ICard('p_card_deb');
     $p_card_deb->typecard = "all";
     $p_card_deb->value=$http->post('p_card_deb',"string",'');
     
+   $card_deb_new=Icon_Action::icon_add(uniqid(),'this.elementId=\'p_card_deb\';'.$card_js);
     $p_card_cred=new ICard('p_card_cred');
     $p_card_cred->set_attribute('typecard'," select fd_id from fiche_def where frd_id=".FICHE_TYPE_MATERIAL);
     $p_card_cred->value=$http->post('p_card_cred',"string",'');
+    
+    $card_cred_new=Icon_Action::icon_add(uniqid(),"this.elementId='p_card_cred';".$card_js);
     
     $select_type=new ISelect('type');
     $select_type->id='select_type_id';
