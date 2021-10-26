@@ -32,7 +32,7 @@ $good=new Am_Card();
  * report
  */
 $but= $good->add_card();
-echo '<div class="content" style="width:80%;margin-left:10%">';
+echo '<div class="content" >';
 echo '<form method="GET">';
 echo dossier::hidden();
 echo HtmlInput::array_to_hidden(array('plugin_code','sa','ac'), $_REQUEST);

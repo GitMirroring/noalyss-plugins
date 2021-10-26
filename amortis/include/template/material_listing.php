@@ -27,6 +27,7 @@ Cherche <?php echo Icon_Action::infobulle(400)?> <?php echo HtmlInput::filter_ta
 <th class=" sorttable_sorted">
 	Nom
 </th>
+<th><?=_("Poste comptable")?></th>
 <th>Date acquisition</th>
 <th>Année achat</th>
 <th style="text-align:right">Montant Initial</th>
@@ -46,8 +47,9 @@ for ($i =0 ;$i < Database::num_row($ret);$i++) :
 
         $detail=detail_material($row->f_id,$fiche->strAttribut(ATTR_DEF_QUICKCODE));
         echo td($detail);
-	echo td($fiche->strAttribut(ATTR_DEF_NAME));
+        echo td($fiche->strAttribut(ATTR_DEF_NAME));
 	// <td sorttable_customkey="<?php echo $row_bank['b_date']
+        echo td(\HtmlInput::history_account($fiche->strAttribut(ATTR_DEF_ACCOUNT),$fiche->strAttribut(ATTR_DEF_ACCOUNT)));
 	echo '<td   sorttable_customkey="'.$row->a_date.'">'.format_date($row->a_date).'</td>';
 	echo td($row->a_start);
         echo td(nbm($row->a_amount),' sorttable_customkey="'.$row->a_amount.'"   style="text-align:right"');
@@ -64,6 +66,7 @@ endfor;
 ?>
 <tfoot>
 <tr class="highlight">
+<td><?=_("Totaux")?></td>
 <td></td>
 <td></td>
 <td></td>
