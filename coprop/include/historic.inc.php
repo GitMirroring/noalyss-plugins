@@ -27,7 +27,7 @@
  *
  */
 global $cn;
-
+if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
 $sql="select af_id,af_date,to_char(af_date,'DD.MM.YY') as str_date,af_percent,af_amount,af_card,af_ledger,af.jr_internal,
 bd.b_id,bd.b_name,bd.b_exercice,bd.b_type,jrn.jr_id,
 cr.cr_id,cr_name,

@@ -28,15 +28,18 @@
  */
 global $cn, $g_copro_parameter;
 require_once 'coprop_appel_fond.class.php';
-extract($_GET, EXTR_SKIP);
-$error=0;
 
+$http=new \HttpInput();
+$error=0;
+if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
 // Demande génération
-if (isset($calc))
+
+if (isset($_GET['calc']))
 {
     try
     {
-
+        $aft=$http->get("aft");
+        
 // Génére écriture comptable dans journal choisi
         switch ($aft)
         {
@@ -68,8 +71,8 @@ if (isset($calc))
 if (isset($_POST['correct']))
 {
     $appel_fond=new Coprop_Appel_Fond();
-    $appel_fond->id=$_POST['af_id'];
-    $ledger=new Acc_Ledger($cn, $_POST['p_jrn']);
+    $appel_fond->id=$http->post('af_id','number');
+    $ledger=new Acc_Ledger($cn, $http->post('p_jrn','number'));
 
     echo '<FORM METHOD="GET" class="print">';
     echo $ledger->input($_POST, 0);
@@ -82,11 +85,28 @@ if (isset($_POST['correct']))
 
     echo HtmlInput::button('add', _('Ajout d\'une ligne'), 'onClick="quick_writing_add_row()"');
     echo '</form>';
-    echo '<div class="info">'.
-    _('Débit').' = <span id="totalDeb"></span>  '.
-    _('Crédit').' = <span id="totalCred"></span>  '.
-    _('Difference').' = <span id="totalDiff"></span></div> ';
+    echo '<div >';
+    echo '<table class="info_op">'.
+     '<tr>'.td('').
+            td(_('Débit')) .
+            '<td id="totalDeb" class="num"></td>' .
+            td(_('Crédit')) .
+            ' <td id="totalCred" class="num"></td>' .
+            td(_('Difference')) . 
+            ' <td id="totalDiff"></td>'.
+            '</tr>';
+    // For currency
+    $default_currency=new Acc_Currency($cn,0);
+    echo  '<tr id="row_currency">'.td($default_currency->get_code()).
+            td(_('Débit')) .
+            '<td id="default_currency_deb" class="num"></td>' .
+            td(_('Crédit')) .
+            ' <td id="default_currency_cred" class="num"></td>' .
+            td().
+            '</tr>';
+    echo '</table>';
     echo "<script>checkTotalDirect();</script>";
+            
     echo '</div>';
 
     return;
@@ -97,14 +117,17 @@ if (isset($_POST['confirm']))
     try
     {
 
-        $ledger=new Acc_Ledger($cn, $_POST['p_jrn']);
+        $ledger=new Acc_Ledger($cn, $http->post('p_jrn','number'));
         $ledger->with_concerned=false;
+        $_POST['jr_optype']='NOR';
         $ledger->save($_POST);
-        echo "<h2>Opération sauvée</h2>";
+        echo "<h2>"._('Opération sauvée')."</h2>";
         echo HtmlInput::detail_op($ledger->jr_id, $ledger->internal);
+        $_POST['p_currency_code']=$http->request("p_currency_code");
+        $_POST['p_currency_rate']=$http->request("p_currency_rate");
         echo $ledger->confirm($_POST, true);
         $appel_fond=new Coprop_Appel_Fond();
-        $appel_fond->id=$_POST['af_id'];
+        $appel_fond->id=$http->post('af_id','number');
         $appel_fond->jr_internal=$ledger->internal;
         $appel_fond->confirm();
         return;
@@ -121,12 +144,14 @@ if (isset($_GET['save']))
 {
     try
     {
-        $ledger=new Acc_Ledger($cn, $_GET['p_jrn']);
+        $ledger=new Acc_Ledger($cn, $http->get('p_jrn','number'));
+        $_POST['p_jrn']=$ledger->id;
+        $_POST['jr_optype']='NOR';
         $ledger->with_concerned=false;
         $res=$ledger->input($_GET, 1);
         echo '<form method="POST">';
 
-        echo HtmlInput::hidden('af_id', $_GET['af_id']);
+        echo HtmlInput::hidden('af_id', $http->get('af_id','number'));
 
         echo $res;
         echo HtmlInput::submit('confirm', 'Confirmer');
@@ -138,8 +163,8 @@ if (isset($_GET['save']))
     {
         alert($e->getMessage());
         $appel_fond=new Coprop_Appel_Fond();
-        $appel_fond->id=$_GET['af_id'];
-        $ledger=new Acc_Ledger($cn, $_GET['p_jrn']);
+        $appel_fond->id=$http->get('af_id','number');
+        $ledger=new Acc_Ledger($cn,$http->get('p_jrn','number'));
 
         echo '<FORM METHOD="GET" class="print">';
         echo $ledger->input($_GET, 0);
@@ -160,10 +185,27 @@ if (isset($_GET['save']))
         }
 
         echo '</form>';
-        echo '<div class="info">'.
-        _('Débit').' = <span id="totalDeb"></span>  '.
-        _('Crédit').' = <span id="totalCred"></span>  '.
-        _('Difference').' = <span id="totalDiff"></span></div> ';
+        echo '<div >';
+         echo '<table class="info_op">'.
+     '<tr>'.td('').
+            td(_('Débit')) .
+            '<td id="totalDeb" class="num"></td>' .
+            td(_('Crédit')) .
+            ' <td id="totalCred" class="num"></td>' .
+            td(_('Difference')) . 
+            ' <td id="totalDiff"></td>'.
+            '</tr>';
+    // For currency
+    $default_currency=new Acc_Currency($cn,0);
+    echo  '<tr id="row_currency">'.td($default_currency->get_code()).
+            td(_('Débit')) .
+            '<td id="default_currency_deb" class="num"></td>' .
+            td(_('Crédit')) .
+            ' <td id="default_currency_cred" class="num"></td>' .
+            td().
+            '</tr>';
+    echo '</table>';
+     
         echo "<script>checkTotalDirect();</script>";
         echo '</div>';
         return;

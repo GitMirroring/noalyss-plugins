@@ -3,7 +3,7 @@
 /**
  * @file gestion des budgets
  */
-
+if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
 require_once 'copro_budget.class.php';
 $bud=new Copro_Budget();
 

@@ -252,13 +252,29 @@ class Coprop_Appel_Fond
         } else {
             echo HtmlInput::button('add', _('Ajout d\'une ligne'), 'onClick="quick_writing_add_row()"');
         }
-        
+       
         echo HtmlInput::submit('save', 'Sauve');
         echo '</form>';
-        echo '<div class="info">'.
-        _('Débit').' = <span id="totalDeb"></span>  '.
-        _('Crédit').' = <span id="totalCred"></span>  '.
-        _('Difference').' = <span id="totalDiff"></span></div> ';
+        echo '<div class="">';
+        echo '<table class="info_op">'.
+     '<tr>'.td('').
+            td(_('Débit')) .
+            '<td id="totalDeb" class="num"></td>' .
+            td(_('Crédit')) .
+            ' <td id="totalCred" class="num"></td>' .
+            td(_('Difference')) . 
+            ' <td id="totalDiff"></td>'.
+            '</tr>';
+    // For currency
+        $default_currency=new Acc_Currency($cn,0);
+        echo  '<tr id="row_currency">'.td($default_currency->get_code()).
+            td(_('Débit')) .
+            '<td id="default_currency_deb" class="num"></td>' .
+            td(_('Crédit')) .
+            ' <td id="default_currency_cred" class="num"></td>' .
+            td().
+            '</tr>';
+        echo '</table>';
         echo "<script>checkTotalDirect();</script>";
         echo '</div>';
     }
