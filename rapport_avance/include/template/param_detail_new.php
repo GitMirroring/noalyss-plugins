@@ -28,6 +28,7 @@
  */
 
 ?>
+
 <ul class="tabs" >
 	<li class="tabs_selected" id="new_formula_id_bt" >
 		<a class="mtitle"  href="javascript:void(0)"  onclick="show_rapport_formula('new_formula_id')">
@@ -55,12 +56,13 @@
 			Opérations rapprochées
 		</a>
         </li>
-</ul>        
+</ul>      
+
 <div style="width:100%;height:290px;margin:1px">
 	<span class="error" id="param_detail_info_div"></span>
 
 	<div style="padding: 10px">
-<div id="new_formula_id" style="display: block">
+<div id="new_formula_id" style="display: block;margin-top:2rem">
 	<p>
 	Entrez une formule avec des postes comptables, la syntaxe est la même que celle des "rapports"
 	</p>
@@ -79,7 +81,7 @@
     bottom: 10px"')?>
 </form>
 </div>
-<div id="new_account_tva_id" style="display: none">
+<div id="new_account_tva_id" style="display: none;margin-top:2rem">
 	<p>
 	Entrez un poste comptable et un code de TVA
 	</p>
@@ -94,7 +96,7 @@
 
 </form>
 </div>
-<div id="new_compute_id" style="display: none">
+<div id="new_compute_id" style="display: none;margin-top:2rem">
 	<p>
 	Entrez une formule avec des codes utilisés dans ce formulaire
 	</p>
@@ -109,7 +111,7 @@
 
 </form>
 </div>
-	<div id="new_account_id" style="display: none">
+	<div id="new_account_id" style="display: none;margin-top:2rem">
 <form id="new_paded" method="POST" onsubmit="save_param_detail('new_paded');return false">
 
 	<?php echo \HtmlInput::request_to_hidden(array('gDossier','ac','plugin_code','p_id'))?>
@@ -121,7 +123,7 @@
     bottom: 10px"')?>
 </form>
 </div>
-		<div id="new_reconcile_id" style="display: none">
+		<div id="new_reconcile_id" style="display: none;margin-top:2rem">
 <form id="new_padee" method="POST" onsubmit="save_param_detail('new_padee');return false">
 
 	<?php echo \HtmlInput::request_to_hidden(array('gDossier','ac','plugin_code','p_id'))?>

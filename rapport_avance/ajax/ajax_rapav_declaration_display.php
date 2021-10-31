@@ -42,7 +42,7 @@ $ref.="&amp;act=export_decla_csv";
 // export in PDF
 $ref_pdf = HtmlInput::array_to_string(array('gDossier', 'plugin_code', 'd_id'), $_REQUEST, 'extension.raw.php?');
 $ref_pdf.="&amp;act=export_pdf";
-echo '<ul class="aligned-block">';
+echo '<ul class="aligned-block noprint">';
 echo '<li>';
 echo HtmlInput::button_anchor(_("Export CSV"), $ref, 'export_id', "", 'button');
 echo     '</li>';
@@ -64,7 +64,7 @@ if ($decl->d_pdf_filename != '' && $decl->d_step == 0) {
 echo '</ul>';
 
 $decl->display();
-echo '<ul class="aligned-block">';
+echo '<ul class="aligned-block noprint">';
 echo '<li>';
 $ref=HtmlInput::array_to_string(array('gDossier','plugin_code','d_id'),$_GET,'extension.raw.php?');
 $ref.="&amp;act=export_decla_csv";
