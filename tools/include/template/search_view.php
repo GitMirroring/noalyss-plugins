@@ -14,10 +14,66 @@ $checkbox=new ICheckBox('jr_id[]');
 	echo HtmlInput::get_to_hidden(array('sa','ac'));
 	echo Dossier::hidden();
 ?>
+<?php
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ANALYTIC CHANGES
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+?>
+    <div id="anlt_div" class="inner_box"  style="top:230px;margin:5px;overflow:visible;display:none;">
+        <?=HtmlInput::title_box(_("Changement analytique"), "anlt_div","hide");?>
+     
+	<p class="notice">Changera dans les opérations sélectionnées, l'affectation analytique</p>
+<?php 
+    /*
+     * select accounting
+     */
+    $target=new IPoste('tposte_anlt');
+    $target->set_attribute('gDossier',Dossier::id());
+    $target->set_attribute('jrn',0);
+    $target->set_attribute('account','tposte_anlt');
+    $target->set_attribute('label','tposte_anlt_label');
+    $target->table=0;
+    /*
+     * display one row with different axis
+     */
+    $a_plan=$cn->get_array("select pa_id,pa_name from plan_analytique order by 2");
+    ?>
+        <label for="tposte_anlt"><?=_("Poste analytique")?></label>
+        <?=$target->input();?>
+        <span id="tposte_anlt_label"></span>
+    <ul class="select_table">
+            
+    <?php
+    foreach ($a_plan as $plan) {
+        echo HtmlInput::hidden("pa[]", $plan['pa_id']);
+        $select_anlt_acct=new ISelect("anlt_acc[]");
+        $select_anlt_acct->value=$cn->make_array("select po_id,po_name from poste_analytique where pa_id=$1 order by 2 "
+                ,1,[$plan['pa_id']]                );
+        printf ("<li>%s %s </li>",h($plan['pa_name']),$select_anlt_acct->input());
 
-<div id="div_poste" class="inner_box" style="top:230;margin:5;overflow:visible;display:none;">
-	<h2 class="info">Poste comptable </h2>
-	<p class="notice">Changera dans les opérations sélectionnées le poste comptable.Attention, cela ne changera pas la fiche, soyez prudent</p>
+    }
+    ?>
+    </ul>
+        <ul class="aligned-block">
+            <li>
+                <?=HtmlInput::submit("chg_anlt","Changer imputation analytique")?>
+            </li>
+            <li>
+                <?=HtmlInput::button_hide("anlt_div")?>
+            </li>
+        </ul>    
+        
+    </div>
+<?php
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ACCOUNTING CHANGES
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+?>
+    
+<div id="div_poste" class="inner_box" style="top:230px;margin:5px;overflow:visible;display:none;">
+      <?=HtmlInput::title_box(_("Poste comptable"), "div_poste","hide");?>
+	<p class="notice">Changera dans les opérations sélectionnées le poste comptable.
+            Attention, cela ne changera pas la fiche, soyez prudent</p>
 <?php 
 	$target=new IPoste('tposte');
 	$source=new IPoste('sposte');
@@ -50,10 +106,16 @@ echo  HtmlInput::button('accounting_hide_bt','Annuler','onclick="$(\'div_poste\'
 </tr>
 </table>
 </div>
+<?php
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// CARD CHANGES 
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+?>
 
 <div id="div_card" class="inner_box" style="top:230;margin:5;overflow:visible;display:none;">
-<h2 class="info">Changer  la fiche </h2>
-	<p class="notice">Attention, dans les opérations sélectionnées cela changera la fiche et le poste comptable: ce sera celui de la fiche qui sera utilisé, soyez prudent</p>
+      <?=HtmlInput::title_box(_("Changer  la fiche"), "div_card","hide");?>
+	<p class="notice">Attention, dans les opérations sélectionnées cela changera la fiche et le poste comptable:
+            ce sera celui de la fiche qui sera utilisé, soyez prudent</p>
 <?php 
 	$csource=new ICard('csource');
   	$csource->set_attribute('label','csource_label');
@@ -95,9 +157,16 @@ echo  HtmlInput::button('card_hide_bt','Annuler','onclick="$(\'div_card\').hide(
 ?>
 
 </div>
+<?php
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ACCOUNTING REPLACED BY CARD
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+?>
+    
 <div id="div_card_account" class="inner_box" style="top:230;margin:5;overflow:visible;display:none;">
-<h2 class="info">Changer un poste comptable par une fiche</h2>
-	<p class="notice">Attention, dans les opérations sélectionnées, le poste comptable sera changé par une fiche et par son poste comptable, soyez prudent</p>
+      <?=HtmlInput::title_box(_("Changer un poste comptable par une fiche"), "div_card_account","hide");?>
+	<p class="notice">Attention, dans les opérations sélectionnées, le poste comptable sera changé par une fiche 
+            et par son poste comptable, soyez prudent</p>
 <?php 
 	$csource=new IPoste('csource1');
 	$csource->set_attribute('gDossier',Dossier::id());
@@ -137,9 +206,17 @@ echo  HtmlInput::button('card_hide_bt','Annuler','onclick="$(\'div_card_account\
 ?>
 
 </div>
+<?php
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// LEDGER CHANGES
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+?>
+    
 <div id="div_ledger" class="inner_box" style="top:230;margin:5;overflow:visible;display:none;">
-<h2 class="info">Déplacer dans un autre journal </h2>
-	<p class="notice">Attention, pour les opérations sélectionnées,cela  transfèrera les opérations vers le journal choisi mais il faut que ce journal soit de même type (achat vers achat, vente vers vente...), les pièces justificatives ne seront pas mises à jour, soyez prudent</p>
+      <?=HtmlInput::title_box(_("Déplacer dans un autre journal"), "div_ledger","hide");?>
+	<p class="notice">Attention, pour les opérations sélectionnées,cela  transfèrera les opérations vers le journal
+            choisi mais il faut que ce journal soit de même type (achat vers achat, vente vers vente...),
+            les pièces justificatives ne seront pas mises à jour, soyez prudent</p>
 
 <?php 
 	$sql="select jrn_def_id, '('||jrn_def_type||') '||jrn_def_name from jrn_def order by jrn_def_name asc";
@@ -178,6 +255,7 @@ for ($i = 0;$i < $nb_row;$i++) :
 	$row=$cn->fetch_array($ret,$i);
 	$odd=($i%2==0)?' class="odd"':' class="even"';
 	$checkbox->value=$row['jr_id'];
+        $checkbox->set_range("operation_ck");
 ?>
 
 
@@ -215,4 +293,8 @@ new Draggable('div_card',{zindex:2});
 new Draggable('div_ledger',{zindex:2});
 new Draggable('div_poste',{zindex:2});
 new Draggable('div_card_account',{zindex:2});
+new Draggable('anlt_div',{zindex:2});
 </script>
+<?php
+    echo $checkbox->javascript_set_range("operation_ck");
+?>

@@ -504,3 +504,121 @@ function download_receipt(Database &$cn)
     </p>
     <?php
 }
+/**
+ * @brief change the analytic for the selected operation, Take the value in the $_POST
+ * 
+ *        - pa arra array plan_analytic.pa_id
+ *        - anlt_acc array poste_analytique.po_id
+ *        - tposte_anlt string
+ *        - jr_id array of jrnx.jr_id
+ * 
+ * @param Database $cn
+ * 
+ */
+function change_analytic(Database $cn)
+{
+    $http=new HttpInput();
+    // array of operations
+    $a_jrn_id=$http->post("jr_id", "array", []);
+    // array of anlt plan
+    $a_plan=$http->post("pa", "array", []);
+    if (empty($a_jrn_id))
+    {
+        echo_warning(_("Aucune opération choisie"));
+        return;
+    }
+    // accounting
+    $accounting=$http->post("tposte_anlt");
+    if (empty($accounting))
+    {
+        echo_warning(_("Aucun poste comptable choisi"));
+        return;
+    }
+
+    if (empty($a_plan))
+    {
+        echo_warning(_("Aucun plan analytique"));
+        return;
+    }
+    // anlt accounting
+    $a_anlt_acc=$http->post("anlt_acc", "array", []);
+    if (empty($a_plan))
+    {
+        echo_warning(_("Aucun poste analytique"));
+        return;
+    }
+
+    // accounting exists ?
+    if ($cn->get_value("select count(*) from tmp_pcmn where pcm_val=$1", [$accounting])==0)
+    {
+        echo_warning(_("Poste comptable inexistant"));
+        return;
+    }
+    // analytic must be enabled
+    $g_param=new Noalyss_Parameter_Folder($cn);
+    if ($g_param->MY_ANALYTIC=='nu')
+    {
+        echo_warning(_("Comptabilité analytique désactivé"));
+        return;
+    }
+    // accounting must start with param
+    if ($g_param->match_analytic($accounting)==FALSE)
+    {
+        echo_warning(_("Poste non compris dans analytique"));
+        printf("<p>Voir paramétrage dans [COMPANY]</p>");
+        return;
+    }
+    try
+    {
+        $cn->start();
+        foreach ($a_jrn_id as $jrn_id)
+        {
+            $a_jrnx_id=$cn->get_array("select j_id,jr_grpt_id,j_montant,j_debit ,
+                j_text,to_char(j_date,'DD.MM.YYYY') str_date,f_id
+                    from jrnx join jrn on (jr_grpt_id=j_grpt) where jr_id=$1 and j_poste=$2",
+                    [$jrn_id, $accounting]);
+
+            if (empty($a_jrnx_id))
+            {
+                continue;
+            }
+            // retrieve oa_group if exists
+            $oa_group=$cn->get_value("select distinct oa_group from operation_analytique join jrnx using (j_id) 
+                    where 
+                    j_grpt=$1 and j_poste=$2", [$jrn_id, $accounting]);
+            if ($oa_group=="")
+            {
+                $oa_group=$cn->get_next_seq("s_oa_group");
+            }
+            foreach ($a_jrnx_id as $row_jrnx_id)
+            {
+                // remove in operation_analytique, 
+                $cn->exec_sql("delete from operation_analytique where j_id=$1", [$row_jrnx_id['j_id']]);
+                $card=$cn->get_value("select ad_value from fiche_detail where ad_id=$1 and f_id=$2",
+                        [ATTR_DEF_QUICKCODE,$row_jrnx_id['f_id']]);
+                // insert one row for analytic for each axis
+                foreach ($a_anlt_acc as $poste_id)
+                {
+                    $anc_operation=new Anc_Operation($cn);
+                    $anc_operation->oa_group=$oa_group;
+                    $anc_operation->oa_amount=$row_jrnx_id['j_montant'];
+                    $anc_operation->oa_description=$row_jrnx_id['j_text'];
+                    $anc_operation->po_id=$poste_id;
+                    $anc_operation->positive='Y';
+                    $anc_operation->oa_debit=$row_jrnx_id['j_debit'];
+                    $anc_operation->j_id=$row_jrnx_id['j_id'];
+                    $anc_operation->oa_row=0;
+                    $anc_operation->oa_date=$row_jrnx_id['str_date'];
+                    $anc_operation->card=$card;
+                    $anc_operation->add();
+                }
+            }
+            $cn->commit();
+        }
+    }
+    catch (Exception $ex)
+    {
+        $cn->rollback();
+        echo_warning(_("Opération annulée"));
+    }
+}
