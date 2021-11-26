@@ -318,7 +318,7 @@ case 'show':
 					where
 					ad_value=upper(trim($1)) and ad_id=23',array($_GET['fiche'.$id]));
               $status='W';
-              $msg_json='<span style=\"color:red;background-color:white\">Attente</span>';
+              $msg_json='<span style="color:red;background-color:orange">Attente</span>';
               $tiers_json=HtmlInput::card_detail(trim(strtoupper($_GET['fiche'.$id])));
               
               // find all linked operations
