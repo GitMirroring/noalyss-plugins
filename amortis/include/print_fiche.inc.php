@@ -23,12 +23,13 @@ require_once('am_card.class.php');
 /*!\file
  * \brief print detail of a card
  */
+$http=new HttpInput();
 echo '<div class="content" style="width:80%;margin-left:10%">';
 echo '<FORM METHOD="GET">';
-echo HtmlInput::hidden('sa',$_REQUEST['sa']);
-echo HtmlInput::hidden('sb',$_REQUEST['sb']);
-echo HtmlInput::hidden('ac',$_REQUEST['ac']);
-echo HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);
+echo HtmlInput::hidden('sa',$http->request('sa') );
+echo HtmlInput::hidden('sb',$http->request('sb'));
+echo HtmlInput::hidden('ac',$http->request('ac'));
+echo HtmlInput::hidden('plugin_code',$http->request('plugin_code'));
 echo dossier::hidden();
 $list=$cn->make_list('select fd_id from fiche_def where frd_id=7');
 if ( $list !='')
@@ -46,9 +47,10 @@ if ( $list !='')
       {
 	/* search the card */
 	$fiche=new Fiche($cn);
-	$fiche->get_by_qcode($_GET['p_card']);
+        $p_card_request=$http->request('p_card');
+	$fiche->get_by_qcode($p_card_request);
 	$msg=$fiche->strAttribut(ATTR_DEF_NAME);
-	$p_card->value=$_GET['p_card'];
+	$p_card->value=$p_card_request;
       }
     echo '<span style="text-align:left;display:block;font-size:2em" id="p_card_label"  >'.$msg.'</span>';
     echo "Fiche ".$p_card->input().$p_card->search();
@@ -56,9 +58,10 @@ if ( $list !='')
     echo '</form>';
 
     echo '<FORM METHOD="GET" ACTION="extension.raw.php">';
-    echo HtmlInput::hidden('sa',$_REQUEST['sa']);
-    echo HtmlInput::hidden('sb',$_REQUEST['sb']);
-    echo HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);
+    echo HtmlInput::hidden('sa',$http->request('sa') );
+    echo HtmlInput::hidden('sb',$http->request('sb'));
+    echo HtmlInput::hidden('ac',$http->request('ac'));
+    echo HtmlInput::hidden('plugin_code',$http->request('plugin_code'));
     echo dossier::hidden();
     echo HtmlInput::submit('pdf_all','Toutes les fiches en PDF');
     echo '</form>';
@@ -66,7 +69,7 @@ if ( $list !='')
     if ( isset($_GET['search']))
       {
 	$a=new Am_Card();
-	echo $a->print_detail($_GET['p_card']);
+	echo $a->print_detail($http->request('p_card'));
       }
   }
 else

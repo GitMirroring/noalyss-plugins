@@ -26,7 +26,10 @@
  * - paid off of the selected year
  * - ...
  */
-$url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&sa=report'."&ac=".$_REQUEST['ac'];
+
+$url="?".http_build_query(array('plugin_code'=>$http->request('plugin_code'),
+    'ac'=>$http->request("ac"),
+    'sa'=>$http->request("sa")))."&".dossier::get();
 
 $menu=array(
 	    array($url.'&sb=dfiche','Détail fiche',' Détail fiche ',1),
