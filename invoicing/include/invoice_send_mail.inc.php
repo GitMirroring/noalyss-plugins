@@ -114,6 +114,10 @@ foreach ($_GET['sel_sale'] as $key => $value)
         {
             $cn->start();
             // convert to PDF
+            //rename $filetosend : remove accentuated letter
+             ini_set('mbstring.substitute_character', "none");
+            $file_rename= mb_convert_encoding($file, 'ASCII', 'UTF-8'); 
+            $file=$file_rename;
             $cn->lo_export($invoice['jr_pj'], $file);
             $cn->commit();
             
