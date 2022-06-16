@@ -34,7 +34,7 @@ $aAg_dest = $cn->make_array("select  p_id as value, " .
         "p_name as label " .
         " from profile  "
         . "where p_id in (select p_granted from "
-            . " user_sec_action_profile where ua_right='W' and p_id=" . $g_user->get_profile() . ") order by 2");
+            . " user_sec_action_profile where ua_right in ('W','O') and p_id=" . $g_user->get_profile() . ") order by 2");
 $ag_dest->value = $aAg_dest;
 
 // -- Date
