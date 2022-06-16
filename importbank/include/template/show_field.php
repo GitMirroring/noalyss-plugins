@@ -42,6 +42,14 @@ $f=HtmlInput::default_value_request("format", 0);
 	<?php echo $format_date->input()?>
 	</td>
 </tr>
+    <tr>
+	<td>
+        <?php echo _('Codage des caractères')?>
+	</td>
+	<td>
+	<?php echo $select_charset->input()?>
+	</td>
+</tr>
 
 <tr>
 	<td>

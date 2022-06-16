@@ -164,6 +164,14 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
         </tr>
         <tr>
             <td>
+                <?php echo _('Codage des caractères')?>
+            </td>
+            <td>
+                <?php echo $select_charset->input()?>
+            </td>
+        </tr>
+        <tr>
+            <td>
                 <?php echo _("Format de date")?>
             </td>
             <td>
@@ -240,7 +248,7 @@ echo HtmlInput::hidden('filename', $filename);
         <?php
         echo HtmlInput::post_to_hidden(array('format', 'gDossier', 'plugin_code',
             'sa', 'format', 'jrn_def', 'format_name', 'format_date', 'sep_field',
-            'sep_thous', 'sep_dec', 'skip'));
+            'sep_thous', 'sep_dec', 'skip','p_charset'));
         echo HtmlInput::hidden('sb', $sb);
         echo HtmlInput::hidden('nb_col', $nb_col->value);
 

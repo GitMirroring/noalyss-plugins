@@ -59,26 +59,27 @@ while( ($row=fgetcsv($fbank,0,$sp)) !== false)
                     $amount=$array_row[$i];
                     break;
                 case 2:
-                    $libelle=utf8_encode($array_row[$i]);
-                   $libelle=iconv("UTF-8","UTF-8//TRANSLIT",$libelle);
+
+                    $libelle=Import_Bank::convert_char($array_row[$i],$format_bank->format_charset);
+
                     break;
                 case 3:
                     $operation_nb=preg_replace('/[^[:print:]]/', '',
                             $array_row[$i]);
                     break;
                 case 4:
-                    $third=utf8_encode($array_row[$i]);
-                    $third=iconv("UTF-8","UTF-8//TRANSLIT",$third);
+                    $third=Import_Bank::convert_char($array_row[$i],$format_bank->format_charset);
+
                     break;
                 case 5:
-                    $extra=utf8_encode(preg_replace('/[^[:print:]]/', '',
-                                    $array_row[$i]));
-                    $extra=iconv("UTF-8","UTF-8//TRANSLIT",$extra);
+                    $extra=Import_Bank::convert_char($array_row[$i],$format_bank->format_charset);
+
+
                     break;
             }
             if ($_POST['header'][$i]!='-1')
             {
-                echo td(utf8_encode($array_row[$i]),
+                echo td(Import_Bank::convert_char($array_row[$i],$format_bank->format_charset),
                         'style="border:solid 1px black;color:green"');
             }
         }
@@ -168,6 +169,14 @@ $nb_col->value=($nb_col->value=='')?$max:$nb_col->value;
 	<?php echo $jrn_def->input()?>
 	</td>
 </tr>
+    <tr>
+        <td>
+            <?php echo _('Codage des caractères')?>
+        </td>
+        <td>
+            <?php echo $select_charset->input()?>
+        </td>
+    </tr>
 <tr>
 	<td>
 <?php echo _("Format de date")?>

@@ -17,7 +17,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
-
+global $adecimal,$athousand,$aseparator,$aformat_date,$aheader,$a_status,$cn;
 $http=new HttpInput();
 $url=array(
     "gDossier"=>dossier::id(),
@@ -40,6 +40,7 @@ $http=new HttpInput();
  */
 $format=new IText('format_name');
 $jrn_def=new ISelect('jrn_def');
+global $g_user;
 $jrn_def->value=$cn->make_array('select jrn_def_id,jrn_def_name from jrn_def where '.$g_user->get_ledger_sql('FIN',3).' order by jrn_def_name');
 $sep_decimal=new ISelect('sep_dec');
 $sep_decimal->value=$adecimal;
@@ -62,6 +63,11 @@ $skip->size=5;
 
 $nb_col=new INum('nb_col');
 
+$select_charset=new ISelect("p_charset");
+$select_charset->value=array(["value"=>0,"label"=>_("Latin 1")],
+    ["value"=>1,"label"=>_("Unicode")
+    ]);
+$select_charset->selected=0;
 /*
  * Step 2 : show the selected format and upload the file
  */
@@ -82,6 +88,7 @@ if ( $sb == 'select_form')
 	    $format_date->selected=$format_bank->format_date;
 	    $nb_col->value=$format_bank->nb_col;
 	    $skip->value=$format_bank->skip;
+        $select_charset->selected=$format_bank->format_charset;
 	  }
         else
           {
@@ -118,15 +125,15 @@ if ( $sb =='upload_file')
      */
     if ( ! isset($_POST['correct_format']))
       {
-	$format->value=$http->post('format_name');
-	$jrn_def->selected=$http->post('jrn_def');
-	$sep_field->selected=$http->post('sep_field');
-	$sep_thousand->selected=$http->post('sep_thous');
-	$sep_decimal->selected=$http->post('sep_dec');
-	$format_date->selected=$http->post('format_date');
-	$nb_col->value=$http->post('nb_col');
-	$skip->value=$http->post('skip');
-
+            $format->value=$http->post('format_name');
+            $jrn_def->selected=$http->post('jrn_def');
+            $sep_field->selected=$http->post('sep_field');
+            $sep_thousand->selected=$http->post('sep_thous');
+            $sep_decimal->selected=$http->post('sep_dec');
+            $format_date->selected=$http->post('format_date');
+            $nb_col->value=$http->post('nb_col');
+            $skip->value=$http->post('skip');
+            $select_charset->selected=$http->post('p_charset');
 	if ( trim($_FILES['import_file']['name']) == '')
 	  {
 	    alert(_('Pas de fichier donné'));
@@ -147,7 +154,7 @@ if ( $sb =='upload_file')
 	    $pos_operation_nb=$format_bank->pos_operation_nb;
 	    $pos_third=$format_bank->pos_third;
 	    $pos_extra=$format_bank->pos_extra;
-
+        $select_charset->selected=$format_bank->format_charset;
 	  }
           // Separator for thousand and decimal MUST be
           // different
@@ -171,7 +178,7 @@ if ( $sb =='upload_file')
 	$format_date->selected=$http->post('format_date');
 	$nb_col->value=$http->post('nb_col');
 	$skip->value=$http->post('skip');
-
+    $select_charset->selected=$http->post("p_charset");
 
 	$filename=$http->post('filename');
 
@@ -197,11 +204,11 @@ if ( $sb =='upload_file')
         if( $sep_decimal->selected==$sep_thousand->selected ) {
             alert(_('Les séparateurs décimals et de millier doivent être différents'));
         }
-	echo '<div class="content">';
-	$sb='confirm';
-	require_once ('template/confirm_transfer.php');
-	echo '</div>';
-	exit();
+        echo '<div class="content">';
+        $sb='confirm';
+        require_once ('template/confirm_transfer.php');
+        echo '</div>';
+	    return;
       }
   }
 /*
@@ -222,6 +229,7 @@ if ($sb == 'confirm')
     $format_date->selected=$http->post('format_date');
     $nb_col->value=$http->post('nb_col');
     $skip->value=$http->post('skip');
+    $select_charset->selected=$http->post("p_charset");
 
     $format_bank=new Format_Bank_Sql($cn,$id);
     $format_bank->format_name=$http->post('format_name');
@@ -232,6 +240,7 @@ if ($sb == 'confirm')
     $format_bank->format_date=$http->post('format_date');
     $format_bank->nb_col=$http->post('nb_col');
     $format_bank->skip=$http->post('skip');
+    $format_bank->format_charset=$http->post("p_charset");
      /**
     * Check that the destination ledger is well configured and the accounting
     * is properly set and existing

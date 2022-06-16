@@ -51,6 +51,7 @@ class Format_Bank_sql
 				  ,"format_date"=>"format_date"
 				  ,"nb_col"=>"nb_col"
 				  ,"skip"=>"skip"
+                  ,"format_charset"=>"format_charset"
                                  );
         function __construct ( & $p_cn,$p_id=-1)
             {
@@ -185,6 +186,7 @@ class Format_Bank_sql
                      ,format_date
                      ,nb_col
 		     ,skip
+		     ,format_charset
                      ) values ($1
                      ,$2
                      ,$3
@@ -199,6 +201,7 @@ class Format_Bank_sql
 		     ,$12
 		     ,$13
 		     ,$14
+		     ,$15
                      ) returning id";
 
                 $this->id=$this->cn->get_value(
@@ -209,14 +212,15 @@ class Format_Bank_sql
                                      ,$this->pos_amount
                                      ,$this->pos_date
                                      ,$this->pos_operation_nb
-				     ,$this->pos_third
-				     ,$this->pos_extra
+                                     ,$this->pos_third
+                                     ,$this->pos_extra
                                      ,$this->sep_decimal
                                      ,$this->sep_thousand
                                      ,$this->sep_field
                                      ,$this->format_date
                                      ,$this->nb_col
-				     ,$this->skip
+				                    ,$this->skip
+				                    ,$this->format_charset
                                    )
                           );
                 }
@@ -236,7 +240,8 @@ class Format_Bank_sql
                      ,format_date
                      ,nb_col
                      ,id
-		     ,skip
+                     ,skip
+                     ,format_charset
 		     ) values ($1
                      ,$2
                      ,$3
@@ -252,6 +257,7 @@ class Format_Bank_sql
 		     ,$13
 		     ,$14
 		     ,$15
+		     ,$16
                      ) returning id";
 
                 $this->id=$this->cn->get_value(
@@ -262,16 +268,17 @@ class Format_Bank_sql
                                      ,$this->pos_amount
                                      ,$this->pos_date
                                      ,$this->pos_operation_nb
-				     ,$this->pos_third
-				     ,$this->pos_extra
+                                     ,$this->pos_third
+                                     ,$this->pos_extra
                                      ,$this->sep_decimal
                                      ,$this->sep_thousand
                                      ,$this->sep_field
                                      ,$this->format_date
                                      ,$this->nb_col
                                      ,$this->id
-				     ,$this->skip
-				     )
+				                    ,$this->skip
+                                    ,$this->format_charset
+				                )
                           );
 
                 }
@@ -288,14 +295,15 @@ class Format_Bank_sql
                  ,pos_amount = $4
                  ,pos_date = $5
                  ,pos_operation_nb = $6
-		 ,pos_third = $7
-		 ,pos_extra=$8
+                 ,pos_third = $7
+                 ,pos_extra=$8
                  ,sep_decimal = $9
                  ,sep_thousand = $10
                  ,sep_field = $11
                  ,format_date = $12
                  ,nb_col = $13
-		 ,skip=$14
+                 ,skip=$14
+                ,format_charset=$16 
                  where id= $15";
             $res=$this->cn->exec_sql(
                      $sql,
@@ -305,15 +313,16 @@ class Format_Bank_sql
                            ,$this->pos_amount
                            ,$this->pos_date
                            ,$this->pos_operation_nb
-			   ,$this->pos_third
-			   ,$this->pos_extra
+                           ,$this->pos_third
+                           ,$this->pos_extra
                            ,$this->sep_decimal
                            ,$this->sep_thousand
                            ,$this->sep_field
                            ,$this->format_date
                            ,$this->nb_col
-			   ,$this->skip
-                           ,$this->id)
+                           ,$this->skip
+                           ,$this->id
+                            ,$this->format_charset)
                  );
 
             }
@@ -330,14 +339,15 @@ class Format_Bank_sql
                  ,pos_amount
                  ,pos_date
                  ,pos_operation_nb
-		 ,pos_third
-		 ,pos_extra
+                 ,pos_third
+                 ,pos_extra
                  ,sep_decimal
                  ,sep_thousand
                  ,sep_field
                  ,format_date
                  ,nb_col
-		 ,skip
+                 ,skip
+                ,format_charset
                  from importbank.format_bank where id=$1";
             /* please adapt */
             $res=$this->cn->get_array(

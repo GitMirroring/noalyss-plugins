@@ -34,7 +34,7 @@ class Import_Bank
 
     /**
      * @brief for the form we have here all the hidden variables
-     * @return html string with the hidden dossier, plugin_code,action(sa)
+     * @return string html string with the hidden dossier, plugin_code,action(sa)
      */
     static function hidden()
     {
@@ -228,7 +228,7 @@ class Import_Bank
 
     /**
      * @brief delete the record marked as deleted
-     * @param $p_array  is normally the request
+     * @param $p_array  array is normally the request
      */
     static function delete_record($p_array)
     {
@@ -744,8 +744,8 @@ class Import_Bank
                     $sql,[$p_id]);
             $cn->commit();
         } catch (Exception $ex) {
-            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$e->getMessage());
-            record_log($e->getTraceAsString());
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$ex->getMessage());
+            record_log($ex->getTraceAsString());
             $cn->rollback();
         }
         
@@ -783,8 +783,8 @@ class Import_Bank
                     $sql,[$p_id]);
             $cn->commit();
         } catch (Exception $ex) {
-            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$e->getMessage());
-            record_log($e->getTraceAsString());
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$ex->getMessage());
+            record_log($ex->getTraceAsString());
             $cn->rollback();
         }
         
@@ -813,7 +813,7 @@ class Import_Bank
             require 'template/import_bank_display_recorded.php';
                     
         } catch (Exception $ex) {
-            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$eX->getMessage());
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$ex->getMessage());
             record_log($ex->getTraceAsString());
             throw $ex;
         }
@@ -849,12 +849,38 @@ class Import_Bank
             require 'template/import_bank_display_duplicate.php';
                     
         } catch (Exception $ex) {
-            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$eX->getMessage());
+            record_log("file:".__FILE__." fn:".__FUNCTION__." msg:".$ex->getMessage());
             record_log($ex->getTraceAsString());
             throw $ex;
         }
         
         
     }
-    
+
+    /**
+     * @brief Encode the string in unicode from $p_code
+     * @param $p_string string to encode
+     * @param $p_code  0 latin1 , 1 unicode
+     * @returns encoded string
+     */
+     static function convert_char($p_string,$p_code):string
+     {
+         $p_code=preg_replace('/[^[:print:]]/', '',$p_code);
+         switch ($p_code) {
+             case 0:
+                 $return = utf8_encode($p_string);
+                 $return = iconv("UTF-8", "UTF-8//TRANSLIT", $return);
+                 return $return;
+                 break;
+             case 1:
+                 $return = iconv("UTF-8", "UTF-8//IGNORE", $p_string);
+                 return $return;
+                 break;
+
+
+        }
+        throw new \Exception("IB882. Character conversion failed");
+
+    }
+
 }

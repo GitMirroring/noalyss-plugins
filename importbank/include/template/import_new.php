@@ -1,6 +1,9 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+
+// array of bank format
+
 ?>
 <h2>Etape 1 /4  : choix du format</h2>
 <?php
