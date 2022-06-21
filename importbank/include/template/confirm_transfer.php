@@ -18,7 +18,9 @@
  */
 $row_count = 0;
 $max = 0;
-
+if (DEBUGNOALYSS==2) {
+    echo __FILE__;
+}
 // Parse and analyze the CSV File and store it into a variable to display
 // later
 ob_start();
@@ -47,7 +49,7 @@ $thousand_format = $athousand[$sep_thousand->selected]['label'];
 
 // $sep_decimal and $adecimal defined in bank_constant.php
 $decimal_format = $adecimal[$sep_decimal->selected]['label'];
-
+$charset=$http->request("p_charset");
 while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
     $skip_row = 0;
     $msg = "";
@@ -99,7 +101,7 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
 
             // remove space
             $amount = str_replace(' ', '', $amount);
-
+            $amount=preg_replace( '/[^[:print:]]/', '',$amount);
 
             if ($thousand_format != '')
                 $amount = str_replace($thousand_format, '', $amount);
@@ -110,7 +112,7 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
                 $and = "&";
             }
         }
-        $table_row .= td(utf8_encode($array_row[$i]),
+        $table_row .= td( Import_Bank::convert_char($array_row[$i], $charset),
             'style="border:solid 1px black"');
     }
     $table_row .= td($msg);

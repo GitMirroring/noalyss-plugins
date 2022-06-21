@@ -1,6 +1,9 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+if (DEBUGNOALYSS==2) {
+    echo __FILE__;
+}
 ?>
 <?php
 global $g_succeed, $g_failed;
@@ -86,18 +89,20 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
 
         // remove space
         $amount = str_replace(' ', '', $amount);
-
+        $amount=preg_replace( '/[^[:print:]]/', '',$amount);
         if ($format_bank->sep_thousand != '')
             $amount = str_replace($athousand[$format_bank->sep_thousand]['label'],
                 '', $amount);
         if ($adecimal[$format_bank->sep_decimal] <> '.')
             $amount = str_replace($adecimal[$format_bank->sep_decimal]['label'],
                 '.', $amount);
+
         try {
             /**
              * if amount not valid we don't insert
              */
             if (isNumber($amount) == 0) {
+                if ( DEBUGNOALYSS == 2 ) { print_r($amount) ; }
                 throw new Exception(_('Montant invalide'), 10);
             }
             /**
