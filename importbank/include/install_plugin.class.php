@@ -24,35 +24,40 @@
  * \brief this class manages the installation and the patch of the plugin
  */
 
-class Install_Plugin 
+class Install_Plugin
 {
-  function __construct($p_cn) 
-  {
-    $this->cn=$p_cn;
-  }
+    function __construct($p_cn)
+    {
+        $this->cn = $p_cn;
+    }
 
-  /**
-   *@brief install the plugin, create all the needed schema, tables, proc
-   * in the database
-   *@param $p_dossier is the dossier id
-   */
-  function install() {
-    $this->cn->start();
-    // create the schema
-    $this->create_schema();
-    // create table + put default values
-    $this->create_table_format_bank();
-    $this->create_table_import();
-    $this->create_table_temp_bank();
-    $this->create_table_version();
+    /**
+     * @brief install the plugin, create all the needed schema, tables, proc
+     * in the database
+     * @param $p_dossier is the dossier id
+     */
+    function install()
+    {
+        $this->cn->start();
+        // create the schema
+        $this->create_schema();
+        // create table + put default values
+        $this->create_table_format_bank();
+        $this->create_table_import();
+        $this->create_table_temp_bank();
+        $this->create_table_version();
 
-    $this->cn->commit();
-  }
-  function create_schema() {
-    $this->cn->exec_sql('create schema importbank');
-  }
-  function create_table_format_bank() {
-    $sql="
+        $this->cn->commit();
+    }
+
+    function create_schema()
+    {
+        $this->cn->exec_sql('create schema importbank');
+    }
+
+    function create_table_format_bank()
+    {
+        $sql = "
 	  CREATE TABLE importbank.format_bank
 	      (
 		id serial NOT NULL,
@@ -76,11 +81,12 @@ class Install_Plugin
 		    ON UPDATE CASCADE ON DELETE SET NULL
 	      )";
 
-    $this->cn->exec_sql($sql);
-  }
-  function create_table_import()
-  {
-    $sql="CREATE TABLE importbank.import
+        $this->cn->exec_sql($sql);
+    }
+
+    function create_table_import()
+    {
+        $sql = "CREATE TABLE importbank.import
     (
       id serial NOT NULL,
       i_date timestamp with time zone DEFAULT now(),
@@ -89,11 +95,12 @@ class Install_Plugin
           CONSTRAINT fk_format_bank FOREIGN KEY (format_bank_id)
           REFERENCES importbank.format_bank (id) MATCH SIMPLE
           ON UPDATE CASCADE ON DELETE CASCADE  )";
-    $this->cn->exec_sql($sql);
-  }	
-  function create_table_temp_bank()
-  {
-    $sql="CREATE TABLE importbank.temp_bank
+        $this->cn->exec_sql($sql);
+    }
+
+    function create_table_temp_bank()
+    {
+        $sql = "CREATE TABLE importbank.temp_bank
 	       (
 		 id serial NOT NULL,
 		 tp_date date NOT NULL,
@@ -119,17 +126,18 @@ class Install_Plugin
 		     REFERENCES fiche (f_id) MATCH SIMPLE
 		     ON UPDATE CASCADE ON DELETE CASCADE
 	       )";
-    $this->cn->exec_sql($sql);
-  }
-  function create_table_version()
-  {
-    $sql="CREATE TABLE importbank.version
+        $this->cn->exec_sql($sql);
+    }
+
+    function create_table_version()
+    {
+        $sql = "CREATE TABLE importbank.version
 	 (
 	   version integer NOT NULL,
 	   CONSTRAINT version_pkey PRIMARY KEY (version)
 	 )";
-    $this->cn->exec_sql($sql);
-  }
+        $this->cn->exec_sql($sql);
+    }
 }
 
 ?>

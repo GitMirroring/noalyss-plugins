@@ -24,45 +24,45 @@
  * \brief contains all the constant for this plugin
  */
 
-global $adecimal,$athousand,$aseparator,$aformat_date,$aheader,$a_status;
+global $adecimal, $athousand, $aseparator, $aformat_date, $aheader, $a_status;
 
-$adecimal=array(
-		array ('value'=>0,'label'=>' '),
-		array ('value'=>1,'label'=>','),
-		array ('value'=>2,'label'=>'.')
-		);
+$adecimal = array(
+    array('value' => 0, 'label' => ' '),
+    array('value' => 1, 'label' => ','),
+    array('value' => 2, 'label' => '.')
+);
 
-$athousand=array(
-		 array ('value'=>0,'label'=>' '),
-		 array ('value'=>1,'label'=>','),
-		 array ('value'=>2,'label'=>'.')
-		 );
-$aseparator=array(
-		  array ('value'=>1,'label'=>','),
-		  array ('value'=>2,'label'=>';'),
-		  array ('value'=>3,'label'=>'Tabulation')
-		  );
-$aformat_date=array(
-		    array ('value'=>1,'label'=>'DD.MM.YYYY','format'=>'d.m.Y'),
-		    array ('value'=>2,'label'=>'DD/MM/YYYY','format'=>'d/m/Y'),
-		    array ('value'=>3,'label'=>'DD-MM-YYYY','format'=>'d-m-Y'),
-		    array ('value'=>4,'label'=>'DD.MM.YY','format'=>'d.m.y'),
-		    array ('value'=>5,'label'=>'DD/MM/YY','format'=>'d/m/y'),
-		    array ('value'=>6,'label'=>'DD-MM-YY','format'=>'d-m-y'),
-		    array ('value'=>7,'label'=>'YYYY-MM-DD','format'=>'Y.m.d')
-		    );
-$aheader=array(
-	       array('value'=>-1,'label'=>_('-- Non utilisé --')),
-	       array('value'=>0,'label'=>_('Date')),
-	       array('value'=>1,'label'=>_('Montant')),
-	       array('value'=>2,'label'=>_('Libelle')),
-	       array('value'=>3,'label'=>_('Numéro opération')),
-	       array('value'=>4,'label'=>_('Tiers')),
-	       array('value'=>5,'label'=>_('Info supplémentaire'))
-	       );
-$a_status=["T"=>_("Transféré"),
-            "N"=>_("Nouveau"),
-            "D"=>_("Effacé"),
-            "W"=>_("Attente"),
-            "E"=>_("Erreur")
-    ];
+$athousand = array(
+    array('value' => 0, 'label' => ' '),
+    array('value' => 1, 'label' => ','),
+    array('value' => 2, 'label' => '.')
+);
+$aseparator = array(
+    array('value' => 1, 'label' => ','),
+    array('value' => 2, 'label' => ';'),
+    array('value' => 3, 'label' => 'Tabulation')
+);
+$aformat_date = array(
+    array('value' => 1, 'label' => 'DD.MM.YYYY', 'format' => 'd.m.Y'),
+    array('value' => 2, 'label' => 'DD/MM/YYYY', 'format' => 'd/m/Y'),
+    array('value' => 3, 'label' => 'DD-MM-YYYY', 'format' => 'd-m-Y'),
+    array('value' => 4, 'label' => 'DD.MM.YY', 'format' => 'd.m.y'),
+    array('value' => 5, 'label' => 'DD/MM/YY', 'format' => 'd/m/y'),
+    array('value' => 6, 'label' => 'DD-MM-YY', 'format' => 'd-m-y'),
+    array('value' => 7, 'label' => 'YYYY-MM-DD', 'format' => 'Y.m.d')
+);
+$aheader = array(
+    array('value' => -1, 'label' => _('-- Non utilisé --')),
+    array('value' => 0, 'label' => _('Date')),
+    array('value' => 1, 'label' => _('Montant')),
+    array('value' => 2, 'label' => _('Libelle')),
+    array('value' => 3, 'label' => _('Numéro opération')),
+    array('value' => 4, 'label' => _('Tiers')),
+    array('value' => 5, 'label' => _('Info supplémentaire'))
+);
+$a_status = ["T" => _("Transféré"),
+    "N" => _("Nouveau"),
+    "D" => _("Effacé"),
+    "W" => _("Attente"),
+    "E" => _("Erreur")
+];
