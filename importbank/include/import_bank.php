@@ -18,6 +18,9 @@
 */
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 global $adecimal, $athousand, $aseparator, $aformat_date, $aheader, $a_status, $cn;
+if (DEBUGNOALYSS==2) {
+    echo __FILE__;
+}
 $http = new HttpInput();
 $url = array(
     "gDossier" => dossier::id(),
