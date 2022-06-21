@@ -92,26 +92,16 @@ if ($cn->exist_schema('importbank') == false)
 
   }
 
- if ( $cn->get_value("select count(*) from importbank.version") == 0 ) {
-     $cn->execute_script($g_dir_importbank."/sql/upgrade1.sql");
- }
- 
- // Upgrade to db version 2, for duplicate
- if ( $cn->get_value("select  count(*) from importbank.version") == 1) {
-     $cn->execute_script($g_dir_importbank."/sql/upgrade2.sql");
-     
- }
- 
- // Upgrade to db version 3, for changing name
- if ( $cn->get_value("select  count(*) from importbank.version") == 2) {
-     $cn->execute_script($g_dir_importbank."/sql/upgrade3.sql");
-     
- }
-// Upgrade to db version 3, for changing name
-if ( $cn->get_value("select  max(id) from importbank.version") == 3) {
-    $cn->execute_script($g_dir_importbank."/sql/upgrade4.sql");
+$version=$cn->get_value("select count(*) from importbank.version") ;
 
+// upgrade db :
+$require_version = 5;
+for ($i=$version;$i<$require_version;$i++) {
+    $update=$g_dir_importbank."/sql/upgrade".($i+1).".sql";
+    $cn->execute_script($update);
 }
+
+
 /*
  *Menu : import bank, reconciliation operation, purge temporary table
  * Import file
