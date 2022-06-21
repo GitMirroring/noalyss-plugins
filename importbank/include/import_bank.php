@@ -44,6 +44,7 @@ global $g_user;
 $jrn_def->value=$cn->make_array('select jrn_def_id,jrn_def_name from jrn_def where '.$g_user->get_ledger_sql('FIN',3).' order by jrn_def_name');
 $sep_decimal=new ISelect('sep_dec');
 $sep_decimal->value=$adecimal;
+$sep_decimal->selected=2;
 
 $sep_thousand=new ISelect('sep_thous');
 $sep_thousand->value=$athousand;
