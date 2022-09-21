@@ -136,6 +136,7 @@ $suggest_sql = $conx2->prepare('get_suggest', '
          */
         checkbox_set_range: function (evt, elt, p_name) {
             waiting_box();
+         
             if (!evt.shiftKey) {
                 lastcheck = elt;
                 return;
@@ -150,7 +151,7 @@ $suggest_sql = $conx2->prepare('get_suggest', '
                     from = i;
                 }
                 if (aName[i] == lastcheck) {
-                    end = i;
+                       end = i;
                 }
             }
             if (from > end) {
@@ -159,7 +160,7 @@ $suggest_sql = $conx2->prepare('get_suggest', '
                 end = a;
             }
             var check = (aName[from].checked) ? true : false;
-            for (x = from; x <= end; x++) {
+            for (x = from+1; x < end; x++) {
                 aName[x].click();
                 aName[x].checked = check;
             }
