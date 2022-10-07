@@ -71,12 +71,12 @@ $nrec=Database::fetch_array($rec,0);
 <?php echo $row['min_date'] . " &#x2192;  " .$row['max_date'];?>
 </td>
 
-<td><?php echo $nnew[0]?></td>
-<td><?php echo $ntransf[0]?></td>
-<td><?php echo $nrec[0]?></td>
+<td><?php echo $nnew['count']?></td>
+<td><?php echo $ntransf['count']?></td>
+<td><?php echo $nrec['count']?></td>
 
-<td><?php echo $nerror[0]?></td>
-<td><?php echo $ndelete[0]?></td>
+<td><?php echo $nerror['count']?></td>
+<td><?php echo $ndelete['count']?></td>
 
 <td>
 <?php 
