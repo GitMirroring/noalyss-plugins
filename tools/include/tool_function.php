@@ -622,3 +622,42 @@ function change_analytic(Database $cn)
         echo_warning(_("Opération annulée"));
     }
 }
+function tools_set_tag()
+{
+    $http=new \HttpInput();
+    $cn=Dossier::connect();
+    $clear_all=$http->post("octa",'string','');
+
+    $a_tag_add=$http->post('addtag','array',array());
+    $a_tag_rem=$http->post('remtag','array',array());
+    $a_jr_id=$http->post("jr_id",'array',array());
+    if ( !empty ($clear_all) && ! empty($a_jr_id))
+    {
+        // remove all the tags
+        foreach ($a_jr_id as $jr_id) {
+            $cn->exec_sql("delete from public.operation_tag where jrn_id = $1",[$jr_id]);
+        }
+
+    } elseif ( ! empty ($a_tag_rem) && ! empty($a_jr_id)) {
+            // remove tag from these operation
+        foreach ($a_jr_id as $jr_id) {
+            foreach ($a_tag_rem as $item)
+            {
+
+                $cn->exec_sql("delete from public.operation_tag where jrn_id = $1 and tag_id=$2",[$jr_id,$item]);
+            }
+        }
+
+    }
+    if ( ! empty ($a_tag_add) && ! empty($a_jr_id)) {
+            // add operation
+        foreach ($a_jr_id as $jr_id) {
+
+            foreach ($a_tag_add as $item)
+            {
+                $cn->exec_sql("insert into public.operation_tag(jrn_id, tag_id)  values ( $1 ,$2 ) on conflict do nothing ",[$jr_id,$item]);
+            }
+        }
+
+    }
+}

@@ -235,6 +235,55 @@ echo  HtmlInput::button('ledger_hide_bt','Annuler','onclick="$(\'div_ledger\').h
 ?>
 
 </div>
+
+<?php
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Set tags
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+?>
+<div id="div_tag" class="inner_box"     style="top:230;margin:5;overflow:visible;display:none;">
+    <?=HtmlInput::title_box(_("Etiquette"), "div_tag","hide");?>
+    <?php
+    //This file is part of NOALYSS and is under GPL
+    //see licence.txt
+    $radio=new IRadio("octa")
+    ?>
+
+
+        <ul style='list-style-type: none;padding-left:30px;margin: 0px' >
+
+            <li>
+
+                <?php echo _("Ajout d'étiquettes");?>
+                <?php echo Tag_Action::select_tag_search('add'); ?>
+                <?php echo Tag_Action::add_clear_button('add'); ?>
+                <span id="addtag_choose_td">
+                                </span>
+            </li>
+            <li>
+
+                <?php echo _("Enlever des étiquettes");?>
+                <?php echo Tag_Action::select_tag_search('rem'); ?>
+                <?php echo Tag_Action::add_clear_button('rem'); ?>
+                <span id="remtag_choose_td">
+                                </span>
+            </li>
+            <li>
+                <?php $radio->value="ETICLEAR";echo $radio->input(); ?>
+                <?php echo _("Enlever toutes les étiquettes des documents choisis");?>
+            </li>
+
+        </ul>
+<ul class="aligned-block">
+    <li><?=\HtmlInput::submit('tag_set',_("Valider"))?></li>
+    <li><?=\HtmlInput::button_hide("div_tag")?></li>
+</ul>
+</div>
+
+    <?php
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    ?>
 <table class="result">
 <?php
 echo HtmlInput::extension();
@@ -289,11 +338,13 @@ endfor;
 </table>
 </form>
 <script type="text/javascript">
-new Draggable('div_card',{zindex:2});
-new Draggable('div_ledger',{zindex:2});
-new Draggable('div_poste',{zindex:2});
-new Draggable('div_card_account',{zindex:2});
-new Draggable('anlt_div',{zindex:2});
+    (function(){
+        new Draggable('div_card',{zindex:2});
+        new Draggable('div_ledger',{zindex:2});
+        new Draggable('div_poste',{zindex:2});
+        new Draggable('div_card_account',{zindex:2});
+        new Draggable('anlt_div',{zindex:2});
+    });
 </script>
 <?php
     echo $checkbox->javascript_set_range("operation_ck");

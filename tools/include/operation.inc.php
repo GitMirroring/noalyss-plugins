@@ -49,7 +49,14 @@ if (isset($_POST['chg_card_account']))
  if ( isset($_POST['chg_anlt'])) {
      change_analytic($cn);
  }
+/**
+ * Set , remove clean tags
+ */
+if (isset($_POST['tag_set']))
+{
+    tools_set_tag();
 
+}
 //-----------------------------------------------------
 // Display search result
 //-----------------------------------------------------
@@ -68,13 +75,14 @@ if ( isset ($_GET['viewsearch']))
 
     // Count nb of line
     $max_line=$cn->count_sql($sql);
-echo HtmlInput::button('accounting_bt','Changer poste comptable','onclick="$(\'div_poste\').show();$(\'div_card\').hide();$(\'div_ledger\').hide();$(\'div_card_account\').hide();$(\'anlt_div\').hide();"');
+echo HtmlInput::button('accounting_bt','Changer poste comptable','onclick="Tools.toggle(\'div_poste\')"');
 
-echo HtmlInput::button('card_bt','Changer fiche','onclick="$(\'div_poste\').hide();$(\'div_card\').show();$(\'div_ledger\').hide();$(\'div_card_account\').hide();$(\'anlt_div\').hide();"');
+echo HtmlInput::button('card_bt','Changer fiche','onclick="Tools.toggle(\'div_card\')"');
 
-echo HtmlInput::button('ledger_bt','Déplacement dans Journal','onclick="$(\'div_poste\').hide();$(\'div_card\').hide();$(\'div_ledger\').show();$(\'div_card_account\').hide();$(\'anlt_div\').hide();"');
-echo HtmlInput::button('card_acc_bt','Poste > fiche','onclick="$(\'div_poste\').hide();$(\'div_card\').hide();;$(\'div_card_account\').show();$(\'div_ledger\').hide();$(\'anlt_div\').hide();"');
-echo HtmlInput::button("anlt_bt","Modifie Analytique",'onclick="tool.analytic()"');
+echo HtmlInput::button('ledger_bt','Déplacement dans Journal','onclick="Tools.toggle(\'div_ledger\')"');
+echo HtmlInput::button('card_acc_bt','Poste > fiche','onclick="Tools.toggle(\'div_card_account\')"');
+echo HtmlInput::button("anlt_bt","Modifie Analytique",'onclick="Tools.toggle(\'anlt_div\')"');
+echo HtmlInput::button("tag_blt","Etiquette",'onclick="Tools.toggle(\'div_tag\')"');
 require_once 'template/search_view.php';
 
 }
