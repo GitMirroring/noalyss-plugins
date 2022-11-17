@@ -28,7 +28,7 @@
  */
 require_once 'copro_key.class.php';
 global $cn,$gDossier;
-if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
+\Noalyss\Dbg::echo_file(__FILE__);
 // ajout nouvelle clef
 if ( isset($_POST['add_key']))
 {

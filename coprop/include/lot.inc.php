@@ -27,7 +27,7 @@
  *
  */
 global $cn,$g_copro_parameter;
-if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
+\Noalyss\Dbg::echo_file(__FILE__);
 //require_once 'include/class_coprop-lot_coprop.php';
 /* Add button */
 $f_add_button=new IButton('add_card');

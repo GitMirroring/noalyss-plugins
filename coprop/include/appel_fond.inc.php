@@ -31,7 +31,7 @@ require_once 'coprop_appel_fond.class.php';
 
 $http=new \HttpInput();
 $error=0;
-if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
+\Noalyss\Dbg::echo_file(__FILE__);
 // Demande génération
 
 if (isset($_GET['calc']))

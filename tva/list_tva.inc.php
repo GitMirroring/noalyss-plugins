@@ -30,8 +30,7 @@ echo '</div>';
  */
 
 echo '<div id="main" class="content">';
-if  (DEBUGNOALYSS > 1) echo __FILE__;
-
+\Noalyss\Dbg::echo_file(__FILE__);
 echo '<form method="get">';
 echo \HtmlInput::request_to_hidden(array('ac'));
 echo _('Filtrer par ');

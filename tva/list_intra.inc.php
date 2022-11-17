@@ -26,7 +26,7 @@
  */
 require_once('ext_list_intra.class.php');
 echo '<div class="content" >';
- if  (DEBUGNOALYSS > 1) echo __FILE__;
+\Noalyss\Dbg::echo_file(__FILE__);
  $http=new \HttpInput();
  $year=$http->request("year","string","x");
 // verify the year

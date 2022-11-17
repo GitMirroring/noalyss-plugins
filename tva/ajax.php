@@ -27,6 +27,7 @@ require_once NOALYSS_INCLUDE."/lib/http_input.class.php";
 
 extract($_GET, EXTR_SKIP);
 global $g_parameter,$cn;
+
 $http=new \HttpInput();
 $html='';$extra='';$ctl='';
 switch($act) {

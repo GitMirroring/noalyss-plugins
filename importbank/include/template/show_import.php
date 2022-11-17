@@ -1,7 +1,7 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
-if ( DEBUGNOALYSS  > 1) { echo __FILE__; }
+Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <form id="purge" method="POST">
     <?php

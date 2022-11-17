@@ -252,7 +252,7 @@ if ($_POST['jrn_type']=='ODS')
 if ($_POST['jrn_type']=='FIN')
 {
     extract($_POST, EXTR_SKIP);
-    $user=new User($cn);
+    $user=new Noalyss_user($cn);
     try
     {
         /*  verify if the card can be used in this ledger */

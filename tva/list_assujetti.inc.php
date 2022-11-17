@@ -24,7 +24,7 @@
  * \brief listing intracom
  */
 echo '<div class="content" >';
-if  (DEBUGNOALYSS > 1) echo __FILE__;
+\Noalyss\Dbg::echo_file(__FILE__);
 
 require_once('ext_list_assujetti.class.php');
 $http=new \HttpInput();

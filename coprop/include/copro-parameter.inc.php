@@ -28,7 +28,7 @@
  */
 require_once 'copro_parameter.class.php';
 global $cn,$g_copro_parameter;
-if ( DEBUGNOALYSS > 1 ) { echo __FILE__; }
+\Noalyss\Dbg::echo_file(__FILE__);
 if ( isset ($_POST['save']))
 {
 	$cn->start();

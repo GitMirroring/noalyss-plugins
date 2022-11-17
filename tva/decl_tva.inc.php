@@ -26,7 +26,7 @@ namespace  belgian_tax;
  * 
  */
 require_once 'ext_tva.class.php';
-if  (DEBUGNOALYSS > 1) echo __FILE__;
+\Noalyss\Dbg::echo_file(__FILE__);
 
 echo '<div class="content" >';
 $http=new \HttpInput();
