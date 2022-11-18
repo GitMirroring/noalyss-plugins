@@ -1,7 +1,7 @@
 /* This file is part of NOALYSS and is under GPL see licence.txt */
 function show_declaration(p_type,p_id) {
     try {
-	$('detail').innerHTML='<image src="image/loading.gif" border="0" alt="Chargement...">';
+	$('detail').innerHTML=loading();
 	$('detail').show();
 	$('main').hide();
 	var gDossier=$('gDossier').value;var code=$('plugin_code').value;
@@ -37,7 +37,7 @@ function record_writing(plugin,dossier,p_id) {
     query='gDossier='+dossier+'&plugin_code='+plugin+'&act=rw&p_id='+p_id;
 
     // add a section
-    show_box({id:'record_write',html:loading(),cssclass:'inner_box',style:'position:absolute;top:0;left:0%;margin-top:10%;height:80%;margin-left:10%;width:80%;',js_error:null,js_success:success_record_writing,qs:query,fixed:1,callback:'ajax.php'});
+    show_box({id:'record_write',html:loading(),cssclass:'inner_box',style:'position:absolute;top:0;left:0%;margin-top:10%;min-height:80%;margin-left:10%;width:80%;',js_error:null,js_success:success_record_writing,qs:query,fixed:1,callback:'ajax.php'});
 }
 function remove_form(plugin,dossier,p_id,type) {
     // call ajax to fill with form
@@ -66,8 +66,27 @@ function success_record_writing(req) {
     catch(e){
 	alert_box("answer_box Impossible executer script de la reponse\n"+e.message);}
 }
+
+/**
+ * Record the generated accounting for purging VAT account
+ * @param obj
+ * @returns {boolean}
+ */
 function save_write(obj) {
-    var query="act=sw&"+$(obj).serialize();
+	var form_date=null;
+	for ( let i = 0;i<obj.elements.length;i++) {
+		if (obj.elements[i].name == "pdate") { form_date=obj.elements[i];break}
+	}
+	if ( form_date == null) {
+		console.error("VAT no date found");
+		return false;
+	}
+	if ( ! check_date(form_date.value)) {
+		form_date.addClassName("input-error");
+		return false;
+	}
+
+    var query="act=sw&"+obj.serialize();
     var action=new Ajax.Request ( 'ajax.php',
 				  {
 				      method:'get',
@@ -207,4 +226,41 @@ function delete_param(p_id)
         }
     });
 
+}
+
+var TVA_plugin={
+	/***
+	 * Compute the sum of the ledger
+	 */
+	compute_sum:function () {
+		let sum=0;
+		var a_Element=$('vat_operation_form').getElementsByClassName("amount_css");
+		var a_CheckBox=$('vat_operation_form').getElementsByClassName("css_checkbox");
+		for ( let i=0; i < a_Element.length;i++) {
+			var vat_amount=parseFloat(a_Element[i].value);
+			if ( isNaN(vat_amount)) vat_amount=0;
+			if (a_CheckBox[i].checked ) {
+				sum-=vat_amount;
+			} else {
+				sum+=vat_amount;
+			}
+			sum = Math.round(sum*100)/100;
+		}
+		return sum;
+	},
+	/**
+	 * calls compute_sum and display a warning if the amounts are not equals on C and D side
+	 */
+	check_balance:function () {
+		var delta_balance=this.compute_sum();
+		$("delta").innerHTML=delta_balance;
+		if (delta_balance != 0) {
+
+			$("delta").addClassName("input-error");
+
+		} else {
+			$("delta").removeClassName("input-error");
+		}
+
+	}
 }

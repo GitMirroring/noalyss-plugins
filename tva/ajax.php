@@ -31,6 +31,9 @@ global $g_parameter,$cn;
 $http=new \HttpInput();
 $html='';$extra='';$ctl='';
 switch($act) {
+    /**
+     * display a saved form
+     */
 case 'dsp_decl':
   /* the hide button */
   $button=new \IButton('hide');
@@ -41,7 +44,8 @@ case 'dsp_decl':
     $decl=new Ext_Tva($cn);
     $decl->set_parameter('id',$id);
     $decl->load();
-    $r=$button->input();
+    $r="";
+    $r.=$decl->menu();
     $r.=$decl->display();
     $r.=$button->input();
   }
@@ -50,7 +54,8 @@ case 'dsp_decl':
     $decl=new Ext_List_Intra($cn);
     $decl->set_parameter('id',$id);
     $decl->load();
-    $r=$button->input();
+    $r="";
+    $r.=$button->input();
     $r.=$decl->display();
     $r.=$button->input();
   }
@@ -80,7 +85,7 @@ case 'rw':
       $r=\HtmlInput::title_box('Génération écriture','record_write');
 	  if ($sel_ledger != null)
 	  {
-		  $r.='<form onsubmit="save_write(this);return false;">';
+		  $r.='<form id="vat_operation_form" onsubmit="save_write(this);return false;">';
 		  $decl=new Ext_Tva($cn);
 		  $decl->set_parameter('id',$p_id);
 		  $decl->load();
@@ -88,14 +93,27 @@ case 'rw':
                   $r.=\HtmlInput::hidden("p_id",$p_id);
 		  $r.="Date :".$date->input().'<br>';
 		  $r.="Choix du journal : ".$sel_ledger->input();
+          $r.='<span class="text-muted">'._("Opération pour purger la TVA").'</span>';
+
 		  $r.=$decl->propose_form();
 		  $r.=\HtmlInput::hidden('mt',microtime(true));
 		  $r.=\HtmlInput::extension();
 		  $r.=\Dossier::hidden();
+          $r.='<ul class="aligned-block">';
+          $r.='<li>';
 		  $r.=\HtmlInput::submit('save','Sauver','onclick="return confirm(content[47])"');
+          $r.='</li>';
+          $r.='<li>';
+          $r.=\HtmlInput::button_close("record_write");
+          $r.='</li>';
+          $r.='<li>';
+          $r.=\HtmlInput::button(uniqid(),_("Actualise"),'onclick="TVA_plugin.check_balance();return false;"');
+
+          $r.='</li>';
+          $r.='</ul>';
 		  $r.='</form>';
 		} else {
-			$r.='<h2 class="error"> Aucun journal accessible</h2>';
+			$r.='<h2 class="error">'._("Aucun journal accessible").'</h2>';
 		}
 	}
 	else
@@ -107,7 +125,9 @@ case 'rw':
       $r.=\HtmlInput::button_close($ctl);
     }
   break;
-
+    /**
+     * record in database the operation for purging VAT accounting
+     */
 case 'sw':
   $ctl='record_write';
   $p_id=$http->request('p_id','number');
@@ -117,7 +137,11 @@ case 'sw':
   
   ob_start();
   echo \HtmlInput::title_box(_("Enregistrement"), "record_write");
-  extract($_GET, EXTR_SKIP);
+  $http=new \HttpInput();
+  $account=$http->get("account",'array',[]);
+  $amount=$http->get("amount",'array',[]);
+  $lib=$http->get("lib",'array',[]);
+
   try {
     $array=array();
     $array['p_currency_code']=0;
@@ -127,55 +151,25 @@ case 'sw':
     $periode=new \Periode($cn);
     $periode->find_periode($pdate);
     $array['period']=$periode->p_id;
-    $nb_item=count($account);
-    for ($i=0;$i<count($account);$i++) {
-      $array['amount'.$i]=$amount[$i];
-      $array['poste'.$i]=$account[$i];
-      $array['ld'.$i]='';
-      if ( isset($deb[$i])) $array['ck'.$i]=1;
-    }
-    /* ATVA */
-    if ( isset($atva)) {
-      $array['poste'.$i]=$atva;
-      $array['amount'.$i]=$atva_amount;
-      $array['ld'.$i]='';
-      if ( isset($atva_ic)) $array['ck'.$i]=1;
-      $i++;
+    $idx=0;$nb_item=0;
+    foreach ($account as $key=>$value) {
+      $i=$key;
+      if ( empty($account[$i]) ) continue;
+      $array['amount'.$idx]=$amount[$i];
+      $array['poste'.$idx]=$account[$i];
+      $array['ld'.$idx]=$lib[$i];
+      if ( isset($deb[$i])) $array['ck'.$idx]=1;
+      $idx++;
       $nb_item++;
     }
-    /* CRED */
-   if ( isset($crtva)) {
-      $array['poste'.$i]=$crtva;
-      $array['amount'.$i]=$crtva_amount;
-      $array['ld'.$i]='';
-      if ( isset($crtva_ic)) $array['ck'.$i]=1;
-      $i++;
-      $nb_item++;
-    }
-    /* DET */
-   if ( isset($dttva)) {
-      $array['poste'.$i]=$dttva;
-      $array['amount'.$i]=$dttva_amount;
-      $array['ld'.$i]='';
-      if ( isset($dttva_ic)) $array['ck'.$i]=1;
-      $i++;
-      $nb_item++;
-    }
-    /* solde */
-   if ( isset($solde)) {
-      $array['poste'.$i]=$solde;
-      $array['amount'.$i]=$solde_amount;
-      $array['ld'.$i]='';
-      if ( isset($solde_ic)) $array['ck'.$i]=1;
-      $i++;
-      $nb_item++;
-    }
+
    $array['nb_item']=$nb_item;
    $array['e_pj']='';
    $array['e_pj_suggest']='NONE';
    $array['jr_optype']='NOR';
    $array['p_jrn']=$p_jrn;
    $array['mt']=$mt;
+
    $periodicy = array(1=>_("Mois"),2=>_("Trimestre"));
    $array['desc']=sprintf(_("Déclaration TVA %s %s  %s"),$decl->periode_dec,$periodicy[$decl->periodicity],$decl->exercice);
    $ods=new \Acc_Ledger($cn,$p_jrn);
