@@ -250,3 +250,19 @@ function remove_concerned(obj)
         }
     })
 }
+var Amortize_Plugin={
+    check:function(obj) {
+        try{
+
+            if (obj.elements["grouped"].options[obj.elements["grouped"].options.selectedIndex].value==-1) {
+                obj.elements["grouped"].addClassName("input-error")
+                return false;
+            }
+
+            return true;
+        } catch(e) {
+            console.error("Amortize_plugin.check failed"+e.message());
+            return false;
+        }
+    }
+}

@@ -201,7 +201,7 @@ class Am_Generate
         );
         $list->selected=-1;
         echo '<div style="width:80%;margin-left:10%">';
-        echo '<form method="POST" style="display:inline">';
+        echo '<form method="POST" style="display:inline" onsubmit="return Amortize_Plugin.check(this);">';
         try
         {
             echo $ledger->input($array, true);
@@ -393,7 +393,8 @@ class Am_Generate
         $p_post['e_date']=$p_array['e_date'];
         $p_post['e_pj']=$p_array['e_pj'];
         $p_post['e_pj_suggest']=$p_array['e_pj_suggest'];
-        $p_post['desc']='Amortissement ';
+        $p_post['desc']=$p_array['e_comm'];
+
         $this->saved_operation['desc'][0]=$p_post['desc'];
         $p_post['mt']=microtime(false);
         $oPeriode = new Periode($cn);
