@@ -302,6 +302,7 @@ class Am_Generate
         $msg='';
         $oPeriode = new Periode($cn);
         $period=$oPeriode->find_periode($p_array['e_date']);
+        $anc_idx=0; // anc is
         for ($i=0; $i<count($p_array['a_id']); $i++)
         {
             if (isset($p_array['p_ck'.$i]))
@@ -350,6 +351,17 @@ class Am_Generate
                     $p_post['ld'.$cred]=$p_array['ld'.$cred];
                 $p_post['amount'.$cred]=$p_array['amount'.$cred];
                 $p_post['jr_optype']='NOR';
+                // add to $p_post ANC part
+
+                if (isset($p_array['hplan'][$anc_idx])) {
+                    $p_post['hplan']=array($p_array['hplan'][$anc_idx]);
+                    $p_post['val']=array($p_array['val'][$anc_idx]);
+                    $p_post['pa_id']=$p_array['pa_id'];
+                    $anc_idx++;
+                }
+                if ( isset ($p_array["amount_t$idx"])) {
+                    $p_post["amount_t$idx"]=$p_array["amount_t$idx"];
+                }
                 $ledger->save($p_post);
                 $this->saved_operation["internal"][]=$ledger->internal;
                 $this->saved_operation["jr_id"][]=$ledger->jr_id;
@@ -382,6 +394,7 @@ class Am_Generate
     private function save_grouped($p_array)
     {
         global $cn;
+        global  $g_parameter;
         $ledger=new Acc_Ledger($cn, $p_array['p_jrn']);
         $this->saved_operation=array();
         /**
@@ -399,7 +412,7 @@ class Am_Generate
         $p_post['mt']=microtime(false);
         $oPeriode = new Periode($cn);
         $p_post['period']=$oPeriode->find_periode($p_array['e_date']);
-        $msg='';
+        $msg='';$hplan=array();
         for ($i=0; $i<count($p_array['a_id']); $i++)
         {
             if (isset($p_array['p_ck'.$i]))
@@ -435,9 +448,23 @@ class Am_Generate
                     $p_post['ld'.$cred]=$p_array['ld'.$cred];
                 $p_post['amount'.$cred]=$p_array['amount'.$cred];
             }
+
+            if ( isset ($p_array["amount_t$i"])) {
+                $p_post["amount_t$i"]=$p_array["amount_t$i"];
+            }
+
         }
         $p_post['jr_optype']='NOR';
+
+        // add to $p_post ANC part
+        if (isset($p_array['hplan'])) {
+            $p_post['hplan']=$p_array['hplan'];
+            $p_post['val']=$p_array['val'];
+            $p_post['pa_id']=$p_array['pa_id'];
+
+        }
         $ledger->save($p_post);
+
         $this->saved_operation["internal"][0]=$ledger->internal;
         $this->saved_operation["jr_id"][0]=$ledger->jr_id;
          for ($i=0; $i<count($p_array['a_id']); $i++)
