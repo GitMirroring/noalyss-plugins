@@ -47,6 +47,7 @@ class Am_Generate
         $ledger=new Acc_Ledger($cn, 0);
         $sel_ledger=$ledger->select_ledger('ODS', 2);
         $sel_ledger->selected=(isset($p_array['p_jrn']))?$p_array['p_jrn']:'';
+        $sel_ledger->javascript='onchange="update_pj()"';
         /*
          * Operation Date
          */
@@ -64,6 +65,7 @@ class Am_Generate
          * PJ
          */
         $pj=new IText('p_pj');
+        $pj->id="e_pj";
         $pj->size=10;
         /*
          * If we use the periode
