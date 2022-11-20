@@ -25,7 +25,7 @@
  */
 \Noalyss\Dbg::echo_file(__FILE__);
  ?>
-<form id="gen_amort" method="post" ">
+<form id="gen_amort" method="post">
 <?php echo HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);?>
 <?php echo HtmlInput::hidden('sa',$_REQUEST['sa']);?>
 <?php echo HtmlInput::hidden('sb',$_REQUEST['sb']);?>
