@@ -28,7 +28,7 @@ echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 	<th><?php echo _("Attente")?></th>
 	<th><?php echo _("Erreur")?></th>
 	<th><?php echo _("Effacé")?></th>
-	<Th><?php echo _("Supprimé")?> </Th>
+	<Th><?php echo _("Supprimer")?> </Th>
 	<th></th>
 </TR>
 <?php
