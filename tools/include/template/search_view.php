@@ -246,7 +246,7 @@ echo  HtmlInput::button('ledger_hide_bt','Annuler','onclick="$(\'div_ledger\').h
     <?php
     //This file is part of NOALYSS and is under GPL
     //see licence.txt
-    $radio=new IRadio("octa")
+    $radio=new ICheckBox("octa")
     ?>
 
 
