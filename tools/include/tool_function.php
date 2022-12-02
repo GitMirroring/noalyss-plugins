@@ -622,6 +622,12 @@ function change_analytic(Database $cn)
         echo_warning(_("Opération annulée"));
     }
 }
+
+/**
+ * @brief Manage the tags
+ * @return void
+ * @throws Exception
+ */
 function tools_set_tag()
 {
     $http=new \HttpInput();
