@@ -18,9 +18,7 @@ $plugin_code = $http->request('plugin_code');
 //
 $conx2 = clone $cn;
 $conx3 = clone $cn;
-if (DEBUGNOALYSS > 1) {
-    echo __FILE__;
-}
+\Noalyss\Dbg::echo_file(__FILE__);
 
 // Prepare SQL for suggest
 $suggest_sql = $conx2->prepare('get_suggest', '
@@ -161,8 +159,10 @@ $suggest_sql = $conx2->prepare('get_suggest', '
             }
             var check = (aName[from].checked) ? true : false;
             for (x = from+1; x < end; x++) {
-                aName[x].click();
-                aName[x].checked = check;
+                if (aName[x].parentNode.parentNode.visible()) {
+                    aName[x].click();
+                    aName[x].checked = check;
+                }
             }
             remove_waiting_box();
         }

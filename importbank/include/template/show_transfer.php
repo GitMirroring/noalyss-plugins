@@ -1,9 +1,7 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
-if (DEBUGNOALYSS==2) {
-    echo __FILE__;
-}
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <?php
 global $g_succeed, $g_failed;

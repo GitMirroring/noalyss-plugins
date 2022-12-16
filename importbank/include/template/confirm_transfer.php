@@ -18,9 +18,7 @@
  */
 $row_count = 0;
 $max = 0;
-if (DEBUGNOALYSS==2) {
-    echo __FILE__;
-}
+\Noalyss\Dbg::echo_file(__FILE__);
 // Parse and analyze the CSV File and store it into a variable to display
 // later
 ob_start();
