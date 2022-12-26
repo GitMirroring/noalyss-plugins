@@ -43,6 +43,7 @@ require_once NOALYSS_INCLUDE.'/class/pdf.class.php';
 class Rapav_Declaration extends RAPAV_Declaration_SQL
 {
 
+    public $form;
     function __construct()
     {
         $this->form=new RAPAV_Formulaire();
