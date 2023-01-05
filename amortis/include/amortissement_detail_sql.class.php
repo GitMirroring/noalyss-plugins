@@ -208,7 +208,7 @@ class Amortissement_Detail_Sql
    *@brief load a object
    *@return 0 on success -1 the object is not found
    */
-  public function load()
+  public function load():bool
   {
 
     $sql="select ad_percentage
@@ -227,13 +227,13 @@ class Amortissement_Detail_Sql
 	/* Initialize an empty object */
 	foreach ($this->variable as $key=>$value) $this->$key='';
 
-	return -1;
+	return false;
       }
     foreach ($res[0] as $idx=>$value)
       {
 	$this->$idx=$value;
       }
-    return 0;
+    return true;
   }
 
   public function delete()
