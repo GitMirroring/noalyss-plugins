@@ -72,7 +72,7 @@ else
         echo _('Effacer');
     }
 }
-$response = ob_get_clean();
+$response = ob_get_contents();
 ob_end_clean();
 $html = escape_xml($response);
 header('Content-type: text/xml; charset=UTF-8');
