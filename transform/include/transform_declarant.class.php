@@ -104,7 +104,7 @@ class Transform_Declarant
         $h_name->readOnly=$this->readOnly;
         $h_name->require=true;
 
-        $h_vatnumber = new IText('p_dec_vatnumber', $this->vatnumber);
+        $h_vatnumber = new IText('p_dec_vatnumber', str_ireplace(array(' ','BE'),'',$this->vatnumber));
         $h_vatnumber->readOnly=$this->readOnly;
         $h_vatnumber->require=true;
         $h_vatnumber->extra=' pattern="[0-9]+"';
@@ -131,7 +131,7 @@ class Transform_Declarant
         $h_email->readOnly=$this->readOnly;
         $h_email->require=true;
 
-        $h_phone = new IText('p_dec_phone', $this->phone);
+        $h_phone = new IText('p_dec_phone',str_ireplace(array(' ','+'),'',$this->phone));
         $h_phone->extra=' required pattern="[0-9]+"';
         $h_phone->placeholder="9999999";
 
