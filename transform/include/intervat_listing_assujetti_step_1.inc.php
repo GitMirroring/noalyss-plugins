@@ -17,7 +17,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
-
+\Noalyss\Dbg::echo_file(__FILE__);
 require_once 'transform_representative.class.php';
 require_once 'transform_declarant.class.php';
 $representative = new Transform_Representative();
@@ -27,8 +27,10 @@ $declarant->fromPost();
 $radio = new IRadio('p_inputtype');
 $h_tva = new ICheckBox('h_tva[]');
 $h_year = new INum('p_year');
+
 $h_year->value = HtmlInput::default_value_post('p_year', $declarant->year);
 $h_year->prec = 0;
+$h_year->extra='required';
 $h_tva_compute_date = new ISelect('p_compute_date');
 $h_tva_compute_date->value = array(
     array('value' => 1, 'label' => _('Par date paiement')),
@@ -86,6 +88,7 @@ $inputtype = HtmlInput::default_value_post('p_inputtype', -1);
             $file = new IFile('client_assujetti');
             echo $file->input();
             ?>
+            <div class="text-muted"><?=_("Les fichiers doivent avoir 4 colonnes : nom , numéro TVA, montant hors taxe, montant tva")?></div>
         </span>
     </p>
     <p>

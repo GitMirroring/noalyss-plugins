@@ -18,6 +18,7 @@
  */
 
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <table>
     <tr>
@@ -73,3 +74,4 @@
     <tr>
 
 </table>
+<div class="text-muted"><?=_("N° de téléphone, TVA, code postal uniquement des chiffres ")?></div>

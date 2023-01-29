@@ -102,19 +102,39 @@ class Transform_Declarant
     {
         $h_name = new IText('p_dec_name', $this->name);
         $h_name->readOnly=$this->readOnly;
+        $h_name->require=true;
+
         $h_vatnumber = new IText('p_dec_vatnumber', $this->vatnumber);
         $h_vatnumber->readOnly=$this->readOnly;
+        $h_vatnumber->require=true;
+        $h_vatnumber->extra=' pattern="[0-9]+"';
+
         $h_street = new IText('p_dec_street', $this->street);
         $h_street->readOnly=$this->readOnly;
+        $h_street->require=true;
+
         $h_postcode = new IText('p_dec_postcode', $this->postcode);
         $h_postcode->readOnly=$this->readOnly;
+        $h_postcode->require=true;
+        $h_postcode->extra='pattern="[0-9]+"';
+
         $h_city = new IText('p_dec_city', $this->city);
         $h_city->readOnly=$this->readOnly;
+        $h_city->require=true;
+
         $h_countrycode = new IText('p_dec_countrycode', $this->countrycode);
         $h_countrycode->readOnly=$this->readOnly;
+        $h_countrycode->require=true;
+        $h_countrycode->placeholder="BE";
+
         $h_email = new IText('p_dec_email', $this->email);
         $h_email->readOnly=$this->readOnly;
+        $h_email->require=true;
+
         $h_phone = new IText('p_dec_phone', $this->phone);
+        $h_phone->extra=' required pattern="[0-9]+"';
+        $h_phone->placeholder="9999999";
+
         $h_phone->readOnly=$this->readOnly;
         require_once 'template/listing_assujetti_declarant.php';
     }

@@ -72,7 +72,7 @@ class Transform_Client extends Intervat_Client_SQL
     }
     private function correct_comment()
     {
-        $this->c_vatnumber=str_replace('BE','',$this->c_vatnumber);
+        $this->c_vatnumber=str_ireplace('BE','',$this->c_vatnumber);
         $this->c_vatnumber=str_replace(',','',$this->c_vatnumber);
         $this->c_vatnumber=str_replace('.','',$this->c_vatnumber);
         $this->c_vatnumber=str_replace('-','',$this->c_vatnumber);

@@ -131,20 +131,30 @@ class Transform_Representative
         $h_type->readOnly = $this->readOnly;
         $h_name = new IText('p_name', $this->name);
         $h_name->readOnly = $this->readOnly;
+
+
+
         $h_street = new IText('p_street', $this->street);
         $h_street->readOnly = $this->readOnly;
+
         $h_postcode = new IText('p_postcode', $this->postcode);
         $h_postcode->readOnly = $this->readOnly;
+
         $h_city = new IText('p_city', $this->city);
         $h_city->readOnly = $this->readOnly;
+
         $h_countrycode = new IText('p_countrycode', $this->countrycode);
         $h_countrycode->readOnly = $this->readOnly;
+
         $h_email = new IText('p_email', $this->email);
         $h_email->readOnly = $this->readOnly;
+
         $h_phone = new IText('p_phone', $this->phone);
         $h_phone->readOnly = $this->readOnly;
+
         $h_id = new INum('p_id', $this->id);
         $h_id->readOnly = $this->readOnly;
+
         $h_issued = new IText("p_issued", $this->issued);
         $h_issued->readOnly = $this->readOnly;
         require_once 'template/listing_assujetti_representative.php';

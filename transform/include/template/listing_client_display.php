@@ -24,6 +24,12 @@
  * parameters are $ret (return of seek) and $a_listing  (Intervat_Client_SQL )
  @see intervat_listing_assujetti_step_2.inc.php
  */
+\Noalyss\Dbg::echo_file(__FILE__);
+$gDossier=Dossier::id();
+$http=new HttpInput();
+$ac=$http->request("ac");
+$plugin_code=$http->request("plugin_code");
+
 global $g_succeed,$g_failed;
 $nb=Database::num_row($ret);
 ?>
@@ -55,7 +61,7 @@ $nb=Database::num_row($ret);
     for ($i=0;$i<$nb;$i++):
         $data=$a_listing->next($ret,$i);
         $js=sprintf('modify_intervat_assujetti(\'%s\',\'%s\',\'%s\',\'%s\')',
-                $_REQUEST['gDossier'],$_REQUEST['ac'],$_REQUEST['plugin_code'],$data->c_id);
+               $gDossier,$ac,$plugin_code,$data->c_id);
         $class=($i%2==0)?'odd':'even';
 ?>
     <tr id="tr_<?php echo $data->c_id?>" class="<?php echo $class; ?>">

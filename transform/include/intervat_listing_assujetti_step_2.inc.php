@@ -108,6 +108,11 @@ if ($inputtype == 1)
         throw new Exception(_('Aucun fichier donné'), 1);
 
     $name = $_FILES['client_assujetti']['name'];
+    $a_field=[';',','];
+    $sep_field=$a_field[$_SESSION[SESSION_KEY.'csv_fieldsep']];
+
+    $a_field=['.',','];
+    $sep_dec=$a_field[$_SESSION[SESSION_KEY.'csv_decimal']];
 
     if (strlen($_FILES['client_assujetti']['tmp_name'][0]) != 0)
     {
@@ -122,7 +127,10 @@ if ($inputtype == 1)
         try
         {
             $cn->start();
-            while ($data = fgetcsv($file, 0, ";"))
+
+
+
+            while ($data = fgetcsv($file, 0, $sep_field))
             {
                 $i++;
                 if (count($data) != 4 )
@@ -133,13 +141,17 @@ if ($inputtype == 1)
                 /*
                  * insert into transform.intervat_client
                  */
+                $data[2]=str_replace(",",".",$data[2]);
+                $data[3]=str_replace(",",".",$data[3]);
                 $o_data[$i] = new Transform_Client();
                 $o_data[$i]->d_id = $declarant->data->d_id;
                 $o_data[$i]->c_name = $data[0];
                 $o_data[$i]->c_issuedby = "BE";
                 $o_data[$i]->c_vatnumber = $data[1];
-                $o_data[$i]->c_amount_vat = $data[2];
-                $o_data[$i]->c_amount_novat = $data[3];
+                if ( isNumber($data[2] ))
+                    $o_data[$i]->c_amount_vat = number_format($data[2],2,$sep_dec,'');
+                if ( isNumber($data[3] ))
+                    $o_data[$i]->c_amount_novat = number_format($data[3],2,$sep_dec,'');
                 $o_data[$i]->set_comment();
                 $o_data[$i]->insert();
             }
