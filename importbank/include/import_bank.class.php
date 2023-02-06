@@ -133,7 +133,7 @@ class Import_Bank
     }
 
     /**
-     * Show detail of a imported file
+     * @brief Show detail of a imported file
      * @parameter $p_id is import.id 
      */
     static function list_record($p_id)
@@ -193,7 +193,7 @@ class Import_Bank
     }
 
     /**
-     * return the HTML style for the status
+     * @brief return the HTML style for the status
      * White : new
      * green : transfered
      * red  : error
@@ -291,7 +291,7 @@ class Import_Bank
                 $quick_code=$f->strAttribut(ATTR_DEF_QUICKCODE);
 
                 // Vérification que le poste comptable trouvé existe
-                if ($poste_comptable==NOTFOUND||strlen(trim($poste_comptable))==0)
+                if ($poste_comptable==NOTFOUND||noalyss_strlentrim($poste_comptable)==0)
                 {
                     // error
                     self::transfert_error($row->id,
@@ -357,7 +357,7 @@ class Import_Bank
 					      $row->amount,$j_jrnx_id);
 
                 // insert rapt
-                if (trim($row->tp_rec)!='')
+                if (noalyss_trim($row->tp_rec)!='')
                 {
                     $acc_reconc=new Acc_Reconciliation($cn);
                     $acc_reconc->set_jr_id($jr_id);
@@ -381,7 +381,7 @@ class Import_Bank
     }
 
     /**
-     * Update the row with an error message, and change is status to E
+     * @brief Update the row with an error message, and change is status to E
      */
     static function transfert_error($id, $message)
     {
@@ -391,8 +391,7 @@ class Import_Bank
     }
 
     /**
-     * check
-     * if the date is outside the defined periode
+     * @brief check if the date is outside the defined periode
      */
     static function check_date($p_date)
     {
@@ -405,7 +404,7 @@ class Import_Bank
     }
 
     /**
-     * Check if the date is in a periode and if the ledger
+     * @brief Check if the date is in a periode and if the ledger
      * is closed or not. it return a empty string if open 
      */
     static function is_closed($p_date, $ledger_id)
@@ -428,7 +427,7 @@ class Import_Bank
         }
     }
     /**
-     * Check that the legder has an card for the bank and this card must also
+     * @brief Check that the legder has an card for the bank and this card must also
      * have a valid accounting
      * @param integer $p_ledger the ledger id (jrn_def.jrn_def_id)
      * @return 0 if success , otherwise 1
@@ -461,7 +460,7 @@ class Import_Bank
         return $exist;
     }
     /**
-     * Do the same operation for all the selected records , the 
+     * @brief Do the same operation for all the selected records , the
      * parameters are found in $_REQUEST
      * @throws Exception
      */
@@ -483,7 +482,7 @@ class Import_Bank
         $accept_reconcile   = 4;
         $delete_tiers       = 5;
         $recup              = 6;
-        
+        $clean_error        = 7;
         switch ($action)
         {
             case $same_tiers:
@@ -592,7 +591,12 @@ class Import_Bank
                     is_checked=1 and import_id=$1";
                 $cn->exec_sql($sql,array($id));
                 break;
-
+            case $clean_error:
+                $sql=<<<EOF
+update importbank.temp_bank set status='W',is_checked=0 where import_id=$1 and is_checked=1 and status='E'
+EOF;
+                $cn->exec_sql($sql,array($id));
+                break;
             default:
                 throw new Exception(_("action impossible"));
                 break;

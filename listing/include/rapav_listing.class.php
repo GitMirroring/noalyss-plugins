@@ -137,7 +137,7 @@ class Rapav_Listing
         try
         {
             $cn->start();
-            if (strlen(trim($p_array['name'])) == 0)
+            if (noalyss_strlentrim($p_array['name']) == 0)
             {
                 throw new Exception('Le nom ne peut pas être vide');
             }

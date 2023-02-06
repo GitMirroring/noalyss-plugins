@@ -132,7 +132,7 @@ if ($sa == 'purge') {
     // Reconcile auto and find duplicate
     ////////////////////////////////////////////////
     if ($action_form == "reconcile_auto" || $action_form2 == "reconcile_auto") {
-        $id = HtmlInput::default_value_request("id", 0);
+        $id = $http->request('id','number',0);
         if ($id == 0 || isNumber($id) == 0) {
             throw new Exception(_("Donnée invalide"));
         }
@@ -149,7 +149,7 @@ if ($sa == 'purge') {
     }
     if ($_REQUEST['sb'] == 'list') {
         // Perform other info
-        Import_Bank::list_record($_REQUEST['id']);
+        Import_Bank::list_record($http->request('id','number'));
         exit();
     }
 

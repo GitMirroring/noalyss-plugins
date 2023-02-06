@@ -148,7 +148,7 @@ foreach ($_GET['sel_sale'] as $key => $value)
         $sendmail->mailto($dest_mail);
         $sendmail->set_subject($subject);
 
-        if (strlen(trim($message)) == 0)
+        if (noalyss_strlentrim($message) == 0)
         {
             $message = $subject;
         }

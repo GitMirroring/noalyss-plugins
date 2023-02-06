@@ -220,7 +220,7 @@ if (!$remove):
         <select name="select_action" id="select_action">
             <option selected="" value="0"><?php echo _("--choix--") ?>
             </option>
-            <optgroup label="<?php echo _("Contrepartie") ?>">
+             <optgroup label="<?php echo _("Contrepartie") ?>">
                 <option value="1"><?php echo _("Donner la contrepartie") ?></option>
                 <option value="2"><?php echo _("Supprimer la contrepartie") ?></option>
             </optgroup>
@@ -232,6 +232,8 @@ if (!$remove):
             <optgroup label="<?php echo _("Suppression") ?>">
                 <option value="5"><?php echo _("Marquer pour suppression") ?></option>
                 <option value="6"><?php echo _("Enlever le marquage de suppression") ?></option>
+                <option value="7"><?php echo _("Supprime statut d'erreur") ?></option>
+
             </optgroup>
         </select>
 
