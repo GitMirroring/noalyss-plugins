@@ -28,6 +28,9 @@
  */
 
 global $version_plugin;
+global $cn,$rapav_version,$errcode;
+global $g_dossier,$g_access,$g_plugin_code,$cn;
+
 $version_plugin = SVNINFO;
 Extension::check_version(6914);
 require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
@@ -52,15 +55,22 @@ require_once('listing_javascript.js');
 $j = ob_get_contents();
 ob_end_clean();
 echo create_script($j);
+$http=new \HttpInput();
 
-$url = '?' . dossier::get() . "&plugin_code=" . $_REQUEST['plugin_code'] . "&ac=" . $_REQUEST['ac'];
+$url ="?". http_build_query(
+	[
+		'gDossier'=>$g_dossier,
+		'ac'=>$g_access,
+		'plugin_code'=>$g_plugin_code]
+
+	);
 $array = array(
 	array($url . '&sa=li', _('Liste'), _('Création, modification, Paramètre de listes, mailing list'), 0),
  	array($url . '&sa=de', _('Génération'), _('Génération listing'), 2),
 	array($url . '&sa=hi', _('Historique'), _('Historique listing '), 3)
 );
 
-$sa = (isset($_REQUEST['sa'])) ? $_REQUEST['sa'] : "de";
+$sa = $http->request("sa","string",'de');
 $def = 0;
 switch ($sa)
 {
