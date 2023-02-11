@@ -232,6 +232,7 @@ $istep->value = array(
             $('<?php echo $date_end->id ?>').style.borderWidth = 2;
             return false;
         }
+        waiting_box();
         return true;
     }
 </script>

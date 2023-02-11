@@ -17,7 +17,7 @@ global $g_dossier,$g_access,$g_plugin_code;
 $http=new \HttpInput();
 $g_dossier=Dossier::id();
 $g_access=$http->request("ac");
-$g_plugin_code=$http->request("g_plugin_code");
+$g_plugin_code=$http->request("plugin_code");
 
 $g_listing_home=__DIR__;
 $cn=Dossier::connect();;
