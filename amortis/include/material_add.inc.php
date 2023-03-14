@@ -37,12 +37,18 @@ if ( $list == '')
     
     echo HtmlInput::title_box(_('Matériel à amortir'),'bxmat');
     echo h2(_('Attention pas de catégorie de fiche à amortir'),'class="error"');
-    echo '<p style="text-align:center">';
-    echo _("Vous devez aller dans CFGCARD pour ajouter une catégorie , puis des fiches de biens à amortir");
+    echo '<div style="text-align:center">';
+    echo '<p >';
+    echo _("Vous devez aller dans CCARD pour ajouter une catégorie , puis des fiches de biens à amortir");
+    echo '</p>';
+    echo '<p>';
+    printf('<a href="?%s" class="line" target="_blank">%s</a>',http_build_query(array("gDossier"=>Dossier::id(),
+            "ac"=>"CCARD")),_("Cliquez ici CCARD"));
     echo '</p>';
     echo '<p style="text-align:center">';
     echo HtmlInput::button_close('bxmat');
     echo '</p>';
+    echo '</div>';
   }
 else 
   {
