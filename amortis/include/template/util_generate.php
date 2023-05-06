@@ -102,6 +102,7 @@ endfor;
 </form>
 <?php echo HtmlInput::button('check_all','Sélectionner tout',' onclick="select_checkbox(\'gen_amort\')"');?>
 <?php echo HtmlInput::button('check_none','Tout Désélectionner ',' onclick="unselect_checkbox(\'gen_amort\')"');?>
+<?php echo HtmlInput::button('check_invert','Inverser sélection ',' onclick="toggle_checkbox(\'gen_amort\')"');?>
 <?php if ( $nb_mat > 0) { echo $ck->javascript_set_range("ck_mat_amort");}?>
 
 <script>(function() { update_pj();})();</script>

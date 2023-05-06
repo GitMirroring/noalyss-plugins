@@ -345,6 +345,8 @@ class Acc_Ledger_Sale_Generate extends Acc_Ledger_Sale
         $cn=Dossier::connect();
         $array['bon_comm']=$cn->get_value("select ji_value from jrn_info where jr_id=$1 and id_type = 'BON_COMMANDE' ",[$sold->det->jr_id]);
         $array['other_info']=$cn->get_value("select ji_value from jrn_info where jr_id=$1 and id_type = 'OTHER' ",[$sold->det->jr_id]);
+        $array['jrn_note_input']=$cn->get_value("select n_text from 
+                  jrn_note where jr_id=$1 ",[$sold->det->jr_id]);
         return $array;
        
         

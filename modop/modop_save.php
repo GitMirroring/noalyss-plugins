@@ -259,7 +259,7 @@ if ($_POST['jrn_type']=='FIN')
         if ($user->check_jrn($p_jrn)!='W')
             throw new Exception(_('Accès interdit'), 20);
         /* check if there is a customer */
-        if (strlen(trim($e_bank_account))==0)
+        if (noalyss_strlentrim($e_bank_account)==0)
             throw new Exception(_('Vous n\'avez pas donné de banque'), 11);
 
         /*  check if the date is valid */

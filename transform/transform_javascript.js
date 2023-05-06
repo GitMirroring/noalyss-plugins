@@ -32,9 +32,10 @@ function modify_intervat_assujetti(p_dossier, p_ac, p_plugin_code, c_id)
                     onSuccess: function(req) {
                         remove_waiting_box();
                         var answer = req.responseText;
-                        var position = fixed_position(451, 217);
+
                         add_div({'id': 'modify_intervat_assujetti_div',
-                            'cssclass': 'inner_box', 'drag': 1, 'style': 'min-width:25%;'+position});
+                            'cssclass': 'inner_box', 'drag': 1,
+                            'style': 'min-width:25%;position:fixed;top:30%;margin-left: 2rem;'});
 
                         $('modify_intervat_assujetti_div').innerHTML = answer;
                         answer.evalScripts();

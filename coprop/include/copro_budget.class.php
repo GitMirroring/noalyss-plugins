@@ -303,7 +303,7 @@ class Copro_Budget
 
 				if ( $bt_id[$i]== 0)
 				{
-					if ( strlen(trim(${'f_id'.$i})) != 0)
+					if ( noalyss_strlentrim(${'f_id'.$i}) != 0)
 					{
 						$f_id=$cn->get_value("select f_id from vw_fiche_attr where quick_code=upper(trim($1))",
 								array(${'f_id'.$i}));
@@ -325,7 +325,7 @@ class Copro_Budget
 				else
 				{
 					// update into coprop.budget_detail
-					if ( strlen(trim(${'f_id'.$i})) != 0)
+					if ( noalyss_strlentrim(${'f_id'.$i}) != 0)
 					{
 						$f_id=$cn->get_value("select f_id from vw_fiche_attr where quick_code=upper(trim($1))",
 								array(${'f_id'.$i}));

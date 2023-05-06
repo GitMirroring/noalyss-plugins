@@ -204,12 +204,11 @@ $operation_paid->value = array(
     </form>
     
 </div>
+
 <script charset="UTF8" lang="javascript">
    
     function validate_listing() {
-        /**
-         * @todo to adapt to listing
-         */
+
         if (check_date_id('<?php echo $date_start_listing->id ?>') == false) {
             smoke.alert('Date de début incorrecte');
             $('<?php echo $date_start_listing->id ?>').style.borderColor = 'red';
@@ -222,6 +221,7 @@ $operation_paid->value = array(
             $('<?php echo $date_end_listing->id ?>').style.borderWidth = 2;
             return false;
         }
+        waiting_box();
         return true;
     }
   

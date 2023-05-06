@@ -34,7 +34,7 @@ class Copro_key
     {
         global $cn;
         extract($p_array, EXTR_SKIP);
-        if (strlen(trim($cr_name))==0)
+        if (noalyss_strlentrim($cr_name)==0)
             throw new Exception("Le nom est vide");
         if ($b_dupl)
         {

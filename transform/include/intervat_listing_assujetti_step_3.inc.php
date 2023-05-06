@@ -22,8 +22,7 @@
 global $cn;
 $request_id = HtmlInput::default_value_post('r_id', null);
 
-if ($request_id == null)
-{
+if ($request_id == null) {
     throw new Exception(_('Accès directe incorrecte'), 15);
 }
 $invalide = $cn->get_value("select count(*) 
@@ -33,24 +32,29 @@ $invalide = $cn->get_value("select count(*)
 ?>
 <h2> <?php echo _('Etape 3/3') ?></h2>
 <?php if ($invalide != 0): ?>
-    <p class="error">
-    <?php printf(_('Attention : il y a %d enregistrements incorrects '), $invalide); ?>
-    <?php echo _('Ils ne seront inclus pas dans le fichier XML')?>
-    </p>
-    <?php endif; ?>
-<form method="get" action="extension.raw.php">
 
-<?php
-echo HtmlInput::post_to_hidden(array('r_id', 'ac', 'gDossier', 'plugin_code'));
-echo HtmlInput::hidden('act', 'listing_assujetti_xml');
-echo HtmlInput::submit('get', 'Fichier XML');
-?>
-</form>
-<form method="get" action="extension.raw.php">
+    <?php echo_warning(sprintf(_('Attention : il y a %d enregistrement(s) incorrect(s) '), $invalide)); ?>
+    <?php echo _('Ils ne seront inclus pas dans le fichier XML') ?>
 
-<?php
-echo HtmlInput::post_to_hidden(array('r_id', 'ac', 'gDossier', 'plugin_code'));
-echo HtmlInput::hidden('act', 'listing_assujetti_csv');
-echo HtmlInput::submit('get', 'Fichier CSV');
-?>
-</form>
+<?php endif; ?>
+<ul class="aligned-block">
+    <li>
+        <form method="get" action="extension.raw.php" style="display: table-cell">
+
+            <?php
+            echo HtmlInput::post_to_hidden(array('r_id', 'ac', 'gDossier', 'plugin_code'));
+            echo HtmlInput::hidden('act', 'listing_assujetti_xml');
+            echo HtmlInput::submit('get', 'Fichier XML');
+            ?>
+        </form>
+    </li>
+    <form method="get" action="extension.raw.php"  style="display: table-cell">
+        <li>
+            <?php
+            echo HtmlInput::post_to_hidden(array('r_id', 'ac', 'gDossier', 'plugin_code'));
+            echo HtmlInput::hidden('act', 'listing_assujetti_csv');
+            echo HtmlInput::submit('get', 'Fichier CSV');
+            ?>
+    </form>
+    </li>
+</ul>
