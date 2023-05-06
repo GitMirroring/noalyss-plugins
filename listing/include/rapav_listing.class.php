@@ -63,7 +63,7 @@ class Rapav_Listing
             'id' => -1,
             'cin' => 'listing_tb_id',
             'cout' => 'listing_add_div');
-        $json = 'listing_modify(' . str_replace('"', "'", json_encode($arg)) . ')';
+        $json = 'listing_modify(' . noalyss_str_replace('"', "'", json_encode($arg)) . ')';
         echo HtmlInput::button_action("Ajout", $json);
     }
 
@@ -107,7 +107,7 @@ class Rapav_Listing
                     'id' => $this->data->l_id,
                     'cin' => '',
                     'cout' => 'listing_mod_id');
-                $json = 'listing_remove_modele(' . str_replace('"', "'", json_encode($arg)) . ')';
+                $json = 'listing_remove_modele(' . noalyss_str_replace('"', "'", json_encode($arg)) . ')';
                 $url="extension.raw.php?".
                         http_build_query(array (
                         'gDossier'=>Dossier::id()
@@ -265,7 +265,7 @@ class Rapav_Listing
             'id' => $this->data->l_id,
             'cin' => 'listing_tb_id',
             'cout' => 'listing_mod_div');
-        $json = 'listing_modify(' . str_replace('"', "'", json_encode($arg)) . ')';
+        $json = 'listing_modify(' . noalyss_str_replace('"', "'", json_encode($arg)) . ')';
         $button->javascript = $json;
 
 
@@ -298,7 +298,7 @@ class Rapav_Listing
             'ac' => $_REQUEST['ac'],
             'pc' => $_REQUEST['plugin_code'])
         );
-        $arg = str_replace('"', "'", $arg);
+        $arg = noalyss_str_replace('"', "'", $arg);
         $button->javascript = 'listing_detail_add(' . $arg . ')';
         echo $button->input();
     }

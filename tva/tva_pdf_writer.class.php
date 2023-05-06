@@ -108,7 +108,7 @@ class TVA_Pdf_Writer extends \Pdf
                         {
                             $this->write_cell(15, 8, "");
                         }
-                        $txt=str_replace("|>", "", $row['fd_label']);
+                        $txt=noalyss_str_replace("|>", "", $row['fd_label']);
                         $pos=145-($nb_space*15);
                         $this->write_cell($pos, 5, $txt);
                         $this->write_cell(40, 5, nbm($this->form->$attr,2), 0, 0, 'R');
@@ -185,14 +185,14 @@ class TVA_Pdf_Writer extends \Pdf
         
         $file_name=sprintf("tva-%s-%s-%s.pdf",$this->form->tva_name,$this->form->exercice,$this->form->periode_dec);
         
-        $file_name=str_replace(";", "", $file_name);
-        $file_name=str_replace("/", "", $file_name);
-        $file_name=str_replace(":", "", $file_name);
-        $file_name=str_replace("*", "", $file_name);
-        $file_name=str_replace(" ", "_", $file_name);
-        $file_name=str_replace(">", "", $file_name);
-        $file_name=str_replace("<", "", $file_name);
-        $file_name=str_replace("?", "", $file_name);
+        $file_name=noalyss_str_replace(";", "", $file_name);
+        $file_name=noalyss_str_replace("/", "", $file_name);
+        $file_name=noalyss_str_replace(":", "", $file_name);
+        $file_name=noalyss_str_replace("*", "", $file_name);
+        $file_name=noalyss_str_replace(" ", "_", $file_name);
+        $file_name=noalyss_str_replace(">", "", $file_name);
+        $file_name=noalyss_str_replace("<", "", $file_name);
+        $file_name=noalyss_str_replace("?", "", $file_name);
         $file_name=strtolower($file_name);
         return $file_name;
     }

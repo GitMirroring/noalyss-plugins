@@ -144,7 +144,7 @@ if (isset($_GET['confirm']))
 				{
 					$cn->exec_sql("insert into tmp_pcmn(pcm_val,pcm_lib,pcm_val_parent,pcm_type) values ($1,$2,$3,$4)", array(
 						$row[0],
-						utf8_encode($row[1]),
+                        mb_convert_encoding($row[1],'UTF-8','ISO8859-1'),
 						$row[2],
 						$row[3])
 					);

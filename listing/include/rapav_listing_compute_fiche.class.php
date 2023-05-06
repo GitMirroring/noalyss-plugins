@@ -310,17 +310,17 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                 {
                     $replace = '&lt;&lt;' . $value['code'] . '&gt;&gt;';
                     $fmt_value = $value['value'];
-                    $fmt_value = str_replace('&', '&amp;', $fmt_value);
-                    $fmt_value = str_replace('<', '&lt;', $fmt_value);
-                    $fmt_value = str_replace('>', '&gt;', $fmt_value);
-                    $fmt_value = str_replace('"', '&quot;', $fmt_value);
-                    $fmt_value = str_replace("'", '&apos;', $fmt_value);
+                    $fmt_value = noalyss_str_replace('&', '&amp;', $fmt_value);
+                    $fmt_value = noalyss_str_replace('<', '&lt;', $fmt_value);
+                    $fmt_value = noalyss_str_replace('>', '&gt;', $fmt_value);
+                    $fmt_value = noalyss_str_replace('"', '&quot;', $fmt_value);
+                    $fmt_value = noalyss_str_replace("'", '&apos;', $fmt_value);
                 } else
                 {
                     $replace = '<<' . $value['code'] . '>>';
                     $fmt_value = $value['value'];
                 }
-                $buffer = str_replace($replace, $fmt_value, $buffer);
+                $buffer = noalyss_str_replace($replace, $fmt_value, $buffer);
             }
             // write to output
             fwrite($ofile, $buffer);
@@ -449,11 +449,11 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                         {
                             $replace = '&lt;&lt;' . $value2['key'] . '&gt;&gt;';
                             $fmt_value = $value2['value'];
-                            $fmt_value = str_replace('&', '&amp;', $fmt_value);
-                            $fmt_value = str_replace('<', '&lt;', $fmt_value);
-                            $fmt_value = str_replace('>', '&gt;', $fmt_value);
-                            $fmt_value = str_replace('"', '&quot;', $fmt_value);
-                            $fmt_value = str_replace("'", '&apos;', $fmt_value);
+                            $fmt_value = noalyss_str_replace('&', '&amp;', $fmt_value);
+                            $fmt_value = noalyss_str_replace('<', '&lt;', $fmt_value);
+                            $fmt_value = noalyss_str_replace('>', '&gt;', $fmt_value);
+                            $fmt_value = noalyss_str_replace('"', '&quot;', $fmt_value);
+                            $fmt_value = noalyss_str_replace("'", '&apos;', $fmt_value);
                         } else
                         {
                             $replace = '<<' . $value2['key'] . '>>';
@@ -480,7 +480,7 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                             $replace = '<<' . $value2['key'] . '>>';
                             $fmt_value = "";
                         }
-                        $buffer = str_replace($replace, $fmt_value, $buffer);
+                        $buffer = noalyss_str_replace($replace, $fmt_value, $buffer);
                 }
             }
             // write to output

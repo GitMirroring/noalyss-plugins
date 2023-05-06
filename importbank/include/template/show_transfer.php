@@ -83,16 +83,16 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
           Check for duplicate, valid date, amount ....
          */
         // replace + sign
-        $amount = str_replace('+', '', $amount);
+        $amount = noalyss_str_replace('+', '', $amount);
 
         // remove space
-        $amount = str_replace(' ', '', $amount);
+        $amount = noalyss_str_replace(' ', '', $amount);
         $amount=preg_replace( '/[^[:print:]]/', '',$amount);
         if ($format_bank->sep_thousand != '')
-            $amount = str_replace($athousand[$format_bank->sep_thousand]['label'],
+            $amount = noalyss_str_replace($athousand[$format_bank->sep_thousand]['label'],
                 '', $amount);
         if ($adecimal[$format_bank->sep_decimal] <> '.')
-            $amount = str_replace($adecimal[$format_bank->sep_decimal]['label'],
+            $amount = noalyss_str_replace($adecimal[$format_bank->sep_decimal]['label'],
                 '.', $amount);
 
         try {
@@ -254,10 +254,10 @@ $nb_col->value = ($nb_col->value == '') ? $max : $nb_col->value;
                         $header->selected = 3;
                         break;
                     case 4:
-                        $third = utf8_encode($array_row[$i]);
+                        $third =  mb_convert_encoding($array_row[$i],'UTF-8','ISO8859-1');
                         break;
                     case 5:
-                        $extra = utf8_encode($array_row[$i]);
+                        $extra = mb_convert_encoding($array_row[$i],'UTF-8','ISO8859-1');
                         break;
 
                 }

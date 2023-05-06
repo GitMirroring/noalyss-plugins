@@ -72,18 +72,18 @@ class Transform_Client extends Intervat_Client_SQL
     }
     private function correct_comment()
     {
-        $this->c_vatnumber=str_replace('BE','',$this->c_vatnumber);
-        $this->c_vatnumber=str_replace(',','',$this->c_vatnumber);
-        $this->c_vatnumber=str_replace('.','',$this->c_vatnumber);
-        $this->c_vatnumber=str_replace('-','',$this->c_vatnumber);
-        $this->c_vatnumber=str_replace(' ','',$this->c_vatnumber);
+        $this->c_vatnumber=noalyss_str_replace('BE','',$this->c_vatnumber);
+        $this->c_vatnumber=noalyss_str_replace(',','',$this->c_vatnumber);
+        $this->c_vatnumber=noalyss_str_replace('.','',$this->c_vatnumber);
+        $this->c_vatnumber=noalyss_str_replace('-','',$this->c_vatnumber);
+        $this->c_vatnumber=noalyss_str_replace(' ','',$this->c_vatnumber);
     }
     private function correct_amount()
     {
-        $this->c_amount_novat=  str_replace(',', '.', $this->c_amount_novat);
-        $this->c_amount_vat=  str_replace(',', '.', $this->c_amount_vat);
-        $this->c_amount_novat=  str_replace('+', '', $this->c_amount_novat);
-        $this->c_amount_vat=  str_replace('+', '', $this->c_amount_vat);
+        $this->c_amount_novat=  noalyss_str_replace(',', '.', $this->c_amount_novat);
+        $this->c_amount_vat=  noalyss_str_replace(',', '.', $this->c_amount_vat);
+        $this->c_amount_novat=  noalyss_str_replace('+', '', $this->c_amount_novat);
+        $this->c_amount_vat=  noalyss_str_replace('+', '', $this->c_amount_vat);
     }
     function set_comment()
     {

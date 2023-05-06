@@ -95,16 +95,16 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
              */
             $amount = $array_row[$i];
             // replace + sign
-            $amount = str_replace('+', '', $amount);
+            $amount = noalyss_str_replace('+', '', $amount);
 
             // remove space
-            $amount = str_replace(' ', '', $amount);
+            $amount = noalyss_str_replace(' ', '', $amount);
             $amount=preg_replace( '/[^[:print:]]/', '',$amount);
 
             if ($thousand_format != '')
-                $amount = str_replace($thousand_format, '', $amount);
+                $amount = noalyss_str_replace($thousand_format, '', $amount);
             if ($decimal_format <> '.')
-                $amount = str_replace($decimal_format, '.', $amount);
+                $amount = noalyss_str_replace($decimal_format, '.', $amount);
             if (isNumber($amount) == 0) {
                 $msg .= " $and " . _('Montant incorrect');
                 $and = "&";

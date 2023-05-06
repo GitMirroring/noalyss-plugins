@@ -38,7 +38,7 @@ $http=new \HttpInput();
             'id' => $row['l_id'],
             'cin' => 'listing_definition_id',
             'cout' => 'listing_definition_div_id');
-        $json = 'listing_definition(' . str_replace('"', "'", json_encode($arg)) . ')';
+        $json = 'listing_definition(' . noalyss_str_replace('"', "'", json_encode($arg)) . ')';
         
         $arg2=array(
             'gDossier' => $dossier,
@@ -47,7 +47,7 @@ $http=new \HttpInput();
             'id' => $row['l_id'],
             'cin' => 'listing_detail_id',
             'cout' => 'listing_detail_id');
-        $modify = 'listing_modify('.str_replace('"',"'",  json_encode($arg2).')');
+        $modify = 'listing_modify('.noalyss_str_replace('"',"'",  json_encode($arg2).')');
         $url_document="extension.raw.php?".http_build_query(array(
             'gDossier' => $dossier,
             'ac' =>$ac,

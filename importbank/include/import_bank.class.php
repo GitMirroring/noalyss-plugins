@@ -357,7 +357,7 @@ class Import_Bank
 					      $row->amount,$j_jrnx_id);
 
                 // insert rapt
-                if (trim($row->tp_rec)!='')
+                if (noalyss_trim($row->tp_rec)!='')
                 {
                     $acc_reconc=new Acc_Reconciliation($cn);
                     $acc_reconc->set_jr_id($jr_id);
@@ -868,7 +868,7 @@ class Import_Bank
          $p_code=preg_replace('/[^[:print:]]/', '',$p_code);
          switch ($p_code) {
              case 0:
-                 $return = utf8_encode($p_string);
+                 $return=mb_convert_encoding($p_string,'UTF-8','ISO8859-1,CP1252');
                  $return = iconv("UTF-8", "UTF-8//TRANSLIT", $return);
                  return $return;
                  break;

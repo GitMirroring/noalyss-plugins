@@ -464,18 +464,18 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                 {
                     $replace='&lt;&lt;'.$value['code'].'&gt;&gt;';
                     $fmt_value=$value['value'];
-                    $fmt_value=str_replace('&', '&amp;', $fmt_value);
-                    $fmt_value=str_replace('<', '&lt;', $fmt_value);
-                    $fmt_value=str_replace('>', '&gt;', $fmt_value);
-                    $fmt_value=str_replace('"', '&quot;', $fmt_value);
-                    $fmt_value=str_replace("'", '&apos;', $fmt_value);
+                    $fmt_value=noalyss_str_replace('&', '&amp;', $fmt_value);
+                    $fmt_value=noalyss_str_replace('<', '&lt;', $fmt_value);
+                    $fmt_value=noalyss_str_replace('>', '&gt;', $fmt_value);
+                    $fmt_value=noalyss_str_replace('"', '&quot;', $fmt_value);
+                    $fmt_value=noalyss_str_replace("'", '&apos;', $fmt_value);
                 }
                 else
                 {
                     $replace='<<'.$value['code'].'>>';
                     $fmt_value=$value['value'];
                 }
-                $buffer=str_replace($replace, $fmt_value, $buffer);
+                $buffer=noalyss_str_replace($replace, $fmt_value, $buffer);
             }
             // write to output
             fwrite($ofile, $buffer);
@@ -904,7 +904,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
          if ( $p_escape == TRUE )
          {
             $title=mb_strtolower($title, 'UTF-8');
-            $title=str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
+            $title=noalyss_str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
          }
          return $title;
  
@@ -1298,12 +1298,12 @@ class Rapav_dd_Compute extends Rapav_Declaration_Detail
         foreach ($tmp as $piece)
         {
             // Find the code in the database
-            $search=str_replace('[', '', $piece);
-            $search=str_replace(']', '', $search);
+            $search=noalyss_str_replace('[', '', $piece);
+            $search=noalyss_str_replace(']', '', $search);
             $value=$cn->get_value('select coalesce(sum(dr_amount),0) as value
 				from rapport_advanced.declaration_row where d_id=$1 and dr_code=$2', array($this->d_id, $search));
             $value="(".$value.")";
-            $formula=str_replace($piece, $value, $formula);
+            $formula=noalyss_str_replace($piece, $value, $formula);
         }
         eval('$amount = '.$formula.';');
         //

@@ -194,7 +194,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
             $form_param=new formulaire_param_sql($p_array['p_id'][$i]);
             $form_param->p_code=(trim($p_array['p_code'][$i])!="")?$p_array['p_code'][$i]:RAPAV_Formulaire::generate_code();
             // remove space from p_code
-            $form_param->p_code=str_replace(' ', "", $form_param->p_code);
+            $form_param->p_code=noalyss_str_replace(' ', "", $form_param->p_code);
 
             $form_param->p_libelle=trim($p_array['p_libelle'][$i]);
             if ($form_param->p_libelle=='')
@@ -401,7 +401,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
         $form=new formulaire_sql($p_id);
         $form->load();
         $title=mb_strtolower($form->f_title, 'UTF-8');
-        $title=str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
+        $title=noalyss_str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
 
         $out=fopen("php://output", "w");
         header('Pragma: public');
@@ -570,12 +570,12 @@ class RAPAV_Formulaire extends Formulaire_Sql
      */
     static  function normalize_filename($p_filename)
     {
-        $result=str_replace(["à","â","ä"],"a",$p_filename);
-        $result=str_replace(["é","è","ë","ê"],"e",$result);
-        $result=str_replace(["ù","ü","û"],"u",$result);
-        $result=str_replace(["ô","ö"],"o",$result);
-        $result=str_replace("ç","c",$result);
-        $result=str_replace(" ","_",$result);
+        $result=noalyss_str_replace(["à","â","ä"],"a",$p_filename);
+        $result=noalyss_str_replace(["é","è","ë","ê"],"e",$result);
+        $result=noalyss_str_replace(["ù","ü","û"],"u",$result);
+        $result=noalyss_str_replace(["ô","ö"],"o",$result);
+        $result=noalyss_str_replace("ç","c",$result);
+        $result=noalyss_str_replace(" ","_",$result);
         return $result;
     }
 

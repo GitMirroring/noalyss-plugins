@@ -418,7 +418,7 @@ class RAPAV_Listing_Compute
     function to_csv()
     {
         $title = mb_strtolower($this->listing->data->l_name, 'UTF-8');
-        $title = str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
+        $title = noalyss_str_replace(array('/', '*', '<', '>', '*', '.', '+', ':', '?', '!', " ", ";"), "_", $title);
 
         $out = fopen("php://output", "w");
         header('Pragma: public');

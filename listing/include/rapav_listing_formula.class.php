@@ -490,8 +490,8 @@ class RAPAV_Formula_Compute extends RAPAV_Listing_Formula
         foreach ($tmp as $piece)
         {
             // Find the code in the database
-            $search = str_replace('[', '', $piece);
-            $search = str_replace(']', '', $search);
+            $search = noalyss_str_replace('[', '', $piece);
+            $search = noalyss_str_replace(']', '', $search);
             $value = $cn->get_value('select coalesce(sum(ld_value_numeric),0) as value
 				from 
                                     rapport_advanced.listing_compute_detail as ld
@@ -502,7 +502,7 @@ class RAPAV_Formula_Compute extends RAPAV_Listing_Formula
                                 and lp.lp_code=$2
                                 and lf.f_id = $3
                                 ', array($this->detail->lc_id, $search, $this->fiche->f_id));
-            $formula = str_replace($piece, $value, $formula);
+            $formula = noalyss_str_replace($piece, $value, $formula);
            
         }
         /** Protect against division by zero */

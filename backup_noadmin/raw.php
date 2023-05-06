@@ -44,8 +44,8 @@ else if (defined("phpcompta_user"))
 }
 $dos_id=Dossier::id();
 $name=Dossier::name($dos_id);
-$filename=  str_replace(array('/','\\' ,'<','>','"','[',']',':','*',' ','{','}','&'),'_', $name);
-$filename=  str_replace("__", "_", $filename);
+$filename=  noalyss_str_replace(array('/','\\' ,'<','>','"','[',']',':','*',' ','{','}','&'),'_', $name);
+$filename=  noalyss_str_replace("__", "_", $filename);
 $filename.="-".date('Ymd');
 $database=domaine."dossier".$dos_id;
 $args=" -Fc -Z9 --no-owner -p ".$port." ".$database;

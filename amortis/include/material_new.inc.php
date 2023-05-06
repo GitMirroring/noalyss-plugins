@@ -40,6 +40,6 @@ if ( $err == "")  {
     $ac->input();
 } else {
     include 'material_add.inc.php';
-    $err=str_replace("\n", "<br>", $err);
+    $err=noalyss_str_replace("\n", "<br>", $err);
     echo '<span class="error">'.$err.'</div>';
 }
