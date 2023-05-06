@@ -534,6 +534,11 @@ class RAPAV_Listing_Compute
             $fiche = $ofiche->next($r_fiche, $i);
             $file = $dirname . '/' . $fiche->lf_filename;
             $cn->lo_export($fiche->lf_lob, $file);
+            // also the PDF file
+            if (! empty($fiche->lf_pdf_filename) && ! empty ($fiche->lf_pdf)) {
+                $file = $dirname . '/' . $fiche->lf_pdf_filename;
+                $cn->lo_export($fiche->lf_pdf, $file);
+            }
         }
         $zip = new Zip_Extended;
         $file_download = $_ENV['TMP'].'/all_document-' . microtime(true) . ".zip";
