@@ -25,15 +25,19 @@
  * @see from RAPAV_Listing::display_condition
  * @param $a_condition , $nb_condition
  */
-
+$http=new HttpInput();
 ?>
 <ul style="padding-left: 2px">
     <?php for ($i=0;$i < $nb_condition ; $i++):?>
     <li>
         
-       <?php $msg= $a_condition[$i]['lp_code']." ".RAPAV_Condition::$a_operator[$a_condition[$i]['c_operator']]['label']." ".$a_condition[$i]['c_value'] ;
-       echo HtmlInput::anchor($msg, "",sprintf("onclick=\"listing_condition_input('%s','%s','%s','%s','%s')\"",
-                $_REQUEST['plugin_code'],$_REQUEST['ac'],$_REQUEST['gDossier'],$p_listing_id,$a_condition[$i]['id']));
+       <?php
+       $msg= $a_condition[$i]['lp_code']." ".
+           RAPAV_Condition::$a_operator[$a_condition[$i]['c_operator']]['label']." ".$a_condition[$i]['c_value'] ;
+       echo HtmlInput::anchor($msg, ""
+           ,sprintf("onclick=\"listing_condition_input('%s','%s','%s','%s','%s')\"",
+                $http->request('plugin_code'),$http->request('ac'),$http->request('gDossier'),
+               $p_listing_id,$a_condition[$i]['id']));
        
        ?>
        <?php

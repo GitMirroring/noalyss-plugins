@@ -1253,7 +1253,9 @@ function js_include_follow_save()
 function listing_condition_input(plugin_code,ac,dossier,l_id,lc_id)
 {
     waiting_box();
-    var param = {'gDossier':dossier,'plugin_code':plugin_code,'act':'listing_condition_input','l_id':l_id,'lc_id':lc_id};
+    var param = {'gDossier':dossier,'plugin_code':plugin_code,
+        'act':'listing_condition_input','l_id':l_id,'lc_id':lc_id
+    ,'ac':ac};
     new Ajax.Request('ajax.php',
     {
         parameters:param,
