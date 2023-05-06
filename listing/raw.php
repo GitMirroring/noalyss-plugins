@@ -26,22 +26,24 @@
  */
 require_once 'include/rapav_listing_compute_fiche.class.php';
 require_once 'include/rapav_listing_compute.class.php';
-
-extract($_REQUEST, EXTR_SKIP);
+global $cn;
+$http=new HttpInput();
+$act=$http->request("act");
 if ($act == 'export_listing_csv')
 {
    $decl = new RAPAV_Listing_Compute();
-   $decl->load($lc_id);
+   $decl->load($http->request("lc_id","number"));
    $decl->to_csv();
    exit();
 }
+
 /**
  * Show generated file
  */
 if ($act=="show_file")
 {
         $decl = new RAPAV_Listing_Compute_Fiche();
-	$decl->lf_id = $lf_id;
+	$decl->lf_id = $http->request("lf_id","number");
 	$decl->load();
 
 	$cn->start();
@@ -88,7 +90,7 @@ if ($act=="show_file")
 if ($act=="show_pdf")
 {
         $decl = new RAPAV_Listing_Compute_Fiche();
-	$decl->lf_id = $lf_id;
+	$decl->lf_id = $http->request("lf_id","number");
 	$decl->load();
 
 	$cn->start();
@@ -132,17 +134,22 @@ if ($act=="show_pdf")
 if ($act == 'export_download_all')
 {
     $compute = new RAPAV_Listing_compute();
-    $compute->load($_GET['lc_id']);
+    $compute->load($http->request("lc_id","number"));
     $filename = $compute->create_zip();
-    if ($filename == "") exit();
+    $filename_send=($filename=="")?"vide.txt":$filename;
     ini_set('zlib.output_compression', 'Off');
     header("Pragma: public");
     header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
     header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
     header("Cache-Control: must-revalidate");
     header('Content-type: application/zip');
-    header('Content-Disposition: attachment;filename="' . $filename.'"' , FALSE);
+    header('Content-Disposition: attachment;filename="' . $filename_send.'"' , FALSE);
     header("Accept-Ranges: bytes");
+	if ( $filename == "") {
+		echo "";
+		return;
+	}
+
     $file = fopen($filename, 'r');
     while (!feof($file))
         echo fread($file, 8192);
@@ -154,7 +161,7 @@ if ($act == 'export_download_all')
 if ( $act=='downloadTemplateListing')
 {
         require_once 'include/rapav_listing.class.php';
-        $id=HtmlInput::default_value_get('id',0);
+        $id=$http->request("id","number",0);
         
             
         $obj=new Rapav_Listing($id);
