@@ -37,7 +37,7 @@ require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 /**
  * @brief Manage the table amortissement.amortissement
  */
-class Amortissement_Sql extends Noalyss_SQL
+class Amortissement_Sql extends Table_Data_SQL
 {
     /* example private $variable=array("easy_name"=>column_name,"email"=>"column_name_email","val3"=>0); */
 
@@ -57,6 +57,7 @@ class Amortissement_Sql extends Noalyss_SQL
             , 'charge'=>'card_deb'
             , 'amorti'=>'card_cred'
             ,"a_prorata"=>'a_prorata'
+            ,"a_fraction_prorata"=>'a_fraction_prorata'
         );
         $this->type=array("a_id"=>"numeric",
             "f_id"=>"numeric"
@@ -70,6 +71,7 @@ class Amortissement_Sql extends Noalyss_SQL
             , 'card_deb'=>'numeric'
             , 'card_cred'=>'numeric'
             , 'a_prorata'=>'numeric'
+            , 'a_fraction_prorata'=>'numeric'
         );
         
         $this->date_format='DD.MM.YYYY';

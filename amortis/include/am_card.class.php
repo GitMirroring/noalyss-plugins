@@ -76,7 +76,8 @@ class Am_Card
     public function from_array($p_array)
     {
         global $cn;
-
+        $http = new HttpInput();
+        $http->set_array($p_array);
         $this->amortissement=new Amortissement_Sql($cn);
         $fiche=new Fiche($cn);
         $fiche->get_by_qcode($p_array['p_card']);
@@ -89,7 +90,8 @@ class Am_Card
         $this->amortissement->a_nb_year=$p_array['p_number'];
         $this->amortissement->a_date=$p_array['p_date'];
         $this->amortissement->a_visible=(isset($p_array['p_visible']))?$p_array['p_visible']:'Y';
-        $this->amortissement->a_prorata=HtmlInput::default_value("p_prorata", 12, $p_array);
+        $this->amortissement->a_prorata=$http->extract("p_prorata", "number");
+        $this->amortissement->a_fraction_prorata=$http->extract("p_fraction", "number");
 
         if ($p_array['type']==1)
         {
@@ -200,6 +202,10 @@ class Am_Card
         $p_prorata=new INum("p_prorata");
         $p_prorata->value=$this->amortissement->a_prorata;
         $p_prorata->readOnly=$readOnly;
+        
+        $p_fraction=new INum("p_fraction");
+        $p_fraction->value=$this->amortissement->a_fraction_prorata;
+        $p_fraction->readOnly=$readOnly;
 
         $p_deb=new IPoste('p_deb');
         $p_deb->set_attribute('jrn', 0);
@@ -251,7 +257,7 @@ class Am_Card
             $fiche_cred=new Fiche($cn, $this->amortissement->card_cred);
             $p_card_cred->value=$fiche_cred->get_quick_code();
         }
-        require_once('template/material_detail.php');
+        require_once 'template/material_detail.php';
     }
 
     /**
@@ -266,9 +272,16 @@ class Am_Card
         {
             $error_msg.=_('Année invalide')."\n";
         }
-        if (isNumber($_POST['p_prorata'])==0||$_POST['p_prorata']<0||$_POST['p_prorata']>12)
+        if (isNumber($_POST['p_prorata'])==0||$_POST['p_prorata']<0)
         {
             $error_msg.=_('Prorata 1ère année invalide')."\n";
+        }
+        if (isNumber($_POST['p_fraction'])==0||$_POST['p_fraction']<0 )
+        {
+            $error_msg.=_('Fraction Prorata année invalide')."\n";
+        }
+        if ( $_POST['p_fraction'] < isNumber($_POST['p_prorata'])) {
+            $error_msg.=_("Fraction supérieure au nombre de jours de l'exercice");
         }
         if (isNumber($_POST['p_number'])==null || $_POST['p_number'] > 99 )
         {

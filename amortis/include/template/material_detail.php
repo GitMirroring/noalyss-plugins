@@ -18,6 +18,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 echo HtmlInput::title_box(_("Modification de matériel"),"bxmat");
+\Noalyss\Dbg::echo_file(__FILE__);
 $http=new HttpInput();
 $plugin_code=$http->request('plugin_code');
 $dossier_id=$http->request('gDossier','number');
@@ -52,12 +53,20 @@ bcscale(2);
 </tr>
 <tr>
     <td>
-        <?=_("Prorata : Nombre de mois 1er exercice")?>
+        <?=_("Prorata : Nombre de mois (x/12) ou jour ( x/365) 1er exercice")?>
     </td>
     <td>
         <?=$p_prorata->input()?>
     </td>
 </tr>
+    <tr>
+        <td>
+            <?=_("Fraction")?>
+        </td>
+        <td>
+            <?=$p_fraction->input()?>
+        </td>
+    </tr>
 <tr>
     <td>
         <?=_("Poste comptable ou fiche")?>

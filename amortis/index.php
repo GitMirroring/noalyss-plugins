@@ -24,9 +24,12 @@ $version_plugin=SVNINFO;
 Extension::check_version(9000);
 $http=new HttpInput();
 $ac=$http->request("ac");
+$plugin_code=$http->request("plugin_code")
 ?>
 <script>
     const ac = '<?php echo $ac?>';
+    const plugin_code = '<?php echo $plugin_code; ?>';
+    const dossier_id = '<?php echo Dossier::id();?>';
 </script>
 <?php
 /*!\file
@@ -48,11 +51,15 @@ echo create_script($j);
 ?>
 <script>
 content[400]="<?=_("Filtrer sur quick-code, nom, date d'acquisition ou Année d'achat");?>";
-content[401]="<?=_("Nombre de mois sur la première année")?>";
+content[401]="<?=_("Nombre de mois ou jour sur la première année")?>";
+
 </script>
 <?php
-$url='?'.dossier::get().'&plugin_code='.$http->request('plugin_code').'&ac='.$http->request('ac');
-
+$url="?".http_build_query(array(
+        "gDossier"=>Dossier::id(),
+        "plugin_code"=>$plugin_code,
+        "ac"=>$ac
+    ));
 $cn=Dossier::connect();
 
 if ( $cn->exist_schema('amortissement') ==false )

@@ -17,8 +17,12 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+
 ?>
 <?php echo HtmlInput::title_box(_("Ajout de matériel"), $ctl);?>
+<?php
+\Noalyss\Dbg::echo_file(__FILE__);
+?>
 <form method="POST" id="amrt_add_material" onsubmit="confirm_new_material('amrt_add_material');return false;">
 <span style="text-align:center;display:block;font-size:2em" id="p_card_label"  >Nouveau matériel</span>
 <table>
@@ -77,20 +81,26 @@
 <tr>
 	<td>Nombre d'années amortissement</td>
 	<td><?php echo $p_number->input()?></td>
-</tr>
+</tr
+
 <tr>
     <td>Prorata<?= Icon_Action::infobulle(401)?></td>
-	<td> <?=$p_prorata->input()?></td>
+	<td> <?=$p_prorata->input()?>
+        <button class="smallbutton" onclick="amortz.compute_remaining_show();return false;"><?=_("Calcul jour")?></button>
+    </td>
 </tr>
-<tr>
-	<td></td>
-	<td></td>
-</tr>
-<tr>
-	<td></td>
-	<td></td>
-</tr>
+    <tr>
+        <td>
+            <?=_("Fraction prorata")?>
+            <span class="text-muted"><?=("sur 365 jours,12 mois, 1 an ou autre")?></span>
+        </td>
+        <td>
+            <?=$prorata_fraction->input()?>
+
+        </td>
+    </tr>
 </table>
+
 <p style="text-align: center">
 <?php 
 	echo HtmlInput::button('close',_('Annuler'),"onclick=\"removeDiv('$t')\"");
@@ -103,4 +113,5 @@
 ?>
 </p>
 </form>
-    
+
+

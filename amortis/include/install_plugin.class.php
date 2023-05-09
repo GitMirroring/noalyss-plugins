@@ -256,6 +256,7 @@ end;
    */
   function upgrade($p_dest)
   {
+      global $g_dir_amortiz;
       $this->cn->start();
       try {
       if ( $p_dest == 2 ) {
@@ -326,7 +327,9 @@ as
           $this->cn->exec_sql(' insert into amortissement.version values(6)');
           $this->cn->commit();
       }
-      
+      if ($p_dest ==  7){
+            $this->cn->execute_script( $g_dir_amortiz."/sql/upgrade7.sql");
+      }
       } catch (Exception $e) {
           record_log($e->getTraceAsString());
           $this->cn->rollback();

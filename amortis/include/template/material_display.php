@@ -17,6 +17,8 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <h2 class="info">Détail de matériel</h2>
 <span style="text-align:center;display:block;font-size:2em" id="p_card_label"  ><?php echo  $card->strAttribut(ATTR_DEF_NAME)?></span>

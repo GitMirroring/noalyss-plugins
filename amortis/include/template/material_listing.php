@@ -17,6 +17,7 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <br>
 Cherche <?php echo Icon_Action::infobulle(400)?> <?php echo HtmlInput::filter_table("list_amortissement","0,1,2,3,4",1)?>

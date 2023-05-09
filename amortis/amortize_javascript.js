@@ -266,3 +266,50 @@ var Amortize_Plugin={
         }
     }
 }
+var amortz={
+    /****
+     *@brief compute the days and month between 2 dates
+     */
+    compute_remaining_time:function() {
+        var p_purchase=$('p_purchase');
+        var from_date=$('p_start_exercice');
+        var to_date=$('p_end_exercice');
+        var error=0;
+        if ( check_date(from_date.value) == false ) {
+            from_date.addClassName("error");
+            error++;
+        } else {
+            from_date.removeClassName("error");
+        }
+        if ( check_date(p_purchase.value)  == false  ) {
+            p_purchase.addClassName("error");
+            error++;
+        } else {
+            p_purchase.removeClassName("error");
+        }
+        if ( check_date(to_date.value) == false ) {
+            to_date.addClassName("error");
+            error++;
+        } else {
+            to_date.removeClassName("error");
+        }
+        if (error > 0 ) return false;
+        new Ajax.Updater("info_prorata_div",
+            "ajax.php",
+            {
+                method:'get',
+                parameters:{gDossier:dossier_id,plugin_code:plugin_code,ac:ac,
+                    t:"info_prorata_div",
+                    op:"compute_remaining_time",
+                    from_date:from_date.value,to_date:to_date.value,purchase_date:p_purchase.value}
+            });
+        return false;
+    },
+    compute_remaining_show:function() {
+        try{
+            $('remaining_time_div').show();
+            $('p_purchase').value=$('amrt_date').value;
+        } catch(e) { console.error("amortiz_compute_remaining_show"+e.message)}
+        return false;
+    }
+}

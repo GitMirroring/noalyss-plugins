@@ -30,10 +30,11 @@ extract ($_REQUEST, EXTR_SKIP);
 $cn=Dossier::connect();
 $http=new HttpInput();
 
-$ctl=$t;
+$ctl=$http->request('t');
+$op=$http->request('op');
 $html=_('opération non trouvée');
 $extra='';
-$close=Icon_Action::close($t);
+$close=Icon_Action::close($ctl);
 $html=$close.$html;
 switch($op)
   {
@@ -85,6 +86,44 @@ switch($op)
       echo $concerne->input();
       return;
       break;
+    case 'compute_remaining_time':
+
+//ajax.php?gDossier=26&plugin_code=AMORTIS&ac=EXT%2FAMORTIS&t=info_prorata_div&op=compute_remaining_time&from_date=08.05.2023&to_date=08.05.2023&purchase_date=17.05.2023
+        $from_date=\DateTime::createFromFormat('d.m.Y',$http->get("from_date"));
+        $purchase_date=\DateTime::createFromFormat('d.m.Y',$http->get("purchase_date"));
+        $to_date=\DateTime::createFromFormat('d.m.Y',$http->get("to_date"));
+        if ( $from_date == false || $to_date == false || $purchase_date == false ) {
+            echo _("Désolé date invalide");
+            return;
+        }
+        // total days in exercice
+        $interval_exercice=$from_date->diff($to_date);
+        $total_day=$interval_exercice->format("%a")+1;
+
+        // remaining days until end of exercice
+        $interval_day=$purchase_date->diff($to_date);
+        $amortiz_day=$interval_day->format("%a")+1;
+
+        // total days in exercice
+        $total_month=$interval_exercice->format("%m")+1+(($interval_exercice->format('%y'))*12);
+        $amortiz_month=$interval_day->format("%m")+1+(($interval_day->format('%y'))*12);
+
+        echo h2(_("Jours"));
+        echo '<p>';
+        printf (_("Nombre de jours restants %s") , $amortiz_day);
+        echo '</p>';
+        echo '<p>';
+        printf (_("Nombre de jours exercice %s") , $total_day);
+        echo '</p>';
+        echo h2(_("Mois"));
+        echo '<p>';
+        printf (_("Nombre de mois restants %s") , $amortiz_month);
+        echo '</p>';
+        echo '<p>';
+        printf (_("Nombre de mois exercice %s") , $total_month);
+        echo '</p>';
+        return;
+        break;
   }
 $xml=escape_xml($html);
 if (headers_sent()) {

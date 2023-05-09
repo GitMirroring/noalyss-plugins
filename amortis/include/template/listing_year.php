@@ -17,8 +17,10 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+\Noalyss\Dbg::echo_file(__FILE__);
+global $year,$cn,$array;
 ?>
-<h2 class="info">Liste  pour <?php echo $year?></h2>
+<h2 class="info">Liste  pour <?php echo $year;?></h2>
 <style>
 @PAGE landscape {size: landscape;}
 TABLE {PAGE: landscape;}
@@ -75,10 +77,13 @@ for ($i=0;$i < count($array) ; $i++):
 	echo td(nbm($amortize),'style="text-align:right"');
 		echo td(nbm($pct),'style="text-align:right"');
 	echo td(nbm($toamortize),'style="text-align:right"');
-echo '</tr>';
+    ?>
+    </tr>
+<?php
 endfor;
 ?>
 <tr class="highlight">
+    <tfoot>
 <td></td>
 <td></td>
 <td></td>
@@ -97,6 +102,7 @@ endfor;
 </td>
 
 </tfoot>
+</tr>
 </table>
 <hr>
 <table class="result" style="width:50%;margin-left:25%">

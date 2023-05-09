@@ -17,6 +17,7 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <div class="content" style="width:80%;margin-left:10%">
 <!-- <h2 class="info">Historique</h2> -->

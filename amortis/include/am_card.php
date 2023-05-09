@@ -46,3 +46,26 @@ echo $good->listing($ck->selected);
 
 echo $but->input();
 echo '</div>';
+?>
+
+<div id="remaining_time_div" class="inner_box" style="top:20%;width:50rem;z-index:12;display: none;">
+
+    <?php
+    require_once "utility.class.php";
+    echo HtmlInput::title_box(_("Calcul jours"),"remaining_time_div","hide");
+    ?>
+    <div style="padding: 1rem">
+
+    <?php
+    Noalyss\Amortiz\Utility::display_compute_time();
+    ?>
+    <div style="text-align: center">
+
+        <?php
+    echo \HtmlInput::button_hide("remaining_time_div");
+    ?>
+    </div>
+
+    </div>
+
+</div>

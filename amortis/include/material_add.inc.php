@@ -23,6 +23,9 @@
 /*!\file
  * \brief add material
  */
+
+global $cn;
+
 $date=new IDate('p_date');
 $p_year=new INum('p_year');
 $p_number=new INum('p_number');
@@ -56,7 +59,11 @@ else
     $p_date->value=$http->post('p_date',"string","");
     $p_year->value=$http->post('p_year',"string","");
     $p_number->value=$http->post('p_number',"string","");
-    $p_prorata->value=$http->post('p_prorata',"string","12");
+    $p_prorata->value=$http->post('p_prorata',"string","365");
+    $p_prorata->prec=0;
+
+    $prorata_fraction=new INum("p_fraction");
+    $prorata_fraction->value=365;
 
     $p_card->set_attribute('typecard',$list);
     $p_card->set_attribute('label','p_card_label');
@@ -108,6 +115,8 @@ else
     $select_type->selected=$http->post('type',"string",'-1');
     
     $select_type->javascript=' onchange = "show_selected_material(this);"';
+
+
     require_once ('template/material_add.php');
   ?>
     <script>
