@@ -29,10 +29,10 @@ class RAPAV_Condition
 {
     private $data;
     static $a_operator = array(
-        array("value"=>0,"label"=>'='),
-        array("value"=>1,"label"=>'>='),
-        array("value"=>2,"label"=>'<='),
-        array("value"=>3,"label"=>'<>')
+        array("value"=>0,"label"=>'=',"op"=>"="),
+        array("value"=>1,"label"=>'&le;',"op"=>"<="),
+        array("value"=>2,"label"=>'&ge;',"op"=>">="),
+        array("value"=>3,"label"=>'&ne;',"op"=>"<>")
     );
     var $formula_type;
     function __construct($p_id=-1)
@@ -158,7 +158,7 @@ class RAPAV_Condition
        require $g_listing_home.'/template/display_condition.php';
     }
     /**
-     * Delete the row which do not match the given condition. So we 
+     * @brief Delete the row which do not match the given condition. So we
      * @global type $cn
      * @param type $p_listing_compute_id
      * @return type
@@ -181,10 +181,11 @@ class RAPAV_Condition
             join rapport_advanced.listing_condition as lc on (lcd.lp_id=lc.lp_id)
             where
             ld_value_text is not null
-            and not ( upper(coalesce(ld_value_text,'')) ".$operator[$i]['label']." upper(c_value) )
+            and not ( upper(coalesce(ld_value_text,'')) ".$operator[$i]['op']." upper(c_value) )
             and c_operator = $2
             and lcd.lc_id = $1 
             )",array($p_listing_compute_id,$operator[$i]['value']));
+
             // Keep the amount
             $cn->exec_sql(" delete 
                 from rapport_advanced.listing_compute_fiche 
@@ -196,7 +197,7 @@ class RAPAV_Condition
             join rapport_advanced.listing_condition as lc on (lcd.lp_id=lc.lp_id)
             where
             ld_value_numeric is not null
-            and not ( coalesce(ld_value_numeric,0) ".$operator[$i]['label']." c_value::float )
+            and not ( coalesce(ld_value_numeric,0) ".$operator[$i]['op']." c_value::float )
             and c_operator = $2
             and lcd.lc_id = $1 
             )",array($p_listing_compute_id,$operator[$i]['value']));
@@ -212,7 +213,7 @@ class RAPAV_Condition
             where
             ld_value_date is not null
             and c_value ~ E'^\\\\d{2}.\\\\d{2}.\\\\d{4}'
-            and not ( ld_value_date ".$operator[$i]['label']." to_date(c_value,'DD.MM.YYYY') )
+            and not ( ld_value_date ".$operator[$i]['op']." to_date(c_value,'DD.MM.YYYY') )
             and c_operator = $2
             and lcd.lc_id = $1 
             )",array($p_listing_compute_id,$operator[$i]['value']));
