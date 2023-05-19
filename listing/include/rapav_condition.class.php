@@ -30,9 +30,9 @@ class RAPAV_Condition
     private $data;
     static $a_operator = array(
         array("value"=>0,"label"=>'='),
-        array("value"=>1,"label"=>'&ge;'),
-        array("value"=>2,"label"=>'&le;'),
-        array("value"=>3,"label"=>'&ne;')
+        array("value"=>1,"label"=>'>='),
+        array("value"=>2,"label"=>'<='),
+        array("value"=>3,"label"=>'<>')
     );
     var $formula_type;
     function __construct($p_id=-1)
