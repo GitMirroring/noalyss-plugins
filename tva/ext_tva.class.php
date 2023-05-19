@@ -399,7 +399,7 @@ class Ext_Tva extends Ext_Tva_Gen
 
         $array = array(
             array("javascript:void(0)", _("Ecriture comptable"), _("Création de l'écriture comptable"), 1, $js_record),
-            array("javascript:void(0)", _("Générer fichier"), _("Création du fichier xml"), 2),
+         /*   array("javascript:void(0)", _("Générer fichier"), _("Création du fichier xml"), 2),*/
             array("javascript:void(0)", _("Effacement déclaration"), _("Effacement déclaration"), 3, $js_remove),
             array("extension.raw.php?" . http_build_query(['gDossier' => $dossier,
                     "ac" => $ac,
