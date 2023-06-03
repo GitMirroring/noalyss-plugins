@@ -26,6 +26,11 @@ if ( $id != -1 )
     echo HtmlInput::submit("listing_clone", _("Cloner"));
     echo '</li>';
 }
+
+echo '<li >';
+echo HtmlInput::button_close($cout);
+echo '</li>';
+
 echo '</ul>';
 echo '</p>';
 echo '</form>';

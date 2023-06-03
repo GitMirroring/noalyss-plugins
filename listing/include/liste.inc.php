@@ -1,6 +1,7 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+$http=new \HttpInput();
 ?>
 <div class="content" id="listing_definition_div_id">
     <?php
@@ -14,13 +15,13 @@
     /**
      * if cloning request
      */
+    $listing_id=$http->request("l_id","number",0);
     if ( isset ($_POST['listing_clone']) )
     {
-        $l_id=HtmlInput::default_value_post('l_id',0);
-        if ($l_id == 0 ) 
+        if ($listing_id == 0 )
             throw new Exception('Invalide');
         
-        $old=new Rapav_Listing($l_id);
+        $old=new Rapav_Listing($listing_id);
         $new = $old->make_clone();
         $new->display();
         echo '<p>';
@@ -33,7 +34,7 @@
      */
     if (isset($_POST['listing_add_sb']))
     {
-        $new = new Rapav_Listing($_POST['l_id']);
+        $new = new Rapav_Listing($listing_id);
         if (!isset($_POST['remove']))
         {
             $new->save($_POST);

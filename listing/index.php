@@ -80,9 +80,9 @@ switch ($sa)
 	case 'hi':
 		$def = 3;
 		break;
-        case 'li':
-                $def=0;
-                break;
+	case 'li':
+		$def=0;
+		break;
 }
 
 $cn = Dossier::connect();

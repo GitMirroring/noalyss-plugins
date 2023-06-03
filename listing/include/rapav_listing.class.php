@@ -93,8 +93,8 @@ class Rapav_Listing
             $name->value = $this->data->l_name;
             $description->value = $this->data->l_description;
             $fichedef->selected = $this->data->fd_id;
-            $ck = new ICheckBox('remove');
-            $str_remove = " Cochez pour effacer " . $ck->input();
+            $ck = new ICheckBox('remove',1);
+            $str_remove = _('Cocher pour effacer ce listing') . $ck->input();
             // If there is a file
             if ($this->data->l_filename != "")
             {
@@ -238,10 +238,11 @@ class Rapav_Listing
             $cn->start();
             $this->remove_modele();
             $this->data->delete();
+            $cn->commit();
         } catch (Exception $e)
         {
             $cn->rollback();
-            throw $ex;
+            throw $e;
         }
     }
 
@@ -348,6 +349,10 @@ class Rapav_Listing
             $cn->start();
             //insert RAPAV Listing
             $new=new RAPAV_Listing_SQL($this->data->l_id);
+            $name=$new->get("l_name")." clone";
+            $new->set("l_name",$name);
+            $description=sprintf("clone %s",date('d.m.y H:i'),$new->get("l_description"));
+            $new->set("l_description",$description);
             $new->l_id=-1;
             $new->save();
 
@@ -418,7 +423,8 @@ class Rapav_Listing
         } catch(Exception $e) {
             echo _('Clonage impossible');
             $cn->rollback();
-            return null;
+            echo $e->getMessage();
+
         }
         
     }

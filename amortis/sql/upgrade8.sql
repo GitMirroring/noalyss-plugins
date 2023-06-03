@@ -1,6 +1,6 @@
 begin;
 
-drop function public.amortissement_ins();
+drop function if exists public.amortissement_ins();
 
 create or replace function amortissement.amortissement_ins() returns trigger
     language plpgsql

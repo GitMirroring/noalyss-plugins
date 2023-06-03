@@ -41,6 +41,9 @@
     </tr>
 
 </table>
+<p class="notice">
+
 <?php
 echo $str_remove;
 ?>
+</p>
