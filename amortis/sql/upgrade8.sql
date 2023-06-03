@@ -58,7 +58,7 @@ end;
 
 $$;
 
-comment on function amortissement_ins() is 'Fill the table amortissement_detail after an insert';
+comment on function amortissement.amortissement_ins() is 'Fill the table amortissement_detail after an insert';
 
 insert into amortissement.version values (8);
 commit;
