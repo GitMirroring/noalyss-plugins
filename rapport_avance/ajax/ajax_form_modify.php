@@ -74,7 +74,7 @@ $form=new \rapav\RAPAV_Formulaire($f_id);
             </span>
             <span class="span_rapav_template" style="display:inline">
                 <?php
-                if (trim($form->f_filename)!="")
+                if (noalyss_trim($form->f_filename)!="")
                 {
                     echo $form->anchor_document();
                     echo '<span style="font-size:130%">';
@@ -92,7 +92,7 @@ $form=new \rapav\RAPAV_Formulaire($f_id);
                 ?>
             </span>
             <?php
-            if (trim($form->f_filename) != "")
+            if (noalyss_trim($form->f_filename) != "")
             {
                 echo    '<span id="rapav_new_file" style="display:none">';
                 $file=new \IFile("rapav_template");

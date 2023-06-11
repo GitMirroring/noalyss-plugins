@@ -428,13 +428,15 @@ class RAPAV_Formulaire extends Formulaire_Sql
     }
 
     /**
-     * Import a form from a file , usually in CSV
+     * @brief Import a form from a file , usually in CSV
      * @global  $cn
      * @param string filename
+     * @returns \Formulaire_SQL
      */
     static function import($filename)
     {
         global $cn;
+        static $is_prepare = false;
         $in=fopen($filename, "r");
         $cn->start();
         try
@@ -502,9 +504,14 @@ class RAPAV_Formulaire extends Formulaire_Sql
             $array=$cn->get_array("select p_id,p_code,p_libelle,p_order,f_id,t_id from rapport_advanced.restore_formulaire_param where f_id=$1",
                     array($form->f_id));
             // Prepare stmt for the details
-            $cn->prepare('detail',
-                    'select p_id,tmp_val,tva_id,fp_formula,fp_signed, jrn_def_type,tt_id,type_detail,with_tmp_val,type_sum_account,operation_pcm_val,date_paid
-                                    from  rapport_advanced.restore_formulaire_param_detail where p_id=$1');
+            if ( $is_prepare == false)
+            {
+                $cn->prepare('detail',
+                        'select p_id,tmp_val,tva_id,fp_formula,fp_signed, jrn_def_type,tt_id,type_detail,with_tmp_val,type_sum_account,operation_pcm_val,date_paid
+                                        from  rapport_advanced.restore_formulaire_param_detail where p_id=$1');
+                $is_prepare=true;
+
+            }
             $nb=count($array);
             
             for ($e=0; $e<$nb; $e++)
@@ -554,6 +561,7 @@ class RAPAV_Formulaire extends Formulaire_Sql
             $cn->exec_sql('delete from  rapport_advanced.restore_formulaire_param where f_id=$1', array($form->f_id));
             $cn->exec_sql('delete from  rapport_advanced.restore_formulaire_param_detail where f_id=$1', array($form->f_id));
             $cn->commit();
+            return $form;
         }
         catch (\Exception $exc)
         {

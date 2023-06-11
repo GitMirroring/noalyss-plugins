@@ -1,0 +1,73 @@
+<?php
+
+/*
+ *   This file is part of NOALYSS.
+ *
+ *   NOALYSS is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License as published by
+ *   the Free Software Foundation; either version 2 of the License, or
+ *   (at your option) any later version.
+ *
+ *   NOALYSS is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with NOALYSS; if not, write to the Free Software
+ *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+*/
+
+// Copyright Author Dany De Bontridder danydb@aevalys.eu
+
+define ('NOALYSS_URL','PHPUNIT');
+define ('DIRTEST',__DIR__);
+define ("ALLOWED",1);
+
+// put here your own ini
+ini_set("xdebug.overload_var_dump",0);
+ini_set("xdebug.cli_color",0);
+// Bug when xdebug.show_exception_trace is on, phpunit throws an error
+ini_set("xdebug.show_exception_trace",0);
+
+
+ini_set("memory_limit","-1");
+
+// adapt the path to include constant.php
+require_once '/home/user/developpement/noalyss/include/constant.php';
+require_once '../include/rapav_declaration.class.php';
+require_once '../include/rapav_repository.class.php';
+require_once '../include/rapav_formulaire.class.php';
+require_once '../include/rapav.class.php';
+require_once '../include/formulaire_param.class.php';
+require_once '../include/formulaire_param_detail.class.php';
+require_once '../include/rapav_report_repository.class.php';
+/*
+ * Global variables
+ */
+global $g_connection,$g_parameter,$g_user;
+if (!defined("DOSSIER"))define ("DOSSIER",25);
+
+$_REQUEST['gDossier'] = DOSSIER;
+
+
+////////////////////////////////////////////////////////////////////////////////////////
+// NOALYSS user with all the session variables, must exists in account_repository.
+// we will have to change the login (g_user) and the password (g_pass)
+////////////////////////////////////////////////////////////////////////////////////////
+$_SESSION[SESSION_KEY.'use_name']='unit test';
+$_SESSION[SESSION_KEY.'use_first_name']='automatic';
+$_SESSION[SESSION_KEY.'g_user']='admin';
+$_SESSION[SESSION_KEY.'g_pass']=md5('dany');
+$_SESSION[SESSION_KEY.'g_pagesize']='50';
+$_SESSION[SESSION_KEY.'csv_fieldsep']='0';
+$_SESSION[SESSION_KEY.'csv_decimal']='1';
+$_SESSION[SESSION_KEY.'csv_encoding']='utf8';
+$_SESSION[SESSION_KEY.'access_mode']='PC';
+$g_user=new Noalyss_User($g_connection);
+$_ENV['TMP']="/tmp/";
+
+$g_connection=new Database(DOSSIER);
+
+
+$g_parameter = new Noalyss_Parameter_Folder($g_connection);

@@ -27,9 +27,12 @@
  *
  */
 require_once 'rapav_formulaire.class.php';
+require_once 'rapav_report_repository.class.php';
 require_once 'formulaire_param.class.php';
 $http=new \HttpInput();
-
+//--------------------------------------------------------------------------------------------------------------------
+// Save or delete an advanced report
+//--------------------------------------------------------------------------------------------------------------------
 if (isset($_POST['save_form']))
 {
     $f_id=$http->post("f_id", "number");
@@ -66,6 +69,10 @@ if (isset($_POST['save_form']))
         return;
     }
 }
+//--------------------------------------------------------------------------------------------------------------------
+// Add a new report
+//--------------------------------------------------------------------------------------------------------------------
+
 if (isset($_POST['add_form']))
 {
     try
@@ -89,6 +96,10 @@ if (isset($_POST['add_form']))
     return;
 }
 
+//--------------------------------------------------------------------------------------------------------------------
+// Upload and install an advanced report from a file
+//--------------------------------------------------------------------------------------------------------------------
+
 if (isset($_POST['restore_form']))
 {
     // Sauver fichier
@@ -98,5 +109,24 @@ if (isset($_POST['restore_form']))
     }
     rapav\RAPAV_Formulaire::import($_FILES['form']['tmp_name']);
 }
+//--------------------------------------------------------------------------------------------------------------------
+// Download and installed advanced report
+//--------------------------------------------------------------------------------------------------------------------
+if (isset($_POST['download_report']))
+{
+    $a_package_code=$http->post("package");
+    if ( ! empty($a_package_code)) {
+        // For each AR
+        foreach ($a_package_code as $item) {
+            $package=\rapav\Rapav_Report_Repository::build($item);
+            // install it
+            $package->install();
+
+        }
+
+    }
+
+}
+
 rapav\RAPAV_formulaire::listing();
 ?>

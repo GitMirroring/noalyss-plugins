@@ -26,7 +26,6 @@
  * \brief main file for tools 
  * 
  */
-
 global $version_plugin;
 $version_plugin = SVNINFO;
 Extension::check_version(9025);
@@ -46,6 +45,8 @@ if ( $cn->get_value('select max(version_id) from rapport_advanced.version') < $r
 	$iplugn = new \rapav\Rapav_Install($cn);
 	$iplugn->upgrade($rapav_version);
 }
+require_once 'include/rapav_repository.class.php';
+
 /*
  * load javascript
  */
