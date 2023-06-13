@@ -504,6 +504,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
             return 1;
         }
         $this->d_size=filesize($p_file);
+        $this->d_mimetype=$this->d_mimetype??mime_content_type($p_file);
         $date=date('ymd-Hi');
         $this->d_filename=$date.'-'.$this->d_filename;
         $this->update();
