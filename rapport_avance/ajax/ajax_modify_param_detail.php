@@ -85,6 +85,7 @@ if ($errcode == 0)
 {
   echo \HtmlInput::title_box($title, 'param_detail_div');
   echo '<div class="content" style="padding:10px">';
+  \Noalyss\Dbg::echo_file(__FILE__);
   echo '<span class="notice" id="param_detail_info_div"></span>';
   echo $comment;
   echo '<form method="post" onsubmit="save_param_detail(\'modify_param_detail_frm\');return false;" id="modify_param_detail_frm">';
@@ -97,6 +98,7 @@ if ($errcode == 0)
   echo \HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);
   echo \Dossier::hidden();
   echo \HtmlInput::submit('save_modify_param_detail',_('Sauve'));
+  echo \HtmlInput::button_close('param_detail_div');
   echo '</form>';
   echo '</div>';
 }

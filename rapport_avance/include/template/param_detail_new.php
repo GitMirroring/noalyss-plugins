@@ -26,7 +26,7 @@
  * @brief add parameter for declaration
  *
  */
-
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 
 <ul class="tabs" >

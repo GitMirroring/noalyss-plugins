@@ -38,10 +38,11 @@ echo HtmlInput::filter_table("package_tbl", '0,1,2', 0);
 
 
         <?php
+        $i=0;
         foreach ($a_package as $package) :
 
             ?>
-            <tr>
+            <tr class="<?=($i++%2)?'odd':'even'?>">
                 <td>
                     <?= $package->id ?>
                     <?php
