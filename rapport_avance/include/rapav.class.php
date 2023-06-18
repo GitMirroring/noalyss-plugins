@@ -136,7 +136,7 @@ class RAPAV
         // remove the valid
         preg_match_all("/\[([A-Z]*[0-9]*)*([0-9]*[A-Z]*)\]/i", $formula, $e);
         $formula = preg_replace('/_/', '', $formula);
-        $formula = preg_replace("/\[([A-Z]*[0-9]*)*([0-9]*[A-Z]*)%*s*d*c*\]/i", '', $formula);
+        $formula = preg_replace("/\[([A-Z]*[0-9]*)*([0-9]*[A-Z]*)%*(-s)*(-d)*(-c)*(-S)*\]/i", '', $formula);
         $formula = preg_replace("/\[([a-z]*[0-9]*)*([0-9]*[A-Z]*)%*s*d*c*\]/i", '', $formula);
         $formula = preg_replace('/([0-9]+.{0,1}[0.9]*)*(\+|-|\*|\/)*/', '', $formula);
         $formula = preg_replace('/(\(|\))/', '', $formula);

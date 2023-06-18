@@ -65,7 +65,7 @@ $dossier_id=Dossier::id();
 	<?php
 	echo HtmlInput::button("add_form_bt","Ajout d'un formulaire",'onclick="$(\'add_form_div\').show();"');
 echo '<div id="add_form_div" style="display:none;position:fixed;top:30%;" class="inner_box" >';
-echo '<form method="POST">';
+
 echo HtmlInput::title_box( _("Nouveau formulaire"),"add_form_div", "hide");
 \Noalyss\Dbg::echo_file(__FILE__.":".__LINE__);
 $tab_blank=new \Html_Tab("new_rapav",_("Nouveau"));
@@ -76,6 +76,7 @@ $name=new IText("titre");
 $description=new IText("description");
 $description->size=80;
 ob_start();
+echo '<form method="POST">';
 echo h2(_('Formulaire vide'));
 echo '<table>';
 echo tr(td(_("Titre ")).td($name->input()));
