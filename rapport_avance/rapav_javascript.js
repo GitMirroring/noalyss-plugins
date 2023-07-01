@@ -83,7 +83,7 @@ function add_param_detail(p_id) {
                         removeDiv('param_detail_div');
                         var nTop = calcy(90);
                         var nLeft = "200px";
-                        var str_style = "top:" + nTop + "px;left:" + nLeft + ";width:70em;height:40em";
+                        var str_style = "top:" + nTop + "px;left:" + nLeft + ";width:70em;height:43rem";
                         add_div({
                             id: 'param_detail_div',
                             style: str_style,
@@ -965,15 +965,15 @@ function check_param() {
         $('p_type').style.borderColor = "";
         $('p_type').style.borderWidth = "";
     }
-    if (String($F('p_libelle')).trim() == "") {
-        smoke.alert("Select a value");
-        $('p_libelle').style.borderColor = "red";
-        $('p_libelle').style.borderWidth = "3px";
-        return false;
-    } else {
-        $('p_libelle').style.borderColor = "";
-        $('p_libelle').style.borderWidth = "";
-    }
+    // if (String($F('p_libelle')).trim() == "") {
+    //     smoke.alert("Select a value");
+    //     $('p_libelle').style.borderColor = "red";
+    //     $('p_libelle').style.borderWidth = "3px";
+    //     return false;
+    // } else {
+    //     $('p_libelle').style.borderColor = "";
+    //     $('p_libelle').style.borderWidth = "";
+    // }
     return true;
 }
 /**

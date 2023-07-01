@@ -215,17 +215,17 @@ class formulaire_title1 extends Formulaire_Param
 
     function display()
     {
-        echo '<h1 class="title">', h($this->get_text()).'</h1>';
+        echo '<h2 class="title">', h($this->get_text()).'</h2>';
     }
 
     function input()
     {
-        echo '<h1 class="title">',
+        echo '<h2 class="title">',
         sprintf(" [%s] ", $this->get_order()),
         h($this->get_text());
         $this->modify_button();
         $this->delete_button();
-        echo '</h1>';
+        echo '</h2>';
     }
 
 }
@@ -237,12 +237,12 @@ class formulaire_title0 extends Formulaire_Param
 
     function display()
     {
-        echo '<h1 class="title" Style="font-size:2.2rem;border:solid 1px black">', h($this->get_text()).'</h1>';
+        echo '<h1 class="title" Style="font-size:2.2rem;border:solid 1px black;padding:1.4rem">', h($this->get_text()).'</h1>';
     }
 
     function input()
     {
-        echo '<h1 class="title" Style="font-size:2.2rem;border:solid 1px black">',
+        echo '<h1 class="title" Style="font-size:2.2rem;border:solid 1px black;padding:1.4rem">',
         sprintf(" [%s] ", $this->get_order()),
         h($this->get_text());
         $this->modify_button();
@@ -252,7 +252,7 @@ class formulaire_title0 extends Formulaire_Param
 
 }
 /**
- * @brief display title level 1
+ * @brief display text
  */
 class formulaire_text extends Formulaire_Param
 {
@@ -304,17 +304,17 @@ class formulaire_title2 extends Formulaire_Param
 
     function display()
     {
-        echo '<h2  class="title">'.h($this->get_text()).'</h2>';
+        echo '<h3  class="title">'.h($this->get_text()).'</h3>';
     }
 
     function input()
     {
-        echo '<h2 class="title">'.
+        echo '<h3 class="title">'.
         sprintf(" [%s] ", $this->get_order()).
         h($this->get_text());
         $this->modify_button();
         $this->delete_button();
-        echo '</h2>';
+        echo '</h3>';
     }
 
 }
@@ -327,17 +327,17 @@ class formulaire_title3 extends Formulaire_Param
 
     function display()
     {
-        echo "<h3>".h($this->get_text())."</h3>";
+        echo "<h4>".h($this->get_text())."</h4>";
     }
 
     function input()
     {
-        echo "<h3 class=\"title\">".
+        echo "<h4 class=\"title\">".
         sprintf(" [%s] ", $this->get_order()).
         $this->get_text();
         $this->modify_button();
         $this->delete_button();
-        echo "</h3>";
+        echo "</h4>";
     }
 
 }

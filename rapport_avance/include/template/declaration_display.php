@@ -55,29 +55,30 @@ echo "<p></p>";
 for ($i=0;$i<count($array);$i++):
 	$row=$array[$i];
 if ($this->d_step <> 0 ) $per= $row['dr_start']." : ".$row['dr_end'];
-$per=(isset($per))?$per:"";
+$per=(isset($per))?$per:"";e
 switch($row['dr_type'])
 {
 	case 10:
             // Title 0
-		echo '<h1  class="title" Style="font-size:2.2rem;border:solid 1px black"">'.$row['dr_libelle'].'</h1>';
-		break;
-	case 1:
-            // Title 1
-		echo '<h1  class="title">'.$row['dr_libelle'].'</h1>';
+		echo '<h1  class="title" Style="font-size:2.2rem;border:solid 1px black;padding:1.4rem">'.$row['dr_libelle'].'</h1>';
 		break;
 	case 2:
             // Title 2
+		echo '<h3 class="title" Style="font-size:1.4rem;">'.$row['dr_libelle'].'</h3>';
+		break;
+	case 1:
+            // Title 1
 		echo '<h2  class="title">'.$row['dr_libelle'].'</h2>';
 		break;
 	case 6:
             // Title 3
-		echo '<h3  class="title">'.$row['dr_libelle'].'</h3>';
+		echo '<h4  class="title">'.$row['dr_libelle'].'</h4>';
 		break;
 	case 3:
             // Formula
-		$input=new INum('amount[]',$row['dr_amount']);
+		$input=new INum('amount[]',round($row['dr_amount'],2));
 		$input->size=15;
+		$input->prec=2;
 		echo HtmlInput::hidden('code[]',$row['dr_id']);
 		echo 
                      '<span style="display:inline-block;width:70%">'.
@@ -97,20 +98,21 @@ switch($row['dr_type'])
                 // NOtice
 		echo '<p class="notice" > '.$row['dr_libelle'].'</p>';
 		break;
-        case 9:
+    case 9:
             // Account children
             if ( $row['dr_amount'] == 0) {
                 break ;
             }
-            	$input=new INum('amount[]',$row['dr_amount']);
-		$input->size=15;
-		echo HtmlInput::hidden('code[]',$row['dr_id']);
+            $input=new INum('amount[]',round($row['dr_amount'],2));
+            $input->size=15;
+            $input->prec=2;
+		    echo HtmlInput::hidden('code[]',$row['dr_id']);
                 echo 
-                     '<span style="display:inline-block;width:70%">'.
+                     '<span style="display:inline-block;width:70%;margin-left:1rem">'.
                        $row['dr_account'].'/'.
                        $row['dr_libelle'].
                       " </span> ".
-                '<span style="display:inline-block;width:29%">'.
+                '<span style="display:inline-block;">'.
                         $input->input()."  $per ".
                       " </span> ";
                 

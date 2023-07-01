@@ -1,4 +1,4 @@
-<?php
+e<?php
 
 /*
  *   This file is part of NOALYSS.

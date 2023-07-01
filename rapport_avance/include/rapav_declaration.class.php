@@ -775,8 +775,8 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
 
         $pdf->addPage();
         $pdf->setFont("DejaVu", "B", 14);
-        $pdf->write_cell(0, 14, $title, 0, 1, "c");
-        $pdf->line_new();
+      //  $pdf->write_cell(0, 10, $title, 0, 1, "c");
+      //  $pdf->line_new(7);
         $nb_row=(empty($a_row))?0:count($a_row);
         $step = $cn->get_value("select d_step from rapport_advanced.declaration where d_id=$1",[$p_id]);
         $add=1;
@@ -799,22 +799,28 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                     break;
                 case 1:
                     // Title 1
-                    $pdf->setFont("DejaVu", "B", 10);
-                    $pdf->write_cell(0,7,$row["dr_libelle"],1,0,"c");
+                    $pdf->line_new();
+                    $pdf->setFont("DejaVu", "B", 12);
+                    //$pdf->SetFillColor(223,227,234);
+                    $pdf->SetFillColor(239, 239, 255);
+                    $pdf->write_cell(0,10,$row["dr_libelle"],1,0,"C",1);
+
                     $pdf->line_new();
                     $idx=0;
                     break;
                 case 2:
                     // Title 2
-                    $pdf->setFont("DejaVu", "U", 10);
-                    $pdf->write_cell(140,7,$row["dr_libelle"],0,0,"c");
+                    $pdf->setFont("DejaVu", "B", 12);
+                    $pdf->SetTextColor(0, 0, 127);
+                    $pdf->write_cell(0,9,$row["dr_libelle"],0,0,"c");
                     $pdf->line_new();
+                    $pdf->SetTextColor(0);
                     $idx=0;
                     break;
                 case 6:
                     // Title 3
                     $pdf->setFont("DejaVu", "BI", 9);
-                    $pdf->write_cell(120,7,$row["dr_libelle"],0,"B","c");
+                    $pdf->write_cell(120,8,$row["dr_libelle"],0,0,"c");
                     $pdf->line_new();
                     $idx=0;
                     break;
@@ -826,10 +832,17 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                     } else {
                         $fill=0;
                     }
-                    $pdf->setFont("DejaVu", "", 9);
                     $pdf->write_cell(5,6,"");
-                    $pdf->longLine(80,5,$row["dr_libelle"],0,"",$fill);
-                    $pdf->write_cell(50,6,nbm($row['dr_amount'],2),0,0,'R',$fill);
+                    $size=($per=="")?120:70;
+                    if (trim($row["dr_libelle"]??"")!=""){
+                        $pdf->setFont("DejaVu", "", 9);
+                        $pdf->longLine($size,6,$row["dr_libelle"],1,"",$fill);
+                        $pdf->write_cell(50,6,nbm($row['dr_amount'],2),1,0,'R',$fill);
+                    }else {
+                        $pdf->setFont("DejaVu", "BI", 9);
+                        $pdf->longLine($size,6,"",0,"",$fill);
+                        $pdf->write_cell(50,6,nbm($row['dr_amount'],2),1,0,'R',$fill);
+                    }
                     if ( $per != "" ) {
                         $pdf->setFont("DejaVuCond", "", 6);
                         $pdf->write_cell(50,6,$per,0,0,'R');
@@ -842,7 +855,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
                     $idx=0;
                     // -> Text
                     $pdf->setFont("DejaVu", "I", 9);
-                    $pdf->write_cell(5,6,"");
+                    $pdf->write_cell(40,6,"");
                     $pdf->longLine(80,6,$row["dr_libelle"],0);
                     $pdf->line_new();
                     break;
@@ -870,11 +883,11 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
 
                     $pdf->setFont("DejaVuCond", "I", 9);
                     $pdf->write_cell(10,5,"",0,0,'',$fill);
-                    $pdf->longLine(75,5,$row["dr_account"]."/".$row["dr_libelle"],0,'',$fill);
+                    $pdf->longLine(115,5,$row["dr_account"]."/".$row["dr_libelle"],0,'',$fill);
                     $pdf->write_cell(50,5,nbm($row['dr_amount'],2),0,0,'R',$fill);
                     if ( $per != "" ) {
                         $pdf->setFont("DejaVuCond", "", 9);
-                        $pdf->write_cell(50,6,$per,0,0,'R');
+                        $pdf->write_cell(50,5,$per,0,0,'R');
                     }
                     $pdf->line_new();
                     break;
@@ -1111,7 +1124,7 @@ class Rapav_Declaration_Param
             $row_detail->dr_id=$this->dr_id;
             $row_detail->d_id=$this->d_id;
             $tmp_amount=$row_detail->compute($this->start, $this->end);
-            $this->amount=bcadd("$tmp_amount", "$this->amount");
+            $this->amount=bcadd($tmp_amount??0, "$this->amount");
             $row_detail->insert();
         }
     }
@@ -1140,7 +1153,7 @@ class Rapav_Declaration_Param
             $row_detail->dr_id=$this->dr_id;
             $row_detail->d_id=$this->d_id;
             $tmp_amount=$row_detail->compute($this->start, $this->end);
-            $this->amount=bcadd("$tmp_amount", "$this->amount");
+            $this->amount=bcadd($tmp_amount??0, "$this->amount");
             $row_detail->insert();
         }
     }
@@ -1450,16 +1463,16 @@ class Rapav_dd_Account_Tva extends Rapav_Declaration_Detail
             case 0:
                 $t1_amount=$this->compute_amount($p_start, $p_end);
                 $t2_amount=$this->compute_tva($p_start, $p_end);
-                $amount=bcadd($t1_amount, $t2_amount);
+                $amount=bcadd($t1_amount??0, $t2_amount);
                 break;
             case 1:
                 $amount=$this->compute_tva($p_start, $p_end);
-                $amount=bcadd($amount, 0);
+                $amount=bcadd($amount??0, 0);
                 break;
 
             case 2:
                 $amount=$this->compute_amount($p_start, $p_end);
-                $amount=bcadd($amount, 0);
+                $amount=bcadd($amount??0, 0);
                 break;
 
             default:
@@ -1526,7 +1539,7 @@ class Rapav_dd_Account extends Rapav_Declaration_Detail
                 ));
                 // if C-D is asked then reverse the result
                 if ($this->form->type_sum_account==2)
-                    $amount=bcmul($amount, -1);
+			$amount=bcmul($amount??0, -1);
                 break;
             // Only DEBIT
             case 3:
