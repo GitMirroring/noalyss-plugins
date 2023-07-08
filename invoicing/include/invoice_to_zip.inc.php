@@ -20,11 +20,12 @@
 
 /**
  * @file
- * @brief take all the invoices, create a large zip file and propose to download
- * it
+ * @brief take all the invoices, create a large zip file and propose to download it
  * @param sel_sale array of choosen jr_id
  * 
  */
+global $g_access,$g_dossier,$g_plugin_code;
+
 //- create a tmp folder 
 $dirname = tempnam($_ENV['TMP'], 'invoice');
 unlink($dirname);
@@ -69,7 +70,7 @@ if ($res != true)
 $zip->add_recurse_folder($dirname . "/");
 $zip->close();
 //-- send the zip
-$link = http_build_query(array('gDossier' => Dossier::id(), 'ac' => $_REQUEST['ac'], 'plugin_code' => $_REQUEST['plugin_code'], 'file' => basename($zip_file)));
+$link = http_build_query(array('gDossier' => $g_dossier, 'ac' =>$g_access, 'plugin_code' =>$g_plugin_code, 'file' => basename($zip_file)));
 ?>
 <p>
 <h2>

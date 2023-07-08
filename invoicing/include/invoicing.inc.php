@@ -19,33 +19,45 @@
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 require_once 'acc_ledger_sale_generate.class.php';
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_search.class.php';
+$cn=Dossier::connect();
+
 
 $ledger = new Acc_Ledger_Sale_Generate($cn, -1);
+$http=new HttpInput();
+global $g_access,$g_dossier,$g_plugin_code;
+
+$g_access=$http->request("ac");
+$g_dossier=$http->request("gDossier","number");
+$g_plugin_code=$http->request("plugin_code");
 
 $_GET['ledger_type'] = 'VEN';
 //var_dump($_GET);
 $request = HtmlInput::default_value_request('action', -2);
+$request = $http->request('action',"number", -2);
 if ($request <> -2)
 {
     if (!isset($_REQUEST['sel_sale']))
     {
-        echo h2(_("Rien n'a été choisi"), 'class="notice"');
+        echo_warning(_("Aucune sélection faite"));
     } else
     {
         switch ($request)
         {
             case 1:
                 // Download zip
-                require ('invoice_to_zip.inc.php');
+                require 'invoice_to_zip.inc.php' ;
                 break;
             case 2:
                 // regenerer facture
-                require ('invoice_generate.inc.php');
+                require  'invoice_generate.inc.php';
                 break;
             case 3:
                 // Envoi facture par email
-                require('invoice_send_mail_route.inc.php');
+                require 'invoice_send_mail_route.inc.php' ;
                 break;
+            case 4:
+                // download all invoices in PDF
+                require "invoice_download_pdf.inc.php";
         }
         return;
     }
@@ -81,11 +93,17 @@ $document->value=$cn->make_array("select md_id,md_name from document_modele wher
     echo HtmlInput::request_to_hidden(array('r_jrn'));
     echo $html;
     ?>
+    <h3><?=_("Pour les factures sélectionnées")?></h3>
     <ul style="list-style-type: none">
         <li>
             
             <input type="radio" name="action" value="1" >
-            <?php echo _('Télécharger toutes les factures') ?>
+            <?php echo _('Télécharger les originaux') ?>
+        </li>
+        <li>
+
+            <input type="radio" name="action" value="4" >
+            <?php echo _('Télécharger en PDF') ?>
         </li>
         <li>
           
@@ -98,7 +116,7 @@ $document->value=$cn->make_array("select md_id,md_name from document_modele wher
         </li>
         <li>
             <input type="radio" name="action" id="invoice_radio" value="3">
-            <?php echo _('Envoi des factures par email') ?>
+            <?php echo _('Envoi par email') ?>
            
         </li>
     </ul>   
