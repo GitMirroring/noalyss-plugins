@@ -63,11 +63,32 @@ $dossier_id=Dossier::id();
 <?php endfor; ?>
 </table>
 	<?php
-	echo HtmlInput::button("add_form_bt","Ajout d'un formulaire",'onclick="$(\'add_form_div\').show();"');
-echo '<div id="add_form_div" style="display:none;position:fixed;top:30%;" class="inner_box" >';
+
+    /*******************************************************************************************************************
+     * Dialog box for adding a new report
+     ******************************************************************************************************************/
+echo HtmlInput::button("add_form_bt",
+                   _("Ajout d'un formulaire"),
+        'onclick="$(\'add_form_div\').show();"');
+echo '<div id="add_form_div" style="display:none;position:fixed;top:10rem;" class="inner_box" >';
 
 echo HtmlInput::title_box( _("Nouveau formulaire"),"add_form_div", "hide");
 \Noalyss\Dbg::echo_file(__FILE__.":".__LINE__);
+?>
+    <p class="notice">
+        <?=_("Créer, télécharger ou importer un formulaire.")?>
+    </p>
+    <p>
+        <?=_("Les formulaires sont disponibles dans le Package Repository ou depuis les contributions")?>
+        <a href="https://wiki.noalyss.eu/doku.php?id=menu:rapav#contributions"  target="_blank"><?=_("Contributions sur le wiki")?></a>
+    </p>
+    <p>
+        <a href="https://wiki.noalyss.eu/doku.php?id=menu:rapav" target="_blank">
+        <?=_("Vous pouvez les modifier afin de les améliorer ou de vous en inspirer pour en créer de nouveaux")?>
+        </a>
+
+    </p>
+    <?php
 $tab_blank=new \Html_Tab("new_rapav",_("Nouveau"));
 
 // Create a new Advanced Report from scratch

@@ -55,7 +55,7 @@ echo HtmlInput::filter_table("package_tbl", '0,1,2', 0);
                 </td>
                 <td>
 
-                    <?= h($package->description) ?>
+                    <?= $package->description ?>
                 </td>
 
                 <td class="nosorttable">
