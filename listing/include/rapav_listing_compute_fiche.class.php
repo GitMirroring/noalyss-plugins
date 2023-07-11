@@ -414,7 +414,7 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
             
             $a['total']=array(
                 'key'=>$array[$i]['lc_code'].'_TOTAL',
-                'value'=>bcadd($array[$i]['vat'],$array[$i]['novat']));
+                'value'=>bcadd($array[$i]['vat']??0,$array[$i]['novat']??0));
             $a_code[]=$a;
         }
         // open the files
