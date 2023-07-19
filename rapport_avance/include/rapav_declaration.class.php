@@ -1463,7 +1463,7 @@ class Rapav_dd_Account_Tva extends Rapav_Declaration_Detail
             case 0:
                 $t1_amount=$this->compute_amount($p_start, $p_end);
                 $t2_amount=$this->compute_tva($p_start, $p_end);
-                $amount=bcadd($t1_amount??0, $t2_amount);
+                $amount=bcadd($t1_amount??0, $t2_amount??0);
                 break;
             case 1:
                 $amount=$this->compute_tva($p_start, $p_end);
@@ -1670,7 +1670,7 @@ class Rapav_dd_Reconcile extends Rapav_Declaration_Detail
                 ));
                 // if C-D is asked then reverse the result
                 if ($this->form->type_sum_account==2)
-                    $amount=bcmul($amount, -1);
+                    $amount=bcmul($amount??0, -1);
                 break;
             // Only DEBIT
             case 3:
