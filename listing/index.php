@@ -48,7 +48,7 @@ if ( ! $cn->exist_table("version_listing","rapport_advanced") ) {
 }
 
 
-if ( $cn->get_value('select max(version_id) from rapport_advanced.version') < $listing_version )
+if ( $cn->get_value('select max(version_id) from rapport_advanced.version_listing') < $listing_version )
 {
 	require_once('include/rapav_install.class.php');
 	$iplugn = new Rapav_Install($cn);

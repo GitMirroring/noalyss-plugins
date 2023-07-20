@@ -20,6 +20,8 @@ $g_access=$http->request("ac");
 $g_plugin_code=$http->request("plugin_code");
 
 $g_listing_home=__DIR__;
-$cn=Dossier::connect();;
-$listing_version=0;
+$cn=Dossier::connect();
+
+// to upgrade the SQL schema
+$listing_version=1;
 ?>

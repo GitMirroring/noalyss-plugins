@@ -38,8 +38,9 @@ class RAPAV_Install
 
 
 		$cur_version=$cn->get_value('select max(version_id) from rapport_advanced.version_listing');
-		for ($e=$cur_version ; $e<$listing_version;$e++) {
-			$this->db->execute_script($g_listing_home.'/sql/rapav/upgrade'.$e.'.sql');
+		$cur_version++;
+		for ($e=$cur_version ; $e<=$listing_version;$e++) {
+			$this->db->execute_script($g_listing_home.'/sql/upgrade'.$e.'.sql');
 		}
 
 	}
