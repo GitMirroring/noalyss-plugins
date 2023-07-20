@@ -1,6 +1,7 @@
 <?php
 global $g_listing_home;
 require_once $g_listing_home."/db/listing_document_sql.php";
+require_once $g_listing_home.'/include/rapav_listing_compute.class.php';
 /*
  *   This file is part of NOALYSS.
  *
@@ -99,9 +100,9 @@ if ( ! empty($a_file)) {
         \Noalyss\Dbg::echo_var(1, "file {$file['ld_size']})");
     }
     echo '</ol>';
-    $sum = round($sum/10000)/100;
-    printf(_("Total MB %s"),$sum);
-    if ( $sum > 2 ) {
+    $sum_mb = round($sum/10000)/100;
+    printf(_("Total MB %s"),$sum_mb);
+    if ( $sum > \RAPAV_Listing_Compute::$max_email_size ) {
         echo_warning(_("Limite email = 2MB supprimez ou compressez les fichiers"));
     }
 

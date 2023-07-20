@@ -45,6 +45,8 @@ class RAPAV_Listing_Compute
      *    - 1 only paid operations
      *    - 2 only UNpaid operations
      */
+    static $max_email_size="2000000";
+
     private $type_operation;
 
     function __construct()
@@ -485,7 +487,7 @@ class RAPAV_Listing_Compute
 
         $url="ajax.php?".http_build_query(array("ac"=>$g_access,"plugin_code"=>$g_plugin_code,"gDossier"=>$g_dossier,"file_id"=>$file_id,"act"=>"upload_file","listing_id"=>$listing_id));
         echo <<<EOF
-<iframe style="border:0px;width: 100%;height: 100%" src="$url" title="upload_file">
+<iframe style="border:0px;width: 100%;height: 20rem" src="$url" title="upload_file">
 </iframe>
 EOF;
     }
@@ -593,20 +595,28 @@ EOF;
         global $cn;
         $a_files=$cn->get_array("select * from rapport_advanced.listing_document where listing_id=$1",
         [$this->data->lc_id]);
+
         if (empty($a_files)) return [];
-        $result_file=[];
+
         $tmp_file=tempnam($_ENV['TMP'], "send_file");
         unlink($tmp_file);
         mkdir ($tmp_file);
         $result=[];
         $cn->start();
+        $size=0;
         foreach ($a_files as $file) {
             $filename=str_replace([" "], ".", $file['ld_filename']);
             $cn->lo_export($file['ld_lob'], $tmp_file."/".$filename);
             $file['full_path']=$tmp_file."/".$filename;
             $result[]=$file;
+            $size+=$file['ld_size'];
         }
         $cn->commit();
+        $sum_mb = round($size/10000)/100;
+        $max_mb = round(self::$max_email_size/10000)/100;
+        if ( $size > self::$max_email_size ) {
+            throw new Exception(_("Documents attachés trop grand max {$max_mb} MB, vos documents {$sum_mb} MB"));
+        }
         return $result;
     }
 }
