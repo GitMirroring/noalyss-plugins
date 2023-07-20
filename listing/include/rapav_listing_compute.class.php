@@ -515,6 +515,11 @@ EOF;
         echo '</form>';
         return 0;
     }
+
+    /**
+     * @brief propose to download all the generated documents, not the attached files
+     * @return int
+     */
     function propose_download_all()
     {
         
@@ -526,6 +531,20 @@ EOF;
         echo '</form>';
         return 0;
     }
+    /**
+     * @brief show a dialog box for adding , deleting , files
+     * @param lc_id int
+     */
+    function propose_attach_file()
+    {
+        global $g_access,$g_plugin_code,$g_dossier;
+
+        echo \HtmlInput::button_action(_("Attacher des fichiers"),
+            sprintf("listing_attach_file('%s','%s','%s','%s')",
+                $g_plugin_code,$g_access,$g_dossier,$this->data->lc_id),uniqid(),"smallbutton");
+        return 0;
+    }
+
     function include_follow($p_array)
     {
         global $cn;
@@ -587,7 +606,7 @@ EOF;
     }
 
     /**
-     * @brief download files to attach to the email
+     * @brief download files in /tmp/ to attach to the email
      * @return void
      */
     function export_attached_file()

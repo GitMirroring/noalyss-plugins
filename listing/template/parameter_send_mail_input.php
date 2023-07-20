@@ -5,6 +5,7 @@ $http=new HttpInput();
 $lc_id=$http->get("lc_id","number");
 ?>
 <div class="content">
+    <?php \Noalyss\Dbg::echo_file(__FILE__)?>
 <form onsubmit="send_email(); return false;" id="parameter_send_email_input_frm"  method="post" enctype="multipart/form-data">
 <?php
     echo HtmlInput::array_to_hidden(array('gDossier','plugin_code','ac','lc_id'), $_REQUEST);

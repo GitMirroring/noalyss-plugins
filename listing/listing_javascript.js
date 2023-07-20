@@ -1325,3 +1325,43 @@ function listing_condition_remove(plugin_code,ac,dossier,lc_id,l_id) {
     });
     
 }
+
+/**
+ * @brief show a dialog box for adding , deleting , files
+ * @param lc_id int
+ */
+function listing_attach_file(plugin_code,ac,dossier,lc_id) {
+
+	try
+		{
+	        var dgbox="box_attach_file_div";
+	        waiting_box();
+	        var queryString={'gDossier':dossier,'ac':ac,'plugin_code':plugin_code,'listing_id':lc_id,'act':"box_upload_file"};
+            console.debug(`queryString is ${queryString}`)
+            console.debug(queryString);
+	        var action = new Ajax.Request(
+					  "ajax.php?act=box_upload_file" ,
+					  {
+					      method:'POST',
+					      parameters:queryString,
+					      onFailure:ajax_misc_failure,
+					      onSuccess:function(req){
+							remove_waiting_box();
+	                        if (req.responseText == 'NOCONX') {
+	                            reconnect();
+	                            return;
+	                        }
+							var y=calcy(15);
+							var div_style="position:absolute;"+";top:"+y+"px;height:50rem;";
+							add_div({id:dgbox,cssclass:'inner_box',html:loading(),style:div_style,drag:true});
+							$(dgbox).innerHTML=req.responseText;
+
+					      }
+					  }
+	              );
+		}catch( e)
+		{
+			alert_box(e.message);
+		}
+
+}

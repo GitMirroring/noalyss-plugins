@@ -9,6 +9,7 @@
 require_once $g_listing_home.'/include/rapav_listing_compute.class.php';
 global $cn;
 echo '<div class="content">';
+\Noalyss\Dbg::echo_file(__FILE__);
 echo '<p>';
 echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rttop'.$_GET['d_id'],'smallbutton');
 echo '</p>';
@@ -21,6 +22,7 @@ $listing->propose_CSV();
 $listing->propose_send_mail();
 $listing->propose_include_follow();
 $listing->propose_download_all();
+$listing->propose_attach_file();
 
 echo HtmlInput::button_action("Retour","$('declaration_list_div').show(); $('declaration_display_div').hide();",'rt'.$_GET['d_id'],'smallbutton');
 echo '</div>';
