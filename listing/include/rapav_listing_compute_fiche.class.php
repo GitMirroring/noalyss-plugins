@@ -687,6 +687,17 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
         $action->save();
         /** Copy the document in Follow_UP */
         Document::insert_existing_document($action->ag_id, $this->lf_lob, $this->lf_filename, $this->lf_mimetype);
+
+        // attached documents
+        $a_attach_document=$cn->get_array("select * from rapport_advanced.listing_document
+where listing_id=$1",[$p_array['lc_id']]);
+
+        if ( ! empty ($a_attach_document)) {
+            foreach ($a_attach_document as $attach_document)  {
+                Document::insert_existing_document($action->ag_id, $attach_document['ld_lob'], $attach_document['ld_filename'], $attach_document['ld_mimetype']);
+            }
+        }
+
         return $fiche->strAttribut(ATTR_DEF_QUICKCODE).' inclus dans Suivi';
     }
     /**
