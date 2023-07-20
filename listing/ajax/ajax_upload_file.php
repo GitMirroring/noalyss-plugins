@@ -93,7 +93,18 @@ if ( ! empty($a_file)) {
     echo '<ol>';
     foreach ($a_file as $file) {
         printf ( '<li id="file%s">',$file['ld_id']);
+        $arg=array("gDossier"=>Dossier::id(),
+            "plugin_code"=>$http->request('plugin_code'),
+            "ac"=>$http->request('ac'),
+            'act'=>'show_attached',
+            'ld_id'=>$file['ld_id']);
+
+        $href=  "extension.raw.php?".http_build_query($arg);
+
+        echo '<a href="'.$href.'" >';
         echo strip_tags($file['ld_filename']);
+        echo '</a>';
+
         echo \Icon_Action::trash(uniqid(),    sprintf('listing_delete_file(%s)',$file['ld_id']) );
         echo '</li>';
         $sum+=$file['ld_size'];

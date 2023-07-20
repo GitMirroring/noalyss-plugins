@@ -203,4 +203,47 @@ if ( $act=='downloadTemplateListing')
 
 	$cn->commit();    
 }
+/**
+ * download an attached file
+ */
+if ( $act == "show_attached") {
+	$document=$cn->get_row("select * from rapport_advanced.listing_document where ld_id=$1",[$http->request("ld_id","number")]);
+	if (empty($document)) {
+		ini_set('zlib.output_compression', 'Off');
+		header("Pragma: public");
+		header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
+		header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
+		header("Cache-Control: must-revalidate");
+		header('Content-type: ' . 'text/plain');
+		header('Content-Disposition: attachment;filename=vide.txt', FALSE);
+		header("Accept-Ranges: bytes");
+		echo "******************";
+		echo _("Fichier effacé");
+		echo "******************";
+		exit();
+	}
+	$cn->start();
+	$tmp = tempnam($_ENV['TMP'], 'document_');
+
+	$cn->lo_export($document['ld_lob'], $tmp);
+
+	ini_set('zlib.output_compression', 'Off');
+	header("Pragma: public");
+	header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
+	header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
+	header("Cache-Control: must-revalidate");
+	header('Content-type: ' . $document['ld_mimetype']);
+	header('Content-Disposition: attachment;filename="' . $document['ld_filename'] . '"', FALSE);
+	header("Accept-Ranges: bytes");
+	$file = fopen($tmp, 'r');
+	while (!feof($file))
+		echo fread($file, 8192);
+
+	fclose($file);
+
+	unlink($tmp);
+
+	$cn->commit();
+	return;
+}
 ?>
