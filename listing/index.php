@@ -28,24 +28,31 @@
  */
 
 global $version_plugin;
-global $cn,$rapav_version,$errcode;
-global $g_dossier,$g_access,$g_plugin_code,$cn;
+global $cn,$listing_version,$errcode;
+global $g_dossier,$g_access,$g_plugin_code,$cn,$g_listing_home;
 
 $version_plugin = SVNINFO;
-Extension::check_version(6914);
+Extension::check_version(9000);
+
 require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 require_once 'listing_constant.php';
 require_once NOALYSS_INCLUDE.'/lib/impress.class.php';
 if ($cn->exist_schema('rapport_advanced') == false )
 {
-	echo_warning(_("Installez d'abord l'extension Rapport Avancé et accèdez-y"));
+	echo_warning(_("Installez d'abord l'extension Rapport Avancé"));
         return;
 }
-if ( $cn->get_value('select max(version_id) from rapport_advanced.version') < $rapav_version )
+// script only for LISTING
+if ( ! $cn->exist_table("version_listing","rapport_advanced") ) {
+	$cn->execute_script($g_listing_home."/sql/install.sql");
+}
+
+
+if ( $cn->get_value('select max(version_id) from rapport_advanced.version') < $listing_version )
 {
 	require_once('include/rapav_install.class.php');
 	$iplugn = new Rapav_Install($cn);
-	$iplugn->upgrade($rapav_version);
+	$iplugn->upgrade();
 }
 /*
  * load javascript

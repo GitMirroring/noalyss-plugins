@@ -459,7 +459,7 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                             $replace = '<<' . $value2['key'] . '>>';
                             $fmt_value = $value2['value'];
                         }
-                        $buffer = preg_replace("/".$replace."/", $fmt_value, $buffer,1);
+                        $buffer = preg_replace("/".$replace."/", $fmt_value??"", $buffer,1);
                 }
             }
             /**
@@ -565,8 +565,9 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
      * @param $p_copy 
      *      - 0 no copy to the sender
      *      - 1 copy to the sender
+     * @param $pa_attached_file array of uploaded files to attach to the mail
      */
-    function send_mail($p_from, $p_subject, $p_message, $p_attach,$p_copy)
+    function send_mail($p_from, $p_subject, $p_message, $p_attach,$p_copy,$pa_attached_file)
     {
         global $cn;
         $fiche = new Fiche($cn, $this->f_id);
@@ -635,6 +636,14 @@ class RAPAV_Listing_Compute_Fiche extends RAPAV_Listing_Compute_Fiche_SQL
                 $ofile = new FileToSend($dir . '/' . $file);
                 $mail->add_file($ofile);
                 break;
+        }
+
+        // if there are some file to send
+        if ( ! empty($pa_attached_file) ) {
+            foreach ($pa_attached_file as $attached_file) {
+                $ofile=new FileToSend($attached_file['full_path'],$attached_file["ld_mimetype"]);
+                $mail->add_file($ofile);
+            }
         }
         $cn->commit();
         try

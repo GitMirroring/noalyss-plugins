@@ -11,7 +11,7 @@
 
 require_once NOALYSS_INCLUDE.'/class/database.class.php';
 
-global $cn,$rapav_version,$errcode;
+global $cn,$listing_version,$errcode;
 global $g_listing_home ;
 global $g_dossier,$g_access,$g_plugin_code;
 $http=new \HttpInput();
@@ -21,5 +21,5 @@ $g_plugin_code=$http->request("plugin_code");
 
 $g_listing_home=__DIR__;
 $cn=Dossier::connect();;
-$rapav_version=6;
+$listing_version=0;
 ?>

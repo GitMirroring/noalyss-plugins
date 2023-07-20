@@ -32,20 +32,16 @@ class RAPAV_Install
 	{
 		$this->db=$cn;
 	}
-	function install()
+	function upgrade()
 	{
-		$file=dirname(__FILE__);
-		$this->db->execute_script($file.'/../sql/install.sql');
-	}
-		function upgrade($p_version)
-	{
-		global $cn;
-		$cur_version=$cn->get_value('select max(version_id) from rapport_advanced.version');
-		$cur_version++;
-		$file=dirname(__FILE__);
-		for ($e=$cur_version;$e<=$p_version;$e++) {
-			$this->db->execute_script($file.'/../sql/upgrade'.$e.'.sql');
+		global $cn,$g_listing_home,$listing_version;
+
+
+		$cur_version=$cn->get_value('select max(version_id) from rapport_advanced.version_listing');
+		for ($e=$cur_version ; $e<$listing_version;$e++) {
+			$this->db->execute_script($g_listing_home.'/sql/rapav/upgrade'.$e.'.sql');
 		}
+
 	}
 }
 

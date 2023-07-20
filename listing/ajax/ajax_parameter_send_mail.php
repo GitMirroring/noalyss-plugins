@@ -7,10 +7,11 @@
  */
 require_once $g_listing_home.'/include/rapav_listing_compute.class.php';
 require_once NOALYSS_INCLUDE.'/class/fiche_def.class.php';
-
+$http=new HttpInput();
 ob_start();
 $compute=new RAPAV_Listing_Compute();
-$compute->load($_GET['lc_id']);
+$compute->load($http->request('lc_id',"number"));
+
 $fiche_def=new Fiche_Def($cn,$compute->listing->data->getp('fiche_def_id'));
 if ( $fiche_def->HasAttribute(ATTR_DEF_EMAIL) == false) {
     echo '<p class="notice">';
@@ -21,13 +22,14 @@ if ( $fiche_def->HasAttribute(ATTR_DEF_EMAIL) == false) {
     $subject=new IText('p_subject');
     $from=new IText('p_from');
     $message=new ITextarea('p_message');
-    $attach=new ISelect('p_attach');
+
     $copy=new ICheckBox('copy');
     //-----
     // Propose to generate document to attach at the email ,
     // if there is a template
     if ( $compute->has_template() )
     {
+        $attach=new ISelect('p_attach');
         $attach->value=array (
                 array('value'=>0,'label'=>_('Aucun document')),
                 array('value'=>1,'label'=>_('Document en PDF')),
@@ -35,12 +37,13 @@ if ( $fiche_def->HasAttribute(ATTR_DEF_EMAIL) == false) {
         );
         
     } else {
-        $attach->value=array(
-            array('value'=>0,'label'=>_('Aucun document'))
-        );
+        $attach=new IHidden("p_attach",0);
     }
+    $file_id=uniqid();
+    echo htmlInput::hidden("file_id", $file_id);
     require_once $g_listing_home.'/template/parameter_send_mail_input.php';
-    
+
+
 }
 $response = ob_get_clean();
 $html = escape_xml($response);

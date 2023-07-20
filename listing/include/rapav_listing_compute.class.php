@@ -345,7 +345,18 @@ class RAPAV_Listing_Compute
             $fiche->generate_document();
         }
     }
-    function send_mail($p_from,$p_subject,$p_message,$p_attach,$p_copy)
+
+    /**
+     * @brief send email to all the card
+     * @param $p_from
+     * @param $p_subject
+     * @param $p_message
+     * @param $p_attach
+     * @param $p_copy
+     * @param $pa_attached_file
+     * @return array
+     */
+    function send_mail($p_from,$p_subject,$p_message,$p_attach,$p_copy,$pa_attached_file)
     {
         global $cn;
         $ofiche=new RAPAV_Listing_Compute_Fiche();
@@ -356,7 +367,7 @@ class RAPAV_Listing_Compute
         for ($i = 0;$i < $nb_fiche;$i++)
         {
             $fiche=$ofiche->next($r_fiche,$i);
-            $a_result[]=$fiche->send_mail($p_from,$p_subject,$p_message,$p_attach,$p_copy);
+            $a_result[]=$fiche->send_mail($p_from,$p_subject,$p_message,$p_attach,$p_copy,$pa_attached_file);
         }
         return $a_result;
     }
@@ -391,7 +402,7 @@ class RAPAV_Listing_Compute
 
     function propose_generate()
     {
-        echo '<form method="GET" action="do.php" class="noprint" style="display:inline">';
+        echo '<form method="GET" action="do.php" class="noprint" style="display:inline" onsubmit="waiting_box();return true;">';
         $num=new IText('numerotation');
         echo "Numéro de document ".$num->input();
         echo HtmlInput::array_to_hidden(array('ac','gDossier','plugin_code','sa'), $_REQUEST);
@@ -461,6 +472,24 @@ class RAPAV_Listing_Compute
         }
         
     }
+
+    /**
+     * @brief create an iframe and call a procedure to have a form
+     * @param $file_id , the bucket id
+     * @param $listing_id the listing
+     * @return void
+     */
+    static function file_upload($file_id,$listing_id)
+    {
+        global $g_dossier,$g_access,$g_plugin_code;
+
+        $url="ajax.php?".http_build_query(array("ac"=>$g_access,"plugin_code"=>$g_plugin_code,"gDossier"=>$g_dossier,"file_id"=>$file_id,"act"=>"upload_file","listing_id"=>$listing_id));
+        echo <<<EOF
+<iframe style="border:0px;width: 100%;height: 100%" src="$url" title="upload_file">
+</iframe>
+EOF;
+    }
+
     function propose_send_mail()
     {
         
@@ -469,6 +498,7 @@ class RAPAV_Listing_Compute
         echo HtmlInput::hidden('lc_id',$this->data->lc_id);
         echo HtmlInput::hidden('act','parameter_send_mail');
         echo HtmlInput::submit("export_send_mail", "Envoi par email","","smallbutton");
+
         echo '</form>';
         return 0;
     }
@@ -552,5 +582,31 @@ class RAPAV_Listing_Compute
         $zip->close();
         $cn->commit();
         return $file_download;
+    }
+
+    /**
+     * @brief download files to attach to the email
+     * @return void
+     */
+    function export_attached_file()
+    {
+        global $cn;
+        $a_files=$cn->get_array("select * from rapport_advanced.listing_document where listing_id=$1",
+        [$this->data->lc_id]);
+        if (empty($a_files)) return [];
+        $result_file=[];
+        $tmp_file=tempnam($_ENV['TMP'], "send_file");
+        unlink($tmp_file);
+        mkdir ($tmp_file);
+        $result=[];
+        $cn->start();
+        foreach ($a_files as $file) {
+            $filename=str_replace([" "], ".", $file['ld_filename']);
+            $cn->lo_export($file['ld_lob'], $tmp_file."/".$filename);
+            $file['full_path']=$tmp_file."/".$filename;
+            $result[]=$file;
+        }
+        $cn->commit();
+        return $result;
     }
 }

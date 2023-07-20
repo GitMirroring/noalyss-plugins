@@ -8,8 +8,8 @@ ob_start();
 $listing=new RAPAV_Listing_Compute();
 $listing->load($lc_id);
 $tcopy=(isset($copy))?1:0;
-
-$a_result=$listing->send_mail($p_from,$p_subject,$p_message,$p_attach,$tcopy);
+$file_to_send=$listing->export_attached_file();
+$a_result=$listing->send_mail($p_from,$p_subject,$p_message,$p_attach,$tcopy,$file_to_send);
 echo HtmlInput::title_box(_('Résultat'),'parameter_send_mail_result');
 echo '<ol>';
 for ($i=0;$i<count($a_result);$i++)

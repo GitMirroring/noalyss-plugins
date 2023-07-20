@@ -929,6 +929,7 @@ function listing_detail_remove(dossier, plugin_code, ac, id)
     
 }
 
+
 /**
  *@brief display a popup and let you select an existing code
  */
