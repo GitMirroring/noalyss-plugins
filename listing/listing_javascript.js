@@ -1051,7 +1051,7 @@ function parameter_send_mail()
                         remove_waiting_box();
                         var code_html = getNodeText(html[0]);
                         code_html = unescape_xml(code_html);
-                        var position = fixed_position(451, 217) + ';width:50%;height:50rem';
+                        var position = fixed_position(451, 217) + ';width:50%;height:54rem';
                         add_div({'id': 'parameter_send_mail_input', 'cssclass': 'inner_box', 'drag': 1, 'style': position});
                         $('parameter_send_mail_input').innerHTML = code_html;
                         remove_waiting_box();

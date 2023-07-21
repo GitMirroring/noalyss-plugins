@@ -39,14 +39,14 @@ if ( $act2 == 'df') {
 
 $bucket_id=$http->request("file_id");
 $listing_id=$http->request("listing_id");
-html_min_page_start();
+html_min_page_start($_SESSION[SESSION_KEY.'g_theme']);
 ?>
 
-<div id="file_upload_div" >
-<h2><?=_("Fichiers")?></h2>
-<p>
+<div CLASS="op_detail_frame" >
+
+<span>
     <?=_("Choisissez un ou plusieurs fichiers")?>
-</p>
+</span>
 <?php
 global $cn;
 // if files , then upload them

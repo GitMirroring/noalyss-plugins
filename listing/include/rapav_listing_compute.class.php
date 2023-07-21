@@ -486,9 +486,13 @@ class RAPAV_Listing_Compute
         global $g_dossier,$g_access,$g_plugin_code;
 
         $url="ajax.php?".http_build_query(array("ac"=>$g_access,"plugin_code"=>$g_plugin_code,"gDossier"=>$g_dossier,"file_id"=>$file_id,"act"=>"upload_file","listing_id"=>$listing_id));
+        $file_title=_("Fichiers");
         echo <<<EOF
-<iframe style="border:0px;width: 100%;height: 20rem" src="$url" title="upload_file">
+
+<h2>$file_title</h2>
+<iframe class="myfieldset" style="border:0px;width: 100%;height: 20rem" src="$url" title="upload_file">
 </iframe>
+
 EOF;
     }
 
