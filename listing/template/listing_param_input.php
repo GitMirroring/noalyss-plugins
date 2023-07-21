@@ -1,7 +1,7 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
-
+\Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <div>
     <form id="common_frm">
@@ -40,8 +40,8 @@
              
         </table>
     </form>
-    <ul id="table_<?php echo $p_id;?>" class="tabs" >
-            <li id="new_formula_id_bt" class="tabs" style="background:red">
+    <ul id="table_<?php echo $p_id;?>" class="tabs" style="margin:2rem;">
+            <li id="new_formula_id_bt" class="tabs" style="background:red" >
                 <a class="mtitle"  href="javascript:void(0)"  onclick="show_listing_formula('new_formula_id')">
                     Formule
                 </a>

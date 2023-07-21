@@ -673,7 +673,7 @@ function listing_detail_add(json) {
                             remove_waiting_box();
                             var code_html = getNodeText(html[0]);
                             code_html = unescape_xml(code_html);
-                            var position = fixed_position(244, 217) + ';width:60%;height:490px';
+                            var position = fixed_position(244, 217) + ';width:60%;height:50rem;';
                             add_div({
                                 'id': json.cin,
                                 'cssclass': 'inner_box',
