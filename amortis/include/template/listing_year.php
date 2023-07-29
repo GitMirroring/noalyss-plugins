@@ -41,6 +41,7 @@ TABLE {PAGE: landscape;}
 <?php 
 $tot_amort=0;$tot_net=0;bcscale(2);
 $tot_purchase=0;$tot_to_amortize=0;$tot_remain=0;
+if ( empty ($array)) {$array=[];}
 for ($i=0;$i < count($array) ; $i++):
         $class=($i % 2 == 0 )?' even ':' odd ';
 	echo '<tr class="'.$class.'">';

@@ -23,7 +23,7 @@
 /*!\file
  * \brief print for a specific year
  */
-
+global $cn,$array,$year;
 echo '<div class="content" style="width:80%;margin-left:10%">';
 echo '<FORM METHOD="GET">';
 echo HtmlInput::hidden('sa',$_REQUEST['sa']);
@@ -39,13 +39,13 @@ echo '</form>';
 /* display for year */
 if ( isset($_GET['search'])&& $_GET['p_year'] != '' &&isNumber($_GET['p_year'])==1)
   {
-    $year=$_GET['p_year'];
+    $year=$http->get("p_year","number");
     $sql="select * from amortissement.amortissement join fiche_detail using(f_id)
          where a_id       in (select a_id from amortissement.amortissement_detail where ad_year=$1)
 	 and ad_id=1 order by ad_value";
-    $array=$cn->get_array($sql,array($_GET['p_year']));
+    $array=$cn->get_array($sql,array($year));
     require_once('template/listing_year.php');
-    $d=dossier::id();$plugin=$_REQUEST['plugin_code'];$y=$_GET['p_year'];
+    $d=dossier::id();$plugin=$_REQUEST['plugin_code'];$y=$year;
 
   }
 echo '</div>';
