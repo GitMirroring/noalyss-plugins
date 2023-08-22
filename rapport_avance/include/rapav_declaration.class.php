@@ -714,7 +714,7 @@ class Rapav_Declaration extends RAPAV_Declaration_SQL
         global $cn;
         $array=$cn->get_array('select * from rapport_advanced.declaration_row where d_id=$1 order by dr_order,dr_start',
                 array($this->d_id));
-        require_once 'template/declaration_display.php';
+        require_once RAPAV_DIR.'/include/template/declaration_display.php';
     }
 
     function save()
