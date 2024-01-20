@@ -80,7 +80,7 @@ $document->value=$cn->make_array("select md_id,md_name from document_modele wher
 
 
 ?>
-<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=facturation" target="_blank">Aide</a>
+<div style="float:right"><a  id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=facturation" target="_blank">Aide</a>
  </div>
 <form method="GET" id="sel_sale_frm" onsubmit="return waiting_box()">
     <span class="notice"> Utiliser le bouton "Chercher" pour rechercher les factures voulues</span>

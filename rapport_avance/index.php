@@ -95,8 +95,8 @@ switch ($sa)
 
 $cn = Dossier::connect();
 // show menu
-echo '<div style="float:right" class="nav-level3  nav-pills noprint">'.
-     '<a class="nav-link" href="http://wiki.noalyss.eu/doku.php?id=rapav:noalyss" target="_blank" style="display:inline">'.
+echo '<div    style="float:right" class="nav-level3  nav-pills noprint">'.
+     '<a  id="help" class="nav-link" href="http://wiki.noalyss.eu/doku.php?id=rapav:noalyss" target="_blank" style="display:inline">'.
       _("Aide").
       '</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>'.

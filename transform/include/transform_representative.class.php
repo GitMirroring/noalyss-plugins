@@ -149,7 +149,7 @@ class Transform_Representative
         $h_email = new IText('p_email', $this->email);
         $h_email->readOnly = $this->readOnly;
 
-        $h_phone = new IText('p_phone', str_ireplace(array(' ','+'),'',$this->phone));
+        $h_phone = new IText('p_phone', str_ireplace(array(' ','+'),'',$this->phone??""));
         $h_phone->readOnly = $this->readOnly;
 
         $h_id = new INum('p_id', $this->id);

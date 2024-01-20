@@ -38,7 +38,7 @@ if (method_exists($str , "set_singleOperation")) {
 }
 $str->value=(isset($_GET['jr_id']))?strtoupper($http->get('jr_id') ):'';
 $str->value=(isset($_GET['ext_jr_id']))?strtoupper($http->get('ext_jr_id' ) ):$str->value;
-echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=modification_d_operation" target="_blank">Aide</a>'.
+echo '<div style="float:right"><a  id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=modification_d_operation" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 

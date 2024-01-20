@@ -104,7 +104,7 @@ switch($sa)
     $def=3;
     break;
   }
-  echo '<div style="float:right" class="nav-level2  nav-pills"><a class="nav-link" style="display:inline" href="http://wiki.noalyss.eu/doku.php?id=amortissement" target="_blank">'.
+  echo '<div style="float:right" class="nav-level2  nav-pills"><a  id="help" class="nav-link" style="display:inline" href="http://wiki.noalyss.eu/doku.php?id=amortissement" target="_blank">'.
         _("Aide").
         '</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>'.

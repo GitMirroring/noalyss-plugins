@@ -66,7 +66,7 @@ switch($sa)
 
 $cn=Dossier::connect();
 // show menu
-echo '<div style="float:right"><a class="mtitle" style="font-size:140%ray" href="http://wiki.noalyss.eu/doku.php?id=outil_comptable" target="_blank">Aide</a>'.
+echo '<div style="float:right"><a  id="help"   class="mtitle" style="font-size:140%ray" href="http://wiki.noalyss.eu/doku.php?id=outil_comptable" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
 '</div>';
 
