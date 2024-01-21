@@ -27,6 +27,7 @@ $declarant->fromPost();
 $radio = new IRadio('p_inputtype');
 $h_tva = new ICheckBox('h_tva[]');
 $h_year = new INum('p_year');
+$h_year->placeholder="2099";
 
 $h_year->value = HtmlInput::default_value_post('p_year', $declarant->year);
 $h_year->prec = 0;
@@ -67,7 +68,7 @@ $inputtype = HtmlInput::default_value_post('p_inputtype', -1);
     </div>
     <div style="clear:both;"></div>
     <p>
-        <?php echo _('Période'), $h_year->input(); ?>
+        <?php echo _('Année'), $h_year->input(); ?>
         <span class="notice"><?php
             if ($error == 6)
             {
