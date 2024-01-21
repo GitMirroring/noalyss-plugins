@@ -58,7 +58,7 @@ $sa=$http->request("sa","string","none");
 $cn=Dossier::connect();
 if ( $cn->exist_schema('skeleton') == false)
   {
-    require_once('include/install_plugin.class.php');
+    require_once 'class/install_plugin.class.php';
 
     $iplugn=new Install_Plugin($cn);
     $iplugn->install();
