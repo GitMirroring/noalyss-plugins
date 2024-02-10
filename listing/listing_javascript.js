@@ -554,6 +554,9 @@ function listing_modify(json)
                     onFailure: error_get_predef,
                     onSuccess: function(req) {
                         try {
+                            remove_waiting_box();
+                            if (req.responseText === 'NOCONX') { reconnect();return;}
+
                             var answer = req.responseXML;
                             var a = answer.getElementsByTagName('ctl');
                             var html = answer.getElementsByTagName('code');
@@ -617,6 +620,9 @@ function listing_remove_modele(json)
                     onFailure: error_get_predef,
                     onSuccess: function(req) {
                         try {
+                            remove_waiting_box();
+                            if (req.responseText === 'NOCONX') { reconnect();return;}
+
                             var answer = req.responseXML;
                             var a = answer.getElementsByTagName('ctl');
                             var html = answer.getElementsByTagName('code');
@@ -666,6 +672,9 @@ function listing_definition(json)
                     onFailure: error_get_predef,
                     onSuccess: function(req) {
                         try {
+                            remove_waiting_box();
+                            if (req.responseText === 'NOCONX') { reconnect();return;}
+
                             var answer = req.responseXML;
                             var a = answer.getElementsByTagName('ctl');
                             var html = answer.getElementsByTagName('code');

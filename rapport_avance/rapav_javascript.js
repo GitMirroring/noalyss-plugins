@@ -179,6 +179,8 @@ function delete_param_detail(plugin_code, ac, dossier, fp_id, p_id, child) {
                             onFailure: error_get_predef,
                             onSuccess: function (req) {
                                 remove_waiting_box();
+                                if (req.responseText === 'NOCONX') { reconnect();return;}
+
                                 $('tr_' + fp_id).style.textDecoration = "line-through";
                                 $('tr_' + fp_id).style.color = "red";
                                 $('del_' + fp_id).innerHTML = "";
@@ -579,6 +581,9 @@ function listing_definition(json) {
                     onFailure: error_get_predef,
                     onSuccess: function (req) {
                         try {
+                            remove_waiting_box();
+                            if (req.responseText === 'NOCONX') { reconnect();return;}
+
                             var answer = req.responseXML;
                             var a = answer.getElementsByTagName('ctl');
                             var html = answer.getElementsByTagName('code');
