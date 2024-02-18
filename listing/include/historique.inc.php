@@ -42,6 +42,11 @@ $data=$cn->get_array("
                 2
 		from rapport_advanced.listing_compute
 order by l_timestamp desc,l_description");
+
+$http=new \HttpInput();
+$plugin_code=$http->request("plugin_code");
+$ac=$http->request("ac");
+$dossier_id=Dossier::id();
 ?>
 <div id="declaration_list_div">
 <?php
@@ -96,10 +101,10 @@ echo '<span style="display:block">';
 		</td>
 
 		<td  id="mod_<?php echo $data[$i]['lc_id']?>">
-			<?php echo HtmlInput::anchor("Afficher","",sprintf("onclick=\"rapav_listing_display('%s','%s','%s','%s')\"",$_REQUEST['plugin_code'],$_REQUEST['ac'],$_REQUEST['gDossier'],$data[$i]['lc_id']))?>
+			<?php echo HtmlInput::anchor("Afficher","",sprintf("onclick=\"rapav_listing_display('%s','%s','%s','%s')\"",$plugin_code,$ac,$dossier_id,$data[$i]['lc_id']))?>
 		</td>
 		<td  id="del_<?php echo $data[$i]['lc_id']?>">
-			<?php echo HtmlInput::anchor("Efface","",sprintf("onclick=\"rapav_listing_delete('%s','%s','%s','%s')\"",$_REQUEST['plugin_code'],$_REQUEST['ac'],$_REQUEST['gDossier'],$data[$i]['lc_id']))?>
+			<?php echo HtmlInput::anchor("Efface","",sprintf("onclick=\"rapav_listing_delete('%s','%s','%s','%s')\"",$plugin_code,$ac,$dossier_id,$data[$i]['lc_id']))?>
 		</td>
 	</tr>
 	<?php endfor; ?>
