@@ -125,6 +125,7 @@ if (isset($_GET['confirm']))
 	$fplan = fopen($_GET['file'], 'r');
 	echo '<table>';
 	$row_count = 0;
+    $fail_count=0;
 	while (($row = fgetcsv($fplan, 0, ';')) !== false)
 	{
 
@@ -135,13 +136,14 @@ if (isset($_GET['confirm']))
                     {
                         continue;
                     }
-			$dup = $cn->get_value('select * from tmp_pcmn where pcm_val=$1', array($row[0]));
+			$dup = $cn->get_value('select count(*) from tmp_pcmn where pcm_val=$1', array($row[0]));
 			// check duplicate
 			if ($dup == 0)
 			{
 				// insert
 				if (isset($_GET['latin']))
 				{
+
 					$cn->exec_sql("insert into tmp_pcmn(pcm_val,pcm_lib,pcm_val_parent,pcm_type) values ($1,$2,$3,$4)", array(
 						$row[0],
                         mb_convert_encoding($row[1],'UTF-8','ISO8859-1'),
@@ -164,22 +166,27 @@ if (isset($_GET['confirm']))
 			else
 				$ok = 0;
 			echo '<tr style="border:solid 1px black">';
-			$row_count++;
 
 			echo td($row_count);
 			for ($i = 0; $i < 4; $i++)
 			{
 				echo td($row[$i], 'style="border:solid 1px black"');
 			}
-			if ($ok == 1)
-				echo '<td>' . $g_succeed . '</td>';
-			else
+			if ($ok == 1) {
+                echo '<td>' . $g_succeed . '</td>';
+                $row_count++;
+            }
+			else{
 				echo '<td>' . $g_failed . '</td>';
+		    	$fail_count++;
+
+            }
 		}
 		echo '</tr>';
 	}
 	echo '</table>';
-	echo "Nombre de postes insérés " . $row_count;
+	echo span("Nombre de postes insérés " . $row_count);
+	echo span("Nombre de postes non insérés " . $fail_count);
 	$cn->commit();
 }
 echo '</div>';
