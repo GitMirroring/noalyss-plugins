@@ -20,11 +20,13 @@
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 global $version_plugin;
-$version_plugin=SVNINFO;
-Extension::check_version(9000);
 $http=new HttpInput();
+
+$plugin_code=$http->request("plugin_code");
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$plugin_code);
+Extension::check_version(9000);
 $ac=$http->request("ac");
-$plugin_code=$http->request("plugin_code")
+
 ?>
 <script>
     const ac = '<?php echo $ac?>';
@@ -107,7 +109,7 @@ switch($sa)
   echo '<div style="float:right" class="nav-level2  nav-pills"><a  id="help" class="nav-link" style="display:inline" href="http://wiki.noalyss.eu/doku.php?id=amortissement" target="_blank">'.
         _("Aide").
         '</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">'.$version_plugin.'</span>'.
 '</div>';
 
 echo '<div class="topmenu">';

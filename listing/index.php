@@ -30,8 +30,10 @@
 global $version_plugin;
 global $cn,$listing_version,$errcode;
 global $g_dossier,$g_access,$g_plugin_code,$cn,$g_listing_home;
+$http=new \HttpInput();
+$g_plugin_code=$http->request("ac");
 
-$version_plugin = SVNINFO;
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$g_plugin_code);
 Extension::check_version(9000);
 
 require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
@@ -62,7 +64,6 @@ require_once('listing_javascript.js');
 $j = ob_get_contents();
 ob_end_clean();
 echo create_script($j);
-$http=new \HttpInput();
 
 $url ="?". http_build_query(
 	[
@@ -95,7 +96,7 @@ switch ($sa)
 $cn = Dossier::connect();
 // show menu
 echo '<div style="float:right" class="noprint"><a id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=listing" target="_blank">Aide</a>' .
- '<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>' .
+ '<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>' .
  '</div>';
 
 echo ShowItem($array, 'H', 'nav-item noprint ', 'nav-link', $def, ' nav nav-pills nav-level3 noprint');

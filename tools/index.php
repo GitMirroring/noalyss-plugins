@@ -24,7 +24,10 @@
  * \brief main file for tools
  */
 global $version_plugin;
-$version_plugin=SVNINFO;
+$http=new HttpInput();
+
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 Extension::check_version(6910);
 $http=new HttpInput();
         
@@ -67,7 +70,7 @@ switch($sa)
 $cn=Dossier::connect();
 // show menu
 echo '<div style="float:right"><a  id="help"   class="mtitle" style="font-size:140%ray" href="http://wiki.noalyss.eu/doku.php?id=outil_comptable" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 
 echo ShowItem($array,'H','nav-item ','nav-link',$def,'nav nav-pills nav-level2');
