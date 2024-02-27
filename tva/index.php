@@ -24,7 +24,10 @@
  * \brief main file for tva
  */
 global $version_plugin;
-$version_plugin=SVNINFO;
+$http=new HttpInput();
+
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 Extension::check_version(7000);
 $http=new HttpInput();
 
@@ -98,7 +101,7 @@ if ( $cn->get_value("select max(id) from tva_belge.version") == 1 ) {
     $def=5;
 }
 echo '<div   style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=tva" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 // show menu
 echo  '<div class="menu2">';

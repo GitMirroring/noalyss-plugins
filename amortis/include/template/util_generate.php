@@ -24,11 +24,15 @@
  * \brief select the mat. to amortize, the ledger and the year
  */
 \Noalyss\Dbg::echo_file(__FILE__);
+global $http;
  ?>
 <form id="gen_amort" method="post">
-<?php echo HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);?>
-<?php echo HtmlInput::hidden('sa',$_REQUEST['sa']);?>
-<?php echo HtmlInput::hidden('sb',$_REQUEST['sb']);?>
+    <?php
+    echo HtmlInput::hidden('sa','util');
+    echo HtmlInput::hidden('sb','generate');
+    echo HtmlInput::hidden('ac',$http->request("ac"));
+    echo HtmlInput::hidden('plugin_code',$http->request('plugin_code'));
+    ?>
 <?php echo dossier::hidden()?>
 
 <table>

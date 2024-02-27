@@ -35,7 +35,10 @@ $j=ob_get_contents();
 ob_end_clean();
 echo create_script($j);
 global $version_plugin;
-$version_plugin=SVNINFO;
+$http=new HttpInput();
+
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 Extension::check_version(6910);
 
 $url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&ac='.$_REQUEST['ac'];
@@ -84,7 +87,7 @@ if ( $cn->exist_schema('service_after_sale') == false)
 
 // show menu
 echo '<div  style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=sav" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 echo '<div class="menu2">';
 echo ShowItem($menu,'H','nav-item ','nav-link',$def,'nav nav-fill nav-pills nav-level2');

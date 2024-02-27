@@ -24,14 +24,16 @@
  * \brief main file for importing card
  */
 global $version_plugin;
-$version_plugin=SVNINFO;
+global $version_plugin;
+$plugin_code=HtmlInput::default_value_request("plugin_code", "");
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$plugin_code);
+
 Extension::check_version(6910);
 /*
  * load javascript
  */
 $dossier=HtmlInput::default_value_request("gDossier", "0");
 $ac=HtmlInput::default_value_request("ac", "exit");
-$plugin_code=HtmlInput::default_value_request("plugin_code", "");
 echo "<script>";
 ?>
 var js_dossier="<?php echo $dossier; ?>";
@@ -42,7 +44,7 @@ require_once __DIR__.'/importcard.js';
 echo "</script>";
 require_once('include/import_card.class.php');
 global $cn;
-echo '<div style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=importation_de_fiche" target="_blank">Aide</a>'.'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+echo '<div style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=importation_de_fiche" target="_blank">Aide</a>'.'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 
 $cn=Dossier::connect();

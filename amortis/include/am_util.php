@@ -24,17 +24,16 @@
  * \brief let you generate the accounting for the paid off for a selected
  *  year history and remove
  */
-$url='?'.dossier::get().'&plugin_code='.$_REQUEST['plugin_code'].'&sa=util'.'&ac='.$_REQUEST['ac'];
+global $http;
+
+$url="?".http_build_query(["gDossier"=>Dossier::id(),"ac"=>$http->request("ac"),"plugin_code"=>$http->request("plugin_code"),"sa"=>"util"]);
 
 $menu=array(
 	    array($url.'&sb=generate','Génére écriture',' Génération écriture comptable ',1),
 	    array($url.'&sb=histo','Historique','Historique des opérations',3)
 	    );
 
-
-$sb=(isset($_REQUEST['sb']))?$_REQUEST['sb']:-1;
-$_REQUEST['sb']=$sb;
-$def=0;
+$sb=$http->request("sb","string",'histo');
 
 switch($sb)
   {

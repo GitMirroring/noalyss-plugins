@@ -27,14 +27,16 @@
 /*
  * load javascript
  */
+global $version_plugin;
+$http=new HttpInput();
+$g_plugin_code=$http->request("plugin_code");
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$g_plugin_code);
 
 ob_start();
 require_once('invoicing_javascript.js');
 $j=ob_get_contents();
 ob_end_clean();
 echo create_script($j);
-global $version_plugin;
-$version_plugin=SVNINFO;
 Extension::check_version(7000);
 require_once NOALYSS_INCLUDE.'/class/acc_ledger_sale.class.php';
 require_once NOALYSS_INCLUDE.'/lib/zip_extended.class.php';

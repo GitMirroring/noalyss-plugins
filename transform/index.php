@@ -19,10 +19,14 @@
 
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
 global $version_plugin;
-$version_plugin=SVNINFO;
+
 Extension::check_version(6910);
 $cn=Dossier::connect();
 $transform_version=0;
+global $version_plugin;
+$http=new HttpInput();
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 /*
  * load javascript
  */
@@ -46,7 +50,7 @@ if ( $cn->exist_schema('transform') == false)
 	$iplugn->upgrade($transform_version);
 }
 echo '<div  style="float:right"><a  id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=transformateur" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 
 require_once "include/intervat_listing_assujetti.inc.php";

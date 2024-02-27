@@ -18,15 +18,16 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 \Noalyss\Dbg::echo_file(__FILE__);
+global $http;
 ?>
 <div class="content" style="width:80%;margin-left:10%">
 <!-- <h2 class="info">Historique</h2> -->
 <form method="POST">
 <?php
-echo HtmlInput::hidden('sa',$_REQUEST['sa']);
-echo HtmlInput::hidden('sb',$_REQUEST['sb']);
-echo HtmlInput::hidden('ac',$_REQUEST['ac']);
-echo HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);
+echo HtmlInput::hidden('sa','util');
+echo HtmlInput::hidden('sb','histo');
+echo HtmlInput::hidden('ac',$http->request("ac"));
+echo HtmlInput::hidden('plugin_code',$http->request('plugin_code'));
 echo dossier::hidden();
 echo _('Cherche').' : '.HtmlInput::filter_table('amortissement_tb','1,2,3,5,6',1);
 ?>

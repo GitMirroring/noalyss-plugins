@@ -25,6 +25,10 @@
  */
 global $g_dir_importbank;
 $g_dir_importbank = dirname(__FILE__);
+global $cn;
+$http = new HttpInput();
+
+$plugin_code = $http->request('plugin_code');
 /*
  * load javascript
  */
@@ -33,13 +37,16 @@ require_once NOALYSS_INCLUDE . '/lib/html_table.class.php';
 require_once $g_dir_importbank . '/bank_constant.php';
 
 global $version_plugin;
-$version_plugin = SVNINFO;
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$plugin_code);
+
+
 Extension::check_version(7000);
 global $cn;
 echo '<div style="float:right" class="nav-level3  nav-pills"><a  id="help" class="nav-link"  href="http://wiki.noalyss.eu/doku.php?id=importation_de_banque" target="_blank">' .
     _("Aide") .
+    '<span > v:'.$version_plugin.'</span>' .
     '</a>' .
-    '<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>' .
     '</div>';
 $cn = Dossier::connect();
 
@@ -52,10 +59,7 @@ echo create_script($j);
 /*
  * Menu
  */
-global $cn;
-$http = new HttpInput();
 
-$plugin_code = $http->request('plugin_code');
 $ac = $http->request('ac');
 $url = "?" . http_build_query(["ac" => $ac, "plugin_code" => $plugin_code, "gDossier" => Dossier::id()]);
 

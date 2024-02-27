@@ -27,7 +27,9 @@
  * 
  */
 global $version_plugin;
-$version_plugin = SVNINFO;
+$http=new HttpInput();
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 Extension::check_version(9025);
 require_once NOALYSS_INCLUDE.'/lib/noalyss_sql.class.php';
 require_once 'rapav_constant.php';
@@ -56,7 +58,7 @@ $j = ob_get_contents();
 ob_end_clean();
 echo create_script($j);
 
-$http=new HttpInput();
+
 
 $plugin_code=$http->request("plugin_code");
 $access_code=$http->request("ac");
@@ -99,7 +101,7 @@ echo '<div    style="float:right" class="nav-level3  nav-pills noprint">'.
      '<a  id="help" class="nav-link" href="http://wiki.noalyss.eu/doku.php?id=rapav:noalyss" target="_blank" style="display:inline">'.
       _("Aide").
       '</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">v:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">v:'.$version_plugin.'</span>'.
 '</div>';
 echo '<div class="noprint">';
 echo ShowItem($array, 'H', 'nav-item ', 'nav-link ', $def, 'nav nav-pills nav-level3');

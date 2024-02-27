@@ -30,7 +30,8 @@
 
 require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
 global $version_plugin;
-$version_plugin=SVNINFO;
+$http=new HttpInput();
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 Extension::check_version(6913);
 ob_start();
 require_once('coprop-javascript.js');
@@ -96,7 +97,7 @@ if ( $cn->exist_schema('coprop') == false)
 
 // show menu
 echo '<div style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=plugin:copropriété" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 echo '<div class="topmenu noprint">';
 echo ShowItem($array,'H','nav-item ','nav-link',$def,'nav nav-pills nav-level2');

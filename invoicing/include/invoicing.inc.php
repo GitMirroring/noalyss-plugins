@@ -26,9 +26,10 @@ $ledger = new Acc_Ledger_Sale_Generate($cn, -1);
 $http=new HttpInput();
 global $g_access,$g_dossier,$g_plugin_code;
 
+
+
 $g_access=$http->request("ac");
 $g_dossier=$http->request("gDossier","number");
-$g_plugin_code=$http->request("plugin_code");
 
 $_GET['ledger_type'] = 'VEN';
 //var_dump($_GET);
@@ -80,7 +81,8 @@ $document->value=$cn->make_array("select md_id,md_name from document_modele wher
 
 
 ?>
-<div style="float:right"><a  id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=facturation" target="_blank">Aide</a>
+<div style="float:right"><a  id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=facturation" target="_blank">Aide
+   </a> version <?=$version_plugin?>
  </div>
 <form method="GET" id="sel_sale_frm" onsubmit="return waiting_box()">
     <span class="notice"> Utiliser le bouton "Chercher" pour rechercher les factures voulues</span>

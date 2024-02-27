@@ -37,6 +37,11 @@
  */
 require_once 'skel_constant.php';
 
+global $version_plugin;
+$http=new HttpInput();
+
+
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
 ob_start();
 require_once 'skel_javascript.js';
 $j=ob_get_contents();
@@ -71,7 +76,7 @@ if ( $cn->exist_schema('skeleton') == false)
 
 // show menu
 echo '<div style="float:right"><a class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=skel" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 echo '<div class="menu2">';
 echo ShowItem($menu,'H','nav-item ','nav-link',$sa,'nav nav-fill nav-pills nav-level2');

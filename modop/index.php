@@ -30,7 +30,7 @@ require_once NOALYSS_INCLUDE.'/class/pre_op_fin.class.php';
 require_once NOALYSS_INCLUDE.'/class/pre_op_ven.class.php';
 global $version_plugin;
 $http=new HttpInput();
-$version_plugin=SVNINFO;
+$version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));;
 Extension::check_version(7000);
 $str=new IConcerned("jr_id");
 if (method_exists($str , "set_singleOperation")) {
@@ -39,7 +39,7 @@ if (method_exists($str , "set_singleOperation")) {
 $str->value=(isset($_GET['jr_id']))?strtoupper($http->get('jr_id') ):'';
 $str->value=(isset($_GET['ext_jr_id']))?strtoupper($http->get('ext_jr_id' ) ):$str->value;
 echo '<div style="float:right"><a  id="help"  class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=modification_d_operation" target="_blank">Aide</a>'.
-'<span style="font-size:0.8em;color:red;display:inline">vers:SVNINFO</span>'.
+'<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
 
 global $g_parameter;
