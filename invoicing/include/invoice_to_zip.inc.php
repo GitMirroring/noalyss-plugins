@@ -25,7 +25,7 @@
  * 
  */
 global $g_access,$g_dossier,$g_plugin_code;
-
+$g_plugin_code=$http->request("plugin_code");
 //- create a tmp folder 
 $dirname = tempnam($_ENV['TMP'], 'invoice');
 unlink($dirname);
