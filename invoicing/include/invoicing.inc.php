@@ -30,7 +30,7 @@ global $g_access,$g_dossier,$g_plugin_code;
 
 $g_access=$http->request("ac");
 $g_dossier=$http->request("gDossier","number");
-
+$g_plugin_code=$http->request("plugin_code");
 $_GET['ledger_type'] = 'VEN';
 //var_dump($_GET);
 $request = HtmlInput::default_value_request('action', -2);
