@@ -1,5 +1,5 @@
 <?php
-namespace belgian_tax;
+namespace  Belgian_Tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -53,7 +53,7 @@ class Tva_Amount
       return $this->$idx;
     }
     else
-      throw new Exception("Attribut inexistant $p_string");
+      throw new \Belgian_Tax\Exception("Attribut inexistant $p_string");
   }
   public function set_parameter($p_string,$p_value) {
     if ( array_key_exists($p_string,self::$variable) ) {
@@ -61,7 +61,7 @@ class Tva_Amount
       $this->$idx=$p_value;
     }
     else
-      throw new Exception("Attribut inexistant $p_string");
+      throw new \Belgian_Tax\Exception("Attribut inexistant $p_string");
 
 
   }
@@ -82,10 +82,10 @@ class Tva_Amount
   }
   /**
    *@brief get the amount of vat thanks its code
-   *@param $p_gril is the gril code
-   *@param $p_dir is out or in in for the table quant_purchase and
+   *@param $p_gril \Belgian_Tax\is the gril code
+   *@param $p_dir \Belgian_Tax\is out or in in for the table quant_purchase and
    * out for the table quant_sold
-   *@return a number
+   *@return \Belgian_Tax\a number
    */
   function amount_operation() {
     // get the VAT code
@@ -120,7 +120,7 @@ class Tva_Amount
 
   /**
    *@brief get the amount of operation from the table quant_sold or quant_purchase
-   *@return amount
+   *@return \Belgian_Tax\amount
    */
   private function get_amount_filter($p_code,$p_account) {
     if ( $this->dir == 'out' && trim($p_account) !='' && trim($p_code) !='' ) {
@@ -152,7 +152,7 @@ class Tva_Amount
 
   /**
    *@brief get the amount of VAT from the table quant_sold or quant_purchase
-   *@return amount
+   *@return \Belgian_Tax\amount
    */
   private function get_vat_filter($p_code,$p_account) {
     if ( $this->dir == 'out' && trim($p_account) !='' && trim($p_code) !='' ) {

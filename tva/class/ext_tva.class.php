@@ -1,6 +1,5 @@
 <?php
 
-namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -25,10 +24,8 @@ namespace belgian_tax;
 /*!\file
  * \brief
  */
-require_once('ext_tvagen.class.php');
-require_once('tva_parameter.class.php');
-require_once('tva_amount.class.php');
-require_once NOALYSS_INCLUDE . '/lib/html_input.class.php';
+namespace  Belgian_Tax;
+
 
 class Ext_Tva extends Ext_Tva_Gen
 {
@@ -372,7 +369,8 @@ class Ext_Tva extends Ext_Tva_Gen
 
 
         ob_start();
-        require_once('form_decl.php');
+        global $g_tva_parameter;
+        require_once $g_tva_parameter['template'].'/form_decl.php';
         $r = ob_get_contents();
         ob_end_clean();
         $r .= \HtmlInput::hidden('periode_dec', $this->periode_dec);

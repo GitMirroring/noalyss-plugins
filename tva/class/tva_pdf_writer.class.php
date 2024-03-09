@@ -1,6 +1,5 @@
 <?php
-
-namespace belgian_tax;
+namespace  Belgian_Tax;
 
 /*
  *   This file is part of NOALYSS.
@@ -20,7 +19,6 @@ namespace belgian_tax;
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 // Copyright (2002-2019) Author Dany De Bontridder <danydb@noalyss.eu>
-require_once NOALYSS_INCLUDE.'/class/pdf.class.php';
 
 /**
  * @file
@@ -31,7 +29,7 @@ class TVA_Pdf_Writer extends \Pdf
 
     private $form;
 
-    function __construct(\belgian_tax\Ext_Tva $p_form)
+    function __construct(Ext_Tva $p_form)
     {
         $this->form=$p_form;
         parent::__construct($p_form->db);
@@ -54,7 +52,7 @@ class TVA_Pdf_Writer extends \Pdf
         $this->form=$form;
     }
 
-    /*     * *
+    /***
      * Export the form to PDF
      */
 
