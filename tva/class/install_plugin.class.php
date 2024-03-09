@@ -1,5 +1,4 @@
 <?php
-namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,7 +23,7 @@ namespace belgian_tax;
 /*!\file
  * \brief this class manages the installation and the patch of the plugin
  */
-
+namespace  Belgian_Tax;
 class Install_Plugin
 {
 
@@ -35,7 +34,7 @@ class Install_Plugin
   /**
    *@brief install the plugin, create all the needed schema, tables, proc
    * in the database
-   *@param $p_dossier is the dossier id
+   *@param $p_dossier \Belgian_Tax\is the dossier id
    */
   function install() {
     $this->cn->start();

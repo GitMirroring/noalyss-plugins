@@ -1,5 +1,5 @@
 <?php
-namespace belgian_tax;
+
 /*
  *   This file is part of NOALYSS.
  *
@@ -19,15 +19,17 @@ namespace belgian_tax;
  */
 // Copyright (2002-2019) Author Dany De Bontridder <danydb@noalyss.eu>
 
+
 /**
  * @file
  * @brief export files CSV or PDF
  */
-require_once NOALYSS_INCLUDE."/lib/http_input.class.php";
-require_once 'ext_tva.class.php';
-require_once 'tva_pdf_writer.class.php';
-require_once 'ext_list_assujetti.class.php';
-require_once 'ext_list_intra.class.php';
+
+require_once 'tva_constant.php';
+use Belgian_Tax\Ext_Tva;
+use Belgian_Tax\TVA_Pdf_Writer;
+use Belgian_Tax\Ext_List_Intra;
+use Belgian_Tax\Ext_List_Assujetti;
 
 
 $http=new \HttpInput();;

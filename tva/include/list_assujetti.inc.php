@@ -26,7 +26,6 @@
 echo '<div class="content" >';
 \Noalyss\Dbg::echo_file(__FILE__);
 
-require_once('ext_list_assujetti.class.php');
 $http=new \HttpInput();
 $year=$http->request("year","string","x");
 // verify the year
@@ -82,7 +81,8 @@ try {
   echo '</div>';
   return;
   }
-require_once('form_periode.php');
+global $g_tva_parameter;
+require_once $g_tva_parameter['template'].'/form_periode.php';
 echo '<form class="print" method="post">';
 echo \dossier::hidden();
 echo \HtmlInput::extension();

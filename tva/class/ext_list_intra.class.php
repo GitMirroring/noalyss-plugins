@@ -1,5 +1,4 @@
 <?php
-namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,10 +23,8 @@ namespace belgian_tax;
 /*!\file
  * \brief
  */
+namespace  Belgian_Tax;
 
-require_once('listing.class.php');
-require_once(NOALYSS_INCLUDE.'/class/fiche.class.php');
-require_once('tva_parameter.class.php');
 class Ext_List_Intra extends Listing {
   protected $variable = array(
 			      "id"=>"i_id",
@@ -317,7 +314,8 @@ EOF;
     }
 }
 
-class Ext_List_Intra_Child extends Ext_List_Intra {
+class Ext_List_Intra_Child extends \Belgian_Tax\Ext_List_Intra
+{
   protected $variable=array(
 			    "id"=>"ic_id",
 			    "tva_num"=>"ic_tvanum",

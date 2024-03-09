@@ -23,15 +23,19 @@
 /*!\file
  * \brief main file for tva
  */
+require_once 'tva_constant.php';
+
 global $version_plugin;
 $http=new HttpInput();
 
 
 $version_plugin=\Extension::get_version(__DIR__."/plugin.xml",$http->request("ac"));
-Extension::check_version(7000);
+Extension::check_version(9200);
 $http=new HttpInput();
 
-$url='?'.dossier::get().'&plugin_code='.$http->request('plugin_code')."&ac=".$http->request('ac');
+$url='?'.http_build_query(array("gDossier"=>Dossier::id()
+                    ,"plugin_code"=>$http->request("plugin_code")
+                    ,'ac'=>$http->request("ac")));
 
 $sa=$http->request("sa","string","dec");
 
@@ -58,16 +62,16 @@ echo '</script>';
 $install=0;
 $cn=Dossier::connect();
 if ( $cn->exist_schema('tva_belge') == false) {
-  require_once __DIR__.'/install_plugin.class.php';
   $install=1;
-  $iplugn=new \belgian_tax\Install_Plugin($cn);
+  $iplugn=new Belgian_Tax\Install_Plugin($cn);
   $iplugn->install();
   echo_warning(_("L'extension est installée, pourriez-vous en vérifier le paramètrage ?"));
   $def=5;
 }
 
-
-// check schema
+/**************************************************************************
+ * check schema and upgrade if needed
+ *************************************************************************/
 $a=$cn->exist_column('assujetti_chld','ac_periode','tva_belge');
 if ( $a == false)
   $cn->exec_sql("alter table tva_belge.assujetti_chld add ac_periode text");
@@ -92,7 +96,8 @@ if ( $cn->exist_table("version","tva_belge")==false)
 
   $file=dirname(__FILE__)."/sql/patch2.sql";
     $cn->execute_script($file);
-    if ( $install == 0 ) echo_warning(_("Mise à jour du plugin, pourriez-vous en vérifier le paramètrage ?"));
+    if ( $install == 0 )
+        echo_warning(_("Mise à jour du plugin, pourriez-vous en vérifier le paramètrage ?"));
     $def=5;
     }
 if ( $cn->get_value("select max(id) from tva_belge.version") == 1 ) {
@@ -100,6 +105,7 @@ if ( $cn->get_value("select max(id) from tva_belge.version") == 1 ) {
     $cn->execute_script($file);
     $def=5;
 }
+//----------------------------------------------------------------------------------
 echo '<div   style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=tva" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.
 '</div>';
@@ -112,29 +118,29 @@ echo '</div>';
 <?php
 // include the right file
 if ($sa=='dec') {
-  require_once('decl_tva.inc.php');
+  require_once 'include/decl_tva.inc.php';
   exit();
 }
 
 /* Listing of all */
 if ($sa=='ltva') {
-  require_once('list_tva.inc.php');
+  require_once 'include/list_tva.inc.php';
   exit();
 }
 /* listing intracomm */
 if ($sa=='li') {
-  require_once('list_intra.inc.php');
+  require_once('include/list_intra.inc.php');
   exit();
 }
 /* listing assujetti */
 if ($sa=='lc') {
-  require_once('list_assujetti.inc.php');
+  require_once('include/list_assujetti.inc.php');
   exit();
 }
 
 /* setting */
 if ( $sa=='param') {
-  require_once('tva_param.inc.php');
+  require_once('include/tva_param.inc.php');
   exit();
 }
 ?>
