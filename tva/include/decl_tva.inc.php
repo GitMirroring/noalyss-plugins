@@ -1,5 +1,5 @@
 <?php
-namespace  belgian_tax;
+namespace  Belgian_Tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -25,7 +25,9 @@ namespace  belgian_tax;
  * \brief this file is included to create a  new VAT declaration
  * 
  */
-require_once 'ext_tva.class.php';
+
+use Belgian_Tax\Ext_Tva;
+
 \Noalyss\Dbg::echo_file(__FILE__);
 
 echo '<div class="content" >';
@@ -88,7 +90,8 @@ try {
   echo '</div>';
   return;
   }
-require_once('form_periode.php');
+global $g_tva_parameter;
+require_once $g_tva_parameter['template'].'/form_periode.php';
 echo '<form class="print" method="post">';
 echo \Dossier::hidden();
 echo \HtmlInput::extension();

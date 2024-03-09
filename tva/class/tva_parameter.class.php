@@ -1,5 +1,5 @@
 <?php
-namespace belgian_tax;
+namespace  Belgian_Tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -42,7 +42,7 @@ class  Tva_Parameter
       return $this->$idx;
     }
     else
-      throw new Exception("Attribut inexistant $p_string");
+      throw new \Belgian_Tax\Exception("Attribut inexistant $p_string");
   }
   public function set_parameter($p_string,$p_value) {
     if ( array_key_exists($p_string,self::$variable) ) {
@@ -50,7 +50,7 @@ class  Tva_Parameter
       $this->$idx=$p_value;
     }
     else
-     throw new Exception("Attribut inexistant $p_string");
+     throw new \Belgian_Tax\Exception("Attribut inexistant $p_string");
 
 
   }
@@ -111,8 +111,8 @@ class  Tva_Parameter
   }
   /**
    *@brief check that this accounting does exist in the accounting plan
-   *@param $p_code code to check
-   *@return the number of row found (0 if none)
+   *@param $p_code \Belgian_Tax\code to check
+   *@return \Belgian_Tax\the number of row found (0 if none)
    */
   public function exist_pcmn($p_code) {
     $count=$this->cn->get_value('select count(*) from tmp_pcmn where pcm_val::text like $1',array($p_code));
@@ -122,12 +122,13 @@ class  Tva_Parameter
    *@brief show the content of the table tva_belge.parameter
    */
   public function display() {
-	 global $cn;$cn=$this->cn;
+	 global $cn,$g_tva_parameter;
+     $cn=$this->cn;
 
 	$res=$this->cn->get_array("select pcode from tva_belge.parameter");
 
     ob_start();
-    require_once('form_parameter.php');
+    require_once $g_tva_parameter['template'].'/form_parameter.php';
     $r=ob_get_contents();
     ob_end_clean();
     return $r;

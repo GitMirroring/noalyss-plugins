@@ -1,5 +1,4 @@
 <?php
-namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,9 +23,8 @@ namespace belgian_tax;
 /*!\file
  * \brief
  */
+namespace  Belgian_Tax;
 
-require_once('tva_constant.php');
-require_once NOALYSS_INCLUDE.'/class/noalyss_parameter_folder.class.php';
 /**
  *@brief transform a string into an arrau without empty element and  duplicate
  * the array is sorted
@@ -126,7 +124,8 @@ class Ext_Tva_Gen
       $str_byyear=$yearly->input();
     }
     ob_start();
-    require_once('form_periode.php');
+      global $g_tva_parameter;
+      require_once $g_tva_parameter['template'].'/form_periode.php';
     $r=ob_get_contents();
     ob_end_clean();
     return $r;
@@ -145,7 +144,7 @@ class Ext_Tva_Gen
 
     try {
       $this->verify() ;
-    } catch ( Exception $e) {
+    } catch ( \Belgian_Tax\Exception $e) {
       echo $e->getMessage();
       throw $e;
     }
@@ -201,7 +200,8 @@ class Ext_Tva_Gen
     }
     $ianne=$this->exercice;
     ob_start();
-    require_once('form_decl_info.php');
+    global $g_tva_parameter;
+    require_once $g_tva_parameter['template'].'/form_decl_info.php';
     $r=ob_get_contents();
     ob_end_clean();
     return $r;

@@ -1,5 +1,4 @@
 <?php
-namespace belgian_tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -17,13 +16,11 @@ namespace belgian_tax;
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
-require_once NOALYSS_INCLUDE.'/class/database.class.php';
-require_once('ext_tva.class.php');
-require_once NOALYSS_INCLUDE.'/lib/ibutton.class.php';
-require_once ('ext_list_intra.class.php');
-require_once ('ext_list_assujetti.class.php');
-require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
-require_once NOALYSS_INCLUDE."/lib/http_input.class.php";
+require_once 'tva_constant.php';
+
+use Belgian_Tax\Ext_Tva ;
+use Belgian_Tax\Ext_List_Assujetti;
+use Belgian_Tax\Ext_List_Intra;
 
 extract($_GET, EXTR_SKIP);
 global $g_parameter,$cn;
@@ -74,7 +71,6 @@ case 'dsp_decl':
    * generate writing
    */
 case 'rw':
-  require_once NOALYSS_INCLUDE.'/class/acc_ledger.class.php';
   $p_id=$http->request('p_id','number');
   $count=$cn->get_value('select count(*) from tva_belge.declaration_amount where da_id=$1',array($p_id));
   if ( $count == 1 )

@@ -1,5 +1,4 @@
 <?php
-namespace belgian_tax;
   /*
    *   This file is part of NOALYSS.
    *
@@ -24,8 +23,8 @@ namespace belgian_tax;
   /*!\file
    * \brief
    */
-require_once('ext_tvagen.class.php');
-require_once NOALYSS_INCLUDE.'/class/acc_parm_code.class.php';
+namespace  Belgian_Tax;
+
 class Listing extends Ext_Tva_Gen {
   function find_tva_code($p_array)
 	{

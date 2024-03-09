@@ -1,5 +1,5 @@
 <?php
-namespace belgian_tax;
+namespace Belgian_Tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,7 +24,9 @@ namespace belgian_tax;
 /*!\file
  * \brief set up the parameters
  */
-require_once('tva_parameter.class.php');
+
+
+
 $cn=\Dossier::connect();
 \Noalyss\Dbg::echo_file(__FILE__);
 // save all the parameters

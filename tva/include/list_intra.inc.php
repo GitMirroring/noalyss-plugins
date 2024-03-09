@@ -1,5 +1,5 @@
 <?php 
- namespace belgian_tax;
+ $g_tva_parameter['template'];
 /*
  *   This file is part of NOALYSS.
  *
@@ -24,7 +24,6 @@
 /*!\file
  * \brief listing intracom
  */
-require_once('ext_list_intra.class.php');
 echo '<div class="content" >';
 \Noalyss\Dbg::echo_file(__FILE__);
  $http=new \HttpInput();
@@ -41,14 +40,14 @@ echo '<div class="content" >';
 
 // if the periode is not set we have to ask it
 if ( ! isset($_REQUEST['decl']) ){
-  echo Ext_List_Intra::choose_periode(true);
+  echo \Belgian_Tax\Ext_List_Intra::choose_periode(true);
   echo '</div>';
   exit;
 }
 
 $cn=\Dossier::connect();
 if (isset($_POST['save'] )) {
-  $save=new Ext_List_Intra($cn);
+  $save=new \Belgian_Tax\Ext_List_Intra($cn);
   $save->from_array($_POST);
   $save->insert();
   echo h2info(_('Déclaration sauvée'));
@@ -62,7 +61,7 @@ if (isset($_POST['save'] )) {
   exit;
 }
 
-$tva=new Ext_List_Intra($cn);
+$tva=new \Belgian_Tax\Ext_List_Intra($cn);
 $periodic=$http->request("periodic","number");
 
 /* by month */
@@ -101,12 +100,13 @@ try {
   $r=$tva->compute();
 } catch (Exception $e) {
 
-  echo Ext_List_Intra::choose_periode();
+  echo \Belgian_Tax\Ext_List_Intra::choose_periode();
   echo '</div>';
   return;
   }
 
-require_once('form_periode.php');
+ global $g_tva_parameter;
+ require_once $g_tva_parameter['template'].'/form_periode.php';
 
 echo '<form class="print" method="post">';
 echo \dossier::hidden();
