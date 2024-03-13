@@ -81,7 +81,7 @@ class Anc_Grandlivre_Ext extends Anc_GrandLivre
      * \return string
      */
 
-    function display_html()
+    function display_html($p_check=1)
     {
         $r = "";
         //---Html
