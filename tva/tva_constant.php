@@ -30,6 +30,7 @@ $GLOBALS['quaterly_limit'] = array(
     3 => array('01.07', '30.09'),
     4 => array('01.10', '31.12')
 );
+require_once 'class/XML/transform_sql.class.php';
 
 global $g_tva_parameter;
 $g_tva_parameter = [];
@@ -58,7 +59,15 @@ function belgian_tax_class_autoloader($class)
         'belgian_tax\tva_parameter'=>'class/tva_parameter.class.php',
         'belgian_tax\tva_pdf_writer'=>'class/tva_pdf_writer.class.php',
         'belgian_tax\ext_tva_gen'=>'class/ext_tvagen.class.php',
-
+        'belgian_tax\xml\declarant'=>'class/XML/xml_belgian_tax_declarant.class.php',
+        'belgian_tax\xml\representative'=>'class/XML/xml_belgian_tax_representative.class.php',
+        'belgian_tax\xml\listing_client'=>'class/XML/xml_belgian_tax_list_client.class.php',
+        'belgian_tax\xml\client_intracom'=>'class/XML/xml_belgian_tax_client_intracom.class.php',
+        'belgian_tax\xml\list_client_intracom'=>'class/XML/xml_belgian_tax_list_client_intracom.class.php',
+        'belgian_tax\xml\client'=>'class/XML/xml_belgian_tax_client.class.php',
+        'belgian_tax\xml\list_client'=>'class/XML/xml_belgian_tax_list_client.class.php',
+        'belgian_tax\xml\declaration_xml'=>'class/XML/xml_belgian_tax_declaration_xml.class.php',
+        'belgian_tax\xml\declaration_period'=>'class/XML/xml_belgian_tax_declaration_period.class.php',
 
     );
     if (isset ($aClass[$class])) {

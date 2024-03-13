@@ -3,13 +3,17 @@
 //see licence.txt
 
 global $tab;
+
+$display="hidden";
+if ( DEBUGNOALYSS>1) $display="block";
 function show($p_code,$p_desc) {
 	global $cn,$tab;
+    $http=new \HttpInput();
 	echo "<h2>".h($p_code)." ".$p_desc."</h2>";
-	$plugin_code=$_REQUEST['plugin_code'];
+	$plugin_code=$http->request('plugin_code');
 	$dossier=\Dossier::id();
 	$a_code=$cn->get_array("
-			select pi_id, pc.tva_id,tva_label,tva_comment,tva_rate, pcm_val
+			select pi_id, pc.tva_id,tva_label,tva_comment,tva_rate, pcm_val,tva_code
 			from tva_belge.parameter_chld as pc
 			left join tva_rate as tv on (pc.tva_id=tv.tva_id)
 			where pcode=$1 order by pi_id",
@@ -33,7 +37,7 @@ function show($p_code,$p_desc) {
 	{
 		printf( '<tr id="tr_%s">',$a_code[$i]['pi_id']);
 		echo td($a_code[$i]['tva_id']);
-		echo td($a_code[$i]['tva_label']);
+		echo td($a_code[$i]['tva_label']."(".$a_code[$i]['tva_code'].")");
 		echo td($a_code[$i]['tva_comment']);
 		echo td($a_code[$i]['tva_rate']);
 		echo td("Poste comptable :".$a_code[$i]['pcm_val']);
@@ -51,7 +55,8 @@ function show($p_code,$p_desc) {
 	$tab_default=(isset ($_REQUEST['tab']))?$_REQUEST['tab']:'opout';
 ?>
 <ul class="tabs">
-    
+
+<li class="tabs" id="tab_representative"><a onclick="tva_show_param('representative')">Représentant - Déclarant</a></li>
 <li class="tabs" id="tab_opout"><a onclick="tva_show_param('opout')">Opération à la sortie</a></li>
 <li class="tabs" id="tab_opin"><a style="" onclick="tva_show_param('opin')">Opération à l'entrée </a></li>
 <li class="tabs" id="tab_tvadue"><a onclick="tva_show_param('tvadue')">TVA Due</a></li>
@@ -62,11 +67,40 @@ function show($p_code,$p_desc) {
 </ul>
 <div style="clear:both"></div>
 <form method="POST">
-	<?php 
-	echo \HtmlInput::hidden('tab',$tab_default);
-	echo \HtmlInput::request_to_hidden(array('gDossier','ac','plugin_code','sa'));
-	?>
-<div style="display:none" id="opout">
+    <?php
+    echo \HtmlInput::hidden('tab',$tab_default);
+    echo \HtmlInput::request_to_hidden(array('gDossier','ac','plugin_code','sa'));
+    ?>
+    <div style="display:<?= $display ?>>" id="representative">
+
+        <?php
+        echo \HtmlInput::request_to_hidden(["gDossier", "ac", "plugin_code", "sa", 'sb']);
+        echo \HtmlInput::hidden("save_info_repdecl", "1");
+        ?>
+        <div class="row">
+
+            <div class="col">
+                <h2>Représentant</h2>
+                <?php
+                $representative = new \Belgian_Tax\XML\Representative();
+                $representative->input();
+
+                ?>
+            </div>
+            <div class="col">
+                <h2>Déclarant</h2>
+                <?php
+                $declarant = new \Belgian_Tax\XML\Declarant();
+                $declarant->input();
+                ?>
+            </div>
+
+
+        </div>
+        <?php echo \HtmlInput::submit("save_misc","Sauver")?>
+    </div>
+
+<div style="display:<?=$display?>" id="opout">
 <h1><?php echo _("Opération à la sortie");?></h1>
 <?php $tab="opout";?>
 <?php echo show("GRIL00",_("Grille 00 : opérations soumises à un régime particulier"))?>
@@ -80,7 +114,7 @@ function show($p_code,$p_desc) {
 <?php echo show("GRIL48",_("Grille 48 : Opérations relatives aux notes de crédit des grilles 44 et 48"))?>
 <?php echo show("GRIL49",_("Grille 49 : Opérations relatives aux notes de crédit"))?>
 </div>
-<div style="display:none" id="opin">
+<div style="display:<?=$display?>" id="opin">
 	<?php $tab="opin";?>
 <h1><?php echo _("Opération à l'entrée");?></h1>
 <?php echo show("GRIL81",_("Grille 81 : Opération sur les marchandises, matières premières..."))?>
@@ -92,7 +126,7 @@ function show($p_code,$p_desc) {
 <?php echo show("GRIL87",_(" Autres opérations à l'entrée pour lesquelles la T.V.A. est due par le déclarant "))?>
 <?php echo show("GRIL88",_("Services intracommunautaires avec report de perception"))?>
 </div>
-<div style="display:none" id="tvadue">
+<div style="display:<?=$display?>" id="tvadue">
 <?php $tab="tvadue";?>
 <h1><?php echo _("TVA Due");?></h1>
 <?php echo show("GRIL54",_("Grille 54 : tva due sur opération grille 01,02 et 03"))?>
@@ -102,14 +136,14 @@ function show($p_code,$p_desc) {
 <?php echo show("GRIL61",_("Grille 61 :Diverses régularisations T.V.A. en faveur de l'Etat"))?>
 <?php echo show("GRIL63",_("Grille 63 :T.V.A. à reverser mentionnée sur les notes de crédit reçues"))?>
 </div>
-<div style="display:none" id="tvaded">
+<div style="display:<?=$display?>" id="tvaded">
 	<?php $tab="tvaded";?>
 <h1> <?php echo _("TVA Déductible");?></h1>
 <?php echo show("GRIL59",_("Grille 59 : taxe déductible"))?>
 <?php echo show("GRIL62",_("Grille 62 : Diverses régularisations T.V.A. en faveur du déclarant"))?>
 <?php echo show("GRIL64",_("Grille 56 : T.V.A. à récupérer mentionnée sur les notes de crédit délivrées "))?>
 </div>
-<div style="display:none" id="divers">
+<div style="display:<?=$display?>" id="divers">
 	<?php $tab="divers";?>
 <fieldset>
 <legend><?php echo _('Divers')?></legend>
@@ -184,7 +218,9 @@ function show($p_code,$p_desc) {
 <div style="display:none" id="lintra">
 	<?php $tab="lintra";?>
 <fieldset><h1>Listing intracommunautaires</h1>
-<?php echo show("CLINTRA",_("Code TVA pour clients  Intracommunataire"))?>
+<?php echo show("CLINTRA",_("Code TVA pour clients  Intracommunataire (Service)"))?>
+<?php echo show("CLINTRAGD",_("Code TVA pour clients  Intracommunataire (Livraison)"))?>
+<?php echo show("CLINTRATR",_("Code TVA pour clients  Intracommunataire (Transport)"))?>
 </fieldset>
 </div>
 	<div style="display:none" id="assujetti">

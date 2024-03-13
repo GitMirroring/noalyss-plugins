@@ -41,6 +41,17 @@ class Ext_List_Assujetti extends Listing {
 			      "periode_dec"=>"periode_dec"
 			      );
   private $aChild=array();
+    public function __construct($p_cn)
+    {
+        parent::__construct($p_cn);
+        $declarant=new XML\Declarant();
+        $this->name=$declarant->name;
+        $this->num_tva=$declarant->vatnumber;
+        $this->adress=$declarant->street;
+        $this->country=$declarant->city;
+        $this->periode_dec=1;
+
+    }
   static function choose_periode($by_year=false) {
 
     // year
@@ -89,35 +100,17 @@ class Ext_List_Assujetti extends Listing {
     $this->start_periode=$p_array['start_periode'];
     $this->end_periode=$p_array['end_periode'];
     $this->flag_periode=$p_array['flag_periode'];
-    $this->tva_name=$p_array['name'];
-    $this->num_tva=$p_array['num_tva'];
-    $this->adress=$p_array['adress'];
-    $this->country=$p_array['country'];
-    $this->periode_dec=$p_array['periode_dec'];
+    //$this->periode_dec=$p_array['periode_dec'];
     $this->exercice=$p_array['exercice'];
   }
   function display() {
-    $r= '<form class="print" id="readonly">';
+      $r= $this->menu();
+    $r.= '<form class="print" id="readonly">';
 	$r.=\HtmlInput::request_to_hidden(array('ac'));
     $r.=$this->display_info();
     $r.=$this->display_declaration_amount(true);
     $r.='</form>';
-    $js_remove=sprintf("onclick=\"if ( confirm(content[48])){remove_form('%s',%d,%d,'lc');}\"",
-			$_REQUEST['plugin_code'],
-			\Dossier::id(),
-			$this->a_id);
-    $r.='<div>';
-
-      $r.='</div>';
-      $r.='<form method="get" action="extension.raw.php">';
-      $r.=\HtmlInput::button(uniqid(),_('Effacer'),$js_remove);
-      $r.=\HtmlInput::hidden("op","exportcsv");
-      $r.=\HtmlInput::hidden("a_id",$this->a_id);
-      $r.=\HtmlInput::hidden("sa","lc");
-      $r.=\HtmlInput::request_to_hidden(["year","ac","plugin_code","gDossier"]);
-      $r.=\HtmlInput::submit("expcsv001",_("Export CSV"));
-      $r.='</form>';
-      $r.= create_script("$('readonly').disable();");
+    $r.= create_script("$('readonly').disable();");
       return $r;
   }
   function load() {
@@ -167,7 +160,7 @@ EOF;
 					   $this->start_periode, /* 1 */
 					   $this->end_periode,
 					   $this->flag_periode, /* 3 */
-					   $this->tva_name,
+					   $this->name,
 					   $this->num_tva, /* 5 */
 					   $this->adress,
 					   $this->country, /* 7 */
@@ -276,24 +269,36 @@ where qs_client = $1  and j_id in (select distinct j_id from jrnx where  j_date 
     $r.=th('montant CA');
     $r.=th('montant TVA');
     $r.=th('');
+    $r.=th('');
     $amount=0;$amount_vat=0;
     $res.=tr($r);
+    $a_vatnumber=array();
+    $ck=new \ICheckBox("delIntra[]");
+    $ck->set_range("delck");
     for ($i=0;$i<count($this->aChild);$i++) {
-      $a=new \IText('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
+      $a=new \IHidden('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
       $b=new \IText('name_child[]',$this->aChild[$i]->get_parameter('name_child'));
-      $c=new \IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+      if ( $readonly )
+        $c=new \IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+      else
+        $c=new \IVATNumber('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
       $e=new \INum('amount[]',$this->aChild[$i]->get_parameter('amount'));
       $d=new \INum('amount_vat[]',$this->aChild[$i]->get_parameter('amount_vat'));
 
       $amount+=round($this->aChild[$i]->get_parameter('amount'),2);
       $amount_vat+=round($this->aChild[$i]->get_parameter('amount_vat'),2);
-      $r=td($a->input());
+      $r=td($a->input().\HtmlInput::card_detail($this->aChild[$i]->get_parameter('qcode')));
       $r.=td($b->input());
       $r.=td($c->input());
       $r.=td($e->input());
       $r.=td($d->input());
-     if (! $readonly) $r.=td(\Icon_Action::trash(uniqid(), $js_clean));
-      $res.=tr($r);
+     if (! $readonly) {
+        $r.=td(\Icon_Action::trash(uniqid(), $js_clean));
+        $r.=td($ck->input());
+
+     }
+     $class=($i%2==0)?' class="odd" ':' class="even" ';
+      $res.=tr($r,$class);
 
     }
 	if ( $readonly )
@@ -303,16 +308,19 @@ where qs_client = $1  and j_id in (select distinct j_id from jrnx where  j_date 
 		$r.=td(hb('Total'));
 		$r.=td(hb(sprintf('%.02f',$amount)));
 		$r.=td(hb(sprintf('%.02f',$amount_vat)));
+
 		$res.=tr($r);
 	}
 
     $res.='</table>';
     $res.='</fieldset>';
+
+
     return $res;
   }
 
     /**
-     * export in CSV
+     * @brief export the list of VAT customer in CSV : name, vat number, amount Wo/VAT , VAT
      * @param $p_id pk : tva_belge.assujetti.a_id
      */
   function export_csv($p_id)
@@ -341,6 +349,42 @@ a_id=$1
 
 
   }
+
+    function menu($array=array())
+    {
+        $http = new \HttpInput();
+        $dossier = \Dossier::id();
+        $plugin_code = $http->request("plugin_code");
+        $ac = $http->request("ac");
+        $r = '';
+        $js_remove=sprintf("onclick=\"if ( confirm(content[50])){remove_form('%s',%d,%d,'lc');}\"",
+            $http->request('plugin_code'),
+            \dossier::id(),
+            $this->a_id);
+
+        $array = array(
+            array("extension.raw.php?".http_build_query(array(
+                    "gDossier"=>$dossier,
+                    "ac"=>$ac,
+                    "plugin_code"=>$plugin_code,
+                    "type"=>"lc",
+                    "op"=>'xml_document',
+                    'a_id'=>$this->a_id))
+            , _("Déclaration XML"), _("Création du fichier xml"), 2),
+            array("javascript:void(0)", _("Effacement déclaration"), _("Effacement déclaration"), 3, $js_remove),
+            array("extension.raw.php?" . http_build_query(['gDossier' => $dossier,
+                    "ac" => $ac,
+                    "plugin_code" => $plugin_code,
+                    "sa"=>"lc",
+                    "op" => "exportcsv",
+                    "a_id" => $this->a_id])
+            , _("Export CSV"), _("Export du listing en CSV"), 4)
+
+        );
+        $r .=parent::menu($array);
+        return $r;
+
+    }
 }
 
 class Ext_List_Assujetti_Child extends \Belgian_Tax\Ext_List_Assujetti

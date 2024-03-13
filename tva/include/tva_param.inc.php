@@ -46,18 +46,24 @@ if ( isset ($_POST['save_misc']))  {
 				array($value,$i));
 		}
 	}
-
+    $declarant=new \Belgian_Tax\XML\Declarant();
+    $declarant->fromPost();
+    $declarant->save();
+    $representative=new \Belgian_Tax\XML\Representative();
+    $representative->fromPost();
+    $representative->save();
 	unset($_POST['save_misc']);
 }
 
 if ( isset ($_POST['save_addparam'])){
 	extract ($_POST, EXTR_SKIP);
 	try {
-		if ( trim($tva_id)=="")			throw new \Exception("TVA n'existe pas");
+        $acc_tva=\Acc_Tva::build($cn, $tva_id);
+		if ( $acc_tva->tva_id == -1 )			throw new \Exception("TVA n'existe pas");
 		if ( trim($paccount)=="")			throw new \Exception("Poste comptable vide");
-		if ( $cn->get_value("select count(tva_id) from tva_rate where tva_id=$1",array($tva_id))==0) throw new Exception("TVA $tva_id n'existe pas");
+		if ( $cn->get_value("select count(tva_id) from tva_rate where tva_id=$1",array($acc_tva->tva_id))==0) throw new Exception("TVA $tva_id n'existe pas");
 		$cn->exec_sql("insert into tva_belge.parameter_chld(pcode,tva_id,pcm_val) values ($1,$2,$3::account_type)",
-		array($pcode,$tva_id,$paccount));
+		array($pcode,$acc_tva->tva_id,$paccount));
 	} catch(\Exception $e) {
 		alert("Ne peut sauver : ".$e->getMessage());
 	}

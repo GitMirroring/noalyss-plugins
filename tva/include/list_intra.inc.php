@@ -51,12 +51,9 @@ if (isset($_POST['save'] )) {
   $save->from_array($_POST);
   $save->insert();
   echo h2info(_('Déclaration sauvée'));
+
   echo $save->display();
 
-  /**
-   *@todo add a div for the button generate, get_xml, create ODS, print...
-   */
-//   echo '<div style="position:absolute;z-index:14;top:25%;right:30" class="noprint">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</div>';
   echo '</div>';
   exit;
 }
@@ -114,7 +111,7 @@ echo \HtmlInput::extension();
 echo \HtmlInput::hidden('start_periode',$tva->start_periode);
 echo \HtmlInput::hidden('end_periode',$tva->end_periode);
 echo \HtmlInput::hidden('flag_periode',$tva->flag_periode);
-echo \HtmlInput::hidden('name',$tva->tva_name);
+echo \HtmlInput::hidden('name',$tva->name);
 echo \HtmlInput::hidden('num_tva',$tva->num_tva);
 echo \HtmlInput::hidden('adress',$tva->adress);
 echo \HtmlInput::hidden('country',$tva->country);
@@ -124,5 +121,7 @@ echo $tva->display_info();
 echo $r;
 echo $tva->display_declaration_amount();
 echo \HtmlInput::submit('save',_('Sauvegarde'));
+echo \HtmlInput::button('delsel','Effacer selection',"onclick=\"return TVA_plugin.delete_selection('delck')\"");
 echo '</form>';
 echo '</div>';
+echo \ICheckBox::javascript_set_range("delck");

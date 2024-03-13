@@ -209,7 +209,7 @@ case 'add_param':
 	// TVA input
 	$text = new \ITva_Popup('tva_id');
 	$text->add_label('tva_label');
-	$text->js = 'onchange="set_tva_label(this);"';
+	$text->js = 'onchange="this.gDossier=\''.Dossier::id().'\';set_tva_label(this);"';
 	$text->with_button(true);
 
 	// Accounting

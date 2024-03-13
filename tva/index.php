@@ -57,6 +57,19 @@ echo '<script language="javascript">';
 echo $param;
 require_once('js_scripts.js');
 echo '</script>';
+echo <<<EOF
+<style>
+
+
+h1.title {
+  text-align: left;
+  margin-left: 5rem;
+  font-size: 1.9rem;
+}
+
+</style>
+
+EOF;
 
 
 $install=0;
@@ -104,6 +117,12 @@ if ( $cn->get_value("select max(id) from tva_belge.version") == 1 ) {
     $file=dirname(__FILE__)."/sql/patch3.sql";
     $cn->execute_script($file);
     $def=5;
+}
+if ( $cn->get_value("select max(id) from tva_belge.version") == 2 ) {
+    $file=dirname(__FILE__)."/sql/patch4.sql";
+    $cn->execute_script($file);
+    $sa='param';;
+    echo h2(_("Paramétrer les coordonnées du déclarant et les code TVA pour les listing intracomm"),'class="error"');
 }
 //----------------------------------------------------------------------------------
 echo '<div   style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=tva" target="_blank">Aide</a>'.

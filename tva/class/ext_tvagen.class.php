@@ -25,6 +25,7 @@
  */
 namespace  Belgian_Tax;
 
+
 /**
  *@brief transform a string into an arrau without empty element and  duplicate
  * the array is sorted
@@ -45,6 +46,7 @@ function get_array_nodup($p_string) {
   return $result;
 }
 
+#[\AllowDynamicProperties]
 class Ext_Tva_Gen
 {
     protected $form_id; //!< form id SQL form.id
@@ -133,18 +135,18 @@ class Ext_Tva_Gen
 
   function blank($p_year,$p_periode,$p_flag_quaterly) {
     // load parameter from myown
-    $own=new \Noalyss_Parameter_Folder($this->db);
-    $this->set_parameter("name",$own->MY_NAME);
-    $this->set_parameter("num_tva",$own->MY_TVA);
-    $this->set_parameter('adress',$own->MY_STREET.",".$own->MY_NUMBER);
-    $this->set_parameter('country',$own->MY_COUNTRY." ".$own->MY_CP." ".$own->MY_COMMUNE);
+//    $own=new \Noalyss_Parameter_Folder($this->db);
+//    $this->set_parameter("name",$own->MY_NAME);
+//    $this->set_parameter("num_tva",$own->MY_TVA);
+//    $this->set_parameter('adress',$own->MY_STREET.",".$own->MY_NUMBER);
+//    $this->set_parameter('country',$own->MY_COUNTRY." ".$own->MY_CP." ".$own->MY_COMMUNE);
     $this->set_parameter('flag_periode',$p_flag_quaterly);
     $this->set_parameter('periode_dec',$p_periode);
     $this->set_parameter('exercice',$p_year);
 
     try {
       $this->verify() ;
-    } catch ( \Belgian_Tax\Exception $e) {
+    } catch ( \Exception $e) {
       echo $e->getMessage();
       throw $e;
     }
@@ -182,11 +184,6 @@ class Ext_Tva_Gen
    *@brief display the information about the company
    */
   function display_info(){
-    $itva=new \IText('num_tva',$this->num_tva);$str_tva=$itva->input();
-    $iname=new \IText('name',$this->tva_name); $str_name=$iname->input();
-    $iadress=new \IText('adress',$this->adress);$str_adress=$iadress->input();
-    $icountry=new \IText('country',$this->country);$str_country=$icountry->input();
-
     /* date */
 
     if (isset($this->date_decl)) { $idate=new \IText('date',format_date($this->date_decl));$str_date=$idate->input();}
@@ -199,12 +196,46 @@ class Ext_Tva_Gen
 
     }
     $ianne=$this->exercice;
+    $representative=new \Belgian_Tax\XML\Representative();
+    $declarant=new \Belgian_Tax\XML\Declarant();
     ob_start();
     global $g_tva_parameter;
     require_once $g_tva_parameter['template'].'/form_decl_info.php';
+    echo '<div class="row">';
+    echo '<div class="col">';
+    echo h2(_("Représentant"),'class="title"');
+    $representative->display();
+    echo '</div>';
+    echo '<div class="col">';
+    echo h2(_("Déclarant"),'class="title"');
+    $declarant->display();
+    echo '</div>';
+    echo '</div>';
     $r=ob_get_contents();
     ob_end_clean();
     return $r;
   }
+    function menu($array)
+    {
+        $r="";
+        $r .= \Noalyss\Dbg::echo_function(__FUNCTION__, false);
+        foreach ($array as $item) {
+            $url=$item[0];
+            $javascript="";
+            $label=$item[1];
+            $description=$item[2];
 
+            if ($url == "javascript:void(0)") {
+                $javascript=$item[4];
+            }
+            $r.=<<<EOF
+<div class="nav nav-link noprint" style="display:inline">
+<a class="line" style="color:#007bff;" href="$url" title="$description" $javascript>$label</a>
+</div> 
+EOF;
+
+        }
+        return $r;
+
+    }
 }

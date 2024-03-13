@@ -24,6 +24,7 @@ namespace  Belgian_Tax;
  * @file
  * @brief 
  */
+#[\AllowDynamicProperties]
 class TVA_Pdf_Writer extends \Pdf
 {
 
@@ -53,7 +54,7 @@ class TVA_Pdf_Writer extends \Pdf
     }
 
     /***
-     * Export the form to PDF
+     *@brief Export the detailled form to PDF
      */
 
     function export()
@@ -164,6 +165,126 @@ class TVA_Pdf_Writer extends \Pdf
         }
         // compute filename for PDF
         
+        $this->output($this->build_file_name(), 'D');
+    }
+    /***
+     *@brief Export the form to PDF but only the not null amount
+     */
+
+    function export_simple()
+    {
+        $this->AddPage();
+        $this->SetFont("DejaVu", "B", "14");
+        $this->write_cell(0,12,sprintf(_("TVA %s au %s"), format_date($this->form->start_date, 'YYYY-MM-DD', 'DD.MM.YY'),
+                        format_date($this->form->end_date, 'YYYY-MM-DD', 'DD.MM.YY'),0,0,'C'
+        ));
+        $this->line_new();
+        $cn=$this->form->db;
+
+        $form_id=$this->form->get_parameter("form_id");
+
+        $array=$this->cn->get_array("select * from tva_belge.form_detail where form_id=$1 order by fd_order", [$form_id]);
+
+        $nb_array=count($array);
+        $this->SetFont("DejaVu", "", "9");
+        for ($i=0; $i<$nb_array; $i++)
+        {
+            $row=$array[$i];
+            $write=false;
+            switch ($row["fd_type"])
+            {
+                case "h1":
+                    $this->setFont("DejaVu", "B", "12");
+                    $this->LongLine(190, 8, $row["fd_label"], 1);
+                    $write=true;
+
+                    break;
+                case "h2":
+                    $this->setFont("DejaVu", "U", "9");
+                    $this->LongLine(140, 8, $row["fd_label"]);
+                    $attr=$row['fd_tva_code'];
+                    if ($attr!=""&&isset($this->form->$attr) && $this->form->$attr != 0)
+                    {
+                        $this->write_cell(40, 5, nbm($this->form->$attr,2), 0, 0, 'R');
+                    }
+                    $write=true;
+                    break;
+                case "t":
+                    $attr=$row['fd_tva_code'];
+                    if ($attr!=""&&isset($this->form->$attr)&& $this->form->$attr != 0)
+                    {
+                        $this->SetFont("DejaVu", "", "9");
+                        $this->write_cell(5, 8, "");
+                        // set space 20mm
+                        $nb_space=preg_match('/\|\>/', $row['fd_label']);
+
+                        for ($e=0; $e<$nb_space; $e++)
+                        {
+                            $this->write_cell(15, 8, "");
+                        }
+                        $txt=noalyss_str_replace("|>", "", $row['fd_label']);
+                        $pos=145-($nb_space*15);
+                        $this->write_cell($pos, 5, $txt);
+                        $this->write_cell(40, 5, nbm($this->form->$attr,2), 0, 0, 'R');
+                        $write=true;
+                    }
+                    elseif ( ! isset($this->form->$attr) || $attr=="")
+                    {
+                        $this->SetFont("DejaVu", "", "9");
+                        $this->write_cell(5, 8, "");
+                        $this->write_cell(60, 5, $row['fd_label']);
+                        switch ($attr)
+                        {
+                            case "data.year":
+                                $this->write_cell(60, 5, $this->form->exercice);
+
+                                break;
+                            case "data.periodicity":
+                                $per="";
+                                if ($this->form->periodicity == 1 ) $per=_("Mensuel");
+                                if ($this->form->periodicity == 2 ) $per=sprintf(_(" %s trimestre"),$this->form->periode_dec ) ;
+                                $this->write_cell(60, 5, $per);
+
+                                break;
+                            case "data.date_from":
+                                $this->write_cell(60, 5, format_date($this->form->start_date, 'YYYY-MM-DD', 'DD.MM.YY'));
+
+                                break;
+                            case "data.date_to":
+                                $this->write_cell(60, 5, format_date($this->form->end_date, 'YYYY-MM-DD', 'DD.MM.YY'));
+
+                                break;
+                            case "data.vat_id":
+                                $this->write_cell(60, 5, $this->form->num_tva);
+
+                                break;
+                            case "data.address":
+                                $this->write_cell(60, 5, $this->form->adress);
+
+                                break;
+                            case "data.country":
+                                $this->write_cell(60, 5, $this->form->country);
+
+                                break;
+                            case "data.name":
+                                $this->write_cell(100, 5, $this->form->tva_name);
+                                break;
+                            case "data.date":
+                                $this->write_cell(100, 5, format_date($this->form->date_decl));
+                                break;
+                            default:
+                                break;
+                        }
+                        $write=true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if ( $write )  $this->line_new();
+        }
+        // compute filename for PDF
+
         $this->output($this->build_file_name(), 'D');
     }
     /***

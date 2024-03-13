@@ -43,7 +43,18 @@ class Ext_List_Intra extends Listing {
 			      );
   private $aChild=array();
 
-  function from_array($p_array){
+  public function __construct($p_cn)
+  {
+      parent::__construct($p_cn);
+      $declarant=new XML\Declarant();
+      $this->name=$declarant->name;
+      $this->num_tva=$declarant->vatnumber;
+      $this->adress=$declarant->street;
+      $this->country=$declarant->city;
+
+  }
+
+    function from_array($p_array){
     if( isset($p_array['name_child'])) {
       $name=$p_array['name_child'];
      $qcode=$p_array['qcode'];
@@ -81,23 +92,12 @@ class Ext_List_Intra extends Listing {
   }
   function display() {
       $http=new \HttpInput();
-     $r= '<form class="print" id="readonly">';
+      $r= $this->menu();
+     $r.= '<form class="print" id="readonly">';
      $r.=$this->display_info();
 	 $r.=\HtmlInput::request_to_hidden(array('ac'));
-     $r.=$this->display_declaration_amount();
+     $r.=$this->display_declaration_amount(p_readonly: true);
      $r.='</form>';
-     $js_remove=sprintf("onclick=\"if ( confirm(content[50])){remove_form('%s',%d,%d,'li');}\"",
-			$http->request('plugin_code'),
-			\dossier::id(),
-			$this->i_id);
-      $r.='<form method="get" action="extension.raw.php">';
-      $r.=\HtmlInput::button(uniqid(),_('Effacer'),$js_remove);
-      $r.=\HtmlInput::hidden("op","exportcsv");
-      $r.=\HtmlInput::hidden("sa","li");
-      $r.=\HtmlInput::hidden("i_id",$this->i_id);
-      $r.=\HtmlInput::request_to_hidden(["year","ac","plugin_code","gDossier"]);
-      $r.=\HtmlInput::submit("expcsv002",_("Export CSV"));
-      $r.='</form>';
 
      // ask for CSV export
      $r.= create_script("$('readonly').disable();");
@@ -169,66 +169,93 @@ for ($e=0;$e<count($this->aChild);$e++){
   function update() {
   }
 
+    /**
+     * @brief retrieve all accounts and tva_id from this code
+     * @param $tva_code string CLINTRA (Intra Service),CLINTRAGD (Intra Good),CLINTRAT (Intra Transport)
+     * @return array
+     */
+  function find_tva_acc($tva_code)
+  {
+      return $this->db->get_array('select pcm_val,tva_id from tva_belge.parameter_chld where pcode=$1',[$tva_code]);
+  }
   function compute(){
     /* retrieve accounting customer */
     $code_customer=new \Acc_Parm_Code($this->db);
     $code_customer->p_code='CUSTOMER';
     $code_customer->load();
-    $a=$this->find_tva_code('CLINTRA');
-
-    if (trim($a)=='') $a=-1;
-    $sql=<<<EOF
-      select sum(j_montant) as amount,j_qcode
-      from jrnx
-      where j_grpt in (select distinct j_grpt from quant_sold join jrnx using (j_id) where qs_vat_code in ($a) )
-      and j_poste::text like $1||'%'
-      and (j_date >= to_date($2,'DD.MM.YYYY') and j_date <= to_date($3,'DD.MM.YYYY'))
-      group by j_qcode
-EOF;
-    // get all of them
-    $all=$this->db->get_array($sql,array($code_customer->p_value,
-					$this->start_periode,
-					$this->end_periode
-					)
-			     );
     $array=array();
+    $match_tva_code=array('CLINTRA'=>'S','CLINTRAGD'=>'L','CLINTRATR'=>'T');
+    foreach (array('CLINTRA','CLINTRAGD','CLINTRATR') as $tva_code)
+    {
 
-    // retrieve missing and compute an array
-    for ($i=0;$i<count($all);$i++){
-		$child=new Ext_List_Intra_Child($this->db);
-		$child->set_parameter('amount',$all[$i]['amount']);
-		switch ($this->flag_periode) {
-		case 1:
-		// by month
-		$child->set_parameter('periode',sprintf('%02d%s',$this->periode_dec,$this->exercice));
-		break;
-		case 2:
-		/* quaterly */
-		$child->set_parameter('periode',sprintf('3%d%s',$this->periode_dec,$this->exercice));
-		break;
-		case 3:
-		/* yearly */
-		$child->set_parameter('periode',sprintf('00%s',$this->periode_dec,$this->exercice));
-		break;
-      } // end switch
+        $all=[];
+        $aInfo=$this->find_tva_acc($tva_code);
 
-      $child->set_parameter('qcode',$all[$i]['j_qcode']);
-      $fiche=new \Fiche($this->db);
-      $fiche->get_by_qcode($all[$i]['j_qcode'],false);
-      $num_tva=$fiche->strAttribut(ATTR_DEF_NUMTVA);
+        if (empty($aInfo)) $aInfo=[['pcm_val'=>'x','tva_id'=>-1]];
 
-      if ( trim($num_tva) === "") {continue;}
-      $child->set_parameter('tva_num',$num_tva);
+        foreach ($aInfo as $info){
 
-      $child->set_parameter('name_child',$fiche->strAttribut(ATTR_DEF_NAME));
-      $child->set_parameter('code','L');
+            $sql=<<<EOF
+                    select ad_value j_qcode,sum(qs_price) amount
+                    from quant_sold
+                    join jrnx using (j_id)
+                    join fiche_detail fd1 on (qs_client=fd1.f_id and fd1.ad_id=23)
+                    where 
+                        qs_vat_code =$1 
+                        and qs_fiche in (select f_id from fiche_detail where ad_id=5 and ad_value like $2)
+                         and (j_date >= to_date($3,'DD.MM.YYYY') and j_date <= to_date($4,'DD.MM.YYYY'))
+                    group by ad_value;
+EOF;
+            // get all of them
+            $all=$this->db->get_array($sql,array(
+                            $info['tva_id'],
+                            $info['pcm_val'],
+                            $this->start_periode,
+                            $this->end_periode
+                            )
+                         );
 
-      $array[]=$child;
-    }//end for
+
+            // retrieve missing and compute an array
+            for ($i=0;$i<count($all);$i++){
+                $child=new Ext_List_Intra_Child($this->db);
+                $child->set_parameter('amount',$all[$i]['amount']);
+                switch ($this->flag_periode) {
+                case 1:
+                // by month
+                $child->set_parameter('periode',sprintf('%02d%s',$this->periode_dec,$this->exercice));
+                break;
+                case 2:
+                /* quaterly */
+                $child->set_parameter('periode',sprintf('3%d%s',$this->periode_dec,$this->exercice));
+                break;
+                case 3:
+                /* yearly */
+                $child->set_parameter('periode',sprintf('00%s',$this->periode_dec,$this->exercice));
+                break;
+              } // end switch
+
+              $child->set_parameter('qcode',$all[$i]['j_qcode']);
+              $fiche=new \Fiche($this->db);
+              $fiche->get_by_qcode($all[$i]['j_qcode'],false);
+              $num_tva=$fiche->strAttribut(ATTR_DEF_NUMTVA);
+
+              if ( trim($num_tva) === "") {continue;}
+              $child->set_parameter('tva_num',$num_tva);
+
+              $child->set_parameter('name_child',$fiche->strAttribut(ATTR_DEF_NAME));
+
+              $child->set_parameter('code',$match_tva_code[$tva_code]);
+
+              $array[]=$child;
+            }//end for
+        }
+    }
     $this->aChild=$array;
   }
   /**
-   *@todo finish it
+   *@brief display the list of customers with amount and VAT number
+   *
    */
   function display_declaration_amount($p_readonly=false) {
     $res='<fieldset><legend>Listing</legend>';
@@ -240,29 +267,41 @@ EOF;
     $r.=th('QuickCode');
     $r.=th('Name');
     $r.=th('Code Pays et numéro de TVA');
-    $r.=th('Code Pays et numéro de TVA');
+    $r.=th('Categorie L/T/S');
     $r.=th('montant');
     $r.=th('periode');
     $r.=th('');
     $amount=0;
+    
     $res.=tr($r);
+    $ck=new \ICheckBox("delIntra[]");
+    $ck->set_range("delck");
     for ($i=0;$i<count($this->aChild);$i++) {
-      $a=new \IText('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
+      $a=new \IHidden('qcode[]',$this->aChild[$i]->get_parameter('qcode'));
       $b=new \IText('name_child[]',$this->aChild[$i]->get_parameter('name_child'));
-      $c=new \IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+      if ( $p_readonly)
+        $c=new \IText('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+      else
+        $c=new \IVATNumber('tva_num_child[]',$this->aChild[$i]->get_parameter('tva_num'));
+
       $d=new \IText('tvacode[]',$this->aChild[$i]->get_parameter('code'));
       $e=new \INum('amount[]',$this->aChild[$i]->get_parameter('amount'));
       $f=new \IText('periode[]',$this->aChild[$i]->get_parameter('periode'));
-
       $amount+=round($this->aChild[$i]->get_parameter('amount'),2);
-      $r=td($a->input());
+      $r=td($a->input().\HtmlInput::card_detail($this->aChild[$i]->get_parameter('qcode')));
       $r.=td($b->input());
       $r.=td($c->input());
       $r.=td($d->input());
       $r.=td($e->input());
       $r.=td($f->input());
-      if (! $p_readonly) $r.=td(\Icon_Action::trash(uniqid(), $js_clean));
-      $res.=tr($r);
+
+      $ck->value=uniqid("cust");
+      if (! $p_readonly) {
+          $r.=td(\Icon_Action::trash(uniqid(), $js_clean));
+          $r.=td($ck->input());
+      }
+      $class=($i%2==0)?' class="odd" ':' class="even" ';
+      $res.=tr($r,$class);
 
     }
 	if ( $p_readonly)
@@ -278,7 +317,8 @@ EOF;
 	}
 	$res.='</table>';
     $res.='</fieldset>';
-    return $res;
+
+      return $res;
   }
     /**
      * export in CSV
@@ -288,7 +328,7 @@ EOF;
     {
         $sql="
         select 
-               i.exercice,ic_tvanum,ic_amount, ic_periode ,ic_name
+               i.exercice,ic_tvanum,ic_amount,ic_code, ic_periode ,ic_name
         from 
                 tva_belge.intracomm i   join tva_belge.intracomm_chld   using (i_id)
         where 
@@ -299,17 +339,54 @@ EOF;
         $nb_row=count($a_row);
         $csv=new \Noalyss_Csv(sprintf("listing-intra-%s",$a_row[0]['exercice']));
         $csv->send_header();
-        $csv->write_header([_("Nom"),_("N° TVA"),_("Montant")]);
+        $csv->write_header([_("Nom"),_("N° TVA"),_('S/L/T'),_("Montant")]);
 
         for ($i=0;$i<$nb_row;$i++)
         {
             $csv->add($a_row[$i]["ic_name"]);
             $csv->add($a_row[$i]["ic_tvanum"]);
+            $csv->add($a_row[$i]["ic_code"]);
             $csv->add($a_row[$i]["ic_amount"],"number");
 
             $csv->write();
         }
 
+
+    }
+
+    function menu($array=array())
+    {
+        $http = new \HttpInput();
+        $dossier = \Dossier::id();
+        $plugin_code = $http->request("plugin_code");
+        $ac = $http->request("ac");
+        $r = '';
+        $js_remove=sprintf("onclick=\"if ( confirm(content[50])){remove_form('%s',%d,%d,'li');}\"",
+            $http->request('plugin_code'),
+            \dossier::id(),
+            $this->i_id);
+
+        $array = array(
+            array("extension.raw.php?".http_build_query(array(
+                "gDossier"=>$dossier,
+                    "ac"=>$ac,
+                    "plugin_code"=>$plugin_code,
+                    "type"=>"li",
+                    "op"=>'xml_document',
+                    'i_id'=>$this->i_id))
+                    , _("Déclaration XML"), _("Création du fichier xml"), 2),
+            array("javascript:void(0)", _("Effacement déclaration"), _("Effacement déclaration"), 3, $js_remove),
+            array("extension.raw.php?" . http_build_query(['gDossier' => $dossier,
+                    "ac" => $ac,
+                    "plugin_code" => $plugin_code,
+                    "sa"=>"li",
+                    "op" => "exportcsv",
+                    "i_id" => $this->i_id])
+            , _("Export CSV"), _("Export du listing en CSV"), 4)
+
+        );
+        $r .=parent::menu($array);
+        return $r;
 
     }
 }

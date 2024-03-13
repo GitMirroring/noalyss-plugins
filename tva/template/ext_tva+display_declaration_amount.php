@@ -2,16 +2,7 @@
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
 ?>
-<style type="text/css">
-   h1 {
- color : blue;
- font-size:120%;
- }
-   table tr {
-     font-size:12px;
-   }
-</style>
-<h1>Cadre II : Opérations à la sortie </h1>
+<h1 class="title">Cadre II : Opérations à la sortie </h1>
 <table>
 <tr>
 <td>
@@ -82,7 +73,7 @@ G. Montant des notes de crédit délivrées et des corrections négatives : </td
  </tr><tr>
  </table>
 
-<h1>Cadre III : Opérations à l'entrée</h1>
+<h1 class="title">Cadre III : Opérations à l'entrée</h1>
 <table>
 <tr>
 <td>A. Montant des opérations à l'entrée compte tenu des notes de crédit reçues et autres corrections : </td>
@@ -137,7 +128,7 @@ D. Autres opérations à l'entrée pour lesquelles la T.V.A. est due par le déc
 </td>
 </table>
 
-<h1>Cadre IV : Taxe due</h1>
+<h1 class="title">Cadre IV : Taxe due</h1>
 <table>
 <tr><TD> A. T.V.A. relative aux opérations déclarées en : </td>
 </tr>
@@ -183,7 +174,7 @@ Total des grilles 54, 55, 56, 57, 61 et 63 [XX]
 </td>
 </tr>
 </table>
-<h1>Cadre V : Taxes déductibles, solde et acompte</h1>
+<h1 class="title">Cadre V : Taxes déductibles, solde et acompte</h1>
 <table>
 <tr>
 <td>
@@ -215,7 +206,7 @@ Total des grilles 59, 62 et 64[yy]
 </tr>
 </table>
 
-<h1>Cadre VI : Solde*</h1>
+<h1 class="title">Cadre VI : Solde*</h1>
 <table>
 <tr>
 <td>Taxe due à l'Etat : grille xx - grille yy [71]</td>
@@ -228,7 +219,7 @@ Total des grilles 59, 62 et 64[yy]
 </table>
 <span class="notice">*Une seule des grilles 71 ou 72 peut être remplie </span>
 
-<h1>Cadre VII : Acompte*</h1>
+<h1 class="title">Cadre VII : Acompte*</h1>
 <table>
 <tr>
 <td>

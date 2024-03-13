@@ -30,6 +30,7 @@ namespace  Belgian_Tax;
  *
  *
  */
+#[\AllowDynamicProperties]
 class  Tva_Parameter
 {
   private static $variable=array("code"=>"pcode","value"=>"pvalue","account"=>'paccount');
@@ -42,7 +43,7 @@ class  Tva_Parameter
       return $this->$idx;
     }
     else
-      throw new \Belgian_Tax\Exception("Attribut inexistant $p_string");
+      throw new \Exception("Attribut inexistant $p_string");
   }
   public function set_parameter($p_string,$p_value) {
     if ( array_key_exists($p_string,self::$variable) ) {
@@ -50,7 +51,7 @@ class  Tva_Parameter
       $this->$idx=$p_value;
     }
     else
-     throw new \Belgian_Tax\Exception("Attribut inexistant $p_string");
+     throw new \Exception("Attribut inexistant $p_string");
 
 
   }
@@ -128,7 +129,7 @@ class  Tva_Parameter
 	$res=$this->cn->get_array("select pcode from tva_belge.parameter");
 
     ob_start();
-    require_once $g_tva_parameter['template'].'/form_parameter.php';
+    require_once $g_tva_parameter['template'].'/tva_parameter-display.php';
     $r=ob_get_contents();
     ob_end_clean();
     return $r;

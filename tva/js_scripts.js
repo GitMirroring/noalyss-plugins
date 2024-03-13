@@ -173,7 +173,7 @@ function success_showaddparam(req) {
 function tva_show_param(p_div)
 {
 	try{
-		var div=['opin','opout','tvadue','tvaded','divers','lintra','assujetti'];
+		var div=['opin','opout','tvadue','tvaded','divers','lintra','assujetti','representative'];
 		for (var r =0;r<div.length;r++ ) {$(div[r]).hide();$("tab_"+div[r]).className="tabs";  }
 		$(p_div).show();
 		$('tab').value=p_div;
@@ -192,6 +192,7 @@ function tva_show_param(p_div)
  */
 function delete_param(p_id)
 {
+	console.log("delete_param")
     smoke.confirm("Confirmation ?", function (e)
     {
         if (e)
@@ -219,7 +220,7 @@ function delete_param(p_id)
                             }
                             remove_waiting_box();
 
-                        }
+                   k     }
 
                     }
             );
@@ -264,3 +265,71 @@ var TVA_plugin={
 
 	}
 }
+
+
+
+
+/**
+ * Generate an XML document
+ * @param plugin_code string it is the plugin code
+ * @param dossier int the dossier number
+ * @param type  type of document : da for declaration_amount , li = listing intracomm, lc listing VAT customer
+ * @param p_id int pk of the tables related to type_document
+ */
+TVA_plugin.xml_document =function (plugin_code, dossier, type, p_id) {
+	try {
+
+		waiting_box();
+
+		var queryString = {
+			act: "xml_document",
+			ac: access_code,
+			gDossier: gDossier,
+			plugin_code: plugin_code,
+			type : type,
+			p_id : p_id
+		};
+		var action = new Ajax.Request(
+			"ajax_misc.php",
+			{
+				method: 'GET',
+				parameters: queryString,
+				onFailure: ajax_misc_failure,
+				onSuccess: function (req) {
+					remove_waiting_box();
+					if (req.responseText == 'NOCONX') {
+						reconnect();
+						return;
+					}
+					var y = calcy(15);
+					var div_style = "position:absolute;" + ";top:" + y + "px";
+					add_div({id: dgbox, cssclass: 'inner_box', html: loading(), style: div_style, drag: true});
+					$(dgbox).update(req.responseText);
+
+				}
+			}
+		);
+	} catch (e) {
+		alert_box("XML1"+e.message);
+	}
+}
+/**
+ * delete the selection for listing
+ * @param range_name {string} class name for checkbox (see checkbox.set_range)
+ */
+TVA_plugin.delete_selection=function (range_name) {
+	let  aSel=document.getElementsByClassName(range_name)
+	var aRow=[];
+	nb=aSel.length;
+
+	for (var i = 0;i< nb;i++) {
+		console.debug(`check ${i}`)
+		if (aSel[i] && aSel[i].checked) {
+			aRow[i]=aSel[i].parentNode.parentNode;
+		}
+	}
+	aRow.forEach(elt=>elt.remove());
+	return false;
+}
+
+
