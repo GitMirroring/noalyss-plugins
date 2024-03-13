@@ -49,6 +49,9 @@
  * @endcode
  * 
  */
+
+use Belgian_Tax\XML\Intervat;
+
 require_once 'bootstrap.php';
 
 require_once '../include/transform_representative.class.php';

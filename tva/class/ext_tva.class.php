@@ -1,5 +1,6 @@
 <?php
 
+namespace Belgian_Tax;
 /*
  *   This file is part of NOALYSS.
  *
@@ -22,10 +23,8 @@
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 
 /*!\file
- * \brief
+ * \brief Belgian VAT FORM
  */
-namespace  Belgian_Tax;
-
 
 class Ext_Tva extends Ext_Tva_Gen
 {
@@ -96,19 +95,34 @@ class Ext_Tva extends Ext_Tva_Gen
         $this->start_periode = $p_array['start_periode'];
         $this->end_periode = $p_array['end_periode'];
         $this->flag_periode = $p_array['flag_periode'];
-        $this->tva_name = $p_array['name'];
-        $this->num_tva = $p_array['num_tva'];
-        $this->adress = $p_array['adress'];
-        $this->country = $p_array['country'];
+//        $this->tva_name = $p_array['name'];
+ //       $this->num_tva = $p_array['num_tva'];
+   //     $this->adress = $p_array['adress'];
+//        $this->country = $p_array['country'];
         $this->periode_dec = $p_array['periode_dec'];
         $this->exercice = $p_array['exercice'];
 
+    }
+
+    public function getVariable(): array
+    {
+        return $this->variable;
+    }
+
+    public function setVariable(array $variable)
+    {
+        $this->variable = $variable;
+        return $this;
     }
 
     public function insert()
     {
 
         if ($this->verify() != 0) return;
+
+        $declarant=new \Belgian_Tax\XML\Declarant();
+
+
         $sql = "INSERT INTO tva_belge.declaration_amount(
              d00, d01, d02, d03, d44, d45, d46, d47, d48, d49, d81,
             d82, d83, d84, d85, d86, d87, d88, d54, d55, d56, d57, d61, d63,
@@ -155,10 +169,10 @@ class Ext_Tva extends Ext_Tva_Gen
                 $this->start_periode, /* 33 */
                 $this->end_periode, /* 34 */
                 $this->flag_periode, /* 35 */
-                $this->tva_name,    /* 36 */
-                $this->num_tva,    /* 37 */
-                $this->adress,    /* 38 */
-                $this->country,    /* 39 */
+                $declarant->name,    /* 36 */
+                $declarant->vatnumber,    /* 37 */
+                $declarant->street,    /* 38 */
+                sprintf("%s %s",$declarant->postcode,$declarant->city),    /* 39 */
                 $this->periode_dec,    /* 40 */
                 $this->exercice,    /* 41 */
                 $this->form_id     /* 42 */
@@ -301,6 +315,7 @@ class Ext_Tva extends Ext_Tva_Gen
 
     function display_declaration_amount()
     {
+        global $g_tva_parameter;
         $itext_00 = new \INum('val[]', $this->get_parameter('d00'));
         $str_00 = $itext_00->input() . \HtmlInput::hidden('tvacode[]', 'd00');
         $itext_01 = new \INum('val[]', $this->get_parameter('d01'));
@@ -369,8 +384,7 @@ class Ext_Tva extends Ext_Tva_Gen
 
 
         ob_start();
-        global $g_tva_parameter;
-        require_once $g_tva_parameter['template'].'/form_decl.php';
+        require_once  $g_tva_parameter['template'].'/ext_tva+display_declaration_amount.php';
         $r = ob_get_contents();
         ob_end_clean();
         $r .= \HtmlInput::hidden('periode_dec', $this->periode_dec);
@@ -378,7 +392,7 @@ class Ext_Tva extends Ext_Tva_Gen
 
     }
 
-    function menu()
+    function menu($array=array())
     {
         $http = new \HttpInput();
         $dossier = \Dossier::id();
@@ -397,18 +411,30 @@ class Ext_Tva extends Ext_Tva_Gen
 
         $array = array(
             array("javascript:void(0)", _("Ecriture comptable"), _("Création de l'écriture comptable"), 1, $js_record),
-         /*   array("javascript:void(0)", _("Générer fichier"), _("Création du fichier xml"), 2),*/
+            array("extension.raw.php?".http_build_query(array(
+                "gDossier"=>$dossier,
+                "ac"=>$ac,
+                "plugin_code"=>$plugin_code,
+                "type"=>"da",
+                "op"=>'xml_document',
+                'da_id'=>$this->da_id))
+                    , _("Déclaration XML"), _("Création du fichier xml"), 2),
             array("javascript:void(0)", _("Effacement déclaration"), _("Effacement déclaration"), 3, $js_remove),
             array("extension.raw.php?" . http_build_query(['gDossier' => $dossier,
                     "ac" => $ac,
                     "plugin_code" => $plugin_code,
                     "op" => "export_form_pdf",
                     "da_id" => $this->da_id])
-            , _("Export PDF"), _("Export PDF de la déclaration"), 4)
+            , _("Déclaration PDF"), _("Export détaillée de la déclaration en PDF"), 4)
+            ,array("extension.raw.php?" . http_build_query(['gDossier' => $dossier,
+                    "ac" => $ac,
+                    "plugin_code" => $plugin_code,
+                    "op" => "export_form_simple_pdf",
+                    "da_id" => $this->da_id]),
+                _("Simple PDF"), _("Export simple  de la déclaration en PDF"), 5)
 
         );
-        $r .= \Noalyss\Dbg::echo_function(__FUNCTION__, false);
-        $r .= ShowItem($array, 'H', 'nav-item', 'nav-link', "", 'nav nav-pills nav-level3 noprint');
+        $r .=parent::menu($array);
         return $r;
 
     }

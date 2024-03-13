@@ -32,14 +32,20 @@ use Belgian_Tax\Ext_Tva;
 
 echo '<div class="content" >';
 $http=new \HttpInput();
-$year=$http->request("year","string","x");
-// verify the year
-if ( isset($_REQUEST['year']) && (trim(strlen($year)) < 4 || isNumber($year) == 0 ||$year < 2000|| $year >2100)) {
-  alert(j(_('Année invalide'.' ['.$year.']')));
+try {
+  $year=$http->request("year","number",date('Y'));
+  if ( $year < 2000|| $year >2100) {
+  throw new \Exception("Année invalide $year");
+  }
+
+} catch (\Exception $e) {
+  echo_warning($e->getMessage());
   echo Ext_Tva::choose_periode();
   echo '</div>';
   exit;
 }
+// verify the year
+
 
   // if the periode is not set we have to ask it
 if ( ! isset($_REQUEST['decl']) ){
@@ -48,22 +54,26 @@ if ( ! isset($_REQUEST['decl']) ){
   exit;
 }
 $cn=\Dossier::connect();
+/**************************************************************************
+ *Save
+ *************************************************************************/
 if (isset($_POST['save'] )) {
   $save=new Ext_Tva($cn);
   $save->from_array($_POST);
   $save->insert();
-  echo h2info(_('Déclaration sauvée'));
+  echo h1(_('Déclaration sauvée'),'class="notice"');
+  echo $save->menu();
+
   echo $save->display();
-  /**
-   *@todo add a div for the button generate, get_xml, create ODS, print...
-   */
+
   echo '</div>';
   exit;
 }
 
 $tva=new Ext_Tva($cn);
-
-/* by month */
+/**************************************************************************
+ * by month
+ *************************************************************************/
 if ( $_REQUEST['periodic']==1) {
   $str_monthly='';
   $bymonth=$http->get("bymonth","number");
@@ -71,8 +81,9 @@ if ( $_REQUEST['periodic']==1) {
   $tva->blank($year,$bymonth,1);
 
 }
-
-/* by quater */
+/**************************************************************************
+* by quater *
+ *************************************************************************/
 if ($_REQUEST['periodic'] == 2) {
   $str_quaterly='';
   $str_month="-";
@@ -83,7 +94,7 @@ if ($_REQUEST['periodic'] == 2) {
 }
 try {
   $r=$tva->compute();
-} catch (Exception $e) {
+} catch (\Exception $e) {
 
   echo '<div class="content" style="width:80%;margin-left:10%">';
   echo Ext_Tva::choose_periode();
@@ -92,18 +103,18 @@ try {
   }
 global $g_tva_parameter;
 require_once $g_tva_parameter['template'].'/form_periode.php';
-echo '<form class="print" method="post">';
+
+echo '<form class="print" method="post" style="margin-left:5rem;margin-right:5rem;">';
 echo \Dossier::hidden();
 echo \HtmlInput::extension();
 echo \HtmlInput::hidden('start_periode',$tva->start_periode);
 echo \HtmlInput::hidden('end_periode',$tva->end_periode);
 echo \HtmlInput::hidden('flag_periode',$tva->flag_periode);
-echo \HtmlInput::hidden('name',$tva->tva_name);
-echo \HtmlInput::hidden('num_tva',$tva->num_tva);
-echo \HtmlInput::hidden('adress',$tva->adress);
-echo \HtmlInput::hidden('country',$tva->country);
+//echo \HtmlInput::hidden('name',$tva->tva_name);
+//echo \HtmlInput::hidden('num_tva',$tva->num_tva);
+//echo \HtmlInput::hidden('adress',$tva->adress);
+//echo \HtmlInput::hidden('country',$tva->country);
 echo \HtmlInput::hidden('exercice',$tva->exercice);
-
 
 
 echo $tva->display_info();
