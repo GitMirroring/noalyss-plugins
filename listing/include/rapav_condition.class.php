@@ -134,7 +134,7 @@ class RAPAV_Condition
     {
         if ( $this->data->c_value != "") {
             $array=self::$a_operator;
-            return h($array[$this->data->c_operator]['label']." ".$this->data->c_value);
+            return $array[$this->data->c_operator]['label']." ".$this->data->c_value;
         }
         return "";
     }
