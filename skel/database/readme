@@ -1,0 +1,58 @@
+contient les objets base de données (voir le wiki)
+
+
+Voici tout le code à taper par table, exemple pour la table stock_change.
+
+Le fichier sera nommé **table**_sql.class.php , il sera dans un répertoire ++/database/++ et la classe se nommera **table**_SQL
+
+Toutes les objects SQL doivent être commentés.
+
+
+exemple 
+[source,php]
+----
+class Stock_Change_SQL extends Noalyss_SQL
+{
+    // Le contructeur obligatoire
+    function __construct($p_id = -1)
+    {
+        // Façon dont les dates sont utilisées
+        $this->date_format="DD.MM.YYYY";
+        // Nom de la table 
+        $this->table = "public.stock_change";
+        // nom de la clef primaire
+        $this->primary_key = "c_id";
+
+        // Structure de la table, à gauche le nom logique utilisable
+        // avec les getters/setters (setp/getp) et à droite le nom de la
+        // colonne
+        $this->name = array(
+            "id" => "c_id",
+            "c_comment" => "c_comment",
+            "c_date" => "c_date",
+            "tech_date"=>"tech_date",
+            "tech_user"=>"tech_user",
+            "r_id"=>"r_id"
+        );
+        // Type de données
+        $this->type = array(
+            "c_id" => "numeric",
+            "c_comment" => "text",
+            "c_date" => "date",
+            "tech_date"=>"date",
+            "tech_user"=>"text",
+            "r_id"=>"numeric"
+        );
+        // Les colonnes qui ne peuvent pas être changée ni par insert ni par 
+        // update parce leurs valeurs sont données automatiquement 
+        // exemple : la clef primaire qui est un numéro de séquence 
+        //automatiquement donné
+        $this->default = array(
+            "c_id" => "auto",
+            "tech_date" => "auto"
+        );
+        global $cn;
+
+        parent::__construct($cn, $p_id);
+    }
+}

@@ -16,7 +16,7 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
-// Copyright  (c) 2002-2014 Author Dany De Bontridder danydb@aevalys.eu
+// Copyright  (c)  Author <votre nom et adresse>
 --><plugins>
     <plugin>
         <name>
@@ -36,7 +36,7 @@
             index.php
         </file>
         <author>
-            Dany De Bontridder
+            votre nom
         </author>
         <noalyss_version>9000</noalyss_version>
 	<order>

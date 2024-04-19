@@ -18,7 +18,7 @@
 */
 /* $Revision$ */
 
-// Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
+// Copyright (c)<année> <nom de l'auteur>
 /*
 /*!\file
  * \brief main file for : change
@@ -32,6 +32,7 @@
 
  */
 
+ namespace skeleton;
 /*
  * load javascript
  */
