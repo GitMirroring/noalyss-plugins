@@ -102,16 +102,17 @@ bcscale(2);
 	<td><?php echo $p_visible->input();?></td>
 </tr>
 <tr>
-	<td> </td>
-	<td></td>
+	<td> Date de sortie</td>
+	<td><?=$p_sale_date->input()?></td>
 </tr>
 <tr>
-	<td></td>
-	<td></td>
+	<td>Prix de cession</td>
+    <td><?=$p_sale_price->input()?></td>
 </tr>
 </table>
 <?php 
-echo HtmlInput::hidden('plugin_code',$_REQUEST['plugin_code']);
+echo HtmlInput::hidden('plugin_code',$plugin_code);
+echo HtmlInput::hidden('ac',$ac);
 echo dossier::hidden();
     if ( $p_number->value == 0 ) :
        

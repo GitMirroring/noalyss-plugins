@@ -1,4 +1,6 @@
-<?php
+<?php /** @noinspection ALL */
+/** @noinspection PhpUndefinedConstantInspection */
+/** @noinspection PhpUndefinedConstantInspection */
 
 /*
  *   This file is part of NOALYSS.
@@ -49,13 +51,16 @@ class Am_Card
     public function listing($p_all=false)
     {
         global $cn;
+        global $g_dir_amortiz;
         $amort=new Amortissement_Sql($cn);
         if ($p_all==true)
             $ret=$amort->seek();
         else
             $ret=$amort->seek(" join fiche_detail using(f_id) where a_visible = 'Y' and ad_id=1 order by ad_value");
         echo '<div id="am_card_listing_id">';
-        require_once 'template/material_listing.php';
+
+        require_once $g_dir_amortiz.'/include/template/material_listing.php';
+
         echo '</div>';
     }
 
@@ -93,6 +98,8 @@ class Am_Card
         $this->amortissement->a_visible=(isset($p_array['p_visible']))?$p_array['p_visible']:'Y';
         $this->amortissement->a_prorata=$http->extract("p_prorata", "number");
         $this->amortissement->a_fraction_prorata=$http->extract("p_fraction", "number");
+        $this->amortissement->a_sale_price=$http->extract("p_sale_price","number",0);
+        $this->amortissement->a_sale_date=$http->extract("p_sale_date",'string',"");
 
         if ($p_array['type']==1)
         {
@@ -101,6 +108,7 @@ class Am_Card
             $this->amortissement->card_deb=($fiche_deb->id!=0 )?$fiche_deb->id:null;
 
             $fiche_cred=new Fiche($cn);
+            /** @noinspection PhpUndefinedConstantInspection */
             $fiche_cred->get_by_qcode($p_array['p_card_cred'], false);
             $this->amortissement->card_cred=($fiche_cred->id!=0 )?$fiche_cred->id:null;
             $this->amortissement->account_deb=null;
@@ -258,6 +266,10 @@ class Am_Card
             $fiche_cred=new Fiche($cn, $this->amortissement->card_cred);
             $p_card_cred->value=$fiche_cred->get_quick_code();
         }
+
+        $p_sale_price = new \INum("p_sale_price",$this->amortissement->a_sale_price??0);
+        $p_sale_date = new \IDate("p_sale_date",$this->amortissement->a_sale_date);
+
         require_once 'template/material_detail.php';
     }
 

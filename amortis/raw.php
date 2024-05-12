@@ -131,6 +131,8 @@ if ( isset($_GET['csv_material']))
                                 _('Montant Achat'),
                                 _("Montant amorti"),
                                 _("Montant à amortir"),
+                                _("Date cession"),
+                                _("Prix cession")
         ));
     
     $ret=$cn->get_array("select * from amortissement.v_amortissement_summary order by a_start,a_date");
@@ -151,6 +153,8 @@ if ( isset($_GET['csv_material']))
 	$csv_material->add($ret[$i]['amort_done'],'number');
 	$remain=bcsub($ret[$i]['a_amount'],$ret[$i]['amort_done']);
 	$csv_material->add($remain,"number");
+	$csv_material->add($ret[$i]['a_sale_date']);
+	$csv_material->add($ret[$i]['a_sale_price'],"number");
         $csv_material->write();
       }
   }

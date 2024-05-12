@@ -61,11 +61,24 @@
 	<td>Fiche amortissement en contrepartie</td>
 	<td><?php echo $p_card_cred->input();?><?php echo $p_card_cred->search()?></td>
 </tr><tr>
-	<td>Nombre d'années amortissement (non modifiable)</td>
-	<td><?php echo $p_number?></td>
+        <td>Nombre d'années amortissement (non modifiable)</td>
+        <td><?php echo $p_number?></td>
+    </tr>
+</tr><tr>
+        <td>Prorata</td>
+        <td><?php echo $amort->a_prorata,"/",$amort->a_fraction_prorata?></td>
+    </tr>
 </tr>
+    <tr>
+        <td>Date cession</td>
+        <td><?php echo $amort->a_sale_date?></td>
+    </tr>
+    <tr>
+        <td>Prix cession</td>
+        <td><?php echo $amort->a_sale_price?></td>
+    </tr>
 </table>
-<?php 
+<?php
     if ( $p_number == 0 ) :
         echo "Date ".date ('d.m.Y');
         echo HtmlInput::print_window();
@@ -119,7 +132,14 @@ for ($i=0;$i<count($array);$i++):
 	echo td();
 	}
 	}
-	echo td(nbm($array[$i]->ad_percentage).'%');
+	// echo td(nbm($array[$i]->ad_percentage).'%');
+    if ( $p_amount != 0 ) {
+        bcscale(4);
+        $percentage=bcdiv($array[$i]->ad_amount*100,$p_amount,2);
+        echo td($percentage." %");
+    } else {
+        echo td();
+    }
 	?>
 </tr>
 
@@ -142,5 +162,6 @@ if ( $annuite !=  $p_amount)
  ?>
 </fieldset>
 <?php echo "Date ".date ('d.m.Y');?>
+<p></p>
 <?php echo HtmlInput::print_window()?>
 

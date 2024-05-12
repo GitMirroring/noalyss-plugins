@@ -68,7 +68,8 @@ class Pdf_Card extends PDF
         // take all material from 
       $array=$this->cn->get_array("select a_id , f_id , vw_name,vw_description,
 				account_deb , account_cred , a_amount ,
-				a_nb_year , a_start
+				a_nb_year , a_start,a_sale_date,a_sale_price,quick_code
+,a_prorata,a_fraction_prorata
 				from  amortissement.amortissement
 			       left join vw_fiche_attr using(f_id)
 			       where a_visible='Y'
@@ -87,6 +88,12 @@ class Pdf_Card extends PDF
             $this->line_new(12);
 
             $this->SetFont('DejaVu','',7);
+
+            $this->write_cell(50,7,'QCode');
+            $this->write_cell(50,7,$row['quick_code']);
+            $this->line_new(4);
+
+
             $this->write_cell(50,7,'Montant');
             $this->write_cell(50,7,nbm($row['a_amount']));
 	    $this->line_new(4);
@@ -111,6 +118,18 @@ class Pdf_Card extends PDF
 
             $this->write_cell(50,7,"Nbre annuités");
             $this->write_cell(50,7,$row['a_nb_year']);
+
+            $this->write_cell(50,7,"Prorata 1e année");
+            $this->write_cell(50,7,$row['a_prorata']."/".$row['a_fraction_prorata']);
+
+	    $this->line_new(4);
+            $this->write_cell(50,7,"Date Cession");
+            $this->write_cell(50,7,$row['a_sale_date']);
+
+
+            $this->write_cell(50,7,"Prix Cession");
+            $this->write_cell(50,7,$row['a_sale_price']);
+
 	    $this->line_new(12);
 
 	    /*
@@ -137,8 +156,8 @@ class Pdf_Card extends PDF
 		$this->write_cell(25,7,nbm($value['h_amount']),1,0,'R');
 		$this->write_cell(25,7,$value['h_pj'],1,0);
 		$this->write_cell(25,7,$value['jr_internal'],1,0);
-		$pct=bcdiv($array_year[$e]['ad_amount'],$row['a_amount']);
-		$pct=bcmul($pct,100);
+		$pct=bcdiv($array_year[$e]['ad_amount']*100,$row['a_amount']);
+
 		$this->write_cell(25,7,$pct,1,0,'R');
 
 		$this->line_new();

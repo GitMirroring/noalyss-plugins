@@ -58,6 +58,8 @@ class Amortissement_Sql extends Table_Data_SQL
             , 'amorti'=>'card_cred'
             ,"a_prorata"=>'a_prorata'
             ,"a_fraction_prorata"=>'a_fraction_prorata'
+            ,'a_sale_price'=>'a_sale_price'
+            ,'a_sale_date'=>'a_sale_date'
         );
         $this->type=array("a_id"=>"numeric",
             "f_id"=>"numeric"
@@ -72,6 +74,9 @@ class Amortissement_Sql extends Table_Data_SQL
             , 'card_cred'=>'numeric'
             , 'a_prorata'=>'numeric'
             , 'a_fraction_prorata'=>'numeric'
+            ,'a_sale_price'=>'numeric'
+            ,'a_sale_date'=>'date'
+
         );
         
         $this->date_format='DD.MM.YYYY';
