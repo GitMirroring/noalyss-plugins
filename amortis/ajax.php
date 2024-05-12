@@ -20,13 +20,14 @@
 
 // Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be
 
-/*!\file
- * \brief ajax handling for AMORTIZING
+/**
+ * @file
+ * @brief ajax handling for AMORTIZING
  *@parameter $t is the target
  *@parameter $op is the request action
  *@return xml <ctl> the destination object <code> the HTML to display <extra> various usage
  */
-extract ($_REQUEST, EXTR_SKIP);
+
 $cn=Dossier::connect();
 $http=new HttpInput();
 
@@ -56,8 +57,11 @@ switch($op)
     $html=ob_get_contents();
     ob_end_clean();
     break;
+
+    /* Display detail of an asset */
   case 'display_modify':
     ob_start();
+    $card_id = $http->request("f", "number");
     require_once('include/material_modify.inc.php');
     $html=ob_get_contents();
     ob_end_clean();
@@ -68,7 +72,7 @@ switch($op)
     echo '<span id="result" style="float:left;background:red;color:white">'._("Sauvé").'</span>';
 
     require_once('include/material_save.inc.php');
-    $f=$cn->get_value("select f_id from fiche join fiche_detail using (f_id) where ad_id=23 and ad_value=$1",array($_POST['p_card']));
+    $card_id=$cn->get_value("select f_id from fiche join fiche_detail using (f_id) where ad_id=23 and ad_value=$1",array($http->post('p_card')));
     require_once('include/material_modify.inc.php');
     $html=ob_get_contents();
     ob_end_clean();
