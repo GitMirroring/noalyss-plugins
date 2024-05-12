@@ -127,6 +127,15 @@ switch($op)
         printf (_("Nombre de mois exercice %s") , $total_month);
         echo '</p>';
         return;
+    case 'refresh_listing':
+        require_once 'amortis_constant.php';
+        require_once 'include/amortissement_sql.class.php';
+
+        global $g_dir_amortiz;
+        $amort=new Amortissement_Sql($cn);
+        $ret=$amort->seek(" join fiche_detail using(f_id) where a_visible = 'Y' and ad_id=1 order by ad_value");
+        require_once $g_dir_amortiz.'/include/template/material_listing.php';
+        return;
         break;
   }
 $xml=escape_xml($html);

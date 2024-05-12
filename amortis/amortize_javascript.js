@@ -20,6 +20,7 @@ function add_material(dossier_id,plugin_code,target)
                                         add_div(bxmatElt);
                                         remove_waiting_box();
                                         fill_box(req);
+
                                       }
 				  }
 				);
@@ -132,28 +133,34 @@ function check_material()
 /**
 *Answer to a post (or get) in ajax
 */
-function save_new_material(obj)
-{
-    
+function save_new_material(obj) {
+
     /*********************************************************************/
     /* Check that all fields are properly set*/
     /*********************************************************************/
-   
-    
-    if ( check_material() != 0 ) {  
-        return false;    
+
+
+    if (check_material() != 0) {
+        return false;
     }
-    var querystring=$(obj).serialize()+'&op=save_new_material&t=bxmat';
+    var querystring = $(obj).serialize() + '&op=save_new_material&t=bxmat';
 
     // Create a ajax request to get all the person
-    var action = new Ajax.Request ('ajax.php',
-				   {
-				       method: 'post',
-				       parameters: querystring,
-				       onFailure: error_ajax,
-				       onSuccess: success_save_new_material
-				   }
-                                  );
+    var action = new Ajax.Request('ajax.php',
+        {
+            method: 'post',
+            parameters: querystring,
+            onFailure: error_ajax,
+            onSuccess: function (req) {
+                success_save_new_material(req);
+
+
+
+               amortz.refresh_listing()
+            }
+        }
+    );
+
 
     return false;
 }
@@ -170,20 +177,24 @@ function confirm_save_modify(obj) {
     return false;
 }
 
-function save_modify(obj)
-{
-    if ( check_material() != 0 ) { return false;}
-     var querystring=$(obj).serialize()+'&op=save_modify&t=bxmat';
+function save_modify(obj) {
+    if (check_material() != 0) {
+        return false;
+    }
+    var querystring = $(obj).serialize() + '&op=save_modify&t=bxmat';
 
     // Create a ajax request to get all the person
-    var action = new Ajax.Request ('ajax.php',
-				   {
-				       method: 'post',
-				       parameters: querystring,
-				       onFailure: error_ajax,
-				       onSuccess: success_save_modify
-				   }
-                                  );
+    var action = new Ajax.Request('ajax.php',
+        {
+            method: 'post',
+            parameters: querystring,
+            onFailure: error_ajax,
+            onSuccess: function (req) {
+                success_save_modify(req)
+                amortz.refresh_listing()
+            }
+        }
+    );
 
     return false;
 
@@ -205,6 +216,7 @@ function remove_mat(g_dossier,plugin_code,a_id)
                                               onSuccess:function (req) {
                                                   success_add_material(req);
                                                    $('bxmat').style.width='80%';
+                                                  amortz.refresh_listing();
                                                }
                                           }
                                         ) 
@@ -311,5 +323,39 @@ var amortz={
             $('p_purchase').value=$('amrt_date').value;
         } catch(e) { console.error("amortiz_compute_remaining_show"+e.message)}
         return false;
+    },
+    refresh_listing() {
+        var dgbox = "am_card_listing_id";
+
+        waiting_box();
+
+        // For form , most of the parameters are in the FORM
+        // method is then POST
+        //var queryString=$(p_form_id).serialize(true);
+
+        var queryString = {
+            op: 'refresh_listing',
+            t: dgbox,
+            gDossier: dossier_id,
+            plugin_code: plugin_code,
+            ac:ac
+        };
+        var action = new Ajax.Request(
+            "ajax.php",
+            {
+                method: 'GET',
+                parameters: queryString,
+                onFailure: ajax_misc_failure,
+                onSuccess: function (req) {
+                    remove_waiting_box();
+                    if (req.responseText == 'NOCONX') {
+                        reconnect();
+                        return;
+                    }
+                    $(dgbox).update(req.responseText);
+                    ;
+                }
+            }
+        );
     }
 }

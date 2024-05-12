@@ -54,8 +54,9 @@ class Am_Card
             $ret=$amort->seek();
         else
             $ret=$amort->seek(" join fiche_detail using(f_id) where a_visible = 'Y' and ad_id=1 order by ad_value");
-
-        require_once('template/material_listing.php');
+        echo '<div id="am_card_listing_id">';
+        require_once 'template/material_listing.php';
+        echo '</div>';
     }
 
     /**
