@@ -55,7 +55,7 @@ switch($sb)
     break;
   }
 echo '<div class="menu2">';
-echo ShowItem($menu,'H','nav-item ','nav-link',$def,' nav nav-pills nav-level3 ');
+echo ShowItem($menu,'H','nav-item ','nav-link',$def,' noprint nav nav-pills nav-level3 ');
 echo '</div>';
 
 /* List + add and modify card */
