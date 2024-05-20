@@ -35,6 +35,7 @@ $p_prorata=new INum('p_prorata');
 $p_card->size=25;
 $list=$cn->make_list('select fd_id from fiche_def where frd_id=7');
 $list_all=$cn->make_list('select fd_id from fiche_def ');
+$domid_dg=$http->request("t");
 if ( $list == '') 
   {
     

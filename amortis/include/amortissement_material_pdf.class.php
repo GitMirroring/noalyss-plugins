@@ -28,7 +28,8 @@ class Amortissement_Material_PDF extends PDFLand
         $this->setFont('DejaVu', 'B', 14);
         $this->Cell(190, 10, _('Amortissement : Liste de biens'), 1, 2, 'C');
         $this->Ln();
-        $this->col_size=array('qcode'=>40, 'name'=>85,'desc'=>120, 'date.purch'=>20, 'year.purch'=>20,  '#amort'=>10,'amount.purch'=>30, 'amount.amort'=>30, '%'=>20, 'amount.remain'=>30,'amount.delta'=>30);
+        $this->col_size=array('qcode'=>30, 'name'=>55,'desc'=>120, 'date.purch'=>20, 'year.purch'=>20,  '#amort'=>10,'amount.purch'=>30, 'amount.amort'=>30, '%'=>20, 'amount.remain'=>30,'amount.delta'=>30,
+            'sale.date'=>20,'sale.price'=>30);
 
         $this->setFont('DejaVu', 'B', 7);
         $this->Cell($this->col_size['qcode'], 8, _('QCode'));
@@ -39,6 +40,8 @@ class Amortissement_Material_PDF extends PDFLand
         $this->Cell($this->col_size['amount.purch'], 8, _('Montant'), 0, 0, 'R');
         $this->Cell($this->col_size['amount.amort'], 8, _('A amortir'), 0, 0, 'R');
         $this->Cell($this->col_size['amount.delta'], 8, _('Val. Comptable Net'), 0, 0, 'R');
+        $this->Cell($this->col_size['sale.date'], 8, _('Date cession'), 0, 0, 'R');
+        $this->Cell($this->col_size['sale.price'], 8, _('Prix cession'), 0, 0, 'R');
         $this->Ln();
     }
 
@@ -72,7 +75,9 @@ class Amortissement_Material_PDF extends PDFLand
             $this->write_cell($this->col_size['amount.amort'], 8, nbm($ret[$i]['amort_done']), 0, 0, 'R', $fill);
             $delta=bcsub($ret[$i]['a_amount'],$ret[$i]['amort_done']);
             $this->write_cell($this->col_size['amount.delta'], 8, nbm($delta), 0, 0, 'R', $fill);
-            
+            $this->write_cell($this->col_size['sale.date'], 8,  $ret[$i]['a_sale_date'], 0, 0, 'R',$fill);
+            $this->write_cell($this->col_size['sale.price'], 8, $ret[$i]['a_sale_price'], 0, 0, 'R',$fill);
+
             $tot_purchase=bcadd($tot_purchase,$ret[$i]['a_amount']);
             $tot_amorti=bcadd($tot_amorti,$ret[$i]['amort_done']);
             $tot_remain=bcadd($tot_remain,$delta);

@@ -17,6 +17,11 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+/**
+ * @file
+ * @brief inherit variable $ret
+ * @see Am_Card::listing()
+ */
 \Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <br>
@@ -34,6 +39,8 @@ Cherche <?php echo Icon_Action::infobulle(400)?> <?php echo HtmlInput::filter_ta
 <th style="text-align:right">Montant Initial</th>
 <th style="text-align:right">Montant Amorti</th>
 <th style="text-align:right">Valeur Net Comptable</th>
+<th style="text-align:right">Date Cession</th>
+<th style="text-align:right">Prix cession</th>
 
 </tr>
 
@@ -62,6 +69,8 @@ for ($i =0 ;$i < Database::num_row($ret);$i++) :
          $tot_purchase=bcadd($tot_purchase,$row->a_amount);
          $tot_amorti=bcadd($tot_amorti,$amortized);
          $tot_remain=bcadd($tot_remain,$remain);
+         echo td(format_date($row->a_sale_date),' class="num" ');
+         echo td(nbm($row->a_sale_price,2),' class="num" ');
   echo '</tr>';
 endfor;
 ?>

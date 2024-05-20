@@ -333,6 +333,9 @@ as
       if ($p_dest ==  8){
           $this->cn->execute_script( $g_dir_amortiz."/sql/upgrade8.sql");
       }
+      if ($p_dest ==  9){
+              $this->cn->execute_script( $g_dir_amortiz."/sql/upgrade9.sql");
+      }
       } catch (Exception $e) {
           record_log($e->getTraceAsString());
           $this->cn->rollback();

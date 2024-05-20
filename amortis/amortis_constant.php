@@ -28,7 +28,7 @@ function detail_material($f_id,$p_label)
 		dossier::id(),$f_id,$plugin_code,$access_code,$p_label);
   return $href;
 }
-$amortissement_version=8;
+$amortissement_version=9;
 
 global $g_dir_amortiz;
 $g_dir_amortiz=__DIR__;

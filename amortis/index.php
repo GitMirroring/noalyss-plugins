@@ -42,6 +42,9 @@ require_once NOALYSS_INCLUDE.'/class/database.class.php';
 require_once NOALYSS_INCLUDE.'/class/dossier.class.php';
 
 global $amortissement_version;
+
+
+
 /*
  * load javascript
  */
@@ -73,12 +76,14 @@ if ( $cn->exist_schema('amortissement') ==false )
  
 // Upgrade plugin if needed
 $current=$cn->get_value('select max(val) from amortissement.version') ;
+\Noalyss\Dbg::echo_var(1, "SQL version $amortissement_version current $current");
 if ( $current < $amortissement_version )
 {
         require_once('include/install_plugin.class.php');
-	$iplugn = new \amortiz\Install_Plugin($cn);
+	    $iplugn = new \amortiz\Install_Plugin($cn);
         for ( $e = $current+1;$e <= $amortissement_version ; $e++)
         {
+            \Noalyss\Dbg::echo_var(1, "appy patch $e ");
             $iplugn->upgrade($e);
         }
 }

@@ -19,7 +19,7 @@
 */
 
 ?>
-<?php echo HtmlInput::title_box(_("Ajout de matériel"), $ctl);?>
+<?php echo HtmlInput::title_box(_("Ajout de matériel"), $domid_dg);?>
 <?php
 \Noalyss\Dbg::echo_file(__FILE__);
 ?>
@@ -103,7 +103,7 @@
 
 <p style="text-align: center">
 <?php 
-	echo HtmlInput::button('close',_('Annuler'),"onclick=\"removeDiv('$t')\"");
+	echo HtmlInput::button('close',_('Annuler'),"onclick=\"removeDiv('$domid_dg')\"");
 	echo HtmlInput::submit('sauver',_('Sauver'));
 	echo HtmlInput::extension();
 	echo dossier::hidden();

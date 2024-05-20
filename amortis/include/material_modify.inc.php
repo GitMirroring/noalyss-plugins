@@ -31,19 +31,28 @@ array
   'f' => string '210' (length=3)
 \endverb
  */
-require_once ('am_card.class.php');
-$a=$cn->get_value("select a_id from amortissement.amortissement where f_id=$1",
-		  array($f));
-if ( $cn->count() == 0 )
-  {
-    echo HtmlInput::title_box(_('Détail de matériel',$t));
-    echo "<h2 class=\"error\"> "._("Bien à amortir effacé")." </h2>";
-    echo HtmlInput::button('close',"&#10761;","onclick=\"removeDiv('bxmat');\" ");
-  }
-else
-  {
-    $mat=new Am_Card();
-    $mat->set_material($f);
-    $mat->input();
-  }
+require_once('am_card.class.php');
+$http = new \HttpInput();
+
+try {
+
+
+    $domid_dg=$http->request("t");
+
+    $a = $cn->get_value("select a_id from amortissement.amortissement where f_id=$1",
+        array($card_id));
+    if ($cn->count() == 0) {
+        echo HtmlInput::title_box(_('Détail de matériel', $domid_dg));
+        echo "<h2 class=\"error\"> " . _("Bien à amortir effacé") . " </h2>";
+        echo HtmlInput::button('close', "&#10761;", "onclick=\"removeDiv('bxmat');\" ");
+    } else {
+        $mat = new Am_Card();
+        $mat->set_material($card_id);
+        $mat->input();
+    }
+    return;
+} catch (\Exception $e) {
+  echo $e->getMessage();
+}
+return;
 ?>
