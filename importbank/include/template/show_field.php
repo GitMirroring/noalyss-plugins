@@ -1,6 +1,10 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+/**
+ * @file
+ * @brief for CSV file : let upload the CSV file + info about ledger , date ...
+ */
 $f = HtmlInput::default_value_request("format", 0);
 ?>
 
@@ -104,6 +108,7 @@ endif;
     <?php
     echo HtmlInput::get_to_hidden(array('format', 'gDossier', 'sa', 'plugin_code', 'format'));
     echo HtmlInput::hidden('sb', $sb);
+    echo HtmlInput::hidden('sc', 'csv');
 
     ?>
     <p>

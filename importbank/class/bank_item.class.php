@@ -23,7 +23,8 @@
 /*!\file
  * \brief
  */
-require_once('temp_bank_sql.class.php');
+namespace Noalyss\Import_Bank;
+
 class Bank_Item
 {
   function __construct($id=-1)
@@ -31,21 +32,21 @@ class Bank_Item
     $this->id=$id;
   }
   /**
-   *show a dialog box to reconciliate or remove a record, is using the $_GET[id] for importbank.import_temp
+   *@brief show a dialog box to reconciliate or remove a record, is using the $_GET[id] for importbank.import_temp
    */
   function show_item($ctl)
   {
-    global $cn,$msg,$a_status;
-    $http=new HttpInput();
+    global $cn,$msg,$a_status,$g_dir_importbank;
+    $http=new \HttpInput();
     $id=$http->get('id','number');
     
     $bi=new Temp_Bank_Sql($cn,$id);
     $jrn='';
-    if ( $bi->jrn_def_id != '')
-      {
-	$jrn=$cn->get_value('select jrn_def_name from jrn_def where jrn_def_id=$1',
-			    array($bi->jrn_def_id));
-	$w=new ICard();
+    if ( $bi->jrn_def_id != '') {
+        $jrn = $cn->get_value('select jrn_def_name from jrn_def where jrn_def_id=$1',
+            array($bi->jrn_def_id));
+    }
+	$w=new \ICard();
 	$w->jrn=$bi->jrn_def_id;
 	$w->name='fiche'.$id;
 	$w->extra='filter';
@@ -61,12 +62,12 @@ class Bank_Item
         $w->choice="choice_suggest".$ctl;
         $w->choice_create=0;
         $js_script="this.elementId='{$w->name}';this.jrn={$w->jrn}; select_card_type(this);";
-        $str_add_button=Icon_Action::icon_add(uniqid(), $js_script);
+        $str_add_button=\Icon_Action::icon_add(uniqid(), $js_script);
          
         
         
         
-	$wConcerned=new IConcerned();
+	$wConcerned=new \IConcerned();
 	$wConcerned->name="e_concerned".$id;
 	$wConcerned->amount_id=abs($bi->amount);
 	$wConcerned->extra2='paid';
@@ -80,19 +81,19 @@ class Bank_Item
 	    $w->value=$cn->get_value('select ad_value from fiche_detail where f_id=$1 and ad_id=23',array($bi->f_id));
 	    $name=$cn->get_value('select ad_value from fiche_detail where f_id=$1 and ad_id=1',array($bi->f_id));
 	  }
-	$third=new IText('tp_third');
+	$third=new \IText('tp_third');
 	$third->value=$bi->tp_third;
 
-	$extra=new IText('tp_extra');
+	$extra=new \IText('tp_extra');
 	$extra->value=$bi->tp_extra;
-	$libelle=new IText('libelle');
+	$libelle=new \IText('libelle');
 	$libelle->value=$bi->libelle;
 	$libelle->size=40;
 	
-	$amount=new INum('amount');
+	$amount=new \INum('amount');
 	$amount->value=$bi->amount;
 
-	$date=new IDate('tp_date');
+	$date=new \IDate('tp_date');
 	$date->value=$bi->tp_date;
 
 	switch($bi->status)
@@ -124,12 +125,12 @@ class Bank_Item
               $status=_("Inconnu");
 
 	  }
-      }
-    $remove=new ICheckBox('remove');
-    $recup=new ICheckBox('recup');
+
+    $remove=new \ICheckBox('remove');
+    $recup=new \ICheckBox('recup');
 
 
-    require('template/detail_item.php');
+    require $g_dir_importbank.'/include/template/detail_item.php';
 
   }
   function show_delete($ctl)
@@ -143,7 +144,7 @@ class Bank_Item
 	$jrn=$cn->get_value('select jrn_def_name from jrn_def where jrn_def_id=$1',
 			    array($bi->jrn_def_id));
       }
-    require_once('template/delete_item.php');
+    require_once $g_dir_importbank.'/include/template/delete_item.php';
 
   }
   function update()

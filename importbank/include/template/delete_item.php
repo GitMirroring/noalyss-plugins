@@ -18,7 +18,7 @@
 */
 ?>
 <div id="<?php echo $ctl?>">
-<?php echo Icon_Action::close($ctl)?>
+<?php echo \Icon_Action::close($ctl)?>
 
 <?php
 echo h2info(_('Détail opération'));
