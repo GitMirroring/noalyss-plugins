@@ -1,4 +1,6 @@
 <?php
+namespace Noalyss\Import_Bank;
+
 /*
  *   This file is part of NOALYSS.
  *
@@ -16,6 +18,7 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
+
 /**
  * @file
  * @brief Manage the table importbank.format_bank
@@ -26,9 +29,6 @@
  *
  * @endcode
  */
-require_once NOALYSS_INCLUDE . '/class/database.class.php';
-require_once NOALYSS_INCLUDE . '/lib/ac_common.php';
-
 
 /**
  * @brief Manage the table importbank.format_bank
@@ -76,7 +76,7 @@ class Format_Bank_sql
             $idx = $this->variable[$p_string];
             return $this->$idx;
         } else
-            throw new Exception (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
+            throw new \Exception  (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
     }
 
     public function set_parameter($p_string, $p_value)
@@ -85,7 +85,7 @@ class Format_Bank_sql
             $idx = $this->variable[$p_string];
             $this->$idx = $p_value;
         } else
-            throw new Exception (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
+            throw new \Exception  (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
     }
 
     public function get_info()
@@ -98,17 +98,17 @@ class Format_Bank_sql
         // Verify that the elt we want to add is correct
         /* verify only the datatype */
         if ($this->jrn_def_id !== null && settype($this->jrn_def_id, 'float') == false)
-            throw new Exception('DATATYPE jrn_def_id $this->jrn_def_id non numerique');
+            throw new \Exception ('DATATYPE jrn_def_id $this->jrn_def_id non numerique');
         if ($this->pos_lib !== null && settype($this->pos_lib, 'float') == false)
-            throw new Exception('DATATYPE pos_lib $this->pos_lib non numerique');
+            throw new \Exception ('DATATYPE pos_lib $this->pos_lib non numerique');
         if ($this->pos_amount !== null && settype($this->pos_amount, 'float') == false)
-            throw new Exception('DATATYPE pos_amount $this->pos_amount non numerique');
+            throw new \Exception ('DATATYPE pos_amount $this->pos_amount non numerique');
         if ($this->pos_date !== null && settype($this->pos_date, 'float') == false)
-            throw new Exception('DATATYPE pos_date $this->pos_date non numerique');
+            throw new \Exception ('DATATYPE pos_date $this->pos_date non numerique');
         if ($this->pos_operation_nb !== null && settype($this->pos_operation_nb, 'float') == false)
-            throw new Exception('DATATYPE pos_operation_nb $this->pos_operation_nb non numerique');
+            throw new \Exception ('DATATYPE pos_operation_nb $this->pos_operation_nb non numerique');
         if ($this->nb_col !== null && settype($this->nb_col, 'float') == false)
-            throw new Exception('DATATYPE nb_col $this->nb_col non numerique');
+            throw new \Exception ('DATATYPE nb_col $this->nb_col non numerique');
 
     }
 
@@ -123,10 +123,10 @@ class Format_Bank_sql
 
     /**
      * @brief retrieve array of object thanks a condition
-     * @param $cond condition (where clause) (optional by default all the rows are fetched)
+     * @param $cond \condition (where clause) (optional by default all the rows are fetched)
      * you can use this parameter for the order or subselect
      * @param $p_array array for the SQL stmt
-     * @return the return value of exec_sql
+     * @return \the return value of exec_sql
      * @see Database::exec_sql get_object  Database::num_row
      */
     public function seek($cond = '', $p_array = null)
@@ -140,8 +140,8 @@ class Format_Bank_sql
     /**
      *get_seek return the next object, the return of the query must have all the column
      * of the object
-     * @param $p_ret is the return value of an exec_sql
-     * @param $idx is the index
+     * @param $p_ret \is the return value of an exec_sql
+     * @param $idx \is the index
      * @return object
      * @see seek
      */
@@ -149,7 +149,7 @@ class Format_Bank_sql
     {
         // map each row in a object
         $oobj = new Format_Bank_sql ($this->cn);
-        $array = Database::fetch_array($p_ret, $idx);
+        $array = \Database::fetch_array($p_ret, $idx);
         foreach ($array as $idx => $value) {
             $oobj->$idx = $value;
         }
@@ -161,7 +161,7 @@ class Format_Bank_sql
     public function insert()
     {
         if ($this->verify() != 0) return;
-        if (noalyss_strlentrim($this->format_name) == 0) {
+        if (\noalyss_strlentrim($this->format_name) == 0) {
             $get_id = $this->cn->get_value('select id from importbank.format_bank where format_name=$1', array($this->format_name));
             if ($this->cn->size() == 1) {
                 $this->update();

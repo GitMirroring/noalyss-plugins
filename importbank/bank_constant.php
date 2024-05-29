@@ -24,7 +24,7 @@
  * \brief contains all the constant for this plugin
  */
 
-global $adecimal, $athousand, $aseparator, $aformat_date, $aheader, $a_status;
+global $adecimal, $athousand, $aseparator, $aformat_date, $aheader, $a_status,$g_dir_importbank;
 
 $adecimal = array(
     array('value' => 0, 'label' => ' '),
@@ -66,3 +66,37 @@ $a_status = ["T" => _("Transféré"),
     "W" => _("Attente"),
     "E" => _("Erreur")
 ];
+
+$g_dir_importbank = dirname(__FILE__);
+
+/**
+ * @brief load automatically class
+ *require_once 'class/bank_item.class.php';
+ * require_once 'class/import_bank.class.php';
+ * require_once 'bank_constant.php';
+ * @param string $class classname to load
+ */
+function importbank_class_autoloader($class)
+{
+    global $g_dir_importbank;
+    $class = strtolower($class);
+    \Noalyss\Dbg::echo_file("autoload  search [$class] ");
+    $a_file=[
+        'noalyss\import_bank\format_bank_sql'=>'/class/format_bank_sql.class.php',
+        'noalyss\import_bank\temp_bank_sql'=>'/table/temp_bank_sql.php',
+        'noalyss\import_bank\bank_item'=>'/class/bank_item.class.php',
+        'noalyss\import_bank\import_bank'=>'/class/import_bank.class.php',
+        'noalyss\import_bank\import_csv'=>'/class/import_csv.class.php',
+        'noalyss\import_bank\import_coda'=>'/class/import_coda.class.php',
+        'noalyss\import_bank\temp_coda_sql'=>'/table/temp_coda_sql.php',
+        'noalyss\import_bank\import_sql'=>'/table/import_sql.php'
+    ];
+
+    if ( isset ($a_file[$class]) ) {
+        \Noalyss\Dbg::echo_file("autoload  found [$class] ");
+        require $g_dir_importbank.$a_file[$class];
+    }
+
+}
+
+spl_autoload_register('\importbank_class_autoloader', true);

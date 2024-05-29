@@ -80,7 +80,7 @@ $nrec=Database::fetch_array($rec,0);
 
 <td>
 <?php 
-    $select=new ICheckBox('s_del[]',$row['id']);
+    $select=new \ICheckBox('s_del[]',$row['id']);
     $select->set_range("ck_row");
 echo $select->input()
 ?>
@@ -112,7 +112,7 @@ $msg=_("Vous confirmez ?");
 $action=" onclick=\"return confirm_box('purge','$msg');\"";
 echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 if ( $nb_row > 0 ) {
-    echo ICheckBox::javascript_set_range("ck_row");
+    echo \ICheckBox::javascript_set_range("ck_row");
 }
 ?>
 
