@@ -180,8 +180,10 @@ class RAPAV_Account_Tva extends Formulaire_Param_Detail
         $type_total=$cn->get_value("select tt_label from rapport_advanced.total_type where tt_id=$1",
                 array($this->tt_id));
         $paid=RAPAV::str_date_type($this->date_paid);
+        $tva=\Acc_Tva::build($cn, $this->tva_id);
+        $tva->load();
         printf("Poste comptable %s avec le code tva %s (%s) dans le journal de type %s [ %s ] $ledger %s",
-                $this->tmp_val, $this->tva_id, $this->tva_id, $this->jrn_def_type, $type_total, $paid);
+                $this->tmp_val, $this->tva_id, $tva->tva_code, $this->jrn_def_type, $type_total, $paid);
     }
 
     function input()
