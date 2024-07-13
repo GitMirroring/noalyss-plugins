@@ -3,14 +3,19 @@
 //see licence.txt
 
 // array of bank format
-
+/**
+ * @file
+ * @brief show a list of existing bank format import , template for CSV
+ */
+$http=new \HttpInput();
 ?>
 <h2>Etape 1 /4 : choix du format</h2>
 <?php
 $url = array(
-    "gDossier" => dossier::id(),
-    "plugin_code" => $_REQUEST['plugin_code'],
-    "ac" => $_REQUEST['ac'],
+    "gDossier" => \Dossier::id(),
+    "plugin_code" => $http->request("plugin_code"),
+    "ac" => $http->request("ac") ,
+    "sc"=>"csv",
     "sb" => "select_form");
 ?>
 <table class="vert_mtitle">

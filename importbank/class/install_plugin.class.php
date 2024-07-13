@@ -24,6 +24,8 @@
  * \brief this class manages the installation and the patch of the plugin
  */
 
+namespace Noalyss\Import_Bank;
+
 class Install_Plugin
 {
     function __construct($p_cn)
@@ -34,7 +36,7 @@ class Install_Plugin
     /**
      * @brief install the plugin, create all the needed schema, tables, proc
      * in the database
-     * @param $p_dossier is the dossier id
+     * @param $p_dossier \is the dossier id
      */
     function install()
     {

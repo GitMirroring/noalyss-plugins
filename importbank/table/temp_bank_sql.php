@@ -23,6 +23,8 @@
  * @brief Manage the table importbank.temp_bank
  *
  */
+namespace Noalyss\Import_Bank;
+
 require_once NOALYSS_INCLUDE . '/class/database.class.php';
 require_once NOALYSS_INCLUDE . '/lib/ac_common.php';
 
@@ -70,7 +72,7 @@ class Temp_Bank_sql
             $idx = $this->variable[$p_string];
             return $this->$idx;
         } else
-            throw new Exception (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
+            throw new \Exception  (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
     }
 
     public function set_parameter($p_string, $p_value)
@@ -79,7 +81,7 @@ class Temp_Bank_sql
             $idx = $this->variable[$p_string];
             $this->$idx = $p_value;
         } else
-            throw new Exception (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
+            throw new \Exception  (__FILE__ . ":" . __LINE__ . $p_string . 'Erreur attribut inexistant');
     }
 
     public function get_info()
@@ -91,24 +93,24 @@ class Temp_Bank_sql
     {
         // Verify that the elt we want to add is correct
         /* verify only the datatype */
-        if (trim($this->tp_date) == '') $this->tp_date = null;
-        if (trim($this->jrn_def_id) == '') $this->jrn_def_id = null;
+        if (noalyss_trim($this->tp_date) == '') $this->tp_date = null;
+        if (noalyss_trim($this->jrn_def_id) == '') $this->jrn_def_id = null;
         if ($this->jrn_def_id !== null && settype($this->jrn_def_id, 'float') == false)
-            throw new Exception('DATATYPE jrn_def_id $this->jrn_def_id non numerique');
-        if (trim($this->libelle) == '') $this->libelle = null;
-        if (trim($this->amount) == '') $this->amount = null;
+            throw new \Exception ('DATATYPE jrn_def_id $this->jrn_def_id non numerique');
+        if (noalyss_trim($this->libelle) == '') $this->libelle = null;
+        if (noalyss_trim($this->amount) == '') $this->amount = null;
         if ($this->amount !== null && settype($this->amount, 'float') == false)
-            throw new Exception('DATATYPE amount $this->amount non numerique');
-        if (trim($this->ref_operation) == '') $this->ref_operation = null;
-        if (trim($this->status) == '') $this->status = null;
-        if (trim($this->import_id) == '') $this->import_id = null;
+            throw new \Exception ('DATATYPE amount $this->amount non numerique');
+        if (noalyss_trim($this->ref_operation) == '') $this->ref_operation = null;
+        if (noalyss_trim($this->status) == '') $this->status = null;
+        if (noalyss_trim($this->import_id) == '') $this->import_id = null;
         if ($this->import_id !== null && settype($this->import_id, 'float') == false)
-            throw new Exception('DATATYPE import_id $this->import_id non numerique');
-        if (trim($this->tp_third) == '') $this->tp_third = null;
-        if (trim($this->tp_extra) == '') $this->tp_extra = null;
-        if (trim($this->f_id) == '') $this->f_id = null;
+            throw new \Exception ('DATATYPE import_id $this->import_id non numerique');
+        if (noalyss_trim($this->tp_third) == '') $this->tp_third = null;
+        if (noalyss_trim($this->tp_extra) == '') $this->tp_extra = null;
+        if (noalyss_trim($this->f_id) == '') $this->f_id = null;
         if ($this->f_id !== null && settype($this->f_id, 'float') == false)
-            throw new Exception('DATATYPE f_id $this->f_id non numerique');
+            throw new \Exception ('DATATYPE f_id $this->f_id non numerique');
 
 
     }
@@ -124,10 +126,10 @@ class Temp_Bank_sql
 
     /**
      * @brief retrieve array of object thanks a condition
-     * @param $cond condition (where clause) (optional by default all the rows are fetched)
+     * @param $cond \condition (where clause) (optional by default all the rows are fetched)
      * you can use this parameter for the order or subselect
      * @param $p_array array for the SQL stmt
-     * @return the return value of exec_sql
+     * @return \the return value of exec_sql
      * @see Database::exec_sql get_object  Database::num_row
      */
     public function seek($cond = '', $p_array = null)
@@ -141,8 +143,8 @@ class Temp_Bank_sql
     /**
      *get_seek return the next object, the return of the query must have all the column
      * of the object
-     * @param $p_ret is the return value of an exec_sql
-     * @param $idx is the index
+     * @param $p_ret \is the return value of an exec_sql
+     * @param $idx \is the index
      * @return object
      * @see seek
      */
@@ -150,7 +152,7 @@ class Temp_Bank_sql
     {
         // map each row in a object
         $oobj = new Temp_Bank_sql ($this->cn);
-        $array = Database::fetch_array($p_ret, $idx);
+        $array = \Database::fetch_array($p_ret, $idx);
         foreach ($array as $idx => $value) {
             $oobj->$idx = $value;
         }
@@ -342,30 +344,30 @@ class Temp_Bank_sql
      */
     static function test_me()
     {
-        $cn = new Database(25);
+        $cn = new \Database(25);
         $cn->start();
-        echo h2info('Test object vide');
+        echo \h2info('Test object vide');
         $obj = new Temp_Bank_sql($cn);
         var_dump($obj);
 
-        echo h2info('Test object NON vide');
+        echo \h2info('Test object NON vide');
         $obj->set_parameter('j_id', 3);
         $obj->load();
         var_dump($obj);
 
-        echo h2info('Update');
+        echo \h2info('Update');
         $obj->set_parameter('j_qcode', 'NOUVEAU CODE');
         $obj->save();
         $obj->load();
         var_dump($obj);
 
-        echo h2info('Insert');
+        echo \h2info('Insert');
         $obj->set_parameter('j_id', 0);
         $obj->save();
         $obj->load();
         var_dump($obj);
 
-        echo h2info('Delete');
+        echo \h2info('Delete');
         $obj->delete();
         echo(($obj->load() == 0) ? 'Trouve' : 'non trouve');
         var_dump($obj);

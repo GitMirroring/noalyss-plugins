@@ -1,6 +1,8 @@
 <?php
 //This file is part of NOALYSS and is under GPL 
 //see licence.txt
+use Noalyss\Import_Bank\Import_Bank;
+
 \Noalyss\Dbg::echo_file(__FILE__);
 ?>
 <?php
@@ -101,14 +103,14 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
              */
             if (isNumber($amount) == 0) {
                 if ( DEBUGNOALYSS == 2 ) { print_r($amount) ; }
-                throw new Exception(_('Montant invalide'), 10);
+                throw new \Exception (_('Montant invalide'), 10);
             }
             /**
              * if date not valid we don't insert
              */
             $test = DateTime::createFromFormat($aformat_date[$format_bank->format_date - 1]['format'], trim($tp_date));
             if ($test === false) {
-                throw new Exception (_('Date invalide') . ' ' . $str_date, 20);
+                throw new \Exception  (_('Date invalide') . ' ' . $str_date, 20);
             }
             $cn->exec_Sql('insert into importbank.temp_bank(tp_date,jrn_def_id,libelle,amount,ref_operation,status,import_id,tp_third,tp_extra)' .
                 ' values (to_date($1,\'' . $str_date . '\'),$2,$3,$4,$5,$6,$7,$8,$9)',
@@ -116,7 +118,7 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
                     $operation_nb, $status, $id, $third, $extra));
             $imported_row++;
             echo '<td>' . $g_succeed . '</td>';
-        } catch (Exception $ex) {
+        } catch (\Exception  $ex) {
             $skip_row++;
             $exc_code = $ex->getCode();
             if ($exc_code = 10 || $exc_code == 20) {
@@ -146,132 +148,29 @@ $nb_col->value = ($nb_col->value == '') ? $max : $nb_col->value;
 
 <h2><?php echo _("Etape 4/4 : les données sont sauvegardées") ?></h2>
 <form method="POST" enctype="multipart/form-data">
-    <table>
-        <tr>
-            <td>
-                <?php echo _("Nom du format") ?>
-            </td>
-            <td>
-                <?php echo $format->input() ?>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <?php echo _("A importer dans le journal de banque") ?>
-            </td>
-            <td>
-                <?php echo $jrn_def->input() ?>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <?php echo _('Codage des caractères') ?>
-            </td>
-            <td>
-                <?php echo $select_charset->input() ?>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <?php echo _("Format de date") ?>
-            </td>
-            <td>
-                <?php echo $format_date->input() ?>
-            </td>
-        </tr>
 
-        <tr>
-            <td>
-                <?php echo _("Séparateur de champs") ?>
-            </td>
-            <td>
-                <?php echo $sep_field->input() ?>
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <?php echo _("Séparateur de millier") ?>
-            </td>
-            <td>
-                <?php echo $sep_thousand->input() ?>
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <?php echo _("Séparateur décimal") ?>
-            </td>
-            <td>
-                <?php echo $sep_decimal->input() ?>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <?php echo _("Ligne d'en-tête à ne pas prendre en considération") ?>
-            </td>
-            <td>
-                <?php echo $skip->input() ?>
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <?php echo _("Les lignes ayant ce nombre de colonnes sont valides") ?>
-            </td>
-            <td>
-                <?php echo $nb_col->input() ?>
-            </td>
-        </tr>
-
-
-    </table>
-
-    <table>
-        <tr>
-            <?php
-            $header = new ISelect('header[]');
-            $header->value = $aheader;
-
-            echo th(_('Ligne n°'));
-            echo th(_('Nbre de colonnes'));
-            for ($i = 0; $i < $max; $i++) {
-                $header->selected = -1;
-                switch ($i) {
-                    case $pos_date:
-                        $header->selected = 0;
-                        break;
-
-                    case $pos_amount:
-                        $header->selected = 1;
-                        break;
-
-                    case $pos_lib:
-                        $header->selected = 2;
-                        break;
-
-                    case $pos_operation_nb:
-                        $header->selected = 3;
-                        break;
-                    case 4:
-                        $third =  mb_convert_encoding($array_row[$i],'UTF-8','ISO8859-1');
-                        break;
-                    case 5:
-                        $extra = mb_convert_encoding($array_row[$i],'UTF-8','ISO8859-1');
-                        break;
-
-                }
-                echo '<th>' . $header->input() . "</th>";
-
-            }
-            echo '</tr>';
-
-            ?>
-    </table>
+    <?php
+// show button to go directly to list
+    Import_Bank::reconcile_auto($id);
+    Import_Bank::find_recorded($id);
+    Import_Bank::find_duplicate($id);
+    $http=new HttpInput();
+    $url="?".http_build_query(array("gDossier"=>Dossier::id()
+                        ,'ac'=>$http->request("ac")
+                        ,"plugin_code"=>$http->request("plugin_code")
+                        ,'sa'=>'purge'
+                        ,'sb'=>'list'
+                        ,'id'=>$id
+                    ));
+    echo HtmlInput::button_anchor(p_label: _("Continuer vers liste opérations"),p_value: $url);
+    ?>
     <?php echo $table ?>
     <ul style="list-style: none">
         <li><?php echo _('Importés'), " ", $imported_row ?></li>
         <li><?php echo _('Echec'), " ", $skip_row ?></li>
-    </ul>
 
+    </ul>
+    <?php
+    echo HtmlInput::button_anchor(p_label: _("Continuer vers liste opérations"),p_value: $url);
+    ?>
 </form>

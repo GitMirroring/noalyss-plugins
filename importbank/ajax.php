@@ -18,20 +18,20 @@
 */
 /* Copyright (c) 2002 Author Dany De Bontridder dany@alchimerys.be*/
 
-
-require_once NOALYSS_INCLUDE . '/class/database.class.php';
-require_once 'include/bank_item.class.php';
-require_once 'include/import_bank.class.php';
 require_once 'bank_constant.php';
 
-$http = new HttpInput();
+use Noalyss\Import_Bank\Format_Bank_sql;
+use Noalyss\Import_Bank\Temp_Bank_sql;
+use Noalyss\Import_Bank\Bank_Item;
+
+$http = new \HttpInput();
 
 extract($_GET, EXTR_SKIP);
-$cn = Dossier::connect();
+$cn = \Dossier::connect();
 $html = '';
 $extra = '';
 $ctl = '';
-$dossier_id = Dossier::id();
+$dossier_id = \Dossier::id();
 $r = "";
 switch ($act) {
     case 'set_suggest':
@@ -158,11 +158,11 @@ switch ($act) {
         /////////////////////////////////////////////////////////////////////
         // Check all the rows or unchecked
         /////////////////////////////////////////////////////////////////////
-        require_once 'include/import_bank.class.php';
+        require_once 'class/import_bank.class.php';
         $import_id = HtmlInput::default_value_get("import_id", 0);
         $checked = HtmlInput::default_value_get("checked", 0);
         $status = HtmlInput::default_value_get("status", 0);
-        $sql = Import_Bank::convert_status_sql($status);
+        $sql = \Noalyss\Import_Bank\Import_Bank::convert_status_sql($status);
         $cn->exec_sql("
             update importbank.temp_bank set is_checked = $2
             where import_id=$1 $sql",
@@ -188,8 +188,8 @@ switch ($act) {
     case "display_duplicate":
         echo HtmlInput::title_box(_("Doublon"), "display_duplicate_div_id");
         $temp_bank_id = $http->request("temp_bank_id", "number");
-        Import_Bank::display_duplicate($temp_bank_id);
-        Import_Bank::display_recorded($temp_bank_id);
+        \Noalyss\Import_Bank\Import_Bank::display_duplicate($temp_bank_id);
+        \Noalyss\Import_Bank\Import_Bank::display_recorded($temp_bank_id);
         echo HtmlInput::button_close("display_duplicate_div_id");
         return;
     case 'display_tiers':
@@ -227,7 +227,7 @@ switch ($act) {
         echo HtmlInput::hidden("form_action", "selected_record");
         echo HtmlInput::hidden("select_action", "1");
         echo HtmlInput::hidden("fil_status", $status);
-        $w = new ICard();
+        $w = new \ICard();
         $w->jrn = $cn->get_value("select jrn_def_id from importbank.format_bank as a "
             . "join importbank.import as b on (a.id=b.format_bank_id) "
             . "where b.id=$1", array($import_id));
@@ -275,7 +275,7 @@ switch ($act) {
             )
          */
         ob_start();
-        $http = new HttpInput();
+        $http = new \HttpInput();
         $ctl = $http->get('ctl');
         $bi = new Bank_Item($id);
         $r = '';
