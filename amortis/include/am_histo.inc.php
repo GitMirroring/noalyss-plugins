@@ -25,7 +25,7 @@
 $sql="select quick_code,a_id,ha_id,h_amount,jr_internal,h_year,h_pj,vw_name
 	from amortissement.amortissement
 	join amortissement.amortissement_histo using (a_id)
-	join vw_fiche_attr using(f_id) where h_amount > 0";
+	join vw_fiche_attr using(f_id) where h_amount > 0 ";
 
 $header=new Sort_Table();
 $r=HtmlInput::array_to_string(array('ac','gDossier','sa','sb','plugin_code'),$_REQUEST);

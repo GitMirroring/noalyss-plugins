@@ -5,6 +5,9 @@
  * @file
  * @brief called from Bank_Item::show_item
  */
+
+use Noalyss\Import_Bank\Import_Bank;
+
 ?>
 
 <div id="<?php echo $ctl?>">
@@ -23,7 +26,7 @@ echo "<span style=\"float:right\" class=\"notice\">$msg</span>";
 echo HtmlInput::request_to_hidden(array('id','ctl','gDossier','plugin_code','act'));
 echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
 ?>
-    <div style="position:float;float:left; ">
+    <div style="float:left; ">
 <table>
 <TR>
 <TD>Date</TD><td><?php echo $date->input()?></td></tr>

@@ -16,11 +16,17 @@
  *   along with NOALYSS; if not, write to the Free Software
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
+/**
+ * @file
+ * @brief  Parse and analyze the CSV File and store it into a variable to display later
+ */
+
+use Noalyss\Import_Bank;
+
 $row_count = 0;
 $max = 0;
 \Noalyss\Dbg::echo_file(__FILE__);
-// Parse and analyze the CSV File and store it into a variable to display
-// later
+
 ob_start();
 
 switch ($sep_field->selected) {
@@ -110,7 +116,7 @@ while (($row = fgetcsv($fbank, 0, $sp)) !== false) {
                 $and = "&";
             }
         }
-        $table_row .= td( Import_Bank::convert_char($array_row[$i], $charset),
+        $table_row .= td( Import_Bank\Import_Bank::convert_char($array_row[$i], $charset),
             'style="border:solid 1px black"');
     }
     $table_row .= td($msg);
@@ -237,6 +243,7 @@ $nb_col->value = ($nb_col->value == '') ? $max : $nb_col->value;
         'sep_thous', 'sep_dec', 'skip', 'p_charset'));
     echo HtmlInput::hidden('sb', $sb);
     echo HtmlInput::hidden('nb_col', $nb_col->value);
+    echo HtmlInput::hidden('sc', 'csv');
 
     echo HtmlInput::hidden('filename', $filename);
     echo HtmlInput::submit('transfer_submit', _('Enregistrer les opérations'));
