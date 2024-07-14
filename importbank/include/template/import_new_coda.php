@@ -19,6 +19,15 @@ $url = array(
     "sc"=>"coda",
     "sb" => "upload_file");
 ?>
+<p class="text-muted" style="width:60%;margin-left: 20%">
+Introduisez ici un ou plusieurs fichiers en format CODA, non compressé ou compressé  avec zip.
+</p>
+<p class="text-muted" style="width:60%;margin-left: 20%">
+Ces fichiers ne devront concerner qu'un seul compte en banque.
+</p>
+<p class="text-muted" style="width:60%;margin-left: 20%">
+    Cliquer sur Aide pour accèder au manuel
+</p>
 <FORM METHOD="POST" ENCTYPE="multipart/form-data">
     <?php
     echo \HtmlInput::hidden("MAX_FILE_SIZE", MAX_FILE_SIZE);

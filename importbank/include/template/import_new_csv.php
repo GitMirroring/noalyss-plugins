@@ -18,6 +18,10 @@ $url = array(
     "sc"=>"csv",
     "sb" => "select_form");
 ?>
+<p class="text-muted" style="width:60%;margin-left: 20%"> choisissez un format CSV ou créez-en un nouveau pour importer vos opérations banquaires</p>
+<p class="text-muted" style="width:60%;margin-left: 20%">
+    Cliquer sur Aide pour accèder au manuel
+</p>
 <table class="vert_mtitle">
     <tr>
         <td class="first">
