@@ -201,7 +201,8 @@ $suggest_sql = $conx2->prepare('get_suggest', '
 <form method="get">
 
     Filtrer : <?php echo $filter->input() ?>
-    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac', 'sb', 'sa', 'id')) ?>
+    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id')) ?>
+    <?php echo \HtmlInput::hidden("sb","list");?>
     <?php echo HtmlInput::submit('refresh', 'Recharger') ?>
 </form>
 <?php
@@ -209,7 +210,8 @@ if (!$remove):
     ?>
 
     <form method="get" id="show_list_frm2" onsubmit="return confirm_box('show_list_frm2','Vous confirmez?')">
-        <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac', 'sb', 'sa', 'id', $filter->name)) ?>
+        <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id', $filter->name)) ?>
+        <?php echo \HtmlInput::hidden("sb","list");?>
         <?php echo HtmlInput::hidden('form_action2', ''); ?>
         <?php echo HtmlInput::submit('delete_record', _('Effacer'),
             ' onclick="waiting_box();$(\'form_action2\').value=\'delete_record\';"'); ?>
@@ -377,7 +379,8 @@ if (!$remove):
 
 </table>
 <form method="get" id="show_list_frm" onsubmit="return confirm_box('show_list_frm','Vous confirmez?')">
-    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac', 'sb', 'sa', 'id', $filter->name)) ?>
+    <?php echo \HtmlInput::hidden("sb","list"); ?>
+    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id', $filter->name)) ?>
     <?php echo HtmlInput::hidden('form_action', ''); ?>
     <?php echo HtmlInput::submit('delete_record', _('Effacer'),
         ' onclick="$(\'form_action\').value=\'delete_record\';"'); ?>
