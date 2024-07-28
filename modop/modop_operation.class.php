@@ -29,7 +29,7 @@ class Modop_Operation
     function __construct($p_cn,$p_id)
     {
         $this->db=$p_cn;
-        $this->jr_id=trim($p_id);
+        $this->jr_id=noalyss_trim($p_id);
         $this->array=array();
     }
     /**
@@ -172,7 +172,7 @@ class Modop_Operation
             for ($e=0; $e<count($ods); $e++)
             {
                 $this->array['qc_'.$e]=$ods[$e]['j_qcode'];
-                $this->array['poste'.$e]=(trim($ods[$e]['j_qcode'])=='')?$ods[$e]['j_poste']:'';
+                $this->array['poste'.$e]=(noalyss_trim($ods[$e]['j_qcode'])=='')?$ods[$e]['j_poste']:'';
                 if ( $ods[$e]['j_debit']=='t' )
                     $this->array['ck'.$e]=true;
                 $this->array['amount'.$e]=$ods[$e]['j_montant'];
