@@ -192,7 +192,6 @@ function tva_show_param(p_div)
  */
 function delete_param(p_id)
 {
-	console.log("delete_param")
     smoke.confirm("Confirmation ?", function (e)
     {
         if (e)
