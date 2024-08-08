@@ -44,10 +44,6 @@
             Dany De Bontridder
         </author>
         <noalyss_version>9035</noalyss_version>
-<<<<<<< HEAD
-        <version>9022</version>
-=======
         <version>9207</version>
->>>>>>> TVA rewriting : Add XML , adapt to TVA_CODE improve ergonomy
     </plugin>
 </plugins>
