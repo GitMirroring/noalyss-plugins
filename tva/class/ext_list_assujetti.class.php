@@ -110,7 +110,7 @@ class Ext_List_Assujetti extends Listing {
     $r.=$this->display_info();
     $r.=$this->display_declaration_amount(true);
     $r.='</form>';
-    $r.= create_script("$('readonly').disable();");
+      $r.= create_script("$('readonly').disable();$('lk_tb_dsp').enable()");
       return $r;
   }
   function load() {
@@ -255,10 +255,12 @@ where qs_client = $1  and j_id in (select distinct j_id from jrnx where  j_date 
     $this->aChild=$array;
   }
   /**
-   *@todo finish it
+   *@brief display declaration
+   * @param bool $readonly
    */
   function display_declaration_amount($readonly=false) {
-    $res='<fieldset><legend>Listing</legend>';
+    $res='<fieldset><h3>Listing</h3>';
+    $res.=\HtmlInput::filter_table("tb_dsp", '0,1,2,3,4',1);
     $res.= '<table id="tb_dsp" class="result" style="width:80%;">';
     $js_clean="deleteRow('tb_dsp',this);";
     

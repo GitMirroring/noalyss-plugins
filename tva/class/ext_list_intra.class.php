@@ -100,7 +100,7 @@ class Ext_List_Intra extends Listing {
      $r.='</form>';
 
      // ask for CSV export
-     $r.= create_script("$('readonly').disable();");
+     $r.= create_script("$('readonly').disable();$('lk_tb_dsp').enable()");
      return $r;
   }
   function load() {
@@ -258,8 +258,8 @@ EOF;
    *
    */
   function display_declaration_amount($p_readonly=false) {
-    $res='<fieldset><legend>Listing</legend>';
-
+    $res='<fieldset><h3>Listing</h3>';
+      $res.=\HtmlInput::filter_table("tb_dsp", '0,1,2,3,4',1);
     $res.= '<table id="tb_dsp" class="result" style="width:80%;">';
     $js_clean="deleteRow('tb_dsp',this);";
 
