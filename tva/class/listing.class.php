@@ -36,5 +36,14 @@ class Listing extends Ext_Tva_Gen {
 
 		return $array;
 	}
+    /**
+     * @brief retrieve all accounts and tva_id from this code
+     * @param $tva_code string CLINTRA (Intra Service),CLINTRAGD (Intra Good),CLINTRAT (Intra Transport),'ASSUJETTI'
+     * @return array
+     */
+    function find_tva_acc($tva_code)
+    {
+        return $this->db->get_array('select pcm_val,tva_id from tva_belge.parameter_chld where pcode=$1',[$tva_code]);
+    }
 
 }

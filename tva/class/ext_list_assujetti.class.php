@@ -180,78 +180,52 @@ EOF;
   }
 
   function compute(){
-    /* retrieve accounting customer */
-    $code_customer=new \Acc_Parm_Code($this->db);
-    $code_customer->p_code='CUSTOMER';
-    $code_customer->load();
-    $a=$this->find_tva_code('ASSUJETTI');
-    if (trim($a)=='') $a=-1;
-    $sql=<<<EOF
-      select sum(j_montant) as amount,j_qcode
-      from jrnx
-      where j_grpt in (select distinct j_grpt from quant_sold join jrnx using (j_id) where qs_vat_code in ($a) )
-      and j_poste::text like $1||'%'
-      and (j_date >= to_date($2,'DD.MM.YYYY') and j_date <= to_date($3,'DD.MM.YYYY'))
-      group by j_qcode
+
+      $aInfo=$this->find_tva_acc('ASSUJETTI');
+      $array=array();
+      if (empty($aInfo)) $aInfo=[['pcm_val'=>'x','tva_id'=>-1]];
+
+      foreach ($aInfo as $info) {
+          $sql = <<<EOF
+    select fd1.ad_value j_qcode,sum(qs_price) amount,sum(qs_vat) amount_vat
+                    from quant_sold
+                    join jrnx using (j_id)
+                    join fiche_detail fd1 on (qs_client=fd1.f_id and fd1.ad_id=23)
+                    where 
+                        qs_vat_code =$1 
+                        and qs_fiche in (select f_id from fiche_detail where ad_id=5 and ad_value like $2)
+                         and (j_date >= to_date($3,'DD.MM.YYYY') and j_date <= to_date($4,'DD.MM.YYYY'))
+                    group by ad_value
 EOF;
-    // get all of them
-    $all=$this->db->get_array($sql,array($code_customer->p_value,
-					 $this->start_periode,
-					 $this->end_periode
-					 )
-			      );
-    $array=array();
 
-    // retrieve missing and compute an array
-    for ($i=0;$i<count($all);$i++){
-      $child=new Ext_List_Assujetti_Child($this->db);
+          $all = $this->db->get_array($sql, array(
+                  $info['tva_id'],
+                  $info['pcm_val'],
+                  $this->start_periode,
+                  $this->end_periode
+              )
+          );
+
+          // retrieve missing and compute an array
+          for ($i = 0; $i < count($all); $i++) {
+              $child = new Ext_List_Assujetti_Child($this->db);
 
 
-      $child->set_parameter('qcode',$all[$i]['j_qcode']);
-      $fiche=new \Fiche($this->db);
-      $fiche->get_by_qcode($all[$i]['j_qcode'],false);
-      $num_tva=$fiche->strAttribut(ATTR_DEF_NUMTVA);
-      $child->set_parameter('tva_num',$num_tva);
-      $sq="select sum(qs_vat) from quant_sold
-where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >= to_date($2,'DD.MM.YYYY')
-                                  and j_date <= to_date($3,'DD.MM.YYYY')
-                                  )
-     and qs_vat_code in ($a)
-";
-      // if in the same operation, we use 2 different tva code, the amount is incorrect if one of them is
-      // excluded
-      $exclude="select coalesce(sum(qs_price),0) from quant_sold
-where qs_client = $1 and j_id in (select distinct j_id from jrnx where  j_date >= to_date($2,'DD.MM.YYYY')
-                                  and j_date <= to_date($3,'DD.MM.YYYY')
-                                  )
-     and qs_vat_code not in ($a)
-";
-      $exclude_autoliquidation_sql="select coalesce(sum(qs_vat_sided),0) from quant_sold
-where qs_client = $1  and j_id in (select distinct j_id from jrnx where  j_date >= to_date($2,'DD.MM.YYYY')
-                                  and j_date <= to_date($3,'DD.MM.YYYY')
-                                  )
-     and qs_vat_code in ($a)
-";
-      $excl=$this->db->get_value($exclude,array($fiche->id,
-						$this->start_periode,
-						$this->end_periode));
-      $amount_vat=$this->db->get_value($sq,array($fiche->id,
-						 $this->start_periode,
-						 $this->end_periode));
-      $exclude_autoliquidation=$this->db->get_value($exclude_autoliquidation_sql,array($fiche->id,
-						 $this->start_periode,
-						 $this->end_periode));
-      $amount=bcsub($all[$i]['amount'],$amount_vat,2);
-      $amount=bcsub($amount,$excl,2);
-      $amount=bcadd($amount,$exclude_autoliquidation,2);
-      
-      $child->set_parameter('amount',$amount);
-      $child->set_parameter('amount_vat',$amount_vat);
+              $child->set_parameter('qcode', $all[$i]['j_qcode']);
+              $fiche = new \Fiche($this->db);
+              $fiche->get_by_qcode($all[$i]['j_qcode'], false);
+              $num_tva = $fiche->strAttribut(ATTR_DEF_NUMTVA);
+              $child->set_parameter('tva_num', $num_tva);
 
-      $child->set_parameter('name_child',$fiche->strAttribut(ATTR_DEF_NAME));
 
-      $array[]=$child;
-    }//end for
+              $child->set_parameter('amount', $all[$i]['amount']);
+              $child->set_parameter('amount_vat', $all[$i]['amount_vat']);
+
+              $child->set_parameter('name_child', $fiche->strAttribut(ATTR_DEF_NAME));
+
+              $array[] = $child;
+          }//end for
+      }
     $this->aChild=$array;
   }
   /**
