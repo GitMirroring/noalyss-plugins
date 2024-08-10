@@ -169,20 +169,9 @@ for ($e=0;$e<count($this->aChild);$e++){
   function update() {
   }
 
-    /**
-     * @brief retrieve all accounts and tva_id from this code
-     * @param $tva_code string CLINTRA (Intra Service),CLINTRAGD (Intra Good),CLINTRAT (Intra Transport)
-     * @return array
-     */
-  function find_tva_acc($tva_code)
-  {
-      return $this->db->get_array('select pcm_val,tva_id from tva_belge.parameter_chld where pcode=$1',[$tva_code]);
-  }
+
   function compute(){
-    /* retrieve accounting customer */
-    $code_customer=new \Acc_Parm_Code($this->db);
-    $code_customer->p_code='CUSTOMER';
-    $code_customer->load();
+
     $array=array();
     $match_tva_code=array('CLINTRA'=>'S','CLINTRAGD'=>'L','CLINTRATR'=>'T');
     foreach (array('CLINTRA','CLINTRAGD','CLINTRATR') as $tva_code)
@@ -196,7 +185,7 @@ for ($e=0;$e<count($this->aChild);$e++){
         foreach ($aInfo as $info){
 
             $sql=<<<EOF
-                    select ad_value j_qcode,sum(qs_price) amount
+                    select fd1.ad_value j_qcode,sum(qs_price) amount
                     from quant_sold
                     join jrnx using (j_id)
                     join fiche_detail fd1 on (qs_client=fd1.f_id and fd1.ad_id=23)
