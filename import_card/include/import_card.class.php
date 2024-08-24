@@ -309,7 +309,6 @@ class Import_Card
                                     $array[$attr] = $row[$i];
                                 } else {
                                     // encoding latin1 remove invalid char from windows cp 1252
-                                    $array[$attr]=utf8_encode($row[$i]);
                                     $array[$attr]=mb_convert_encoding($row[$i],'UTF-8','ISO8859-1,CP1252');
 
                                     

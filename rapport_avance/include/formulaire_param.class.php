@@ -349,6 +349,8 @@ class formulaire_title3 extends Formulaire_Param
 class Formulaire_Formula extends Formulaire_Param
 {
 
+    var $id; //!< SQL RAPPORT_ADVANCED.FORMULAIRE_PARAM.P_ID
+    var $parametre ; //!< array of formulas from  SQL : RAPPORT_ADVANCED.FORMULAIRE_PARAM_DETAIL
     function __construct(formulaire_param_sql $e)
     {
         $this->obj=$e;
