@@ -36,7 +36,8 @@ switch ($tab)
 {
     case 'account_tva':
         $acc_tva = new rapav\RAPAV_Account_Tva($fp_id);
-        $acc_tva->tva_id = $code_tva;
+        $tva=Acc_Tva::build($cn, $code_tva);
+        $acc_tva->tva_id = $tva->tva_id;
         $acc_tva->tmp_val = $formtva;
         $acc_tva->jrn_def_type = $code_jrn;
         $acc_tva->p_id = $p_id;

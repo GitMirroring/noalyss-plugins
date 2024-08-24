@@ -1,6 +1,6 @@
 
 # /
-
+doc/developper_doc
 # /doc/modop/
 /doc/modop/.Doxyfile.swp
 
@@ -36,5 +36,5 @@
 /rapport_avance/sql/.2-listing_compute_fiche.sql.kate-swp
 /nbproject/private/
 .idea/*
-
+doc/plugin_doc.log
 local/*

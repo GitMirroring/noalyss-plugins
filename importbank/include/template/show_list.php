@@ -10,8 +10,10 @@
  * @see Import_Bank::list_record
  */
 // variable
-$dossier_id = Dossier::id();
-$http = new HttpInput();
+
+
+$dossier_id = \Dossier::id();
+$http = new \HttpInput();
 $plugin_code = $http->request('plugin_code');
 
 // Duplicate database conx
@@ -199,7 +201,8 @@ $suggest_sql = $conx2->prepare('get_suggest', '
 <form method="get">
 
     Filtrer : <?php echo $filter->input() ?>
-    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac', 'sb', 'sa', 'id')) ?>
+    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id')) ?>
+    <?php echo \HtmlInput::hidden("sb","list");?>
     <?php echo HtmlInput::submit('refresh', 'Recharger') ?>
 </form>
 <?php
@@ -207,7 +210,8 @@ if (!$remove):
     ?>
 
     <form method="get" id="show_list_frm2" onsubmit="return confirm_box('show_list_frm2','Vous confirmez?')">
-        <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac', 'sb', 'sa', 'id', $filter->name)) ?>
+        <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id', $filter->name)) ?>
+        <?php echo \HtmlInput::hidden("sb","list");?>
         <?php echo HtmlInput::hidden('form_action2', ''); ?>
         <?php echo HtmlInput::submit('delete_record', _('Effacer'),
             ' onclick="waiting_box();$(\'form_action2\').value=\'delete_record\';"'); ?>
@@ -244,7 +248,7 @@ if (!$remove):
     <TR>
         <th class="sorttable_nosort">
             <?php
-            $check_all = new ICheckBox('check_all');
+            $check_all = new \ICheckBox('check_all');
             $check_all->javascript = ' onclick = "impb_check_all()"';
             echo $check_all->input();
             ?>
@@ -256,12 +260,12 @@ if (!$remove):
         <th><?php echo _("Tiers") ?></th>
         <th><?php echo _("Contrepartie") ?></th>
         <th><?php echo _("Opération liée") ?></th>
-        <th><?php echo _("Dup") ?></th>
+        <th><?php echo _("Doublon") ?></th>
         <th><?php echo _("Libellé") ?></th>
         <th><?php echo _("Extra") ?></th>
     </TR>
     <?php
-    $gdossier = Dossier::id();
+    $gdossier = \Dossier::id();
 
     $nb_row = Database::num_row($ret);
     for ($i = 0; $i < $nb_row; $i++):
@@ -273,7 +277,8 @@ if (!$remove):
         }
         $class = ($i % 2 == 0) ? ' class="even"' : 'class="odd"';
 
-        $javascript = "onclick=\"reconcilie('div${row['id']}','$gdossier','${row['id']}','$plugin_code')\"";
+        $javascript = sprintf("onclick=\"reconcilie('div%s','%s','%s','%s')\"",
+            $row['id'],$gdossier,$row['id'],$plugin_code);
 
         ?>
         <tr <?php echo $class ?> >
@@ -282,7 +287,7 @@ if (!$remove):
                 // Display a check button and update automatically in ajax the table
                 // temp_checked
                 $checked_js = sprintf("onclick=\"impb_check_item(%d,'%s','%s',true)\"", $dossier_id, $plugin_code, $row['id']);
-                $check = new ICheckBox(sprintf('temp_bank%s', $row['id']));
+                $check = new \ICheckBox(sprintf('temp_bank%s', $row['id']));
                 $check->javascript = $checked_js;
                 $check->value = $row['is_checked'];
                 $check->set_check(1);
@@ -301,7 +306,7 @@ if (!$remove):
             <td class="num" sorttable_customkey="<?php echo $row['amount']; ?>">
                 <?php echo HtmlInput::anchor(nbm($row['amount']), "", $javascript) ?>
             </td>
-            <td id="<?php echo 'st' . $row['id'] ?>" <?php echo Import_Bank::color_status($row['status']) ?> >
+            <td id="<?php echo 'st' . $row['id'] ?>" <?php echo \Noalyss\Import_Bank\Import_Bank::color_status($row['status']) ?> >
                 <?php echo HtmlInput::anchor($row['f_status'], "", $javascript) ?>
             </td>
 
@@ -354,8 +359,9 @@ if (!$remove):
                 if ($row['nb_duplicate'] > 0) {
                     $str = sprintf("display_duplicate(%s)", $row['id']);
                     ?>
-                    <a class="line" onclick="<?= $str ?>"><?= $row['nb_duplicate'] ?></a>
-
+                    <a class="line" onclick="<?= $str ?>"><?= $row['nb_duplicate'] ?>
+                    <span style="color:red" class="icon">&#xe80e;</span>
+                    </a>
                 <?php } ?>
             </td>
             <td>
@@ -373,7 +379,8 @@ if (!$remove):
 
 </table>
 <form method="get" id="show_list_frm" onsubmit="return confirm_box('show_list_frm','Vous confirmez?')">
-    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac', 'sb', 'sa', 'id', $filter->name)) ?>
+    <?php echo \HtmlInput::hidden("sb","list"); ?>
+    <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id', $filter->name)) ?>
     <?php echo HtmlInput::hidden('form_action', ''); ?>
     <?php echo HtmlInput::submit('delete_record', _('Effacer'),
         ' onclick="$(\'form_action\').value=\'delete_record\';"'); ?>
