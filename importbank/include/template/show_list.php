@@ -255,6 +255,7 @@ if (!$remove):
         </th>
         <TH><?php echo _("n° opération") ?></TH>
         <th class=" sorttable_sorted"><?php echo _("Date") ?> </th>
+        <th><?php echo _("Banque") ?></th>
         <th><?php echo _("Montant") ?></th>
         <th><?php echo _("Etat") ?></th>
         <th><?php echo _("Tiers") ?></th>
@@ -302,12 +303,14 @@ if (!$remove):
             <TD sorttable_customkey="<?php echo $row['tp_date']; ?>">
                 <?php echo HtmlInput::anchor(format_date($row['tp_date']), "", $javascript) ?>
             </TD>
-
+            <td id="ldg<?=$row['id']?>">
+                <?=$row['jrn_def_name']?>
+            </td>
             <td class="num" sorttable_customkey="<?php echo $row['amount']; ?>">
                 <?php echo HtmlInput::anchor(nbm($row['amount']), "", $javascript) ?>
             </td>
             <td id="<?php echo 'st' . $row['id'] ?>" <?php echo \Noalyss\Import_Bank\Import_Bank::color_status($row['status']) ?> >
-                <?php echo HtmlInput::anchor($row['f_status'], "", $javascript) ?>
+                <?=$row['f_status']?>
             </td>
 
             <td>

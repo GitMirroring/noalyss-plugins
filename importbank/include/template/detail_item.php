@@ -24,7 +24,7 @@ echo "<span style=\"float:right\" class=\"notice\">$msg</span>";
 <form method="get" onsubmit="save_bank_info(this);return false;">
 <?php
 echo HtmlInput::request_to_hidden(array('id','ctl','gDossier','plugin_code','act'));
-echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
+
 ?>
     <div style="float:left; ">
 <table>
@@ -33,14 +33,16 @@ echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
 <tr>
 	<TD>Journal
 	</TD>
-	<td><span class="highlight"><?php echo $jrn?></span>
+	<td><span class="highlight"><?php echo $ledger->input()?></span>
 	</td>
 </tr>
 <tr>
 	<TD>Contrepartie
 	</TD>
 	<td><?php echo $w->input()?><?php echo $w->search()?>
+        <?php if ($ledger->readOnly==false):?>
               <?=$str_add_button?>
+        <?php endif;?>
 	</td>
 </tr>
 <tr>
@@ -96,18 +98,22 @@ echo HtmlInput::hidden('p_jrn',$bi->jrn_def_id);
     Import_Bank::display_duplicate($bi->id);
     Import_Bank::display_recorded($bi->id);
 ?>
-<?php if ($bi->status != 'D') : ?>
-	<?=_("A effacer")?>
-	<?php echo $remove->input();?>
-<?php else :?>
-	<?=_("A ne pas effacer")?>
-	<?php echo $recup->input();?>
+<?php if ($ledger->readOnly==false):?>
+        <?php if ($bi->status != 'D') : ?>
+            <?=_("A effacer")?>
+            <?php echo $remove->input();?>
+        <?php else :?>
+            <?=_("A ne pas effacer")?>
+            <?php echo $recup->input();?>
+        <?php endif; ?>
 <?php endif; ?>
+
         <ul class='aligned-block'>
+        <?php if ($ledger->readOnly==false):?>
             <li>
-                
-<?php echo HtmlInput::submit('save','Sauve');?>
+                <?php echo HtmlInput::submit('save','Sauve');?>
             </li>
+            <?php endif;?>
             <li>
 <?php echo HtmlInput::button_close($ctl)?>
             </li>

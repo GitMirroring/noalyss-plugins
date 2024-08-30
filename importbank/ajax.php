@@ -23,7 +23,7 @@ require_once 'bank_constant.php';
 use Noalyss\Import_Bank\Format_Bank_sql;
 use Noalyss\Import_Bank\Temp_Bank_sql;
 use Noalyss\Import_Bank\Bank_Item;
-
+global $g_user;
 $http = new \HttpInput();
 
 extract($_GET, EXTR_SKIP);
@@ -289,7 +289,7 @@ switch ($act) {
             $bi_sql = new Temp_Bank_Sql($cn, $id);
             $bi_sql->status = 'D';
             $bi_sql->update();
-            $extra = '{"id":"' . $id . '","msg":"<span style=\"color:red\">Effacer</span>"}';
+            $extra = '{"id":"' . $id . '","msg":"Effacer","stl":"background-color:orange;color:white;"}';
 
         } else if (isset($_GET['recup'])) {
             $msg = _("Opération récupérée");
@@ -297,7 +297,7 @@ switch ($act) {
             $bi_sql->status = 'N';
             $bi_sql->update();
             $bi->show_item($ctl);
-            $extra = '{"id":"' . $id . '","msg":"<span style=\"color:red\">Récupérer</span>"}';
+            $extra = '{"id":"' . $id . '","msg":"Récupérer","stl":"background-color:white;color:red"}';
 
         } else
             if (isset($_GET['save'])) {
@@ -308,13 +308,16 @@ switch ($act) {
                 if ($concerned == "") $concerned = null;
                 // If we introduce a qcode , find the f_id
                 if ($_GET['fiche' . $id] != '') {
+                    $fiche_id=$http->get('fiche' . $id);
                     $f_id = $cn->get_value('select f_id from fiche_Detail
 					where
-					ad_value=upper(trim($1)) and ad_id=23', array($_GET['fiche' . $id]));
-                    $status = 'W';
-                    $msg_json = '<span style="color:red;background-color:orange">Attente</span>';
-                    $tiers_json = HtmlInput::card_detail(trim(strtoupper($_GET['fiche' . $id])));
+					ad_value=upper(trim($1)) and ad_id=23', array($fiche_id));
 
+                    $status = 'W';
+                    $msg_json = 'Attente';
+                    $msg_style = 'color:red;background-color:orange';
+                    $tiers_json = HtmlInput::card_detail(trim(strtoupper($http->get('fiche' . $id))));
+                    $ledger="";
                     // find all linked operations
                     if ($concerned != null) {
                         $reconcile_operation = $http->get("e_concerned" . $id);
@@ -342,7 +345,8 @@ switch ($act) {
                 if ($f_id == '') {
                     $f_id = null;
                     $status = 'N';
-                    $msg_json = '<span style=\"color:red;background-color:white\">Nouveau</span>';
+                    $msg_json = _('Nouveau');
+                    $msg_style='color:blue;background-color:white;';
                 }
 
                 $bi_sql = new Temp_Bank_Sql($cn, $id);
@@ -355,12 +359,18 @@ switch ($act) {
                 $bi_sql->tp_extra = $http->get('tp_extra');
                 $bi_sql->tp_third = $http->get('tp_third');
                 $bi_sql->tp_date = $http->get('tp_date');
+                // user can access that ledger ?
+                $jrn=$http->get("p_jrn","number");
+                if ($g_user->check_jrn($jrn) == 'W') {
+                    $bi_sql->jrn_def_id=$jrn;
+                    $ledger_name=$cn->get_value("select jrn_def_name from jrn_def where jrn_def_id=$1",[$bi_sql->jrn_def_id]);
+                }
 
                 $bi_sql->update();
 
-                $msg = _("Attente");
+             //   $msg = _("Attente");
                 $bi->show_item($ctl);
-                $a_extra = array("id" => $id, "msg" => $msg_json, "tiers" => $tiers_json, "concop" => $concop_json);
+                $a_extra = array("id" => $id, "msg" => $msg_json, "tiers" => $tiers_json, "concop" => $concop_json,'ldg'=>$ledger_name,'stl'=>$msg_style);
                 $extra = json_encode($a_extra);
             } else
                 $bi->show_item($ctl);

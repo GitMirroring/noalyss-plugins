@@ -32,6 +32,7 @@ require_once NOALYSS_INCLUDE . '/lib/ac_common.php';
 /**
  * @brief Manage the table importbank.temp_bank
  */
+#[\AllowDynamicProperties]
 class Temp_Bank_sql
 {
     /* example private $variable=array("easy_name"=>column_name,"email"=>"column_name_email","val3"=>0); */
