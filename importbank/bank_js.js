@@ -58,12 +58,16 @@ function success_bank_info(req, json) {
         var a = answer.getElementsByTagName('extra');
         var name_ctl = a[0].firstChild.nodeValue;
         var ob = name_ctl.evalJSON(true);
-        $('st' + ob.id).innerHTML = unescape_xml(ob.msg);
+        $('st' + ob.id).innerHTML = ob.msg;
+        $('st'+ob.id).setStyle(ob.stl);
         if (ob.tiers) {
             $('tiers' + ob.id).innerHTML = unescape_xml(ob.tiers);
         }
         if (ob.concop) {
             $('concop' + ob.id).innerHTML = unescape_xml(ob.concop);
+        }
+        if ( ob.ldg) {
+            $('ldg'+ob.id).update(ob.ldg);
         }
         var div = answer.getElementsByTagName('ctl');
         var div_ctl = div[0].firstChild.nodeValue;

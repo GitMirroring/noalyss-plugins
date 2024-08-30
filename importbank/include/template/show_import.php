@@ -3,19 +3,17 @@
 //see licence.txt
 Noalyss\Dbg::echo_file(__FILE__);
 ?>
-<form id="purge" method="POST">
+<form id="purge" method="POST" onsubmit="return false;">
     <?php
     $http=new \HttpInput();
-    $sa=$http->request("sa");
-$action="onclick=\"select_checkbox('purge')\"";
-echo HtmlInput::button('s','Tout cocher',$action);
+ $sa=$http->request("sa");
 
-$action="onclick=\"unselect_checkbox('purge')\"";
-echo HtmlInput::button('u','Tout décocher',$action);
 echo HtmlInput::hidden('sa',$sa);
-echo HtmlInput::hidden('delete','1');
-$action=" onclick=\"return confirm_box('purge','Vous confirmez ?');\"";
+echo HtmlInput::hidden('action_selection','0');
+$action =" onclick=\"$('action_selection').value='1'; confirm_box('purge','Vous confirmez ?');\"";
+$actionf=" onclick=\"$('action_selection').value='2'; confirm_box('purge','Vous confirmez ?');\"";
 echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
+echo HtmlInput::submit('fusion',_('Fusionner la sélection'),$actionf);
 ?>
 <table class="table_large">
 	<TR>
@@ -28,7 +26,7 @@ echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
 	<th><?php echo _("Attente")?></th>
 	<th><?php echo _("Erreur")?></th>
 	<th><?php echo _("Effacé")?></th>
-	<Th><?php echo _("Supprimer")?> </Th>
+	<Th><?php echo \ICheckBox::toggle_checkbox("t",'purge');?> </Th>
 	<th></th>
 </TR>
 <?php
@@ -101,16 +99,10 @@ echo HtmlInput::button_anchor('Détail',$link.'&id='.$row['id']);
 </table>
 
 <?php
-$action="onclick=\"select_checkbox('purge')\"";
-echo HtmlInput::button('s',_('Tout cocher'),$action);
 
-$action="onclick=\"unselect_checkbox('purge')\"";
-echo HtmlInput::button('u',_('Tout décocher'),$action);
-echo HtmlInput::hidden('sa',$_REQUEST['sa']);
-echo HtmlInput::hidden('delete','1');
-$msg=_("Vous confirmez ?");
-$action=" onclick=\"return confirm_box('purge','$msg');\"";
 echo HtmlInput::submit('delete',_('Supprimer la sélection'),$action);
+echo HtmlInput::submit('fusion',_('Fusionner la sélection'),$actionf);
+
 if ( $nb_row > 0 ) {
     echo \ICheckBox::javascript_set_range("ck_row");
 }

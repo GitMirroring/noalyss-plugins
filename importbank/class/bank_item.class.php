@@ -27,6 +27,7 @@ namespace Noalyss\Import_Bank;
 
 class Bank_Item
 {
+    public $id;
   function __construct($id=-1)
   {
     $this->id=$id;
@@ -36,33 +37,34 @@ class Bank_Item
    */
   function show_item($ctl)
   {
-    global $cn,$msg,$a_status,$g_dir_importbank;
+    global $cn,$msg,$a_status,$g_dir_importbank,$g_user;
     $http=new \HttpInput();
     $id=$http->get('id','number');
     
     $bi=new Temp_Bank_Sql($cn,$id);
-    $jrn='';
-    if ( $bi->jrn_def_id != '') {
-        $jrn = $cn->get_value('select jrn_def_name from jrn_def where jrn_def_id=$1',
-            array($bi->jrn_def_id));
-    }
+
+    // -- select the ledger
+    $ledger=new \ISelect('p_jrn');
+    $ledger->value=$cn->make_array("select jrn_def_id,jrn_def_name from jrn_def where jrn_enable=1 and " .
+      $g_user->get_ledger_sql("FIN", 2) ." order by jrn_def_name");
+    $ledger->selected=$bi->jrn_def_id ;
+
 	$w=new \ICard();
-	$w->jrn=$bi->jrn_def_id;
 	$w->name='fiche'.$id;
 	$w->extra='filter';
 	$w->typecard='deb';
 	$w->set_dblclick("fill_ipopcard(this);");
-       	$w->set_attribute('ipopup','ipopcard');
+    $w->set_attribute('ipopup','ipopcard');
 	$w->set_attribute('label','e_third');
 	$w->set_attribute('typecard','deb');
 	$w->set_callback('filter_card');
 	$w->set_function('fill_data');
 	$w->set_attribute('inp','fiche');
-        $w->autocomplete=1;
-        $w->choice="choice_suggest".$ctl;
-        $w->choice_create=0;
-        $js_script="this.elementId='{$w->name}';this.jrn={$w->jrn}; select_card_type(this);";
-        $str_add_button=\Icon_Action::icon_add(uniqid(), $js_script);
+    $w->autocomplete=1;
+    $w->choice="choice_suggest".$ctl;
+    $w->choice_create=0;
+    $js_script="this.elementId='{$w->name}'; select_card_type(this);";
+    $str_add_button=\Icon_Action::icon_add(uniqid(), $js_script);
          
         
         
@@ -116,7 +118,7 @@ class Bank_Item
 	    $extra->readOnly=true;
 	    $libelle->readOnly=true;
 	    $date->readOnly=true;
-
+        $ledger->readOnly=true;
 	    break;
 	  case 'D':
 	    $status=$a_status['D'];
@@ -136,7 +138,9 @@ class Bank_Item
   function show_delete($ctl)
   {
     global $cn,$msg;
-    $id=$_GET['id'];
+    global $g_dir_importbank;
+    $http=new \HttpInput();
+    $id=$http->get('id',"number");
     $bi=new Temp_Bank_Sql($cn,$id);
     $jrn='';
     if ( $bi->jrn_def_id != '')
@@ -144,6 +148,7 @@ class Bank_Item
 	$jrn=$cn->get_value('select jrn_def_name from jrn_def where jrn_def_id=$1',
 			    array($bi->jrn_def_id));
       }
+
     require_once $g_dir_importbank.'/include/template/delete_item.php';
 
   }
