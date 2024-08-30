@@ -27,6 +27,8 @@ namespace Noalyss\Import_Bank;
  */
 
 
+use HttpInput;
+
 class Import_Bank
 {
 
@@ -71,7 +73,7 @@ class Import_Bank
     }
 
     /**
-     * Delete all the selected import
+     * @brief Delete all the selected import
      */
     static function delete($p_array)
     {
@@ -81,6 +83,62 @@ class Import_Bank
         for ($i = 0; $i < count($a); $i++) {
             $cn->exec_sql('delete from importbank.import where id=$1',
                 array($a[$i]));
+        }
+    }
+
+    /**
+     * @brief merge several import into a new one
+     * @return void
+     */
+    static function merge_import()
+    {
+        global $cn;
+        $http=new HttpInput();
+        $import_file=$http->request('s_del');
+        if (empty($import_file)) return;
+        try {
+            $cn->start();
+            // insert a new import
+            $import_id=new Import_SQL($cn);
+            $import_id->i_format=2;
+            $import_id->insert();
+            foreach ($import_file as $item) {
+                $cn->exec_sql('
+insert into importbank.temp_bank(
+      tp_date
+    , jrn_def_id
+    , libelle
+    , amount
+    , ref_operation
+    , status
+    , import_id
+    , tp_third
+    , tp_extra
+    , f_id
+    , tp_rec
+    , tp_error_msg
+    , is_checked) 
+select 
+         tp_date
+        , jrn_def_id
+        , libelle
+        , amount
+        , ref_operation
+        , status
+        , '.$import_id->getp("id").'
+        , tp_third
+        , tp_extra
+        , f_id
+        , tp_rec
+        , tp_error_msg
+        , is_checked
+from importbank.temp_bank
+where import_id=$1', [$item]);
+            }
+            $cn->commit();
+        } catch (\Exception $e) {
+            $cn->rollback();
+            throw $e;
         }
     }
 
@@ -127,18 +185,25 @@ class Import_Bank
 				libelle,
 		       		tp_third, tp_extra,is_checked,
                                 (select count(*) from importbank.duplicate_record where temp_bank_id = temp_bank.id) as
-                                nb_duplicate
+                                nb_duplicate,
+                (select a.jrn_def_name from jrn_def a where a.jrn_def_id=temp_bank.jrn_def_id) jrn_def_name
 			  FROM importbank.temp_bank
 			  where import_id=$1 $sql_filter
 			  order by tp_date,ref_operation,amount", array($p_id));
         $remove = false;
+
+        // name of the ledger
         if (isset ($array[0]['jrn_def_id']) || $array[0]['i_format']==1) {
             $jrn_name = $cn->get_value('select jrn_def_name from jrn_def where  jrn_def_id=$1',
                 array($array[0]['jrn_def_id']));
             $jrn_account = $cn->get_value("select ad_value from fiche_detail
 						where ad_id=1 and f_id=(select jrn_Def_bank from jrn_def where jrn_def_id=$1) "
                 , array($array[0]['jrn_def_id']));
-        } else {
+        } elseif ( $array[0]['i_format']==2){
+            $remove = false;
+            $jrn_name = _("Fusion de plusieurs imports");
+            $jrn_account = "";
+        }else {
             $remove = true;
             $jrn_name = _("Format effacé");
             $jrn_account = "";
@@ -203,32 +268,6 @@ class Import_Bank
             $cn->start();
             $import_sql=new Import_SQL($cn,$p_array['id']);
 
-            if ( $import_sql->get("i_format")==0)
-            {
-
-                /* FOR CSV
-                 * retrieve banque account, ledger, bank quick code
-                 */
-                $led_id = $cn->get_value('select jrn_def_id
-                    from importbank.format_bank as fb
-                        join importbank.import as imp on (format_bank_id = fb.id)
-                      where imp.id=$1', array($p_array['id']));
-
-            } elseif ($import_sql->get('i_format')==1) {
-                // for CODA format, all the rows has the same ledger_id
-                $led_id=$cn->get_value("select jrn_def_id from importbank.temp_bank where import_id=$1 limit 1",
-                array($p_array['id']));
-
-            } else {
-                throw new \Exception("IB221 format inconnu");
-            }
-            $fin_ledger = new \Acc_Ledger_Fin($cn, $led_id);
-            $card_bank = $fin_ledger->get_bank();
-            $quickcode_bank = $cn->get_value('select ad_value from fiche_detail where f_id=$1 and ad_id=$2',
-                array($card_bank, \ATTR_DEF_QUICKCODE));
-            $account_bank = $cn->get_value('select ad_value from fiche_detail where f_id=$1 and ad_id=$2',
-                array($card_bank, \ATTR_DEF_ACCOUNT));
-            $bank_name = $fin_ledger->get_name();
             /*
              * record each row
              */
@@ -265,19 +304,30 @@ class Import_Bank
                     self::transfert_error($row->id, _('Date hors des limites'));
                     continue;
                 }
-                $err = self::is_closed($row->tp_date, $led_id);
-                if ($err != '') {
-                    self::transfert_error($row->id,
-                        $err . _(' - Date hors des journaux'));
-                    continue;
-                }
+
                 // if double accounting
                 if (strpos($poste_comptable, ',') != 0) {
                     list($poste_debit, $poste_credit) = explode(',', $poste_comptable);
                     $poste_comptable = ($row->amount > 0) ? $poste_debit : $poste_credit;
                 }
-                // Finances
+                if ( $row->jrn_def_id =="") {
+                    self::transfert_error($row->id, _("Aucun compte en banque"));
+                    continue;
+                }
+                $err = self::is_closed($row->tp_date, $row->jrn_def_id);
 
+                if ($err != '') {
+                    self::transfert_error($row->id,
+                        $err . _(' - Date hors des journaux'));
+                    continue;
+                }
+                // Finances
+                $fin_ledger = new \Acc_Ledger_Fin($cn, $row->jrn_def_id);
+                $card_bank = $fin_ledger->get_bank();
+                $quickcode_bank = $cn->get_value('select ad_value from fiche_detail where f_id=$1 and ad_id=$2',
+                  array($card_bank, \ATTR_DEF_QUICKCODE));
+                $account_bank = $cn->get_value('select ad_value from fiche_detail where f_id=$1 and ad_id=$2',
+                  array($card_bank, \ATTR_DEF_ACCOUNT));
                 $seq = $cn->get_next_seq('s_grpt');
                 global $g_user;
                 $p_user = $g_user->login;
@@ -290,7 +340,7 @@ class Import_Bank
                 $acc_op->user = $p_user;
                 $acc_op->poste = $account_bank;
                 $acc_op->grpt = $seq;
-                $acc_op->jrn = $led_id;
+                $acc_op->jrn = $row->jrn_def_id;
                 $acc_op->periode = 0;
                 $acc_op->f_id = $card_bank;
                 $acc_op->qcode = $quickcode_bank;
@@ -305,7 +355,8 @@ class Import_Bank
                 $acc_op->qcode = $quick_code;
                 $j_jrnx_id = $acc_op->insert_jrnx();
 
-                $acc_op->desc = $row->tp_third . " " . $row->libelle . " " . $row->tp_extra;
+                $acc_op->desc = trim($row->tp_third??"") . " " .trim( $row->libelle??"") . " " .trim( $row->tp_extra??"");
+                $acc_op->desc=preg_replace('/\s\s+/',' ',$acc_op->desc);
                 $jr_id = $acc_op->insert_jrn();
 
                 $internal = $fin_ledger->compute_internal_code($seq);

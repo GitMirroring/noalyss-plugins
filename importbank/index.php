@@ -170,8 +170,12 @@ if ($sa == 'purge') {
         Import_Bank::list_record($import_id);
         return;
     }
-    if (isset($_REQUEST['delete'])) {
-        Import_Bank::delete($_REQUEST);
+    if (isset($_REQUEST['action_selection'])) {
+        $action_selection = $http->request('action_selection','number');
+        if ($action_selection ==1 )
+            Import_Bank::delete($_REQUEST);
+        if ($action_selection ==2 )
+            Import_Bank::merge_import();
     }
     if ($action_form == 'delete_record' || $action_form2 == 'delete_record') {
         Import_Bank::delete_record($_REQUEST);

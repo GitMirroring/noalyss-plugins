@@ -30,6 +30,7 @@ namespace Noalyss\Import_Bank;
 /**
  * @class
  * @brief  abstract of the table
+ * i_format : 0 for CSV , 1 for CODA, 2 for merged import
  */
 class Import_SQL extends \Table_Data_SQL
 {

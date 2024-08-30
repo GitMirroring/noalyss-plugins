@@ -183,6 +183,8 @@ class Import_Coda extends Import_Bank
     function parse_record($row): array
     {
         global $record_struct;
+        if (empty ($row))
+            throw new Exception(_("IC187 : fichier vide"));
         $type_record = substr($row, 0, 1);
 
         switch ($type_record) {
