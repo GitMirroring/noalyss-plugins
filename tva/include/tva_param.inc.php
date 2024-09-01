@@ -46,13 +46,18 @@ if ( isset ($_POST['save_misc']))  {
 				array($value,$i));
 		}
 	}
-    $declarant=new \Belgian_Tax\XML\Declarant();
-    $declarant->fromPost();
-    $declarant->save();
-    $representative=new \Belgian_Tax\XML\Representative();
-    $representative->fromPost();
-    $representative->save();
-	unset($_POST['save_misc']);
+    try {
+
+        $declarant=new \Belgian_Tax\XML\Declarant();
+        $declarant->fromPost();
+        $declarant->save();
+        $representative=new \Belgian_Tax\XML\Representative();
+        $representative->fromPost();
+        $representative->save();
+	    unset($_POST['save_misc']);
+    } catch (\Exception $e) {
+       print h2( $e->getMessage(),'class="error"');
+    }
 }
 
 if ( isset ($_POST['save_addparam'])){
@@ -76,5 +81,6 @@ require_once NOALYSS_INCLUDE.'/lib/iposte.class.php';
 
 echo \dossier::hidden();
 echo \HtmlInput::extension();
+
 echo $tvap->display();
 

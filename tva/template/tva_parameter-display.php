@@ -65,7 +65,9 @@ function show($p_code,$p_desc) {
 <li class="tabs" id="tab_assujetti"><a onclick="tva_show_param('assujetti')">Listing Client assujetti.</a></li>
 <li class="tabs" id="tab_divers"><a onclick="tva_show_param('divers')">Divers</a>
 </ul>
+
 <div style="clear:both"></div>
+
 <form method="POST">
     <?php
     echo \HtmlInput::hidden('tab',$tab_default);
