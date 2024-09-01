@@ -94,7 +94,7 @@ class Import_Bank
     {
         global $cn;
         $http=new HttpInput();
-        $import_file=$http->request('s_del');
+        $import_file=$http->request('s_del','array',[]);
         if (empty($import_file)) return;
         try {
             $cn->start();
@@ -134,6 +134,7 @@ select
         , is_checked
 from importbank.temp_bank
 where import_id=$1', [$item]);
+
             }
             $cn->commit();
         } catch (\Exception $e) {
