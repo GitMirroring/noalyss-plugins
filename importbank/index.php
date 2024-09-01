@@ -174,8 +174,12 @@ if ($sa == 'purge') {
         $action_selection = $http->request('action_selection','number');
         if ($action_selection ==1 )
             Import_Bank::delete($_REQUEST);
-        if ($action_selection ==2 )
+        if ($action_selection ==2 ){
+            echo h2("Attention",'class="notice"');
+            echo '<p class="notice">';print _(" la fusion de plusieurs fichiers peut amener des doublons.");echo '</p>';
+            echo '<p class="notice">';print _(" Il est conseillé d'effacer les fichiers d'origine qui sont fusionnés.");echo '</p>';
             Import_Bank::merge_import();
+        }
     }
     if ($action_form == 'delete_record' || $action_form2 == 'delete_record') {
         Import_Bank::delete_record($_REQUEST);
