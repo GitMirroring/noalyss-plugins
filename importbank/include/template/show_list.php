@@ -213,7 +213,7 @@ if (!$remove):
         <?php echo HtmlInput::request_to_hidden(array('gDossier', 'plugin_code', 'ac',  'sa', 'id', $filter->name)) ?>
         <?php echo \HtmlInput::hidden("sb","list");?>
         <?php echo HtmlInput::hidden('form_action2', ''); ?>
-        <?php echo HtmlInput::submit('delete_record', _('Effacer'),
+        <?php echo HtmlInput::submit('delete_record', _('A Effacer'),
             ' onclick="waiting_box();$(\'form_action2\').value=\'delete_record\';"'); ?>
         <?php echo HtmlInput::submit('transfer_record', _('Transfèrer'),
             ' onclick="waiting_box();$(\'form_action2\').value=\'transfer_record\';"'); ?>

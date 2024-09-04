@@ -200,6 +200,7 @@ function select_suggest(p_dossier, p_plugin_code, temp_bank_id, suggest_bank_id)
                         $('tiers' + temp_bank_id).innerHTML = json.tiers;
                         $('concop' + temp_bank_id).innerHTML = json.concop;
                         $('st' + temp_bank_id).innerHTML = json.status;
+                        $('st'+temp_bank_id).setStyle(json.stl);
                     } catch (x) {
                         alert_box("select_suggest.function_ajax" + e.message);
                     }
