@@ -33,6 +33,13 @@ $extra = '';
 $ctl = '';
 $dossier_id = \Dossier::id();
 $r = "";
+$style=[
+        "error"=>"",
+        "wait"=>'color:red;background-color:orange',
+        "new"=>'color:blue;background-color:white;',
+        "delete"=>"background-color:grey;color:red",
+        "recup"=>"background-color:white;color:red"
+];
 switch ($act) {
     case 'set_suggest':
         ////////////////////////////////////////////////////////////////////
@@ -66,13 +73,15 @@ switch ($act) {
             );
             $a_json = array('tiers' => HtmlInput::card_detail($a_suggest[0]['qcode']),
                 'concop' => HtmlInput::detail_op($a_suggest[0]['jr_id'], $a_suggest[0]['jr_internal']),
-                'status' => '<span style=\"color:red;background-color:white\">Attente</span>'
+                'status' => 'Attente',
+                'stl'=>$style['wait']
             );
             echo json_encode($a_json);
         } else {
             $a_json = array('tiers' => "",
                 'concop' => "",
-                'status' => 'Error'
+                'status' => 'Error',
+                'stl'=>$style['new']
             );
             echo json_encode($a_json);
 
@@ -289,16 +298,16 @@ switch ($act) {
             $bi_sql = new Temp_Bank_Sql($cn, $id);
             $bi_sql->status = 'D';
             $bi_sql->update();
-            $extra = '{"id":"' . $id . '","msg":"Effacer","stl":"background-color:orange;color:white;"}';
-
+            $extra = '{"id":"' . $id . '","msg":"A effacer","stl":"'.$style['delete'].'"}';
+            $msg_style = $style['delete'];
         } else if (isset($_GET['recup'])) {
             $msg = _("Opération récupérée");
             $bi_sql = new Temp_Bank_Sql($cn, $id);
             $bi_sql->status = 'N';
             $bi_sql->update();
             $bi->show_item($ctl);
-            $extra = '{"id":"' . $id . '","msg":"Récupérer","stl":"background-color:white;color:red"}';
-
+            $extra = '{"id":"' . $id . '","msg":"Récupérer","stl":"'.$style['recup'].'"}';
+            $msg_style = $style['recup'];
         } else
             if (isset($_GET['save'])) {
                 $f_id = "";
@@ -315,7 +324,7 @@ switch ($act) {
 
                     $status = 'W';
                     $msg_json = 'Attente';
-                    $msg_style = 'color:red;background-color:orange';
+                    $msg_style = $style['wait'];
                     $tiers_json = HtmlInput::card_detail(trim(strtoupper($http->get('fiche' . $id))));
                     $ledger="";
                     // find all linked operations
@@ -346,7 +355,7 @@ switch ($act) {
                     $f_id = null;
                     $status = 'N';
                     $msg_json = _('Nouveau');
-                    $msg_style='color:blue;background-color:white;';
+                    $msg_style=$style['new'];
                 }
 
                 $bi_sql = new Temp_Bank_Sql($cn, $id);

@@ -157,7 +157,7 @@ where import_id=$1', [$item]);
             array('value' => 2, 'label' => _('Transfèré')),
             array('value' => 3, 'label' => _('Attente')),
             array('value' => 4, 'label' => _('Erreur')),
-            array('value' => 5, 'label' => _('Effacer'))
+            array('value' => 5, 'label' => _('A Effacer'))
         );
         $filter->javascript = ' onchange="submit(this)"';
 
@@ -178,7 +178,7 @@ where import_id=$1', [$item]);
 				when status='T' then 'Transfèré'
 				when status='W' then 'Attente'
 				when status='E' then 'ERREUR'
-				when status='D' then 'Effacer'
+				when status='D' then 'A Effacer'
 				end as f_status,
                                 f_id,
                                 tp_rec,
