@@ -908,7 +908,7 @@ EOF;
     {
         global $g_user,$cn;
         $jrn_def = new \ISelect('jrn_def');
-        $jrn_def->value = $cn->make_array('select jrn_def_id,jrn_def_name from jrn_def where ' . $g_user->get_ledger_sql('FIN', 3) . ' order by jrn_def_name');
+        $jrn_def->value = $cn->make_array('select jrn_def_id,jrn_def_name from jrn_def where ' . $g_user->get_ledger_sql('FIN', 3) . ' and jrn_enable=1 order by jrn_def_name');
         return $jrn_def;
     }
 

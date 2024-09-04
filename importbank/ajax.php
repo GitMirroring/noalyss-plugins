@@ -237,23 +237,38 @@ switch ($act) {
         echo HtmlInput::hidden("select_action", "1");
         echo HtmlInput::hidden("fil_status", $status);
         $w = new \ICard();
-        $w->jrn = $cn->get_value("select jrn_def_id from importbank.format_bank as a "
-            . "join importbank.import as b on (a.id=b.format_bank_id) "
-            . "where b.id=$1", array($import_id));
+        $aLedger=$cn->get_array("select distinct jrn_def_id from importbank.temp_bank where import_id=$1 and is_checked=1",[$import_id]);
+        // default bank, if there is not default bank, then take all of the ledger FIN
+        if (empty ($aLedger) || $aLedger[0]['jrn_def_id']==null) {
+                $w->jrn=-1;
+                $aLedger=$cn->get_array('
+                    select jrn_def_id 
+                    from 
+                        jrn_def 
+                    where ' . $g_user->get_ledger_sql('FIN', 3) . ' and  jrn_enable=1 ');
+
+                $w->typecard=join (',',array_column($aLedger, 'jrn_def_id'));
+                echo \HtmlInput::hidden("ledger_type", "FIN");
+                echo \HtmlInput::hidden("p_jrn", -1);
+        } else
+        {
+            $w->jrn =$aLedger[0]['jrn_def_id'];
+            $w->typecard = 'deb';
+            echo \HtmlInput::hidden("p_jrn", $w->jrn);
+        }
         $w->name = 'fiche1000';
         $w->extra = 'filter';
-        $w->typecard = 'deb';
         $w->set_dblclick("fill_ipopcard(this);");
         $w->set_attribute('ipopup', 'ipopcard');
         $w->set_attribute('label', 'e_third');
-        $w->set_attribute('typecard', 'deb');
         $w->set_callback('filter_card');
         $w->set_function('fill_data');
         $w->set_attribute('inp', 'fiche');
         $w->autocomplete = 1;
         $w->choice = "choice_suggest";
         $w->choice_create = 0;
-        echo HtmlInput::hidden('p_jrn', $w->jrn);
+
+
         echo $w->input();
         echo $w->search();
         ?>
