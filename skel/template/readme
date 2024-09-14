@@ -1,0 +1,16 @@
+Fichier template , c'est-à-dire les fichiers qu'on inclus pour
+afficher une sortie en HTML.
+
+format du nom : <classe>-<function>.php
+
+Exemple
+class SKEL_CL
+{
+    function  display() {
+        // chemin du plugin , calculé dans le fichier skel_constant.php
+        //
+        global $g_dir_skel;
+
+        require "$g_dir_skel/template/SKEL_CL-display.php";
+        }
+}
