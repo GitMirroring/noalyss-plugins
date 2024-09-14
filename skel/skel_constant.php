@@ -10,13 +10,15 @@
  */
 
 // replace SKEL by the extension prefix
-require_once 'include/class_SKEL_parameter.php';
 
 global $cn,$gDossier,$g_plugin,$g_access,$g_dir_SKEL,$g_http;
 
 $cn=\Dossier::connect();;
 $g_http=new \HttpInput();
 $g_dir_SKEL=__DIR__;
+
+
+define ("SKEL",1);
 
 $gDossier=\Dossier::id();
 $g_plugin=$g_http->request('plugin_code');

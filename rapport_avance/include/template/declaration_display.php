@@ -52,6 +52,7 @@ echo $in_desc->input();
 	// Create infobulle
 	echo HtmlInput::hidden('d_id',$this->d_id);
 echo "<p></p>";
+$idx_child=0;
 for ($i=0;$i<count($array);$i++):
 	$row=$array[$i];
 if ($this->d_step <> 0 ) $per= $row['dr_start']." : ".$row['dr_end'];
@@ -107,14 +108,18 @@ switch($row['dr_type'])
             $input->size=15;
             $input->prec=2;
 		    echo HtmlInput::hidden('code[]',$row['dr_id']);
+            $class=($idx_child%2==0)?'even':'odd';
                 echo 
-                     '<span style="display:inline-block;width:70%;margin-left:1rem">'.
+                     '<span style="display:inline-block;width:70%;margin-left:1rem"'.
+                     ' class="'.$class.'"'.
+                     '>'.
                        $row['dr_account'].'/'.
                        $row['dr_libelle'].
                       " </span> ".
                 '<span style="display:inline-block;">'.
                         $input->input()."  $per ".
                       " </span> ";
+            $idx_child++;
                 
 		break;
 
