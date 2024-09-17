@@ -142,10 +142,12 @@ class Declaration_Period extends Declaration_XML
      */
     function append_extraLine(DOMElement $declaration)
     {
-        $clientListing=$this->domdoc->createElement("ns2:ClientListingNihil",'NO');
+        $value_client_listing=($this->ext_tva->get_parameter("client_listing")==1)?"YES":"NO";
+        $clientListing=$this->domdoc->createElement("ns2:ClientListingNihil",$value_client_listing);
         $declaration->appendChild($clientListing);
+        $value_ask_restitution=($this->ext_tva->get_parameter("ask_restitution")==1)?"YES":"NO";
         $restitution=$this->domdoc->createElement("ns2:Ask");
-        $restitution->setAttribute("Restitution", 'NO');
+        $restitution->setAttribute("Restitution", $value_ask_restitution);
         $declaration->appendChild($restitution);
     }
     function append_data()

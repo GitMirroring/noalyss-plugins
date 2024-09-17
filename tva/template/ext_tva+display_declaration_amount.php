@@ -230,6 +230,8 @@ T.V.A. réellement due pour la période du 1er au 20 décembre[91]
 </table>
 <span class="notice">*Concerne uniquement la déclaration mensuelle de décembre</span>
 <p>
+    Listing Client Vide <?=$str_client_listing?>
+    Demande de restitution <?=$str_ask_restitution?>
 </p>
 
 

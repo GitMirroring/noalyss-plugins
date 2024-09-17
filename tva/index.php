@@ -124,6 +124,10 @@ if ( $cn->get_value("select max(id) from tva_belge.version") == 2 ) {
     $sa='param';;
     echo h2(_("Paramétrer les coordonnées du déclarant et les code TVA pour les listing intracomm"),'class="error"');
 }
+if ( $cn->get_value("select max(id) from tva_belge.version") == 3 ) {
+    $file=dirname(__FILE__)."/sql/patch5.sql";
+    $cn->execute_script($file);
+}
 //----------------------------------------------------------------------------------
 echo '<div   style="float:right"><a  id="help" class="mtitle" style="font-size:140%" href="http://wiki.noalyss.eu/doku.php?id=tva" target="_blank">Aide</a>'.
 '<span style="font-size:0.8em;color:red;display:inline">vers:'.$version_plugin.'</span>'.

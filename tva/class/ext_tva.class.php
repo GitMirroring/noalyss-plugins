@@ -74,7 +74,9 @@ class Ext_Tva extends Ext_Tva_Gen
         "flag_periode" => "flag_periode",
         "exercice" => "exercice",
         "periode_dec" => "periode_dec",
-        "form_id" => "form_id"
+        "form_id" => "form_id",
+        "ask_restitution"=>"ask_restitution",
+        "client_listing"=>"client_listing"
     );
 
     /**
@@ -84,6 +86,11 @@ class Ext_Tva extends Ext_Tva_Gen
     {
     }
 
+    /**
+     * @brief load data from POST or from an array
+     * @param $p_array
+     * @return void
+     */
     public function from_array($p_array)
     {
         $val = $p_array['val'];
@@ -101,7 +108,8 @@ class Ext_Tva extends Ext_Tva_Gen
 //        $this->country = $p_array['country'];
         $this->periode_dec = $p_array['periode_dec'];
         $this->exercice = $p_array['exercice'];
-
+        $this->ask_restitution=(isset($p_array['ask_restitution']))?1:0;
+        $this->client_listing=(isset($p_array['client_listing']))?1:0;
     }
 
     public function getVariable(): array
@@ -127,11 +135,11 @@ class Ext_Tva extends Ext_Tva_Gen
              d00, d01, d02, d03, d44, d45, d46, d47, d48, d49, d81,
             d82, d83, d84, d85, d86, d87, d88, d54, d55, d56, d57, d61, d63,
             dxx, d59, d62, d64, dyy, d71, d72, d91, start_date, end_date,
-             periodicity,tva_name,num_tva,adress,country,periode_dec,exercice,form_id)
+             periodicity,tva_name,num_tva,adress,country,periode_dec,exercice,form_id,ask_restitution,client_listing)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
             $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25,
             $26, $27, $28, $29, $30, $31, $32, to_date($33,'DD.MM.YYYY'), to_date($34,'DD.MM.YYYY'), $35,$36,
-            $37,$38,$39,$40,$41,$42)
+            $37,$38,$39,$40,$41,$42,$43,$44)
              returning da_id;";
         $this->da_id = $this->db->get_value($sql,
             array($this->d00, /* 1 */
@@ -175,7 +183,9 @@ class Ext_Tva extends Ext_Tva_Gen
                 sprintf("%s %s",$declarant->postcode,$declarant->city),    /* 39 */
                 $this->periode_dec,    /* 40 */
                 $this->exercice,    /* 41 */
-                $this->form_id     /* 42 */
+                $this->form_id ,    /* 42 */
+                $this->ask_restitution, /*43*/
+                $this->client_listing /*44*/
             ));
     }
 
@@ -301,7 +311,8 @@ class Ext_Tva extends Ext_Tva_Gen
         //Fram VI
         if ($this->dxx > $this->dyy) $this->d71 = $this->dxx - $this->dyy;
         if ($this->dxx < $this->dyy) $this->d72 = $this->dyy - $this->dxx;
-
+        $this->ask_restitution=0;
+        $this->client_listing=0;
     }
 
     /**
@@ -382,6 +393,13 @@ class Ext_Tva extends Ext_Tva_Gen
         $itext_91 = new \INum('val[]', $this->get_parameter('d91'));
         $str_91 = $itext_91->input() . \HtmlInput::hidden('tvacode[]', 'd91');
 
+        $ask_restitution=new \ICheckBox("ask_restitution",1);
+        if ($this->get_parameter("ask_restitution") == 1 ) {$ask_restitution->set_check(1);}
+        $str_ask_restitution=$ask_restitution->input();
+
+        $client_listing=new \ICheckBox("client_listing",1);
+        if ($this->get_parameter("client_listing") == 1 ) {$client_listing->set_check(1);}
+        $str_client_listing=$client_listing->input();
 
         ob_start();
         require_once  $g_tva_parameter['template'].'/ext_tva+display_declaration_amount.php';
