@@ -183,9 +183,22 @@ EOF;
 
       $aInfo=$this->find_tva_acc('ASSUJETTI');
       $array=array();
-      if (empty($aInfo)) $aInfo=[['pcm_val'=>'x','tva_id'=>-1]];
+      if (empty($aInfo)) $aInfo=[['pcm_val'=>'x','tva_id'=>-1,'ledger_id'=>-1]];
 
       foreach ($aInfo as $info) {
+          // build a filter per ledger if requested
+          $a_sql_param=array(
+              $info['tva_id'],
+              $info['pcm_val'],
+              $this->start_periode,
+              $this->end_periode,
+
+          );
+          $filter_ledger="";
+          if ( $info['ledger_id']!="" ) {
+              $filter_ledger=' and j_jrn_def=$5';
+              $a_sql_param[]=$info['ledger_id'];
+          }
           $sql = <<<EOF
     select fd1.ad_value j_qcode,sum(qs_price) amount,sum(qs_vat) amount_vat
                     from quant_sold
@@ -195,16 +208,11 @@ EOF;
                         qs_vat_code =$1 
                         and qs_fiche in (select f_id from fiche_detail where ad_id=5 and ad_value like $2)
                          and (j_date >= to_date($3,'DD.MM.YYYY') and j_date <= to_date($4,'DD.MM.YYYY'))
+                    $filter_ledger
                     group by ad_value
 EOF;
 
-          $all = $this->db->get_array($sql, array(
-                  $info['tva_id'],
-                  $info['pcm_val'],
-                  $this->start_periode,
-                  $this->end_periode
-              )
-          );
+          $all = $this->db->get_array($sql,$a_sql_param);
 
           // retrieve missing and compute an array
           for ($i = 0; $i < count($all); $i++) {

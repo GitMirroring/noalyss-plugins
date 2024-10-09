@@ -13,9 +13,10 @@ function show($p_code,$p_desc) {
 	$plugin_code=$http->request('plugin_code');
 	$dossier=\Dossier::id();
 	$a_code=$cn->get_array("
-			select pi_id, pc.tva_id,tva_label,tva_comment,tva_rate, pcm_val,tva_code
+			select pi_id, pc.tva_id,tva_label,tva_comment,tva_rate, pcm_val,tva_code,jrn_def_name
 			from tva_belge.parameter_chld as pc
 			left join tva_rate as tv on (pc.tva_id=tv.tva_id)
+			left join jrn_def on (jrn_def_id=ledger_id)
 			where pcode=$1 order by pi_id",
 			array($p_code));
 	if (sizeof($a_code) == 0) {
@@ -32,6 +33,7 @@ function show($p_code,$p_desc) {
 	echo th("Description");
 	echo th("Taux");
 	echo th("utilisant le poste comptable");
+	echo th("pour le journal");
 	echo "</tr>";
 	for ($i=0;$i<$n_max;$i++)
 	{
@@ -41,6 +43,7 @@ function show($p_code,$p_desc) {
 		echo td($a_code[$i]['tva_comment']);
 		echo td($a_code[$i]['tva_rate']);
 		echo td("Poste comptable :".$a_code[$i]['pcm_val']);
+        echo td($a_code[$i]['jrn_def_name']);
 		echo '<td>';
                 $fct=sprintf("delete_param('%s')",$a_code[$i]['pi_id']);
 		echo Icon_Action::trash("$i",$fct);

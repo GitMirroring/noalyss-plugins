@@ -134,16 +134,5 @@ class  Tva_Parameter
     ob_end_clean();
     return $r;
   }
-  /*!\brief
-   *\param
-   *\return
-   *\note
-   *\see
-   *\todo
-   */
-  static function test_me() {
-  }
-
 }
 
-/* test::test_me(); */

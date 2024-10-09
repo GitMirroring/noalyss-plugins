@@ -43,7 +43,7 @@ class Listing extends Ext_Tva_Gen {
      */
     function find_tva_acc($tva_code)
     {
-        return $this->db->get_array('select pcm_val,tva_id from tva_belge.parameter_chld where pcode=$1',[$tva_code]);
+        return $this->db->get_array('select pcm_val,tva_id,ledger_id from tva_belge.parameter_chld where pcode=$1',[$tva_code]);
     }
 
 }

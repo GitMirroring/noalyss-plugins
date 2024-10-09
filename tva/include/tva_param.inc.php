@@ -25,17 +25,16 @@ namespace Belgian_Tax;
  * \brief set up the parameters
  */
 
-
+$http=new \HttpInput();
 
 $cn=\Dossier::connect();
 \Noalyss\Dbg::echo_file(__FILE__);
 // save all the parameters
 if ( isset ($_POST['save_misc']))  {
-	extract($_POST, EXTR_SKIP);
 
 	foreach ( array('CRTVA','ATVA','DTTVA') as $i){
-		$value=${$i};
-		if ( trim(${$i})=='') $value=null;
+		$value=$http->post($i);
+		if ( noalyss_trim($value)=='') $value=null;
 		if ( $cn->get_value("select count(*) from tva_belge.parameter_chld where pcode=$1",array($i))==0)
 		{
 			$cn->exec_sql("insert into tva_belge.parameter_chld(pcode,pcm_val) values($1,$2) ",
@@ -61,14 +60,20 @@ if ( isset ($_POST['save_misc']))  {
 }
 
 if ( isset ($_POST['save_addparam'])){
-	extract ($_POST, EXTR_SKIP);
+
+    $tva_id=$http->post("tva_id","number");
+    $paccount=$http->post("paccount");
+    $pcode=$http->post('pcode');
+    $ledger_id=$http->post("ledger_id","number");
+
 	try {
         $acc_tva=\Acc_Tva::build($cn, $tva_id);
 		if ( $acc_tva->tva_id == -1 )			throw new \Exception("TVA n'existe pas");
 		if ( trim($paccount)=="")			throw new \Exception("Poste comptable vide");
 		if ( $cn->get_value("select count(tva_id) from tva_rate where tva_id=$1",array($acc_tva->tva_id))==0) throw new Exception("TVA $tva_id n'existe pas");
-		$cn->exec_sql("insert into tva_belge.parameter_chld(pcode,tva_id,pcm_val) values ($1,$2,$3::account_type)",
-		array($pcode,$acc_tva->tva_id,$paccount));
+        $ledger_id= ( $ledger_id == -1)?null:$ledger_id;
+		$cn->exec_sql("insert into tva_belge.parameter_chld(pcode,tva_id,pcm_val,ledger_id) values ($1,$2,$3::account_type,$4)",
+		array($pcode,$acc_tva->tva_id,$paccount,$ledger_id));
 	} catch(\Exception $e) {
 		alert("Ne peut sauver : ".$e->getMessage());
 	}

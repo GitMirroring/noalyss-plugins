@@ -219,6 +219,31 @@ case 'add_param':
 	$iposte->set_attribute('account','paccount');
 	$iposte->set_attribute('label','paccount_label');
 
+    $select_ledger=new \ISelect('ledger_id');
+    $tab=$http->get('tab');
+    switch ($tab) {
+        case 'opout':
+        case 'tvadue':
+        case 'lintra':
+        case 'assujetti':
+            $all_ledger=$g_user->get_ledger('VEN',3);
+            break;
+        case 'opin':
+        case 'tvaded':
+            $all_ledger=$g_user->get_ledger('ACH',3);
+            break;
+        default:
+            throw new \Exception ("TVAAJX235 = tab [$tab] inconnu");
+    }
+    $nb_array=count($all_ledger);
+    $select_ledger->value=[];
+    $select_ledger->value=[["value"=>-1,"label"=>_("* aucun filtre : tous les journaux *")]];
+    for ($x=0;$x < $nb_array;$x++) {
+        $select_ledger->value[]=['value'=>$all_ledger[$x]['jrn_def_id']
+            ,'label'=>sprintf("(%s) %s "
+                ,$all_ledger[$x]['jrn_def_type']
+                ,$all_ledger[$x]['jrn_def_name'])];
+    }
 
 	$r.='<form method="POST" id="faddparm"onsubmit="return confirm(\'Vous confirmez ?\');" style="margin-left:15px">';
 	$r.=\HtmlInput::request_to_hidden(array("tab","gDossier","plugin_code","ac","pcode"));
@@ -228,10 +253,18 @@ case 'add_param':
 	$r.=" Poste comptable (utilisez le % pour inclure les postes qui en dépendent)";
 	$r.=$iposte->input();
 
+
 	$r.='<span id="paccount_label" style="display:inline"></span>';
 	$r.='<span style="display:block"></span>';
+    $r.=_("Filtré par journal");
+    $r.=$select_ledger->input();
+    $r.='<ul class="aligned-block">';
+    $r.='<li>';
 	$r.=\HtmlInput::submit("save_addparam","Sauver");
+    $r.='</li>';
+    $r.='<li>';
 	$r.=\HtmlInput::button_close($ctl);
+    $r.='</li>';
 	$r.='</form>';
 	break;
     case 'delete_param':
