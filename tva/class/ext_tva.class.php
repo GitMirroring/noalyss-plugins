@@ -233,7 +233,6 @@ class Ext_Tva extends Ext_Tva_Gen
      */
     function compute()
     {
-
         // check that this exercice exist
         $exist = $this->db->get_value('select count(*) from jrn join parm_periode on (p_id=jr_tech_per) where date_part(\'year\',p_start)=$1', array($this->exercice));
         if ($exist == 0) {
@@ -251,7 +250,6 @@ class Ext_Tva extends Ext_Tva_Gen
 
         $ctva = new Tva_Parameter($this->db);
         /**
-         * @todo on ne peut pas calculer de cette façon à cause des opérations qui comprennent plusieurs taux de tva diff.
          *il faut aller chercher les montants dans les tables quant_*
          */
         $array = array('00', '01', '02', '03', '44', '45', '46', '47', '48', '49');
@@ -294,10 +292,6 @@ class Ext_Tva extends Ext_Tva_Gen
         // for intracom, we compute a false VAT, have to paid it and deduce
         $this->d55 = round($this->d86 * 0.21 + $this->d88 * 0.21, 2);
         $this->d59 += $this->d55;
-        /**
-         * @todo
-         * GRIL56 - GRIL57 - GRIL61 - GRIL63
-         */
 
         //GRILXX
         $amount = $this->d54 + $this->d55 + $this->d56 + $this->d57 + $this->d61 + $this->d63;

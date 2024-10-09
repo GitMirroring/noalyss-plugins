@@ -19,6 +19,7 @@
 
 // Copyright Author Dany De Bontridder danydb@aevalys.eu
 \Noalyss\Dbg::echo_file(__FILE__);
+$h_countrycode->extra=' PATTERN="BE" ';
 ?>
 
 <table>
@@ -44,7 +45,7 @@
     <tr>
     <tr>
         <td>
-<?php echo _('Code Pays') . "</td><td>" . $h_countrycode->input(); ?>
+<?php echo _('Code Pays (BE)') . "</td><td>" . $h_countrycode->input(); ?>
             <span class="notice"><?php if ($error == 25)
 {
     echo $errmsg;

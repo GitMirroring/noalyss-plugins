@@ -1,4 +1,4 @@
-
+*~
 # /
 doc/developper_doc
 # /doc/modop/
@@ -6,6 +6,7 @@ doc/developper_doc
 
 # /doc/tva/
 /doc/tva/.Doxyfile.swp
+tva/doc/code/
 
 # /import_account/doc/
 /import_account/doc/.~lock.import-donnee-fiche.ods#

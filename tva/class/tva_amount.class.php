@@ -75,7 +75,7 @@ class Tva_Amount
    */
   public function load_parameter() {
     //  get the vat code
-     $ctva=$this->db->get_array("select tva_id,pcm_val from tva_belge.parameter_chld where pcode=$1",array($this->grid));
+     $ctva=$this->db->get_array("select tva_id,pcm_val,ledger_id from tva_belge.parameter_chld where pcode=$1",array($this->grid));
      if ( count($ctva)== 0 ) {
        $this->param=null;
      }
@@ -95,7 +95,7 @@ class Tva_Amount
 	bcscale(4);
 	for ($i=0;$i<count($this->param);$i++)
 	{
-		$tmp_calc=$this->get_amount_filter($this->param[$i]['tva_id'],$this->param[$i]['pcm_val']);
+		$tmp_calc=$this->get_amount_filter($this->param[$i]['tva_id'],$this->param[$i]['pcm_val'],$this->param[$i]['ledger_id']);
 		$result=bcadd($result,$tmp_calc);
 
 	}
@@ -110,7 +110,7 @@ class Tva_Amount
 	bcscale(4);
 	for ($i=0;$i<count($this->param);$i++)
 	{
-		$tmp_calc=$this->get_vat_filter($this->param[$i]['tva_id'],$this->param[$i]['pcm_val']);
+		$tmp_calc=$this->get_vat_filter($this->param[$i]['tva_id'],$this->param[$i]['pcm_val'],$this->param[$i]['ledger_id']);
 		$result=bcadd($result,$tmp_calc);
 
 	}
@@ -123,27 +123,47 @@ class Tva_Amount
    *@brief get the amount of operation from the table quant_sold or quant_purchase
    *@return \Belgian_Tax\amount
    */
-  private function get_amount_filter($p_code,$p_account) {
+
+  private function get_amount_filter($p_code,$p_account,$ledger_id) {
+      $a_sql_param=array($p_code,
+          $this->start_periode,
+          $this->end_periode,
+          $p_account);
+      $filter_ledger="";
+      if ( $ledger_id !="" ) {
+          $filter_ledger=' and j_jrn_def=$5';
+          $a_sql_param[]=$ledger_id;
+      }
     if ( $this->dir == 'out' && trim($p_account) !='' && trim($p_code) !='' ) {
-      $sql="select coalesce(sum(qs_price),0) as amount from quant_sold
-		  join jrnx using (j_id)
-           where qs_vat_code=$1 and  (j_date >= to_date($2,'DD.MM.YYYY') and j_date <= to_date($3,'DD.MM.YYYY'))
-           and j_poste::text like ($4)";
-      $res=$this->db->get_array($sql,array($p_code,
-					   $this->start_periode,
-					   $this->end_periode,
-					   $p_account));
+      $sql="select coalesce(sum(qs_price),0) as amount 
+                from quant_sold
+		        join jrnx using (j_id)
+                where
+                        qs_vat_code=$1
+                    and (j_date >= to_date($2,'DD.MM.YYYY') 
+                    and j_date <= to_date($3,'DD.MM.YYYY'))
+                    and j_poste::text like ($4)
+                    $filter_ledger
+                    
+                    
+                    ";
+      $res=$this->db->get_array($sql,$a_sql_param);
       return $res[0]['amount'];
     }
 
     if ( $this->dir == 'in' && trim($p_account) !='' && trim($p_code) !='' ) {
-      $sql="select coalesce(sum(qp_price),0) as amount from quant_purchase join jrnx using (j_id)
-           where qp_vat_code=$1 and  (j_date >= to_date($2,'DD.MM.YYYY') and j_date <= to_date($3,'DD.MM.YYYY'))
-           and j_poste::text like ($4)";
-      $res=$this->db->get_array($sql,array($p_code,
-					   $this->start_periode,
-					   $this->end_periode,
-					   $p_account));
+      $sql="select coalesce(sum(qp_price),0) as amount 
+            from 
+                quant_purchase 
+                join jrnx using (j_id)
+           where 
+                   qp_vat_code=$1 
+               and (j_date >= to_date($2,'DD.MM.YYYY') 
+               and j_date <= to_date($3,'DD.MM.YYYY'))
+               and j_poste::text like ($4)
+               $filter_ledger
+               ";
+      $res=$this->db->get_array($sql,$a_sql_param);
       return $res[0]['amount'];
     }
 
@@ -155,50 +175,51 @@ class Tva_Amount
    *@brief get the amount of VAT from the table quant_sold or quant_purchase
    *@return \Belgian_Tax\amount
    */
-  private function get_vat_filter($p_code,$p_account) {
+  private function get_vat_filter($p_code,$p_account,$ledger_id) {
+      $a_sql_param=array($p_code,
+          $this->start_periode,
+          $this->end_periode,
+          $p_account);
+      $filter_ledger="";
+      if ( $ledger_id !="" ) {
+          $filter_ledger=' and j_jrn_def=$5';
+          $a_sql_param[]=$ledger_id;
+      }
     if ( $this->dir == 'out' && trim($p_account) !='' && trim($p_code) !='' ) {
-      $sql="select coalesce(sum(qs_vat),0) as amount from quant_sold join jrnx using (j_id)
-           where qs_vat_code=$1 and  (j_date >= to_date($2,'DD.MM.YYYY') and j_date <= to_date($3,'DD.MM.YYYY'))
-           and j_poste::text like ($4)";
-      $res=$this->db->get_array($sql,array($p_code,
-					   $this->start_periode,
-					   $this->end_periode,
-					   $p_account));
+      $sql="select coalesce(sum(qs_vat),0) as amount 
+            from 
+                quant_sold 
+                join jrnx using (j_id)
+           where 
+               qs_vat_code=$1
+                and (j_date >= to_date($2,'DD.MM.YYYY')
+                and j_date <= to_date($3,'DD.MM.YYYY'))
+                and j_poste::text like ($4)
+                $filter_ledger
+                ";
+      $res=$this->db->get_array($sql,$a_sql_param);
       return $res[0]['amount'];
     }
 
     if ( $this->dir == 'in' && trim($p_account) !='' && trim($p_code) !='' ) {
-      $sql="select coalesce(sum(qp_vat),0) as amount from quant_purchase join jrnx using (j_id)
-           where qp_vat_code=$1 and  (j_date >= to_date($2,'DD.MM.YYYY') and j_date <= to_date($3,'DD.MM.YYYY'))
-           and j_poste::text like ($4)";
-      $res=$this->db->get_array($sql,array($p_code,
-					   $this->start_periode,
-					   $this->end_periode,
-					   $p_account));
+      $sql="select 
+                coalesce(sum(qp_vat),0) as amount 
+            from 
+                quant_purchase 
+                join jrnx using (j_id)
+           where 
+               qp_vat_code=$1
+               and  (j_date >= to_date($2,'DD.MM.YYYY')
+               and j_date <= to_date($3,'DD.MM.YYYY'))
+               and j_poste::text like ($4)
+               $filter_ledger
+               ";
+        $res=$this->db->get_array($sql,$a_sql_param);
       return $res[0]['amount'];
     }
 
 
     return 0;
-  }
-
-/**
- *@brief
- * record into the ledger the operation for purging the
- * the vat accouting
- */
-function record_ledger() {
-
-}
-
-  /*!\brief
-   *\param
-   *\return
-   *\note
-   *\see
-   *\todo
-   */
-  static function test_me() {
   }
 
 }
